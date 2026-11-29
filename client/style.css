@@ -3111,3 +3111,21 @@ html.pip .join-prompt { display: none; }
 .menu-tools .btn.icon-btn > .ico:first-child { width: 18px; height: 18px; }
 #menu .menu-tools .icon-btn { min-height: 0; }
 @media (max-width: 400px) { .menu-tools .btn.icon-btn > .ico:first-child { width: 17px; height: 17px; } }
+
+/* Painted frames (Nov 2026): the picture centred on its hole; --s = picture size / hole size */
+[data-frame='frame-grove'], [data-frame='frame-coral'], [data-frame='frame-pirate'], [data-frame='frame-fluff'], [data-frame='frame-jester'], [data-frame='frame-candy-cane'], [data-frame='frame-velvet'], [data-frame='frame-pharaoh'], [data-frame='frame-porthole'], [data-frame='frame-bat'], [data-frame='frame-prism'], [data-frame='frame-angel'], [data-frame='frame-dragon'] { box-shadow: none; }
+[data-frame='frame-grove']::before, [data-frame='frame-coral']::before, [data-frame='frame-pirate']::before, [data-frame='frame-fluff']::before, [data-frame='frame-jester']::before, [data-frame='frame-candy-cane']::before, [data-frame='frame-velvet']::before, [data-frame='frame-pharaoh']::before, [data-frame='frame-porthole']::before, [data-frame='frame-bat']::before, [data-frame='frame-prism']::before, [data-frame='frame-angel']::before, [data-frame='frame-dragon']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
+[data-frame='frame-grove'] { --img: url('/frames/frame-grove.webp'); --s: 1.79; }
+[data-frame='frame-coral'] { --img: url('/frames/frame-coral.webp'); --s: 1.77; }
+[data-frame='frame-pirate'] { --img: url('/frames/frame-pirate.webp'); --s: 1.97; }
+[data-frame='frame-fluff'] { --img: url('/frames/frame-fluff.webp'); --s: 1.77; }
+[data-frame='frame-jester'] { --img: url('/frames/frame-jester.webp'); --s: 1.97; }
+[data-frame='frame-candy-cane'] { --img: url('/frames/frame-candy-cane.webp'); --s: 1.82; }
+[data-frame='frame-velvet'] { --img: url('/frames/frame-velvet.webp'); --s: 1.9; }
+[data-frame='frame-pharaoh'] { --img: url('/frames/frame-pharaoh.webp'); --s: 1.9; }
+[data-frame='frame-porthole'] { --img: url('/frames/frame-porthole.webp'); --s: 1.83; }
+[data-frame='frame-bat'] { --img: url('/frames/frame-bat.webp'); --s: 2.01; }
+[data-frame='frame-prism'] { --img: url('/frames/frame-prism.webp'); --s: 2.1; }
+[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp'); --s: 2.03; }
+[data-frame='frame-dragon'] { --img: url('/frames/frame-dragon.webp'); --s: 1.97; }
+[data-frame='frame-angel']::before, [data-frame='frame-dragon']::before { animation: pf-glint 3s ease-in-out infinite; }
