@@ -265,6 +265,35 @@ function domeGlow(color, inner) {
   return c;
 }
 
+// A column of light rising from a ward ring: bright at the foot, fading upwards and to the sides.
+// Made once per colour and stamped.
+const columnPics = new Map();
+function lightColumn(color) {
+  let c = columnPics.get(color);
+  if (!c) {
+    if (columnPics.size > 40) columnPics.clear();
+    c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 128;
+    const g = c.getContext('2d');
+    const up = g.createLinearGradient(0, 128, 0, 0);
+    up.addColorStop(0, color);
+    up.addColorStop(0.35, color);
+    up.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = up;
+    g.fillRect(0, 0, 64, 128);
+    g.globalCompositeOperation = 'destination-in';
+    const side = g.createLinearGradient(0, 0, 64, 0);
+    side.addColorStop(0, 'rgba(0,0,0,0)');
+    side.addColorStop(0.5, 'rgba(0,0,0,0.85)');
+    side.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = side;
+    g.fillRect(0, 0, 64, 128);
+    columnPics.set(color, c);
+  }
+  return c;
+}
+
 // A soft glow behind the token
 export function aura(ctx, x, gy, r, k, color) {
   const d = dome(x, gy, r, k);
@@ -509,41 +538,49 @@ export const SHIELDS = {
     ctx.stroke();
   },
 
-  // Motifs circling the token (stars, leaves, paws…) over a soft glow. spec: { motif, colors,
-  // glow, n, size, crown }
+  // A ward on the floor: a glowing ring round the token's feet in the board's colours, with the
+  // board's own symbols (stars, leaves, moons, paws…) standing on it and turning slowly, and a
+  // faint column of light rising from it. The back half is drawn behind the token, the front half
+  // in front, so the token stands inside it. (It used to be a glassy dome: it read as an egg, and
+  // looked the same on every board.) spec: { motif, colors, glow, n, size, speed, crown }
   orbit(ctx, spec, x, gy, r, hex, t, k, part) {
-    const d = dome(x, gy, r, k);
-    const glow = spec.glow || 'rgba(255, 230, 140, 0.45)';
-    if (part === 'back') {
-      aura(ctx, x, gy, r, k, glow);
-      aura(ctx, x, gy, r, k * 0.75, glow);
-    } else {
-      // a faint glassy dome, so it reads as a shield
-      ctx.save();
-      ctx.drawImage(domeGlow(glow, 0.6), d.cx - d.rx, d.cy - d.ry, d.rx * 2, d.ry * 2);
-      ctx.beginPath();
-      ctx.ellipse(d.cx, d.cy, d.rx, d.ry, 0, 0, TAU);
-      ctx.globalAlpha = 0.55 + 0.2 * Math.sin(t * 3);
-      ctx.lineWidth = Math.max(1, r * 0.05);
-      ctx.strokeStyle = spec.colors?.[0] || '#ffd54a';
-      ctx.stroke();
-      ctx.restore();
-    }
-    const cy = gy - r * 0.8;
     const colors = spec.colors || ['#ffd54a'];
-    orbiters(ctx, part, spec.n || 5, x, cy, d.rx * 1.1, r * 0.55 * k, t, spec.speed || 1.3, (px, py, i, depth) => {
-      const s = r * (spec.size || 0.34) * k * depth;
+    const glow = spec.glow || 'rgba(255, 230, 140, 0.45)';
+    const rx = r * 1.32 * k;
+    const ry = r * 0.46 * k;
+    const cy = gy + r * 0.04;
+    if (part === 'back') {
+      ctx.globalAlpha = (0.55 + 0.2 * Math.sin(t * 2.4)) * k;
+      ctx.drawImage(lightColumn(glow), x - rx * 0.92, cy - r * 2.6 * k, rx * 1.84, r * 2.6 * k + ry);
+      ctx.globalAlpha = 1;
+    }
+    // the ring: a soft glow, then a bright line, only the half for this pass
+    const [a0, a1] = part === 'back' ? [Math.PI, TAU] : [0, Math.PI];
+    const ring = (sx, width, color, alpha) => {
+      ctx.beginPath();
+      ctx.ellipse(x, cy, rx * sx, ry * sx, 0, a0, a1);
+      ctx.lineWidth = width;
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha * k;
+      ctx.stroke();
+    };
+    ctx.lineCap = 'round';
+    ring(1, Math.max(3, r * 0.3), glow, 1);
+    ring(1, Math.max(1.2, r * 0.08), colors[0], 0.95);
+    ring(0.74, Math.max(0.8, r * 0.04), colors[1] || colors[0], 0.6);
+    ctx.globalAlpha = 1;
+    // the board's symbols standing on the ring, turning with it
+    orbiters(ctx, part, spec.n || 5, x, cy, rx, ry, t, (spec.speed || 1.3) * 0.32, (px, py, i, depth) => {
+      const sz = r * (spec.size || 0.34) * 0.95 * k * depth;
+      const bob = Math.sin(t * 2.2 + i * 1.7) * r * 0.05;
       ctx.save();
-      ctx.translate(px, py);
-      ctx.rotate(Math.sin(t * 2 + i) * 0.5);
-      if (spec.motif === 'sparkle') sparkle(ctx, 0, 0, s * 1.4, colors[i % colors.length]);
+      ctx.translate(px, py - sz * 0.55 + bob);
+      if (spec.motif === 'sparkle') sparkle(ctx, 0, 0, sz * 1.4, colors[i % colors.length]);
       else {
-        motif(ctx, spec.motif, 0, 0, s, colors[i % colors.length]);
-        if (spec.motif === 'star') {
-          ctx.lineWidth = Math.max(0.6, r * 0.02);
-          ctx.strokeStyle = 'rgba(0,0,0,0.25)';
-          ctx.stroke();
-        }
+        motif(ctx, spec.motif, 0, 0, sz, colors[i % colors.length]);
+        ctx.lineWidth = Math.max(0.6, r * 0.025);
+        ctx.strokeStyle = 'rgba(0,0,0,0.3)';
+        ctx.stroke();
       }
       ctx.restore();
     });
