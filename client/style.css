@@ -3115,19 +3115,19 @@ html.pip .join-prompt { display: none; }
 /* Painted frames (Nov 2026): the picture centred on its hole; --s = picture size / hole size */
 [data-frame='frame-grove'], [data-frame='frame-coral'], [data-frame='frame-pirate'], [data-frame='frame-fluff'], [data-frame='frame-jester'], [data-frame='frame-candy-cane'], [data-frame='frame-velvet'], [data-frame='frame-pharaoh'], [data-frame='frame-porthole'], [data-frame='frame-bat'], [data-frame='frame-prism'], [data-frame='frame-angel'], [data-frame='frame-dragon'] { box-shadow: none; }
 [data-frame='frame-grove']::before, [data-frame='frame-coral']::before, [data-frame='frame-pirate']::before, [data-frame='frame-fluff']::before, [data-frame='frame-jester']::before, [data-frame='frame-candy-cane']::before, [data-frame='frame-velvet']::before, [data-frame='frame-pharaoh']::before, [data-frame='frame-porthole']::before, [data-frame='frame-bat']::before, [data-frame='frame-prism']::before, [data-frame='frame-angel']::before, [data-frame='frame-dragon']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
-[data-frame='frame-grove'] { --img: url('/frames/frame-grove.webp'); --s: 1.79; }
-[data-frame='frame-coral'] { --img: url('/frames/frame-coral.webp'); --s: 1.77; }
-[data-frame='frame-pirate'] { --img: url('/frames/frame-pirate.webp'); --s: 1.97; }
-[data-frame='frame-fluff'] { --img: url('/frames/frame-fluff.webp'); --s: 1.77; }
-[data-frame='frame-jester'] { --img: url('/frames/frame-jester.webp'); --s: 1.97; }
-[data-frame='frame-candy-cane'] { --img: url('/frames/frame-candy-cane.webp'); --s: 1.82; }
-[data-frame='frame-velvet'] { --img: url('/frames/frame-velvet.webp'); --s: 1.9; }
-[data-frame='frame-pharaoh'] { --img: url('/frames/frame-pharaoh.webp'); --s: 1.9; }
-[data-frame='frame-porthole'] { --img: url('/frames/frame-porthole.webp'); --s: 1.83; }
-[data-frame='frame-bat'] { --img: url('/frames/frame-bat.webp'); --s: 2.01; }
-[data-frame='frame-prism'] { --img: url('/frames/frame-prism.webp'); --s: 2.1; }
-[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp'); --s: 2.03; }
-[data-frame='frame-dragon'] { --img: url('/frames/frame-dragon.webp'); --s: 1.97; }
+[data-frame='frame-grove'] { --img: url('/frames/frame-grove.webp?v=2'); --s: 1.79; }
+[data-frame='frame-coral'] { --img: url('/frames/frame-coral.webp?v=2'); --s: 1.77; }
+[data-frame='frame-pirate'] { --img: url('/frames/frame-pirate.webp?v=2'); --s: 1.97; }
+[data-frame='frame-fluff'] { --img: url('/frames/frame-fluff.webp?v=2'); --s: 1.77; }
+[data-frame='frame-jester'] { --img: url('/frames/frame-jester.webp?v=2'); --s: 1.97; }
+[data-frame='frame-candy-cane'] { --img: url('/frames/frame-candy-cane.webp?v=2'); --s: 1.82; }
+[data-frame='frame-velvet'] { --img: url('/frames/frame-velvet.webp?v=2'); --s: 1.9; }
+[data-frame='frame-pharaoh'] { --img: url('/frames/frame-pharaoh.webp?v=2'); --s: 1.9; }
+[data-frame='frame-porthole'] { --img: url('/frames/frame-porthole.webp?v=2'); --s: 1.83; }
+[data-frame='frame-bat'] { --img: url('/frames/frame-bat.webp?v=2'); --s: 2.01; }
+[data-frame='frame-prism'] { --img: url('/frames/frame-prism.webp?v=2'); --s: 2.1; }
+[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp?v=2'); --s: 2.03; }
+[data-frame='frame-dragon'] { --img: url('/frames/frame-dragon.webp?v=2'); --s: 1.97; }
 /* their effects: the rainbow flows round Prism, Bat Wing's runes pulse, the dragon's eye glows,
    the angel's halo shimmers, gems catch the light (all still with reduced motion) */
 [data-frame='frame-prism']::after { inset: calc(-50% * (var(--s) - 1)); background: conic-gradient(#ff3b3b, #ffb13b, #fff23b, #3bff6b, #3bd8ff, #4b5bff, #d03bff, #ff3b3b); -webkit-mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mix-blend-mode: color; opacity: 0.85; animation: pf-spin 4s linear infinite; }
