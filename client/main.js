@@ -3441,6 +3441,11 @@ function renderPanel() {
         fillAvatar(av, { id: s.userId, name: s.name, avatar: !String(s.userId).startsWith('guest-') });
         setFrame(av, s.skins?.frame);
         top.insertBefore(av, top.querySelector('.seat-name'));
+      } else if (s?.bot) {
+        const av = document.createElement('span');
+        av.className = 'avatar seat-avatar seat-bot-pic';
+        av.innerHTML = ICONS.bot || '';
+        top.insertBefore(av, top.querySelector('.seat-name'));
       }
       if (s && !s.bot && state.stake && s.canPay === false && phase === 'lobby') {
         const warn = document.createElement('small');
@@ -3608,6 +3613,7 @@ function renderPanel() {
   updateTurnNudge();
   els.screens.game.dataset.phase = phase; // the phone layout hides the seat cards while playing
   els.screens.game.dataset.arms = String(board.arms);
+  placeSeats();
 
   if (phase !== 'finished') {
     if (finishTimer) {
@@ -4574,6 +4580,24 @@ function button(label, onClick) {
   b.addEventListener('click', onClick);
   return b;
 }
+
+// Wide screens, during a game: the players' cards get a column of their own on the left (big
+// pictures, frames you can see), the board sits in the middle and the panel on the right keeps
+// the turn, the tools and the chat. The lobby and phones keep the cards in the panel.
+const wideGame = matchMedia('(min-width: 1100px) and (min-aspect-ratio: 5/4)');
+const seatsHome = document.createComment('seats');
+els.seats.before(seatsHome);
+function placeSeats() {
+  const col = $('players-col');
+  const wide = wideGame.matches && !!state && state.phase !== 'lobby' && !els.screens.game.classList.contains('hidden');
+  els.screens.game.classList.toggle('three-col', wide);
+  col.classList.toggle('hidden', !wide);
+  let moved = false;
+  if (wide && els.seats.parentNode !== col) (col.appendChild(els.seats), (moved = true));
+  else if (!wide && els.seats.parentNode === col) (seatsHome.after(els.seats), (moved = true));
+  if (moved) requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); // the board refits its new space
+}
+wideGame.addEventListener('change', placeSeats);
 
 // Seat cards laid out like the seats on the board, two to a row. Four seats: top row first,
 // left to right. Six seats: clockwise from the top left, the left side down the left column

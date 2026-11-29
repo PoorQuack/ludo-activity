@@ -420,6 +420,8 @@
 
       <!-- Lobby + game -->
       <main id="game" class="screen hidden">
+        <!-- Wide screens, during a game: the players' cards move here (main.js placeSeats) -->
+        <aside id="players-col" class="players-col hidden"></aside>
         <section class="board-wrap">
           <canvas id="board"></canvas>
           <div id="turn-ring" class="turn-ring"></div>

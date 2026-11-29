@@ -3157,3 +3157,31 @@ html.pip .join-prompt { display: none; }
 .pf-hand.min { width: 88%; height: 88%; margin: -44% 0 0 -44%; background-image: url('/frames/clock/hand_min.webp'); animation-duration: 3600s; }
 @media (prefers-reduced-motion: reduce) { .pf-gear { animation: none; } }
 
+
+/* ---------- wide screens, during a game: players on the left, board in the middle, panel right ---------- */
+.seat-bot-pic { display: none; }
+#game.three-col { display: grid; grid-template-columns: clamp(230px, 17vw, 300px) minmax(0, 1fr) var(--panel-w, clamp(300px, 23vw, 400px)); }
+#game.three-col .panel { width: auto; }
+.players-col { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; scrollbar-width: thin; padding: 6px 2px; }
+.players-col.hidden { display: none; }
+.players-col .seats { grid-template-columns: 1fr; gap: 14px; margin: auto 0; }
+.players-col .seat { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; row-gap: 3px; align-content: center; align-items: center; padding: 22px 16px; min-height: 104px; border-radius: 14px; background: var(--panel); position: relative; }
+.players-col .seat-top { display: contents; }
+.players-col .seat.turn { transform: none; box-shadow: 0 0 0 1px var(--seat-color), 0 0 22px -6px var(--seat-color); }
+.players-col .seat.turn::before { content: ''; position: absolute; inset-inline-start: -2px; top: 18%; bottom: 18%; width: 4px; border-radius: 4px; background: var(--seat-color); }
+.players-col .seat-dot { display: none; }
+.players-col .seat-avatar, .players-col .seat-bot-pic { display: inline-flex; width: 58px; height: 58px; margin: 0 6px; font-size: 22px; grid-column: 1; grid-row: 1 / span 3; }
+.players-col .seat-avatar:not([data-frame]) { box-shadow: 0 0 0 3px var(--seat-color); }
+.players-col .seat-bot-pic { align-items: center; justify-content: center; background: color-mix(in srgb, var(--seat-color) 22%, var(--panel-2)); color: var(--seat-color); }
+.players-col .seat-bot-pic .ico { width: 30px; height: 30px; }
+.players-col .seat-name { grid-column: 2; grid-row: 1; font-size: 16px; font-weight: 700; color: var(--seat-color); align-self: end; }
+.players-col .seat-team { grid-column: 3; grid-row: 1; }
+.players-col .seat-look { grid-column: 2 / -1; grid-row: 2; }
+.players-col .seat-sub { grid-column: 2 / -1; grid-row: 3; font-size: 13px; align-self: start; }
+/* a framed picture gets a 112px slot: the bigger the frame, the smaller the picture inside it,
+   so no frame spills onto the name or out of the card */
+.players-col .seat-avatar[data-frame] { --av: min(58px, calc(112px / var(--s, 1.9))); width: var(--av); height: var(--av); margin: max(0px, calc((112px - var(--av)) / 2 - 18px)) calc((112px - var(--av)) / 2); }
+/* the panel on the right: its chat fills the column */
+#game.three-col .panel .chat { flex: 1 1 auto; min-height: 220px; }
+#game.three-col .panel .chat-log { flex: 1; height: auto; min-height: 0; }
+.players-col .seat-actions { display: none; }
