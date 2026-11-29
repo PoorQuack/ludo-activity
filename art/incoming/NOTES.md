@@ -1,0 +1,12 @@
+# Incoming Sound Assets (Taunt Voices)
+
+- `sounds/taunt-bonk.mp3` -> cartoon "BONK!" hit plus short dizzy voice "Ohhh, oww!" (0.88 s, 11.1 KB) -> `taunt-bonk` -> `edge-tts` (`en-US-AnaNeural`, pitch-shifted/wobbled) + `numpy` hollow mallet synth + `ffmpeg` (`silenceremove`, `acompressor`, `loudnorm`)
+- `sounds/taunt-bye.mp3` -> cheeky sing-song "Bye... byeee!" with descending slide whistle (0.80 s, 10.1 KB) -> `taunt-bye` -> `edge-tts` (`en-GB-MaisieNeural`, pitch-shifted) + `numpy` slide whistle synth + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-chicken.mp3` -> rubber chicken squeak followed by "Bawk! Bawk bawk!" (1.68 s, 20.6 KB) -> `taunt-chicken` -> `edge-tts` (`en-US-GuyNeural`, pitch-shifted) + `numpy` reedy rubber chicken synth + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-violin.mp3` -> original mock-sad descending minor violin phrase with vibrato and sighing slide (2.25 s, 27.3 KB) -> `taunt-violin` -> `numpy` bowed-string formant synthesis + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-clown.mp3` -> double clown horn honk plus goofy cartoon laugh (1.46 s, 17.8 KB) -> `taunt-clown` -> `edge-tts` (`en-US-EricNeural`, pitch-shifted) + `numpy` dual-reed clown horn synth + `ffmpeg` (`silenceremove`, `acompressor`, `loudnorm`)
+- `sounds/taunt-l.mp3` -> smug voice saying "L." followed by a 4-note wah-wah trombone fail (1.66 s, 20.2 KB) -> `taunt-l` -> `edge-tts` (`en-US-JennyNeural`, pitch-shifted) + `numpy` muted trombone synth + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-ggez.mp3` -> shades click & sparkle chime plus smug "G G, E Z!" (1.01 s, 12.6 KB) -> `taunt-ggez` -> `edge-tts` (`en-US-AndrewNeural`, pitch-shifted) + `numpy` click/chime synth + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-skill.mp3` -> heavy rubber stamp slam plus cheeky "Skill... issue!" (0.74 s, 9.5 KB) -> `taunt-skill` -> `edge-tts` (`en-US-AvaNeural`, pitch-shifted) + `numpy` stamp slam synth + `ffmpeg` (`silenceremove`, `acompressor`, `loudnorm`)
+- `sounds/taunt-cackle.mp3` -> layered evil cartoon cackle "Mwah ha ha! Ha ha ha ha!" (1.44 s, 17.5 KB) -> `taunt-cackle` -> `edge-tts` (`en-US-AriaNeural` + `en-US-GuyNeural` shadow, pitch-shifted) + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-fireworks.mp3` -> firework rising whistle, booming pop & crackle, plus layered crowd "Oooooh!" (1.51 s, 18.4 KB) -> `taunt-fireworks` -> `edge-tts` (3-voice layered crowd) + `numpy` firework whoosh/pop/crackle synth + `ffmpeg` (`silenceremove`, `acompressor`, `loudnorm`)

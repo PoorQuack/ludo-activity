@@ -3,6 +3,14 @@
 Newest entry first. Whoever finishes a piece of work adds an entry: date, who, branch, what
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
+## 29 Nov 2026, Antigravity: taunt voice sound effects (`antigravity/taunt-voices`)
+- Branch: `antigravity/taunt-voices` (sound-only, no code changes).
+- Added 10 original cartoon voice & SFX MP3s (mono, 44.1 kHz, 96 kbps, ~-16 LUFS, TP < -1 dB,
+  silence-trimmed, 9.5–27.3 KB each) in `art/incoming/sounds/` with notes in `art/incoming/NOTES.md`.
+- Item ids: `taunt-bonk`, `taunt-bye`, `taunt-chicken`, `taunt-violin`, `taunt-clown`, `taunt-l`,
+  `taunt-ggez`, `taunt-skill`, `taunt-cackle`, `taunt-fireworks`.
+- Ready for Claude to review, move to `client/public/sounds/`, and wire into `sounds.json`.
+
 ## 29 Nov 2026, Claude: clean bundle art (effects move into code)
 - Bundle tokens and 3D dice are being redrawn WITHOUT painted-in effects (no sparkles, swirls,
   splashes, steam, flames): the game will draw effects itself, for Epic and Legendary only.
