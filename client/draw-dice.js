@@ -808,11 +808,17 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
   ctx.translate(cx, cy);
   ctx.scale(k, k);
   ctx.lineJoin = 'round';
-  // A set's dice waiting to be rolled: its own 3D picture of the dice, standing on its own
-  // (not painted inside a flat face)
-  const iso = st.bundle && !value ? bundleDieImg(st.bundle, 'die_iso') : null;
-  if (iso) {
-    ctx.drawImage(iso, -64, -66, 128, 128);
+  // A set's dice waiting to be rolled: its own blank face with a "?", like every other dice
+  // (sets without a blank face get the usual plain face with a "?")
+  const blank = st.bundle && !value ? bundleDieImg(st.bundle, 'die_blank') : null;
+  if (blank) {
+    const [sx, sy, sw, sh] = picBox(blank);
+    ctx.drawImage(blank, sx, sy, sw, sh, -50, -50, 100, 100);
+    ctx.fillStyle = st.pip;
+    ctx.font = '800 58px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('?', 0, 3);
     ctx.restore();
     if (st.sparks && fx) diceSparks(ctx, cx, cy, size, st.sparks, t, 0);
     return;

@@ -75,10 +75,11 @@ export const TOKEN_FX = {
   starRing(ctx, r, hex, t, part) {
     const dir = 'legendary/constellation';
     const img = bundleTokenPic(dir, part === 'back' ? 'ring_back' : 'ring_front');
-    const w = r * 3.05;
+    const w = r * 3.2;
     const h = w * 0.36; // the flat ring picture squashed: seen from a little above
-    const cy = -r * 1.32 + Math.sin(t * 1.3) * r * 0.07;
-    const tip = 0.13 * Math.sin(t * 0.75);
+    // round the foot of the glass, just above the gold base (the constellation inside stays clear)
+    const cy = -r * 0.82 + Math.sin(t * 1.3) * r * 0.06;
+    const tip = 0.1 * Math.sin(t * 0.75);
     ctx.save();
     ctx.translate(0, cy);
     ctx.rotate(tip);
