@@ -709,8 +709,8 @@ const VOICE_LINES = {
   double: 1.35,       // Announcer shouting "DOUBLE KILL!"
   rampage: 1.55,      // Announcer shouting "RAMPAGE!"
   unstoppable: 1.75,  // Announcer shouting "UNSTOPPABLE!"
-  'taunt-ggez': 1.19,
-  'taunt-skill': 0.93,
+  'taunt-ggez': 2.4,  // the owner's GG EZ voice (Gemini TTS, Puck)
+  'taunt-skill': 2.2, // the owner's Skill issue voice (Gemini TTS, Puck)
   'taunt-cackle': 1.61,
   'taunt-bonk': 1.06,
   'taunt-bye': 0.99,

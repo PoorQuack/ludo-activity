@@ -45,7 +45,8 @@ and loudness-normalised with ffmpeg. Mono MP3, 44.1 kHz, about -16 LUFS.
 - `taunt-violin.mp3`: an original mock-sad violin phrase (synthesised)
 - `taunt-clown.mp3`: double clown horn honk and a goofy laugh
 - `taunt-l.mp3`: a smug "L." and a four-note trombone fail
-- `taunt-ggez.mp3`: sunglasses click, sparkle, and a smug "G G, E Z!"
-- `taunt-skill.mp3`: rubber stamp slam and "Skill... issue!"
+- `taunt-ggez-v2.mp3` (kept from before): slide whoosh, sunglasses click, sparkle chord and a smug
+  "GG... EZ!" (Gemini TTS, Puck voice)
+- `taunt-skill-v2.mp3` (kept from before): stamp slam and a high-pitched "Skill issue!" (Gemini TTS)
 - `taunt-cackle.mp3`: evil cartoon cackle "Mwah ha ha!"
 - `taunt-fireworks.mp3`: firework whistle, pop and crackle, and a crowd "Oooooh!"
