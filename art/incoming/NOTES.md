@@ -1,5 +1,7 @@
 # Incoming Sound Assets (Taunt Voices)
 
+Wired in by Claude on 29 Nov 2026: moved to client/public/sounds/ (credits in its CREDITS.md).
+
 - `sounds/taunt-bonk.mp3` -> cartoon "BONK!" hit plus short dizzy voice "Ohhh, oww!" (0.88 s, 11.1 KB) -> `taunt-bonk` -> `edge-tts` (`en-US-AnaNeural`, pitch-shifted/wobbled) + `numpy` hollow mallet synth + `ffmpeg` (`silenceremove`, `acompressor`, `loudnorm`)
 - `sounds/taunt-bye.mp3` -> cheeky sing-song "Bye... byeee!" with descending slide whistle (0.80 s, 10.1 KB) -> `taunt-bye` -> `edge-tts` (`en-GB-MaisieNeural`, pitch-shifted) + `numpy` slide whistle synth + `ffmpeg` (`silenceremove`, `loudnorm`)
 - `sounds/taunt-chicken.mp3` -> rubber chicken squeak followed by "Bawk! Bawk bawk!" (1.68 s, 20.6 KB) -> `taunt-chicken` -> `edge-tts` (`en-US-GuyNeural`, pitch-shifted) + `numpy` reedy rubber chicken synth + `ffmpeg` (`silenceremove`, `loudnorm`)

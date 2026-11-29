@@ -709,16 +709,16 @@ const VOICE_LINES = {
   double: 1.35,       // Announcer shouting "DOUBLE KILL!"
   rampage: 1.55,      // Announcer shouting "RAMPAGE!"
   unstoppable: 1.75,  // Announcer shouting "UNSTOPPABLE!"
-  'taunt-ggez': 2.4,  // Puck voice: "GG... Easy."
-  'taunt-skill': 2.2, // Puck voice: "Skill issue!"
-  'taunt-cackle': 2.2,// Puck skull laughing
-  'taunt-bonk': 1.8,
-  'taunt-bye': 2.0,
-  'taunt-chicken': 2.0,
-  'taunt-clown': 1.8,
-  'taunt-l': 2.0,
-  'taunt-violin': 2.6,
-  'taunt-fireworks': 2.6,
+  'taunt-ggez': 1.19,
+  'taunt-skill': 0.93,
+  'taunt-cackle': 1.61,
+  'taunt-bonk': 1.06,
+  'taunt-bye': 0.99,
+  'taunt-chicken': 1.87,
+  'taunt-clown': 1.64,
+  'taunt-l': 1.85,
+  'taunt-violin': 2.45,
+  'taunt-fireworks': 1.69,
 };
 
 let voiceNextTime = 0; // AudioContext timestamp when the current voice channel becomes free

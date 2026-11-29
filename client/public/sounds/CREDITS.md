@@ -36,14 +36,16 @@ loudness adjustment.
 
 ## Taunt sound effects
 
-All taunts feature studio-quality acoustic and Foley sound effects:
-- `taunt-bonk.mp3`: Comic whoosh, rubber squeak, wooden mallet impact, and dizzy tweety birds (FluidR3_GM bird_tweet, CC0 / Public Domain).
-- `taunt-bye.mp3`: Classic cartoon slide whistle descending glissando with bubble pop landing.
-- `taunt-chicken.mp3`: Comic flop thud and authentic prolonged rubber chicken screech.
-- `taunt-violin.mp3`: Acoustic solo sad violin "Hearts and Flowers" motif (Alphons Czibulka, 1893, Public Domain / FluidR3_GM).
-- `taunt-clown.mp3`: Dual circus bulb horn HONK HONK (FluidR3_GM trumpet, CC0 / Public Domain).
-- `taunt-l.mp3`: Heavy thud and authentic acoustic brass Sad Trombone wah-wah-wah-waaaah (FluidR3_GM trombone, CC0 / Public Domain).
-- `taunt-ggez-v2.mp3`: Slide whoosh, sunglasses frame click, 808 sub bass drop, sparkling glockenspiel meme chord, and smug gamer voice saying "GG... EZ!" synthesized via Gemini TTS (Puck voice).
-- `taunt-skill.mp3`: Heavy administrative desk thud, rubber stamp ink slap, and paper rustle.
-- `taunt-cackle.mp3`: Spooky cartoon skull cackle synthesized via Gemini TTS (Puck voice) with dungeon stereo reverb.
-- `taunt-fireworks.mp3`: Stadium triple airhorn blasts with whistling fireworks rocket explosions and crackles.
+Made for this game (Antigravity, 29 Nov 2026): cartoon voices from Microsoft neural text-to-speech
+voices (via edge-tts), pitch-shifted, mixed with sound effects synthesised in code (numpy), trimmed
+and loudness-normalised with ffmpeg. Mono MP3, 44.1 kHz, about -16 LUFS.
+- `taunt-bonk.mp3`: mallet "BONK!" and a dizzy "Ohhh, oww!"
+- `taunt-bye.mp3`: sing-song "Bye... byeee!" over a slide whistle
+- `taunt-chicken.mp3`: rubber chicken squeak, then "Bawk! Bawk bawk!"
+- `taunt-violin.mp3`: an original mock-sad violin phrase (synthesised)
+- `taunt-clown.mp3`: double clown horn honk and a goofy laugh
+- `taunt-l.mp3`: a smug "L." and a four-note trombone fail
+- `taunt-ggez.mp3`: sunglasses click, sparkle, and a smug "G G, E Z!"
+- `taunt-skill.mp3`: rubber stamp slam and "Skill... issue!"
+- `taunt-cackle.mp3`: evil cartoon cackle "Mwah ha ha!"
+- `taunt-fireworks.mp3`: firework whistle, pop and crackle, and a crowd "Oooooh!"
