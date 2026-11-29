@@ -3,6 +3,17 @@
 Newest entry first. Whoever finishes a piece of work adds an entry: date, who, branch, what
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
+## 29 Nov 2026, Claude: clean bundle art (effects move into code)
+- Bundle tokens and 3D dice are being redrawn WITHOUT painted-in effects (no sparkles, swirls,
+  splashes, steam, flames): the game will draw effects itself, for Epic and Legendary only.
+- Gemini sheets: 4 tokens side by side (red, green, blue, yellow) on solid magenta #FF00FF, plus
+  the 3D die. `python3 tools/sprites/clean_tokens.py sheet.png out/` cuts them out, makes orange
+  and purple, and sizes them to 156x220. Fix the die's pips by hand if needed (three different
+  faces; opposite faces add up to 7).
+- Done: Steampunk Workshop (tokens + die_iso, right face fixed to 6). The waiting dice now shows
+  a set's die_iso on its own instead of inside a flat face.
+- To do: the other 9 sets' tokens and die_iso; then the effects system.
+
 ## 26 Nov 2026, Claude: state of `main` (live on ludo.commontern.com)
 - Translation: DeepL → Azure → NVIDIA Riva → Google → MyMemory, with Indonesian slang rewriting
   and player ratings ("Rate" on a translation; 3 matching suggestions become the translation).

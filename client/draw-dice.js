@@ -71,7 +71,7 @@ function bundleDieImg(dir, file) {
 // `light` < 1 darkens faces turned away from you; `px` is one face unit in pixels; `t` is the
 // time in ms, for skins that move (twinkling stars, glowing cracks, a glint sweeping across).
 export function paintFace(ctx, st, value, { light = 1, pips = true, glow = null, px = 1, t = 0, solid = false } = {}) {
-  const facePic = st.bundle ? bundleDieImg(st.bundle, value ? `die_${value}` : 'die_iso') : null;
+  const facePic = st.bundle && value ? bundleDieImg(st.bundle, `die_${value}`) : null;
   let fill = st.face;
   if (st.shine) {
     fill = ctx.createLinearGradient(-50, -50, 50, 50);
@@ -774,6 +774,15 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
       ctx.restore();
     }
   }
+  // A set's dice waiting to be rolled: its own 3D picture of the dice, standing on its own
+  // (not painted inside a flat face)
+  const iso = st.bundle && !value ? bundleDieImg(st.bundle, 'die_iso') : null;
+  if (iso) {
+    ctx.drawImage(iso, -64, -66, 128, 128);
+    ctx.restore();
+    if (st.sparks && fx) diceSparks(ctx, cx, cy, size, st.sparks, t, 0);
+    return;
+  }
   const prop = fx && DICE_PROPS[st.prop];
   if (prop) prop(ctx, st, t / 1000, 'back', 1);
   // A darker edge underneath gives it a little thickness
@@ -865,7 +874,8 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
     ctx.save();
     ctx.transform((u[0] * h) / 50, (u[1] * h) / 50, (v[0] * h) / 50, (v[1] * h) / 50, n[0] * h, n[1] * h);
     // Faces seen at steep angles get no pips: avoids cut-off pips spilling past edges
-    paintFace(ctx, st, value ? f.value : null, { light, pips: n[2] > 0.28, glow, px: h / 50, t, solid: true });
+    // (a set's dice tumbles showing its real faces even before the result is known)
+    paintFace(ctx, st, value || st.bundle ? f.value : null, { light, pips: n[2] > 0.28, glow, px: h / 50, t, solid: true });
     ctx.restore();
   }
   if (pop > 0) propAt('front');
