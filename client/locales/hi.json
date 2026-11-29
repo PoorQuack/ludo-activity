@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>फ्री बनाम बैटल पास:</b> <b>फ्री</b> ट्रैक में सिक्के और स्तर 30 स्टिकर पैक मिलते हैं। मासिक <b>बैटल पास</b> से रत्न, खास स्तरों पर एक्सक्लूसिव बोर्ड व टोकन और चैट में सुनहरा ताज वाला नाम मिलता है।",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>दोस्त:</b> जिनके साथ भी आप खेलते हैं, वे <b>साथ खेले</b> में दिखते हैं। उन्हें दोस्त बनाएँ, फिर अपने रूम में बुलाएँ: अगर वे ऑनलाइन हैं तो न्योता उनके खेल में दिखेगा, नहीं तो Discord DM में पहुँचेगा।",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>होम स्क्रीन:</b> खुले गेम के लिए <b>क्लासिक</b>, दांव वाले कमरों के लिए <b>ALL IN</b> दबाएं, या नीचे <b>अपना कमरा बनाएं</b> या 4-अक्षर के कोड से जुड़ें।",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>दोस्तों को बुलाएँ:</b> दोस्त कार्ड से गेम शेयर करें। जब कोई नया खिलाड़ी आपके न्योते से इसे खोलकर अपना पहला गेम पूरा करे, आपको <b>50 सिक्के</b> मिलते हैं। हर नया खिलाड़ी गिना जाता है।",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>यह गाइड कभी भी देखें:</b> मेन्यू के ऊपर <b>कैसे खेलें व गाइड</b> दबाएं या <b>⚙ सेटिंग्स → मदद</b> खोलें।",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "मेनू में <b>अभी खेलें</b> आपको सीधे किसी खुले खेल में ले जाता है, या कोई न हो तो एक नया सार्वजनिक खेल शुरू करता है।",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>खिलाड़ी स्तर:</b> सभी <b>स्तर 1</b> से शुरू करते हैं। हर अर्जित <b>बैज मेडल</b> (12 बैज में ब्रॉन्ज़, सिल्वर या गोल्ड) के लिए आपका स्तर <b>+1</b> बढ़ता है।",
@@ -414,7 +413,6 @@
   "Invalid session id": "अमान्य सत्र आईडी",
   "Invite": "बुलाएँ",
   "Invite friends": "दोस्तों को बुलाएँ",
-  "Invite friends: +{coins} coins each": "दोस्तों को बुलाएँ: हर एक पर +{coins} सिक्के",
   "Invites work inside Discord": "न्योते Discord के अंदर काम करते हैं",
   "It's not your turn": "यह आपकी बारी नहीं है",
   "It's your teammate's go": "यह आपके साथी की बारी है",
@@ -559,7 +557,6 @@
   "Out of the decider": "निर्णायक दौर से बाहर",
   "Owned": "मेरे पास",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "Discord के ज़रिए सुरक्षित भुगतान। Discord के पुष्टि करते ही रत्न आ जाते हैं।",
-  "Paid when they finish their first game": "उनका पहला गेम पूरा होने पर मिलते हैं",
   "Painted oak acorns with leafy plinths in each colour.": "हर रंग में पत्तेदार आधार पर रंगे हुए ओक फल।",
   "Pass": "पास",
   "Pass · Tier {n}": "पास · स्तर {n}",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "किसी ने आपको मेंशन किया! हमारे Discord सर्वर से जुड़ें ताकि आपके दूर रहने पर पिंग Discord पर पहुँचें।",
   "You're already in the Ludo community 👍": "आप पहले से Ludo समुदाय में हैं 👍",
   "+{coins} coins for joining": "जुड़ने पर +{coins} सिक्के",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "आपके दूर रहने पर दोस्त आपको संदेश भेज सकते हैं। हमारे Discord सर्वर से जुड़ें ताकि उनके संदेश Discord पर पहुँचें।"
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "आपके दूर रहने पर दोस्त आपको संदेश भेज सकते हैं। हमारे Discord सर्वर से जुड़ें ताकि उनके संदेश Discord पर पहुँचें।",
+  "Invite new players: +{coins} coins each": "नए खिलाड़ियों को बुलाएँ: हर एक पर +{coins} सिक्के",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "उस नए खिलाड़ी के लिए जो आपके इनवाइट लिंक से Ludo खोले और अपना पहला गेम पूरा करे",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>नए खिलाड़ियों को बुलाएँ:</b> दोस्त कार्ड पर इनवाइट दबाकर लिंक शेयर करें। जब कोई जिसने पहले कभी नहीं खेला, आपके लिंक से Ludo खोले और अपना पहला गेम पूरा करे, तो आपको <b>50 सिक्के</b> मिलते हैं। जो दोस्त पहले खेल चुके हैं या वॉइस चैनल से जुड़ते हैं, वे नहीं गिने जाते।"
 }

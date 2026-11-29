@@ -4663,10 +4663,10 @@ function renderReferral() {
   const r = profile?.referrals;
   box.classList.toggle('hidden', !r || !me || me.id.startsWith('guest-')); // guests can't be invited or paid
   if (!r) return;
-  $('referral-title').textContent = t('Invite friends: +{coins} coins each', { coins: r.per });
+  $('referral-title').textContent = t('Invite new players: +{coins} coins each', { coins: r.per });
   $('referral-info').textContent = r.count
     ? t('{n} joined through you · {coins} coins earned', { n: r.count, coins: r.coins })
-    : t('Paid when they finish their first game');
+    : t('For a new player who opens Ludo through your Invite link and finishes their first game');
 }
 $('referral-btn').addEventListener('click', async () => {
   if (!discordSdk) return toast(t('Invites work inside Discord'));

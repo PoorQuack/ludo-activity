@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>無料枠とバトルパス：</b><b>無料</b>枠ではコインやティア30スタンプパックを獲得できます。月間<b>バトルパス</b>を購入するとダイスジェム、特定ティアの限定ボード＆コマ、チャットでの金色王冠ネームが解放されます。",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>フレンド：</b>一緒に遊んだ人は全員<b>一緒に遊んだ人</b>に表示されます。フレンドに追加してから自分のルームに招待しましょう。オンラインならゲーム内に表示され、そうでなければDiscordのDMで届きます。",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>ホーム画面：</b><b>クラシック</b>で公開対戦、<b>ALL IN</b>で総取りベット部屋へ参加、下へスクロールして<b>ルーム作成</b>や4文字コードでの参加ができます。",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>友だちを招待:</b> フレンドカードからゲームをシェアしよう。新しい人が招待から開いて最初のゲームを終えると、<b>50コイン</b>もらえます。新しいプレイヤー一人ごとにカウント。",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>いつでも確認：</b>メニュー上部の<b>遊び方＆ガイド</b>または<b>⚙ 設定 → ヘルプ</b>から開けます。",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "メニューの<b>今すぐプレイ</b>で、空いているゲームにすぐ参加できます。なければ新しい公開ルームが作られます。",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>プレイヤーレベル：</b>全員<b>レベル1</b>から始まり、<b>バッジメダル</b>（全12種のブロンズ・シルバー・ゴールド）を1つ獲得するごとに<b>+1</b>上昇します（最大レベル37）。",
@@ -414,7 +413,6 @@
   "Invalid session id": "無効なセッション ID",
   "Invite": "招待",
   "Invite friends": "フレンドを招待",
-  "Invite friends: +{coins} coins each": "友だちを招待：1人につき+{coins}コイン",
   "Invites work inside Discord": "招待はDiscord内で使えます",
   "It's not your turn": "あなたの番ではありません",
   "It's your teammate's go": "チームメイトの番です",
@@ -559,7 +557,6 @@
   "Out of the decider": "決勝戦には不参加",
   "Owned": "所持",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "Discordで安全に支払い。Discordが支払いを確認するとすぐにジェムが届きます。",
-  "Paid when they finish their first game": "最初のゲームを終えたら支払われます",
   "Painted oak acorns with leafy plinths in each colour.": "各色の葉付き台座に載った彩りどんぐりコマ。",
   "Pass": "パス",
   "Pass · Tier {n}": "パス · ティア{n}",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "誰かがあなたをメンションしました！Discordサーバーに参加すると、離れているときもDiscordでメンションが届きます。",
   "You're already in the Ludo community 👍": "すでにLudoコミュニティに参加しています 👍",
   "+{coins} coins for joining": "参加で+{coins}コイン",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "離れている間もフレンドはメッセージを送れます。Discordサーバーに参加すると、そのメッセージがDiscordに届きます。"
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "離れている間もフレンドはメッセージを送れます。Discordサーバーに参加すると、そのメッセージがDiscordに届きます。",
+  "Invite new players: +{coins} coins each": "新しいプレイヤーを招待：1人につき+{coins}コイン",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "あなたの招待リンクからLudoを開き、初めてのゲームを最後まで遊んだ新しいプレイヤーが対象",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>新しいプレイヤーを招待：</b>フレンドカードの「招待」でリンクを共有しましょう。まだ遊んだことのない人があなたのリンクからLudoを開き、初めてのゲームを最後まで遊ぶと<b>50コイン</b>がもらえます。すでに遊んだことのあるフレンドや、ボイスチャンネルから参加した人は対象外です。"
 }

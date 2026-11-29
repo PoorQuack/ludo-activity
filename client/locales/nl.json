@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>Gratis vs. Battle Pass:</b> het <b>Gratis</b> spoor geeft Gouden Munten en het stickerpakket op niveau 30. De maandelijkse <b>Battle Pass</b> geeft Edelstenen, exclusieve borden &amp; pionnen op vaste niveaus (vermeld in de Winkel) en een gouden kroonnaam in chat.",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>Vrienden:</b> iedereen met wie je een spel speelt, staat onder <b>Samen gespeeld</b>. Voeg ze toe als vriend en nodig ze dan uit in je kamer: het verschijnt in hun spel als ze online zijn, anders komt het binnen als Discord-DM.",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>Startscherm:</b> tik op <b>KLASSIEK</b> voor een open spel, <b>ALL IN</b> voor inzetkamers of scroll omlaag om een <b>eigen kamer te maken</b> of mee te doen met een 4-lettercode.",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>Vrienden uitnodigen:</b> deel het spel via de Vrienden-kaart. Als iemand nieuw het via jouw uitnodiging opent en zijn eerste potje uitspeelt, krijg jij <b>50 munten</b>. Elke nieuwe speler telt.",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>Gids altijd bij de hand:</b> tik bovenaan op <b>Spelregels &amp; Gidsen</b> of open <b>⚙ Instellingen → Help</b>.",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "<b>Nu spelen</b> in het menu zet je meteen in een open spel, of start een nieuw openbaar spel als er geen is.",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>Spelerslevel:</b> iedereen begint op <b>Level 1</b>. Je level stijgt met <b>+1</b> voor elke verdiende <b>badgemedaille</b> (Brons, Zilver of Goud op 12 badges = tot Level 37).",
@@ -414,7 +413,6 @@
   "Invalid session id": "Ongeldige sessie-ID",
   "Invite": "Uitnodigen",
   "Invite friends": "Vrienden uitnodigen",
-  "Invite friends: +{coins} coins each": "Vrienden uitnodigen: +{coins} munten per persoon",
   "Invites work inside Discord": "Uitnodigen werkt in Discord",
   "It's not your turn": "Je bent niet aan de beurt",
   "It's your teammate's go": "Je teamgenoot is aan de beurt",
@@ -559,7 +557,6 @@
   "Out of the decider": "Niet in de beslissingsronde",
   "Owned": "In bezit",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "Veilig betaald via Discord. De edelstenen komen zodra Discord de betaling bevestigt.",
-  "Paid when they finish their first game": "Uitbetaald zodra ze hun eerste potje uitspelen",
   "Painted oak acorns with leafy plinths in each colour.": "Beschilderde eikels op bladvoetstukken in elke kleur.",
   "Pass": "Pass",
   "Pass · Tier {n}": "Pass · Niveau {n}",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "Iemand noemde je! Word lid van onze Discord-server zodat pings je op Discord bereiken als je weg bent.",
   "You're already in the Ludo community 👍": "Je zit al in de Ludo-community 👍",
   "+{coins} coins for joining": "+{coins} munten voor lid worden",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Vrienden kunnen je berichten sturen terwijl je weg bent. Word lid van onze Discord-server zodat die berichten je op Discord bereiken."
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Vrienden kunnen je berichten sturen terwijl je weg bent. Word lid van onze Discord-server zodat die berichten je op Discord bereiken.",
+  "Invite new players: +{coins} coins each": "Nodig nieuwe spelers uit: +{coins} munten per speler",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "Voor een nieuwe speler die Ludo via jouw uitnodigingslink opent en zijn eerste spel uitspeelt",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>Nodig nieuwe spelers uit:</b> tik op Uitnodigen op de Vrienden-kaart om een link te delen. Als iemand die nog nooit heeft gespeeld Ludo via jouw link opent en zijn eerste spel uitspeelt, krijg je <b>50 munten</b>. Vrienden die al eens gespeeld hebben of via een spraakkanaal meedoen, tellen niet mee."
 }

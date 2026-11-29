@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>Ücretsiz ve Savaş Bileti:</b> <b>Ücretsiz</b> yol Altın Sikke ve 30. Seviye çıkartma paketi verir. Aylık <b>Savaş Bileti</b> ise Zar Taşı, Mağaza'da seviyesi yazan özel tahta &amp; taşlar ve sohbette altın taçlı isim kazandırır.",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>Arkadaşlar:</b> birlikte oyun oynadığın herkes <b>Birlikte oynadıkların</b> altında görünür. Onları arkadaş olarak ekle, sonra odana davet et: çevrimiçiyseler oyunlarında belirir, değillerse Discord özel mesajı olarak gider.",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>Ana ekran:</b> açık oyun için <b>KLASİK</b>'e, bahisli odalar için <b>ALL IN</b>'e dokun veya aşağı kaydırıp <b>kendi odanı kur</b> ya da 4 harfli kodla katıl.",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>Arkadaşlarını davet et:</b> oyunu Arkadaşlar kartından paylaş. Yeni biri davetinle açıp ilk oyununu bitirdiğinde <b>50 jeton</b> kazanırsın. Her yeni oyuncu sayılır.",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>Bu rehbere her an ulaş:</b> menünün üstünde <b>Nasıl Oynanır &amp; Rehber</b>'e dokun veya <b>⚙ Ayarlar → Yardım</b>'ı aç.",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "Menüdeki <b>Hemen oyna</b> seni doğrudan açık bir oyuna sokar; yoksa yeni bir herkese açık oyun başlatır.",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>Oyuncu Seviyesi:</b> herkes <b>Seviye 1</b>'den başlar. Kazandığın her <b>Rozet madalyası</b> (12 rozette Bronz, Gümüş veya Altın) seviyeni <b>+1</b> artırır (en fazla Seviye 37).",
@@ -414,7 +413,6 @@
   "Invalid session id": "Geçersiz oturum kimliği",
   "Invite": "Davet et",
   "Invite friends": "Arkadaşlarını davet et",
-  "Invite friends: +{coins} coins each": "Arkadaşlarını davet et: kişi başı +{coins} jeton",
   "Invites work inside Discord": "Davetler Discord içinde çalışır",
   "It's not your turn": "Sıra sende değil",
   "It's your teammate's go": "Sıra takım arkadaşında",
@@ -559,7 +557,6 @@
   "Out of the decider": "Karar turunda değil",
   "Owned": "Sahip olunan",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "Discord üzerinden güvenli ödeme. Discord ödemeyi onaylar onaylamaz mücevherler gelir.",
-  "Paid when they finish their first game": "İlk oyunlarını bitirince ödenir",
   "Painted oak acorns with leafy plinths in each colour.": "Her renkte yapraklı kaideli boyanmış meşe palamutları.",
   "Pass": "Bilet",
   "Pass · Tier {n}": "Bilet · Sv. {n}",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "Biri senden bahsetti! Yokken pinglerin Discord’a gelmesi için Discord sunucumuza katıl.",
   "You're already in the Ludo community 👍": "Zaten Ludo topluluğundasın 👍",
   "+{coins} coins for joining": "Katılınca +{coins} jeton",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Sen yokken arkadaşların sana mesaj atabilir. Mesajlarının Discord’a gelmesi için Discord sunucumuza katıl."
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Sen yokken arkadaşların sana mesaj atabilir. Mesajlarının Discord’a gelmesi için Discord sunucumuza katıl.",
+  "Invite new players: +{coins} coins each": "Yeni oyuncu davet et: kişi başı +{coins} jeton",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "Davet bağlantından Ludo’yu açıp ilk oyununu bitiren her yeni oyuncu için",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>Yeni oyuncu davet et:</b> Arkadaşlar kartında Davet Et’e dokunup bir bağlantı paylaş. Daha önce hiç oynamamış biri Ludo’yu senin bağlantından açıp ilk oyununu bitirince <b>50 jeton</b> kazanırsın. Daha önce oynamış arkadaşlar ya da sesli kanaldan katılanlar sayılmaz."
 }

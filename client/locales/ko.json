@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>무료 vs 배틀 패스 보상:</b> <b>무료</b> 트랙에서는 골드 코인과 30티어 스티커 팩을 얻습니다. 월간 <b>배틀 패스</b>를 구매하면 다이스 젬, 특정 티어의 전용 보드·말, 채팅 황금 왕관 닉네임이 즉시 해금됩니다.",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>친구:</b> 함께 게임한 사람은 모두 <b>같이 한 사람</b>에 나와요. 친구로 추가한 뒤 내 방으로 초대하세요. 접속 중이면 게임 안에 뜨고, 아니면 Discord DM으로 가요.",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>홈 화면:</b> 공개 방은 <b>클래식</b>, 승자 독식 베팅 방은 <b>ALL IN</b>을 누르거나 아래로 내려 <b>직접 방 만들기</b> 또는 4글자 코드로 참가하세요.",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>친구 초대:</b> 친구 카드에서 게임을 공유하세요. 새로운 사람이 초대로 들어와 첫 게임을 마치면 <b>50코인</b>을 받아요. 새 플레이어마다 적용돼요.",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>언제든 가이드 보기:</b> 메뉴 상단의 <b>게임 방법 &amp; 가이드</b> 또는 <b>⚙ 설정 → 도움말</b>을 여세요.",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "메뉴의 <b>지금 플레이</b>를 누르면 열린 게임에 바로 들어가고, 없으면 새 공개 게임이 시작됩니다.",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>플레이어 레벨:</b> 모두 <b>레벨 1</b>에서 시작하며 12개 배지의 <b>메달(브론즈·실버·골드)</b>을 1개 얻을 때마다 레벨이 <b>+1</b> 오릅니다 (최대 37).",
@@ -414,7 +413,6 @@
   "Invalid session id": "잘못된 세션 ID",
   "Invite": "초대",
   "Invite friends": "친구 초대",
-  "Invite friends: +{coins} coins each": "친구 초대: 1명당 +{coins}코인",
   "Invites work inside Discord": "초대는 Discord 안에서 가능해요",
   "It's not your turn": "내 차례가 아니에요",
   "It's your teammate's go": "팀원의 차례예요",
@@ -559,7 +557,6 @@
   "Out of the decider": "결승전 제외",
   "Owned": "보유",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "Discord로 안전하게 결제돼요. Discord가 결제를 확인하면 바로 젬이 들어와요.",
-  "Paid when they finish their first game": "첫 게임을 마치면 지급돼요",
   "Painted oak acorns with leafy plinths in each colour.": "나뭇잎 받침대 위 각 색상의 채색 도토리 말.",
   "Pass": "패스",
   "Pass · Tier {n}": "패스 · {n}티어",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "누군가 나를 멘션했어요! Discord 서버에 참여하면 자리를 비웠을 때도 Discord로 멘션을 받을 수 있어요.",
   "You're already in the Ludo community 👍": "이미 Ludo 커뮤니티에 참여 중이에요 👍",
   "+{coins} coins for joining": "참여하면 +{coins} 코인",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "자리를 비운 동안에도 친구가 메시지를 보낼 수 있어요. Discord 서버에 참여하면 그 메시지가 Discord로 와요."
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "자리를 비운 동안에도 친구가 메시지를 보낼 수 있어요. Discord 서버에 참여하면 그 메시지가 Discord로 와요.",
+  "Invite new players: +{coins} coins each": "새 플레이어 초대: 1명당 +{coins} 코인",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "내 초대 링크로 Ludo를 열고 첫 게임을 끝까지 한 새 플레이어가 대상이에요",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>새 플레이어 초대:</b> 친구 카드에서 초대를 눌러 링크를 공유하세요. 한 번도 플레이한 적 없는 사람이 내 링크로 Ludo를 열고 첫 게임을 끝내면 <b>50 코인</b>을 받아요. 이미 플레이해 본 친구나 음성 채널에서 참여한 사람은 포함되지 않아요."
 }

@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>Бесплатная и платная шкала:</b> <b>Бесплатная</b> даёт монеты и набор стикеров на 30 уровне. Месячный <b>Боевой пропуск</b> дарит самоцветы, эксклюзивные доски и фишки на указанных уровнях и золотое имя с короной в чате.",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>Друзья:</b> все, с кем вы играли, появляются в разделе <b>Играли вместе</b>. Добавьте их в друзья и приглашайте в свою комнату: приглашение появится у них в игре, если они в сети, а иначе придёт личным сообщением в Discord.",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>Главный экран:</b> выберите <b>КЛАССИКА</b> для открытой игры, <b>ALL IN</b> для комнат со ставками или прокрутите вниз, чтобы <b>создать комнату</b> или войти по коду.",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>Пригласи друзей:</b> поделись игрой из карточки «Друзья». Когда новичок откроет её по твоему приглашению и доиграет первую партию, ты получишь <b>50 монет</b>. Считается каждый новый игрок.",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>Открыть справочник:</b> нажмите <b>Правила и гайды</b> вверху меню или <b>⚙ Настройки → Помощь</b>.",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "<b>Играть</b> в меню сразу сажает вас в открытую игру, а если её нет — создаёт новую публичную.",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>Уровень игрока:</b> все начинают с <b>1 уровня</b>. Уровень растёт на <b>+1</b> за каждую полученную <b>медаль значка</b> (бронза, серебро, золото в 12 значках = до 37 уровня).",
@@ -414,7 +413,6 @@
   "Invalid session id": "Недействительный ID сессии",
   "Invite": "Пригласить",
   "Invite friends": "Пригласить друзей",
-  "Invite friends: +{coins} coins each": "Пригласи друзей: +{coins} монет за каждого",
   "Invites work inside Discord": "Приглашения работают в Discord",
   "It's not your turn": "Сейчас не ваш ход",
   "It's your teammate's go": "Сейчас ходит ваш напарник",
@@ -559,7 +557,6 @@
   "Out of the decider": "Не участвует в решающем раунде",
   "Owned": "Есть",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "Безопасная оплата через Discord. Самоцветы придут, как только Discord подтвердит платёж.",
-  "Paid when they finish their first game": "Начисляется, когда они доиграют первую партию",
   "Painted oak acorns with leafy plinths in each colour.": "Расписные жёлуди на лиственных подставках каждого цвета.",
   "Pass": "Пропуск",
   "Pass · Tier {n}": "Пропуск · Ур. {n}",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "Вас упомянули! Вступите на наш сервер Discord, чтобы упоминания приходили в Discord, когда вас нет в игре.",
   "You're already in the Ludo community 👍": "Вы уже в сообществе Ludo 👍",
   "+{coins} coins for joining": "+{coins} монет за вступление",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Друзья могут писать вам, пока вас нет. Вступите на наш сервер Discord, чтобы их сообщения приходили в Discord."
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Друзья могут писать вам, пока вас нет. Вступите на наш сервер Discord, чтобы их сообщения приходили в Discord.",
+  "Invite new players: +{coins} coins each": "Пригласите новых игроков: +{coins} монет за каждого",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "За нового игрока, который откроет Ludo по вашей ссылке-приглашению и доиграет первую игру",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>Пригласите новых игроков:</b> нажмите «Пригласить» на карточке друзей, чтобы поделиться ссылкой. Когда тот, кто ещё ни разу не играл, откроет Ludo по вашей ссылке и доиграет первую игру, вы получите <b>50 монет</b>. Друзья, которые уже играли или присоединились из голосового канала, не считаются."
 }

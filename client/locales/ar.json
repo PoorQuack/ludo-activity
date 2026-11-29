@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>المسار المجاني مقابل تذكرة المعركة:</b> يمنحك المسار <b>المجاني</b> عملات ذهبية وحزمة ملصقات المستوى 30 مع تقدمك. أما تفعيل <b>تذكرة المعركة</b> الشهرية فيمنحك جواهر النرد ولوحات وقطعًا حصرية في مستويات محددة (يُذكر مستواها في المتجر) واسمًا ذهبيًا مع تاج في الدردشة — شاملًا كل المستويات التي بلغتها بالفعل.",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>الأصدقاء:</b> كل من تلعب معه مباراة يظهر في <b>لعبت معهم</b>. أضفهم كأصدقاء، ثم ادعهم إلى غرفتك: تظهر الدعوة في لعبتهم إن كانوا متصلين، وإلا تصلهم كرسالة خاصة على Discord.",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>الشاشة الرئيسية:</b> اضغط <b>كلاسيكي</b> للانضمام للعب مفتوح، أو <b>الكل أو لا شيء</b> لغرف الرهانات، أو مرّر للأسفل لـ<b>إنشاء غرفتك الخاصة</b> أو الانضمام برمز من 4 أحرف.",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>ادعُ أصدقاءك:</b> شارك اللعبة من بطاقة الأصدقاء. عندما يفتحها شخص جديد عبر دعوتك وينهي أول مباراة له، تحصل على <b>50 عملة</b>. كل لاعب جديد يُحتسب.",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>تحتاج إلى هذا الدليل في أي وقت؟</b> اضغط على <b>طريقة اللعب والأدلة</b> أعلى القائمة، أو افتح <b>⚙ الإعدادات ← المساعدة</b>.",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "<b>العب الآن</b> في القائمة يضعك مباشرة في لعبة مفتوحة، أو يبدأ لعبة عامة جديدة إن لم توجد واحدة.",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>مستوى اللاعب:</b> يبدأ الجميع من <b>المستوى 1</b>. يرتفع مستواك بمقدار <b>+1</b> مقابل كل <b>ميدالية شارة</b> تحصل عليها (برونزية أو فضية أو ذهبية عبر 12 شارة = حتى المستوى 37).",
@@ -414,7 +413,6 @@
   "Invalid session id": "معرّف الجلسة غير صالح",
   "Invite": "دعوة",
   "Invite friends": "ادعُ أصدقاءك",
-  "Invite friends: +{coins} coins each": "ادعُ أصدقاءك: +{coins} عملة لكل واحد",
   "Invites work inside Discord": "الدعوات تعمل داخل Discord",
   "It's not your turn": "ليس دورك",
   "It's your teammate's go": "إنه دور زميلك",
@@ -559,7 +557,6 @@
   "Out of the decider": "خارج الجولة الفاصلة",
   "Owned": "مملوك",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "دفع آمن عبر Discord. تصل الجواهر فور تأكيد Discord للدفع.",
-  "Paid when they finish their first game": "تُدفع عندما ينهون أول مباراة",
   "Painted oak acorns with leafy plinths in each colour.": "بلوط مرسوم بقواعد ورقية بكل لون.",
   "Pass": "التذكرة",
   "Pass · Tier {n}": "التذكرة · م {n}",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "أشار إليك أحدهم! انضم إلى خادمنا على Discord لتصلك الإشارات على Discord عندما تكون بعيدًا.",
   "You're already in the Ludo community 👍": "أنت بالفعل في مجتمع Ludo 👍",
   "+{coins} coins for joining": "+{coins} عملة عند الانضمام",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "يمكن لأصدقائك مراسلتك وأنت بعيد. انضم إلى خادمنا على Discord لتصلك رسائلهم على Discord."
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "يمكن لأصدقائك مراسلتك وأنت بعيد. انضم إلى خادمنا على Discord لتصلك رسائلهم على Discord.",
+  "Invite new players: +{coins} coins each": "ادعُ لاعبين جددًا: +{coins} عملة لكل واحد",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "لكل لاعب جديد يفتح Ludo من رابط الدعوة الخاص بك وينهي أول لعبة له",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>ادعُ لاعبين جددًا:</b> اضغط \"دعوة\" في بطاقة الأصدقاء لمشاركة رابط. عندما يفتح شخص لم يلعب من قبل Ludo من رابطك وينهي أول لعبة له، تحصل على <b>50 عملة</b>. الأصدقاء الذين لعبوا من قبل أو الذين ينضمون إليك من قناة صوتية لا يُحتسبون."
 }

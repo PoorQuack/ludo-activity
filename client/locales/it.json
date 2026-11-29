@@ -52,7 +52,6 @@
   "<b>Free vs. Battle Pass rewards:</b> the <b>Free</b> track rewards Gold Coins and the Tier 30 sticker pack as you level up. Unlocking the monthly <b>Battle Pass</b> awards Die Gems, exclusive boards &amp; tokens at specific tiers (marked with their tier in the Shop), and a gold crown name in chat — including every tier you already reached.": "<b>Gratuito vs Pass Battaglia:</b> il tracciato <b>Gratuito</b> offre Monete d'Oro e il pacchetto adesivi al Livello 30. Il <b>Pass Battaglia</b> mensile dà Gemme, tabelloni e pedine esclusive ai livelli indicati in Negozio e il nome dorato con corona in chat.",
   "<b>Friends:</b> everyone you play a game with shows under <b>Played with</b>. Add them as friends, then invite them to your room: it pops up in their game if they're on, or arrives as a Discord DM.": "<b>Amici:</b> tutte le persone con cui giochi compaiono in <b>Ha giocato con te</b>. Aggiungile come amici, poi invitale nella tua stanza: l'invito appare nel loro gioco se sono online, altrimenti arriva come messaggio diretto su Discord.",
   "<b>Home screen:</b> tap <b>CLASSIC</b> for an open game, <b>ALL IN</b> for winner-takes-all stakes rooms, or scroll down to <b>create your own room</b> or join by 4-letter code.": "<b>Schermata iniziale:</b> tocca <b>CLASSICO</b> per una partita aperta, <b>ALL IN</b> per le stanze con puntata o scorri per <b>creare una stanza</b> o unirti con un codice a 4 lettere.",
-  "<b>Invite friends:</b> share the game from the Friends card. When someone new opens it through your invite and finishes their first game, you get <b>50 coins</b>. Every new player counts.": "<b>Invita amici:</b> condividi il gioco dalla scheda Amici. Quando qualcuno di nuovo lo apre dal tuo invito e finisce la prima partita, ricevi <b>50 monete</b>. Ogni nuovo giocatore conta.",
   "<b>Need this guide anytime?</b> Tap <b>How to play &amp; Guides</b> near the top of the menu, or open <b>⚙ Settings → Help</b>.": "<b>Serve questa guida?</b> Tocca <b>Come giocare &amp; Guide</b> in alto nel menu o apri <b>⚙ Impostazioni → Aiuto</b>.",
   "<b>Play now</b> on the menu puts you straight into an open game, or starts a new public one if there isn't one.": "<b>Gioca ora</b> nel menu ti porta subito in una partita aperta, o ne crea una nuova pubblica se non ce ne sono.",
   "<b>Player Level:</b> everyone starts at <b>Level 1</b>. Your level increases by <b>+1</b> for every <b>Badge medal</b> you earn (Bronze, Silver, or Gold across all 12 badges = up to Level 37).": "<b>Livello giocatore:</b> si parte dal <b>Livello 1</b>. Il livello sale di <b>+1</b> per ogni <b>medaglia distintivo</b> ottenuta (Bronzo, Argento o Oro su 12 distintivi = fino al Livello 37).",
@@ -414,7 +413,6 @@
   "Invalid session id": "ID sessione non valido",
   "Invite": "Invita",
   "Invite friends": "Invita amici",
-  "Invite friends: +{coins} coins each": "Invita amici: +{coins} monete ciascuno",
   "Invites work inside Discord": "Gli inviti funzionano dentro Discord",
   "It's not your turn": "Non è il tuo turno",
   "It's your teammate's go": "Tocca al tuo compagno",
@@ -559,7 +557,6 @@
   "Out of the decider": "Fuori dallo spareggio",
   "Owned": "Posseduti",
   "Paid securely through Discord. Gems arrive as soon as Discord confirms the payment.": "Pagamento sicuro tramite Discord. Le gemme arrivano appena Discord conferma il pagamento.",
-  "Paid when they finish their first game": "Pagato quando finiscono la prima partita",
   "Painted oak acorns with leafy plinths in each colour.": "Ghiande dipinte con piedistalli fogliati in ogni colore.",
   "Pass": "Pass",
   "Pass · Tier {n}": "Pass · Liv. {n}",
@@ -1114,5 +1111,8 @@
   "Someone mentioned you! Join our Discord server so pings reach you on Discord when you are away.": "Qualcuno ti ha menzionato! Unisciti al nostro server Discord così le menzioni ti arrivano su Discord quando non ci sei.",
   "You're already in the Ludo community 👍": "Sei già nella community di Ludo 👍",
   "+{coins} coins for joining": "+{coins} monete se ti unisci",
-  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Gli amici possono scriverti mentre non ci sei. Unisciti al nostro server Discord così i loro messaggi ti arrivano su Discord."
+  "Friends can message you while you are away. Join our Discord server so those messages reach you on Discord.": "Gli amici possono scriverti mentre non ci sei. Unisciti al nostro server Discord così i loro messaggi ti arrivano su Discord.",
+  "Invite new players: +{coins} coins each": "Invita nuovi giocatori: +{coins} monete ciascuno",
+  "For a new player who opens Ludo through your Invite link and finishes their first game": "Per un nuovo giocatore che apre Ludo dal tuo link di invito e finisce la sua prima partita",
+  "<b>Invite new players:</b> tap Invite on the Friends card to share a link. When someone who has never played opens Ludo through your link and finishes their first game, you get <b>50 coins</b>. Friends who have played before, or who join you from a voice channel, don't count.": "<b>Invita nuovi giocatori:</b> tocca Invita nella scheda Amici per condividere un link. Quando qualcuno che non ha mai giocato apre Ludo dal tuo link e finisce la sua prima partita, ricevi <b>50 monete</b>. Non contano gli amici che hanno già giocato o che ti raggiungono da un canale vocale."
 }
