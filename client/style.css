@@ -3185,6 +3185,38 @@ html.pip .join-prompt { display: none; }
 #game.three-col .panel .chat { flex: 1 1 auto; min-height: 220px; }
 #game.three-col .panel .chat-log { flex: 1; height: auto; min-height: 0; }
 .players-col .seat-actions { display: none; }
+/* Six more painted frames (magenta sheet): the picture behind, and effects of their own on ::after */
+[data-frame='frame-galaxy'], [data-frame='frame-lava'], [data-frame='frame-skulls'], [data-frame='frame-void'], [data-frame='frame-frost'], [data-frame='frame-synth'] { box-shadow: none; }
+[data-frame='frame-galaxy']::before, [data-frame='frame-lava']::before, [data-frame='frame-skulls']::before, [data-frame='frame-void']::before, [data-frame='frame-frost']::before, [data-frame='frame-synth']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
+[data-frame='frame-galaxy']::after, [data-frame='frame-lava']::after, [data-frame='frame-skulls']::after, [data-frame='frame-void']::after, [data-frame='frame-frost']::after, [data-frame='frame-synth']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; }
+[data-frame='frame-galaxy'] { --img: url('/frames/frame-galaxy.webp'); --s: 1.771; }
+[data-frame='frame-lava'] { --img: url('/frames/frame-lava.webp'); --s: 1.786; }
+[data-frame='frame-skulls'] { --img: url('/frames/frame-skulls.webp'); --s: 2.161; }
+[data-frame='frame-void'] { --img: url('/frames/frame-void.webp'); --s: 1.916; }
+[data-frame='frame-frost'] { --img: url('/frames/frame-frost.webp'); --s: 1.878; }
+[data-frame='frame-synth'] { --img: url('/frames/frame-synth.webp'); --s: 1.729; }
+/* Galaxy Orbit: stars twinkle and drift slowly round the ring */
+[data-frame='frame-galaxy']::before { animation: pf-glint 4.4s ease-in-out infinite; }
+[data-frame='frame-galaxy']::after { background: radial-gradient(circle at 50% 4%, #fff 0 1.2%, transparent 2.4%), radial-gradient(circle at 92% 38%, #ffe9a8 0 1%, transparent 2.2%), radial-gradient(circle at 70% 93%, #fff 0 1.1%, transparent 2.3%), radial-gradient(circle at 8% 62%, #cfe0ff 0 1%, transparent 2.2%), radial-gradient(circle at 22% 14%, #fff 0 0.9%, transparent 2%); animation: pf-spin 40s linear infinite, pf-twinkle 2.6s ease-in-out infinite; }
+/* Molten Rock: the lava glows and flickers in its cracks */
+[data-frame='frame-lava']::before { animation: pf-burn 1.3s ease-in-out infinite alternate; transform-origin: 50% 50%; }
+[data-frame='frame-lava']::after { background: radial-gradient(circle closest-side, transparent 50%, rgba(255, 110, 20, 0.55) 70%, transparent 100%); -webkit-mask: radial-gradient(circle closest-side, transparent 56.0%, #000 59.0%, #000 86.0%, transparent 90.0%); mask: radial-gradient(circle closest-side, transparent 56.0%, #000 59.0%, #000 86.0%, transparent 90.0%); animation: pf-heat 1.9s ease-in-out infinite; }
+/* Bone Crypt: ghostly green fire breathing round the bones */
+[data-frame='frame-skulls']::before { animation: pf-pulse 3s ease-in-out infinite; }
+[data-frame='frame-skulls']::after { background: radial-gradient(circle closest-side, transparent 45%, rgba(90, 255, 170, 0.5) 72%, transparent 100%); -webkit-mask: radial-gradient(circle closest-side, transparent 44.3%, #000 47.3%, #000 92.3%, transparent 96.3%); mask: radial-gradient(circle closest-side, transparent 44.3%, #000 47.3%, #000 92.3%, transparent 96.3%); animation: pf-heat 2.6s ease-in-out infinite; }
+/* Void Thorns: a dark swirl turns round it, the gems pulse */
+[data-frame='frame-void']::before { animation: pf-pulse 2.8s ease-in-out infinite; }
+[data-frame='frame-void']::after { background: conic-gradient(rgba(170, 80, 255, 0.5), transparent 22%, rgba(120, 40, 220, 0.4) 50%, transparent 72%, rgba(170, 80, 255, 0.5)); -webkit-mask: radial-gradient(circle closest-side, transparent 58.2%, #000 64.2%, #000 78.2%, transparent 88.2%); mask: radial-gradient(circle closest-side, transparent 58.2%, #000 64.2%, #000 78.2%, transparent 88.2%); animation: pf-spin 9s linear infinite; }
+/* Frostbite: the ice catches the light, and frost sparkles */
+[data-frame='frame-frost']::before { animation: pf-glint 3.2s ease-in-out infinite; }
+[data-frame='frame-frost']::after { background: radial-gradient(circle at 14% 22%, #fff 0 1.1%, transparent 2.4%), radial-gradient(circle at 86% 30%, #e6f8ff 0 1%, transparent 2.2%), radial-gradient(circle at 80% 84%, #fff 0 1.1%, transparent 2.3%), radial-gradient(circle at 18% 80%, #e6f8ff 0 0.9%, transparent 2%); animation: pf-twinkle 1.9s ease-in-out infinite; }
+/* Synthwave: the neon hums and flickers */
+[data-frame='frame-synth']::before { animation: pf-neon 3.4s steps(1, end) infinite; }
+[data-frame='frame-synth']::after { background: radial-gradient(circle closest-side, transparent 50%, rgba(60, 220, 255, 0.45) 62%, rgba(255, 70, 200, 0.35) 70%, transparent 82%); -webkit-mask: radial-gradient(circle closest-side, transparent 53.8%, #000 56.8%, #000 79.8%, transparent 83.8%); mask: radial-gradient(circle closest-side, transparent 53.8%, #000 56.8%, #000 79.8%, transparent 83.8%); animation: pf-heat 1.6s ease-in-out infinite; }
+@keyframes pf-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes pf-heat { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes pf-neon { 0%, 62%, 70%, 100% { filter: brightness(1.08) saturate(1.15); } 64%, 68% { filter: brightness(0.8); } }
+
 /* every frame effect picks up where the wall clock says (frames.js sets --pf-t), so a picture
    rebuilt on a game update carries on its glint or pulse instead of starting over */
 [data-frame]::before, [data-frame]::after { animation-delay: var(--pf-t, 0s) !important; }

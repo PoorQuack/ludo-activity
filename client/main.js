@@ -2055,6 +2055,7 @@ function renderCbPicker() {
 // ---------------- profile card + avatars ----------------
 
 // A round picture: the Discord avatar (through our server), or the first letter for guests.
+const loadedAvatars = new Map(); // `${id}|${avatar}` -> a loaded <img> to copy
 function fillAvatar(el, person) {
   if (!el || !person) return;
   const key = `${person.id}|${person.avatar}`;
@@ -2066,12 +2067,23 @@ function fillAvatar(el, person) {
   el.prepend((person.name || '?').trim().charAt(0).toUpperCase() || '?');
   el.style.background = `hsl(${[...String(person.id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0)} 45% 38%)`;
   if (!person.avatar) return;
+  // A picture already loaded once goes straight in: the seat cards are rebuilt on every roll, and
+  // waiting for the picture each time flashed the letter (and the frame round it) every roll
+  const ready = loadedAvatars.get(key);
+  if (ready) {
+    clear();
+    el.style.background = '';
+    el.prepend(ready.cloneNode());
+    return;
+  }
   const img = new Image();
   img.alt = '';
   img.onload = () => {
+    loadedAvatars.set(key, img);
+    if (el.dataset.for !== key) return;
     clear();
     el.style.background = '';
-    el.prepend(img);
+    el.prepend(img.isConnected ? img.cloneNode() : img);
   };
   img.src = `${BASE}/api/avatar/${encodeURIComponent(person.id)}`;
 }
