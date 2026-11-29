@@ -52,6 +52,35 @@ export function diceStyle(styleId, color, sign) {
 }
 
 const dicePics = {};
+// Where a die picture's art actually is (its transparent margin left out), measured once, so a
+// face picture fills the dice face edge to edge
+const picBoxes = new WeakMap();
+function picBox(img) {
+  let b = picBoxes.get(img);
+  if (b) return b;
+  b = [0, 0, img.naturalWidth, img.naturalHeight];
+  try {
+    const c = document.createElement('canvas');
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(img, 0, 0);
+    const a = x.getImageData(0, 0, c.width, c.height).data;
+    let t = c.height, l = c.width, r = 0, bt = 0;
+    for (let y = 0; y < c.height; y++)
+      for (let i = 0; i < c.width; i++)
+        if (a[(y * c.width + i) * 4 + 3] > 40) {
+          if (y < t) t = y;
+          if (i < l) l = i;
+          if (i > r) r = i;
+          if (y > bt) bt = y;
+        }
+    if (r > l && bt > t) b = [l, t, r - l + 1, bt - t + 1];
+  } catch {}
+  picBoxes.set(img, b);
+  return b;
+}
+
 function bundleDieImg(dir, file) {
   const key = `${dir}/${file}`;
   let img = dicePics[key];
@@ -82,6 +111,19 @@ export function paintFace(ctx, st, value, { light = 1, pips = true, glow = null,
   // the coloured glow round a dice waiting to be rolled: blurred once into a small picture and
   // stamped (a live shadowBlur here was redrawn every frame, the costliest thing on a phone's GPU)
   if (glow) stampBlur(ctx, 'fill', glow, 45 * px, cr, 0);
+  // A set's face picture is a whole dice face, frame and all: drawn edge to edge, with nothing of
+  // ours round it (our plate and rim round it made it look like a dice inside a square). On the
+  // 3D cube the body colour still fills behind its rounded corners.
+  if (facePic && !solid) {
+    const [sx, sy, sw, sh] = picBox(facePic);
+    ctx.drawImage(facePic, sx, sy, sw, sh, -50, -50, 100, 100);
+    if (light < 1) {
+      ctx.fillStyle = `rgba(0,0,0,${(1 - light).toFixed(3)})`;
+      roundRect(ctx, -50, -50, 100, 100, cr);
+      ctx.fill();
+    }
+    return;
+  }
   roundRect(ctx, -50, -50, 100, 100, cr);
   ctx.fillStyle = fill;
   ctx.fill();
@@ -90,7 +132,8 @@ export function paintFace(ctx, st, value, { light = 1, pips = true, glow = null,
   roundRect(ctx, -50, -50, 100, 100, cr);
   ctx.clip();
   if (facePic) {
-    ctx.drawImage(facePic, -50, -50, 100, 100);
+    const [sx, sy, sw, sh] = picBox(facePic);
+    ctx.drawImage(facePic, sx, sy, sw, sh, -50, -50, 100, 100);
   } else {
     if (st.art) DICE_ART[st.art](ctx, st, t);
     if (pips) {
@@ -127,15 +170,15 @@ export function paintFace(ctx, st, value, { light = 1, pips = true, glow = null,
 
   // A glowing rim (neon-style dice): its blur is stamped from a cached picture too; a pulsing one
   // steps through a few cached sizes (8 steps over its range look the same as a smooth pulse)
-  if (st.outline) {
+  if (st.outline && !facePic) {
     const blur = st.pulse ? 14 + 8 * Math.round(Math.sin(t / 260) * 4) / 4 : 20;
     stampBlur(ctx, 'rim', st.outline, blur * px, cr, 3);
   }
   roundRect(ctx, -50, -50, 100, 100, cr);
   // On the 3D cube the faces meet at the edges, so each one gets only a fine seam (a heavy
   // border round every face made the cube look like separate sheets). Glowing dice keep their rim.
-  ctx.lineWidth = solid && !st.outline ? 1.5 : 3;
-  ctx.strokeStyle = st.outline || (solid ? mix(st.face, st.edge, 0.55) : st.edge);
+  ctx.lineWidth = solid && (!st.outline || facePic) ? 1.5 : 3;
+  ctx.strokeStyle = facePic ? mix(st.face, st.edge, 0.55) : st.outline || (solid ? mix(st.face, st.edge, 0.55) : st.edge);
   ctx.stroke();
 }
 
@@ -765,15 +808,6 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
   ctx.translate(cx, cy);
   ctx.scale(k, k);
   ctx.lineJoin = 'round';
-  if (st.bundle && fx) {
-    const gl = bundleDieImg(st.bundle, 'die_glow');
-    if (gl) {
-      ctx.save();
-      ctx.globalAlpha *= 0.72 + 0.18 * Math.sin(t / 420);
-      ctx.drawImage(gl, -82, -82, 164, 164);
-      ctx.restore();
-    }
-  }
   // A set's dice waiting to be rolled: its own 3D picture of the dice, standing on its own
   // (not painted inside a flat face)
   const iso = st.bundle && !value ? bundleDieImg(st.bundle, 'die_iso') : null;
@@ -785,10 +819,12 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
   }
   const prop = fx && DICE_PROPS[st.prop];
   if (prop) prop(ctx, st, t / 1000, 'back', 1);
-  // A darker edge underneath gives it a little thickness
-  ctx.fillStyle = st.edge;
-  roundRect(ctx, -50, -43, 100, 100, 16);
-  ctx.fill();
+  // A darker edge underneath gives it a little thickness (a set's face picture has its own)
+  if (!(st.bundle && value && bundleDieImg(st.bundle, `die_${value}`))) {
+    ctx.fillStyle = st.edge;
+    roundRect(ctx, -50, -43, 100, 100, 16);
+    ctx.fill();
+  }
   paintFace(ctx, st, value, { glow, px: k, t });
   if (prop) prop(ctx, st, t / 1000, 'front', 1);
   ctx.restore();
