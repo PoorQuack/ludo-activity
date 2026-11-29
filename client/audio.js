@@ -713,7 +713,7 @@ const VOICE_LINES = {
   'taunt-skill': 2.2, // the owner's Skill issue voice (Gemini TTS, Puck)
   'taunt-cackle': 1.61,
   'taunt-bonk': 1.06,
-  'taunt-bye': 0.99,
+  'taunt-bye': 1.9,  // Puck voice: "Bye-byeee!", then a slide whistle
   'taunt-chicken': 1.87,
   'taunt-clown': 1.64,
   'taunt-l': 1.85,

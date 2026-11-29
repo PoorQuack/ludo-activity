@@ -40,7 +40,8 @@ Made for this game (Antigravity, 29 Nov 2026): cartoon voices from Microsoft neu
 voices (via edge-tts), pitch-shifted, mixed with sound effects synthesised in code (numpy), trimmed
 and loudness-normalised with ffmpeg. Mono MP3, 44.1 kHz, about -16 LUFS.
 - `taunt-bonk.mp3`: mallet "BONK!" and a dizzy "Ohhh, oww!"
-- `taunt-bye.mp3`: sing-song "Bye... byeee!" over a slide whistle
+- `taunt-bye.mp3`: sing-song "Bye-byeee!" (Gemini TTS, Puck voice, like GG EZ and Skill issue),
+  then a quieter descending slide whistle
 - `taunt-chicken.mp3`: rubber chicken squeak, then "Bawk! Bawk bawk!"
 - `taunt-violin.mp3`: an original mock-sad violin phrase (synthesised)
 - `taunt-clown.mp3`: double clown horn honk and a goofy laugh
