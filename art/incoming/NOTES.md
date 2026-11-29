@@ -1,5 +1,14 @@
 # Incoming Sound Assets (Taunt Voices)
 
+## Remake (`antigravity/taunt-puck`, 29 Nov 2026)
+
+- `sounds/taunt-bonk.mp3` -> cartoon mallet "BONK!" hit followed by dizzy "Ohhh... oww!" (1.60 s, 19.6 KB, -18.16 LUFS, -1.46 dBTP) -> `taunt-bonk` -> `numpy` hollow mallet synth + Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice with `speech_metadata`, +6% pitch, gentle wobble) + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-chicken.mp3` -> rubber chicken squeak followed by "Bawk! Bawk bawk!" (1.41 s, 17.2 KB, -16.47 LUFS, -3.71 dBTP) -> `taunt-chicken` -> `numpy` reedy rubber chicken synth + Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice with `speech_metadata`, +8% pitch) + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-clown.mp3` -> double clown horn honk followed by goofy cartoon laugh (1.59 s, 19.3 KB, -16.44 LUFS, -2.32 dBTP) -> `taunt-clown` -> `numpy` dual-reed clown horn synth + Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice with `speech_metadata`, +7% pitch) + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-l.mp3` -> smug "L." followed by short 4-note trombone fail (1.68 s, 20.6 KB, -16.44 LUFS, -1.56 dBTP) -> `taunt-l` -> Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice with `speech_metadata`, +5% pitch) + `numpy` muted trombone synth + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-cackle.mp3` -> evil cartoon cackle "Mwah ha ha ha!" (1.96 s, 23.9 KB, -17.77 LUFS, -1.17 dBTP) -> `taunt-cackle` -> Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice with `speech_metadata`, +6% pitch) + `ffmpeg` (`silenceremove`, `loudnorm`)
+- `sounds/taunt-fireworks.mp3` -> firework rising whistle & pop/crackle followed by crowd "Oooooh!" (2.32 s, 27.9 KB, -16.45 LUFS, -1.50 dBTP) -> `taunt-fireworks` -> `numpy` firework whoosh/pop/crackle synth + Gemini TTS 3-voice crowd (`gemini-3.8-flash-tts`, `Puck` + `Kore` + `Charon`) + `ffmpeg` (`silenceremove`, `loudnorm`)
+
 ## Remake (`antigravity/taunt-bye`, 29 Nov 2026)
 
 - `sounds/taunt-bye.mp3` -> cheeky sing-song "Bye-byeee!" (0.95 s) followed by a quieter descending slide whistle (1.72 s total, 20.9 KB, -16.65 LUFS, -1.11 dBTP) -> `taunt-bye` -> Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice with `speech_metadata`, gentle +7% pitch) + `numpy` slide whistle synth + `ffmpeg` (`silenceremove`, `loudnorm`)
