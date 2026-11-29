@@ -3128,4 +3128,16 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-prism'] { --img: url('/frames/frame-prism.webp'); --s: 2.1; }
 [data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp'); --s: 2.03; }
 [data-frame='frame-dragon'] { --img: url('/frames/frame-dragon.webp'); --s: 1.97; }
-[data-frame='frame-angel']::before, [data-frame='frame-dragon']::before { animation: pf-glint 3s ease-in-out infinite; }
+/* their effects: the rainbow flows round Prism, Bat Wing's runes pulse, the dragon's eye glows,
+   the angel's halo shimmers, gems catch the light (all still with reduced motion) */
+[data-frame='frame-prism']::after { inset: calc(-50% * (var(--s) - 1)); background: conic-gradient(#ff3b3b, #ffb13b, #fff23b, #3bff6b, #3bd8ff, #4b5bff, #d03bff, #ff3b3b); -webkit-mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mix-blend-mode: color; opacity: 0.85; animation: pf-spin 4s linear infinite; }
+[data-frame='frame-bat']::before { animation: pf-pulse 2.2s ease-in-out infinite; }
+[data-frame='frame-grove']::before { animation: pf-glint 4.2s ease-in-out infinite; }
+[data-frame='frame-pharaoh']::before { animation: pf-glint 3.6s ease-in-out infinite; }
+[data-frame='frame-velvet']::before { animation: pf-glint 3.1s ease-in-out infinite; }
+[data-frame='frame-dragon']::before { animation: pf-glint 4.8s ease-in-out infinite; }
+[data-frame='frame-dragon']::after, [data-frame='frame-angel']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; }
+[data-frame='frame-dragon']::after { background: radial-gradient(circle at 50.1% 83%, rgba(255, 170, 60, 0.95) 0, rgba(255, 90, 0, 0.5) 3.2%, rgba(255, 60, 0, 0) 8%); animation: pf-eye 2.8s ease-in-out infinite; }
+[data-frame='frame-angel']::after { background: radial-gradient(ellipse 24% 9% at 51% 16%, rgba(255, 240, 170, 0.85) 0, rgba(255, 220, 120, 0.35) 55%, rgba(255, 220, 120, 0) 100%); animation: pf-halo 2.4s ease-in-out infinite; }
+@keyframes pf-eye { 0%, 100% { opacity: 0.15; } 45%, 60% { opacity: 1; } }
+@keyframes pf-halo { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
