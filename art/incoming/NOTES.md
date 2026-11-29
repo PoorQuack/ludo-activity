@@ -1,5 +1,9 @@
 # Incoming Sound Assets (Taunt Voices)
 
+## Remake (`antigravity/taunt-bye`, 29 Nov 2026)
+
+- `sounds/taunt-bye.mp3` -> cheeky sing-song "Bye-byeee!" (0.95 s) followed by a quieter descending slide whistle (1.72 s total, 20.9 KB, -16.65 LUFS, -1.11 dBTP) -> `taunt-bye` -> Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice with `speech_metadata`, gentle +7% pitch) + `numpy` slide whistle synth + `ffmpeg` (`silenceremove`, `loudnorm`)
+
 Wired in by Claude on 29 Nov 2026: moved to client/public/sounds/ (credits in its CREDITS.md).
 
 - `sounds/taunt-bonk.mp3` -> cartoon "BONK!" hit plus short dizzy voice "Ohhh, oww!" (0.88 s, 11.1 KB) -> `taunt-bonk` -> `edge-tts` (`en-US-AnaNeural`, pitch-shifted/wobbled) + `numpy` hollow mallet synth + `ffmpeg` (`silenceremove`, `acompressor`, `loudnorm`)

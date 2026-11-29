@@ -3,6 +3,14 @@
 Newest entry first. Whoever finishes a piece of work adds an entry: date, who, branch, what
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
+## 29 Nov 2026, Antigravity: remake taunt-bye (`antigravity/taunt-bye`)
+- Branch: `antigravity/taunt-bye` (sound-only, no code changes).
+- Remade `art/incoming/sounds/taunt-bye.mp3` (item id: `taunt-bye`): clear cheeky sing-song
+  "Bye-byeee!" via Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice, ~0.95 s, gentle +7% pitch)
+  followed cleanly by a quieter descending slide whistle (no overlap, 1.72 s total, 20.9 KB,
+  mono 44.1 kHz 96 kbps MP3, -16.65 LUFS, TP -1.11 dB). Notes in `art/incoming/NOTES.md`.
+- Ready for Claude to review, move to `client/public/sounds/taunt-bye.mp3`, and update timings/credits.
+
 ## 29 Nov 2026, Antigravity: taunt voice sound effects (`antigravity/taunt-voices`)
 - Branch: `antigravity/taunt-voices` (sound-only, no code changes).
 - Added 10 original cartoon voice & SFX MP3s (mono, 44.1 kHz, 96 kbps, ~-16 LUFS, TP < -1 dB,
