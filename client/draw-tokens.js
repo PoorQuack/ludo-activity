@@ -57,7 +57,57 @@ export function drawToken(ctx, x, y, r, hex, skin, { lift = 0, squash = 1, sign 
 
 // The Legendary tokens' effects: a few cheap shapes drawn over (and behind) the token's cached
 // picture each frame. Drawn from (0, 0) at the token's foot, y up is negative.
+// a small four-pointed star, centred on (x, y)
+function star4(ctx, x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - s);
+  ctx.quadraticCurveTo(x, y, x + s, y);
+  ctx.quadraticCurveTo(x, y, x, y + s);
+  ctx.quadraticCurveTo(x, y, x - s, y);
+  ctx.quadraticCurveTo(x, y, x, y - s);
+  ctx.fill();
+}
+
 export const TOKEN_FX = {
+  // Constellation: a gold ring circles the glass pawn, its back half behind the pawn and its
+  // front half in front, gently tipping and bobbing; a light runs round it, and stars twinkle
+  // round the pawn's head. (Pictures: ring_back / ring_front, made flat; split at the middle.)
+  starRing(ctx, r, hex, t, part) {
+    const dir = 'legendary/constellation';
+    const img = bundleTokenPic(dir, part === 'back' ? 'ring_back' : 'ring_front');
+    const w = r * 3.05;
+    const h = w * 0.36; // the flat ring picture squashed: seen from a little above
+    const cy = -r * 1.32 + Math.sin(t * 1.3) * r * 0.07;
+    const tip = 0.13 * Math.sin(t * 0.75);
+    ctx.save();
+    ctx.translate(0, cy);
+    ctx.rotate(tip);
+    if (img) ctx.drawImage(img, -w / 2, -h / 2, w, h);
+    // a light running round the ring: behind the pawn on the far side, in front on the near side
+    const a = t * 1.7;
+    const near = Math.sin(a) > 0;
+    if (near === (part === 'front')) {
+      const gx = Math.cos(a) * w * 0.43;
+      const gy = Math.sin(a) * h * 0.36;
+      const g = r * (0.55 + 0.15 * Math.sin(t * 9));
+      ctx.globalAlpha = near ? 0.95 : 0.55;
+      ctx.drawImage(glowSprite('star-glint', [[0, 'rgba(255, 250, 225, 1)'], [0.25, 'rgba(255, 226, 140, 0.7)'], [1, 'rgba(255, 210, 120, 0)']]), gx - g, gy - g, g * 2, g * 2);
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    if (part !== 'front') return;
+    // twinkling stars round the head, one after another
+    ctx.fillStyle = '#fff6d6';
+    const spots = [[0.78, -2.75, 0.2], [-0.72, -2.35, 0.15], [0.62, -1.95, 0.12], [-0.5, -3.05, 0.13]];
+    spots.forEach(([sx, sy, size], i) => {
+      const k = Math.max(0, Math.sin(t * 1.9 - i * 1.6)) ** 5;
+      if (k < 0.04) return;
+      ctx.globalAlpha = k;
+      star4(ctx, sx * r, sy * r, size * r * (0.6 + 0.4 * k));
+    });
+    ctx.globalAlpha = 1;
+  },
+
   // Royal: the crown and the gold catch the light, one glint after another
   glitter(ctx, r, hex, t, part) {
     if (part === 'back') {
@@ -450,8 +500,8 @@ export const PAWN_STYLES = {
   'token-rocket': { shape: 'rocket', fx: 'thrust' },
   'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
   'token-dragon': { shape: 'dragon', fx: 'wings' },
-  // The player's zodiac sign: a ram for red, a bull for green, a crab for blue…
-  'token-constellation': { shape: 'zodiac', fx: 'orbit' },
+  // Glass pawns full of stars on gold bases (pictures), with a gold ring orbiting them (starRing)
+  'token-constellation': { bundle: 'legendary/constellation', fx: 'starRing' },
 };
 
 // Where the colour-blind shape sits on each token shape: height above the base (in r), a
@@ -485,7 +535,7 @@ export function paintPawn(ctx, r, hex, style, sign) {
     // six colours, like the other picture tokens (6-player games need orange and purple too)
     const col = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(sign) ? sign : 'red';
     // first time this bundle shows: start loading its effects too, so they're ready when needed
-    for (const f of ['token_shield_back', 'token_shield_front', 'vfx_aura', 'vfx_capture']) bundleTokenPic(style.bundle, f);
+    for (const f of ['token_shield_back', 'token_shield_front', 'vfx_aura']) bundleTokenPic(style.bundle, f);
     const glow = bundleTokenPic(style.bundle, 'token_glow');
     const img = bundleTokenPic(style.bundle, `token_${col}`);
     if (img) {
@@ -725,12 +775,6 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
   ctx.globalAlpha *= 0.85;
   ctx.drawImage(img, -size / 2, -size / 2, size, size);
   ctx.restore();
-}
-
-// The capture burst's picture (renderer.picture plays it), or null while it loads
-export function bundleCaptureArt(skin) {
-  const dir = bundleOf(skin);
-  return dir ? bundleTokenPic(dir, 'vfx_capture') : null;
 }
 
 // Bundle token pictures share one frame (156×220) but fill it differently (a turtle, a bottle

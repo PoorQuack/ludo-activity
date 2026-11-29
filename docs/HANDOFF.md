@@ -12,7 +12,13 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
   faces; opposite faces add up to 7).
 - Done: Steampunk Workshop (tokens + die_iso, right face fixed to 6). The waiting dice now shows
   a set's die_iso on its own instead of inside a flat face.
-- To do: the other 9 sets' tokens and die_iso; then the effects system.
+- Done: Constellation (token-constellation, dice-constellation; Legendary, replaces the code-drawn
+  one, same ids so owners keep it): pictures in bundles/legendary/constellation. Effects are
+  pieces the code moves: ring_back/ring_front (the gold ring, flat, split in half) orbit the pawn
+  (TOKEN_FX.starRing), vfx_aura (zodiac ring) turns under a token you can move. Effect pictures
+  come from Gemini on BLACK; objects on magenta.
+- Removed: the "mini explosion" picture on captures (vfx_capture) for every set: owner found it cheap.
+- To do: the other 9 sets' tokens and die_iso; Epic/Legendary effects for them.
 
 ## 26 Nov 2026, Claude: state of `main` (live on ludo.commontern.com)
 - Translation: DeepL → Azure → NVIDIA Riva → Google → MyMemory, with Indonesian slang rewriting

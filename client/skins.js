@@ -727,7 +727,7 @@ export const DICE_STYLES = {
   'dice-galaxy': { face: '#0d0726', edge: '#5b3fb0', pip: '#ffffff', outline: '#8a5cff', art: 'nebula', pips: 'glow', prop: 'galaxy' },
   // Navy and gold, tinted with the roller's colour and showing their zodiac sign; each face's
   // pips are stars joined into a constellation
-  'dice-constellation': { face: '#0b1034', edge: '#d9b25a', pip: '#fff1c2', outline: '#d9b25a', art: 'zodiac', pips: 'star', links: true, signed: true, prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
+  'dice-constellation': { bundle: 'legendary/constellation', face: '#232a63', edge: '#141743', pip: '#fff1c2', outline: '#d9b25a', prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
   'dice-cat': { face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', art: 'tabby', pips: 'paw', prop: 'cat' },
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
   'dice-sakura': { face: '#ffe3ec', shine: '#fff6f9', edge: '#e88aac', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
