@@ -1381,9 +1381,10 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
     if (isChat(document.activeElement)) document.activeElement.blur();
     window.scrollTo(0, 0); // iPhones leave the page scrolled after the keyboard goes
   };
-  // Typing mode starts the moment a finger touches the box, before the keyboard opens. If we know
+  // Typing mode starts as the box takes the tap (focusin), before the keyboard opens. If we know
   // this keyboard's height, the game already fits above it: the box is clear of the keyboard as it
   // slides up, so the browser doesn't shove the whole page up (which then fell back into place).
+  // (Not on the touch itself: moving the box under the finger stopped the tap reaching it.)
   const startKb = () => {
     if (root.classList.contains('kb-open')) return;
     fullH = Math.round(vv ? vv.height : window.innerHeight);
@@ -1399,16 +1400,6 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
     applyKbVars(false);
     root.classList.add('kb-open');
   };
-  document.addEventListener(
-    'pointerdown',
-    (e) => {
-      if (e.pointerType === 'mouse' || !isChat(e.target) || (screen !== 'game' && screen !== 'menu')) return;
-      startKb();
-      // the touch didn't end up in the box (a drag, a cancelled tap): back to normal
-      setTimeout(() => !isChat(document.activeElement) && closeKeyboardMode(), 800);
-    },
-    true,
-  );
   document.addEventListener('focusin', (e) => {
     if (!isChat(e.target) || (screen !== 'game' && screen !== 'menu')) return;
     startKb();
