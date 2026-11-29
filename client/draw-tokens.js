@@ -536,7 +536,7 @@ export function paintPawn(ctx, r, hex, style, sign) {
     // six colours, like the other picture tokens (6-player games need orange and purple too)
     const col = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(sign) ? sign : 'red';
     // first time this bundle shows: start loading its effects too, so they're ready when needed
-    for (const f of ['token_shield_back', 'token_shield_front', 'vfx_aura']) bundleTokenPic(style.bundle, f);
+    bundleTokenPic(style.bundle, 'vfx_aura');
     const glow = bundleTokenPic(style.bundle, 'token_glow');
     const img = bundleTokenPic(style.bundle, `token_${col}`);
     if (img) {
@@ -747,21 +747,6 @@ export const bundleOf = (skin) => PAWN_STYLES[skin]?.bundle || null;
 // How much a bundle token's picture is scaled up (1 until its picture has loaded)
 export const bundleTokenScale = (skin) => (bundleOf(skin) ? bundleScale(bundleOf(skin)) : 1);
 
-// The token's own shield while it sits on a safe square: `part` 'back' goes before the token,
-// 'front' after it. Same frame as the token picture (156×220), so it wraps it exactly. `grow`
-// 0..1 pops it up when the token arrives.
-export function drawBundleShield(ctx, x, y, r, skin, part, { lift = 0, grow = 1, t = 0 } = {}) {
-  const dir = bundleOf(skin);
-  const img = dir && bundleTokenPic(dir, part === 'back' ? 'token_shield_back' : 'token_shield_front');
-  if (!img || grow <= 0) return;
-  const h = r * 2.75 * bundleScale(dir) * (0.85 + 0.15 * grow);
-  const w = (h * img.naturalWidth) / img.naturalHeight;
-  ctx.save();
-  ctx.translate(x, y + r * 0.2 - lift);
-  ctx.globalAlpha *= Math.min(1, grow) * (part === 'front' ? 0.82 + 0.1 * Math.sin(t / 420) : 1);
-  ctx.drawImage(img, -w / 2, r * 0.3 - h * (bundleFeet.get(dir) ?? 0.96), w, h); // (lined up with the token)
-  ctx.restore();
-}
 
 // A glowing ring under a token you can move, turning slowly (flattened onto the board)
 export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
