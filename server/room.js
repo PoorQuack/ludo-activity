@@ -38,7 +38,7 @@ const EMOTE_TTL_MS = 3000;
 const LB_PER_BEATEN = 10; // v1 leaderboard points for each human finished ahead of (until Dec 2026)
 const LB_WIN_BONUS = 10; // …and for finishing ahead of every other human
 const TYPING_MS = 2500; // "is typing…" lasts this long after the last ping (clients ping every second)
-const BOT_NAMES = ['Bot Neko', 'Bot Mila', 'Bot Gigi', 'Bot Lizzy', 'Bot SamSam', 'Bot Coco'];
+const BOT_NAMES = ['Bot Neko', 'Bot Mila', 'Bot Gigi', 'Bot Lizzy', 'Bot SamSam', 'Bot Quack'];
 const PLACES = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
 
 // What toSave() keeps of a room (see "surviving a server restart" below).
