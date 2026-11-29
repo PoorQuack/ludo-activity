@@ -3242,7 +3242,7 @@ html.pip .join-prompt { display: none; }
 [dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg.me .line-acts { left: 4px; right: auto; }
 
 /* Kitty Cuddle: the cat's gold sparkles twinkle and its bells catch the light */
-[data-frame='frame-kitty'] { --img: url('/frames/frame-kitty.webp'); --s: 2.103; box-shadow: none; scale: min(1, calc(1.6 / var(--s))); }
+[data-frame='frame-kitty'] { --img: url('/frames/frame-kitty.webp?v=2'); --s: 2.103; box-shadow: none; scale: min(1, calc(1.6 / var(--s))); }
 .players-col .seat-avatar[data-frame='frame-kitty'] { scale: none; }
 [data-frame='frame-kitty']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; animation: pf-glint 3.8s ease-in-out infinite; }
 [data-frame='frame-kitty']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; background: radial-gradient(circle at 21% 50%, #fff6c8 0 1.1%, transparent 2.4%), radial-gradient(circle at 79% 47%, #fff6c8 0 1.1%, transparent 2.4%), radial-gradient(circle at 27% 37%, #fff 0 0.8%, transparent 1.8%), radial-gradient(circle at 74% 40%, #fff 0 0.8%, transparent 1.8%); animation: pf-twinkle 2.2s ease-in-out infinite; }

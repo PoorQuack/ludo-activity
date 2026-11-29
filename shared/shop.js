@@ -385,7 +385,7 @@ export const SHOP_ITEMS = [
   { id: 'frame-void', type: 'frame', name: 'Void Thorns', rarity: 'epic', price: 220, priceCurrency: 'gems', img: '/frames/frame-void.webp', desc: 'Dark thorns and violet gems in swirling shadow.' },
   { id: 'frame-frost', type: 'frame', name: 'Frostbite', rarity: 'epic', price: 200, priceCurrency: 'gems', img: '/frames/frame-frost.webp', desc: 'Jagged ice crystals and snowflakes, glittering with frost.' },
   { id: 'frame-synth', type: 'frame', name: 'Synthwave', rarity: 'epic', price: 200, priceCurrency: 'gems', img: '/frames/frame-synth.webp', desc: 'A neon ring of cyan and pink light with pulsing music bars.' },
-  { id: 'frame-kitty', type: 'frame', name: 'Kitty Cuddle', rarity: 'epic', price: 200, priceCurrency: 'gems', img: '/frames/frame-kitty.webp', desc: 'A fluffy tabby cat hugging your picture, with yarn, bells and little fish.' },
+  { id: 'frame-kitty', type: 'frame', name: 'Kitty Cuddle', rarity: 'epic', price: 200, priceCurrency: 'gems', img: '/frames/frame-kitty.webp?v=2', desc: 'A fluffy tabby cat hugging your picture, with balls of yarn and little bells.' },
   { id: 'frame-dragon', type: 'frame', name: 'Dragon', rarity: 'legendary', price: 500, priceCurrency: 'gems', img: '/frames/frame-dragon.webp?v=2', desc: 'A red dragon coiled round you, its eye watching.' },
   // Won, never bought: the top three of a weekly or monthly leaderboard get these (award: how to win)
   { id: 'frame-rank-1', type: 'frame', name: 'Champion', rarity: 'legendary', price: 0, award: 'Finish 1st on a weekly leaderboard', img: '/frames/frame-rank-1.webp' },
