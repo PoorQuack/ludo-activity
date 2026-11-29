@@ -36,18 +36,16 @@ loudness adjustment.
 
 ## Taunt sound effects
 
-Made for this game (Antigravity, 29 Nov 2026): cartoon voices from Microsoft neural text-to-speech
-voices (via edge-tts), pitch-shifted, mixed with sound effects synthesised in code (numpy), trimmed
-and loudness-normalised with ffmpeg. Mono MP3, 44.1 kHz, about -16 LUFS.
-- `taunt-bonk.mp3`: mallet "BONK!" and a dizzy "Ohhh, oww!"
-- `taunt-bye.mp3`: sing-song "Bye-byeee!" (Gemini TTS, Puck voice, like GG EZ and Skill issue),
-  then a quieter descending slide whistle
+Made for this game (Antigravity, Nov 2026). The voices are Gemini text-to-speech, Puck voice, so
+every voiced taunt is the same character; the sound effects are synthesised in code (numpy);
+trimmed and loudness-normalised with ffmpeg (mono MP3, 44.1 kHz, about -16 LUFS).
+- `taunt-bonk.mp3`: mallet "BONK!", then "Ohhh... oww!"
+- `taunt-bye.mp3`: sing-song "Bye-byeee!", then a quieter slide whistle
 - `taunt-chicken.mp3`: rubber chicken squeak, then "Bawk! Bawk bawk!"
-- `taunt-violin.mp3`: an original mock-sad violin phrase (synthesised)
-- `taunt-clown.mp3`: double clown horn honk and a goofy laugh
-- `taunt-l.mp3`: a smug "L." and a four-note trombone fail
-- `taunt-ggez-v2.mp3` (kept from before): slide whoosh, sunglasses click, sparkle chord and a smug
-  "GG... EZ!" (Gemini TTS, Puck voice)
-- `taunt-skill-v2.mp3` (kept from before): stamp slam and a high-pitched "Skill issue!" (Gemini TTS)
-- `taunt-cackle.mp3`: evil cartoon cackle "Mwah ha ha!"
-- `taunt-fireworks.mp3`: firework whistle, pop and crackle, and a crowd "Oooooh!"
+- `taunt-clown.mp3`: clown horn honks, then a goofy laugh
+- `taunt-l.mp3`: a smug "L.", then a trombone fail
+- `taunt-cackle.mp3`: evil cartoon cackle "Mwah ha ha ha!"
+- `taunt-fireworks.mp3`: firework whistle and pop, then a crowd "Oooooh!"
+- `taunt-ggez-v2.mp3`: slide whoosh, sunglasses click, sparkle chord and a smug "GG... EZ!"
+- `taunt-skill-v2.mp3`: stamp slam and a high-pitched "Skill issue!"
+- `taunt-violin.mp3`: an original mock-sad violin phrase (synthesised, no voice)

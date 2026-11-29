@@ -711,14 +711,14 @@ const VOICE_LINES = {
   unstoppable: 1.75,  // Announcer shouting "UNSTOPPABLE!"
   'taunt-ggez': 2.4,  // the owner's GG EZ voice (Gemini TTS, Puck)
   'taunt-skill': 2.2, // the owner's Skill issue voice (Gemini TTS, Puck)
-  'taunt-cackle': 1.61,
-  'taunt-bonk': 1.06,
+  'taunt-cackle': 2.16, // Puck voice
+  'taunt-bonk': 1.8, // Puck voice
   'taunt-bye': 1.9,  // Puck voice: "Bye-byeee!", then a slide whistle
-  'taunt-chicken': 1.87,
-  'taunt-clown': 1.64,
-  'taunt-l': 1.85,
+  'taunt-chicken': 1.59, // Puck voice
+  'taunt-clown': 1.77, // Puck voice
+  'taunt-l': 1.87, // Puck voice
   'taunt-violin': 2.45,
-  'taunt-fireworks': 1.69,
+  'taunt-fireworks': 2.5, // Puck voice
 };
 
 let voiceNextTime = 0; // AudioContext timestamp when the current voice channel becomes free

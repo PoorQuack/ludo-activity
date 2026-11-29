@@ -27,3 +27,4 @@ Wired in by Claude on 29 Nov 2026: moved to client/public/sounds/ (credits in it
 - `sounds/taunt-fireworks.mp3` -> firework rising whistle, booming pop & crackle, plus layered crowd "Oooooh!" (1.51 s, 18.4 KB) -> `taunt-fireworks` -> `edge-tts` (3-voice layered crowd) + `numpy` firework whoosh/pop/crackle synth + `ffmpeg` (`silenceremove`, `acompressor`, `loudnorm`)
 
 Wired in by Claude on 29 Nov 2026: the remade taunt-bye.mp3 (Gemini TTS, Puck) is in client/public/sounds/.
+Wired in by Claude on 29 Nov 2026: the six Puck remakes (bonk, chicken, clown, L, cackle, fireworks) are in client/public/sounds/.
