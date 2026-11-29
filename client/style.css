@@ -3248,6 +3248,10 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-kitty']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; animation: pf-glint 3.8s ease-in-out infinite; }
 [data-frame='frame-kitty']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; background: radial-gradient(circle at 21% 50%, #fff6c8 0 1.1%, transparent 2.4%), radial-gradient(circle at 79% 47%, #fff6c8 0 1.1%, transparent 2.4%), radial-gradient(circle at 27% 37%, #fff 0 0.8%, transparent 1.8%), radial-gradient(circle at 74% 40%, #fff 0 0.8%, transparent 1.8%); animation: pf-twinkle 2.2s ease-in-out infinite; }
 
+/* a run of messages from one person: the picture only beside the last one (markRun) */
+:is([data-chat], #lobby-chat) .chat-log .chat-msg.run-on .chat-av { visibility: hidden; }
+:is([data-chat], #lobby-chat) .chat-log .chat-msg.run-more .who { display: none; }
+
 /* every frame effect picks up where the wall clock says (frames.js sets --pf-t), so a picture
    rebuilt on a game update carries on its glint or pulse instead of starting over */
 [data-frame]::before, [data-frame]::after { animation-delay: var(--pf-t, 0s) !important; }

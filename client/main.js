@@ -962,6 +962,7 @@ function renderChat() {
       bubble.appendChild(body);
       col2.appendChild(bubble);
       list.appendChild(li);
+      markRun(li);
     }
     if (list._pinned === false) list.scrollTop = readingAt;
     else keepAtBottom(list);
@@ -2055,6 +2056,16 @@ function renderCbPicker() {
 // ---------------- profile card + avatars ----------------
 
 // A round picture: the Discord avatar (through our server), or the first letter for guests.
+// Several messages in a row from one person (stickers break a bubble group): their picture shows
+// once, beside the last of the run, as in other chat apps; the earlier ones keep its space empty,
+// so frames don't stack up against each other
+function markRun(li) {
+  const before = li.previousElementSibling;
+  if (before?.classList.contains('chat-msg') && before.dataset.userId && before.dataset.userId === li.dataset.userId) {
+    before.classList.add('run-on');
+    li.classList.add('run-more'); // (the name shows once, at the start of the run)
+  }
+}
 const loadedAvatars = new Map(); // `${id}|${avatar}` -> a loaded <img> to copy
 function fillAvatar(el, person) {
   if (!el || !person) return;
@@ -5594,6 +5605,8 @@ function renderLobbyChat() {
     col2.appendChild(bubble);
     li.appendChild(col2);
     log.appendChild(li);
+    li.dataset.userId = m.userId;
+    markRun(li);
     prev = stickerOnly ? null : { userId: m.userId, stickerOnly, body };
   }
   log._pinned = pinned;
