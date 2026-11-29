@@ -3104,3 +3104,10 @@ html.pip:not(:has(#game:not(.hidden))) .pip-card {
 .join-prompt p { margin: 0; font-size: 12.5px; line-height: 1.35; }
 .join-prompt-coins { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--gold, #f2bf3f); }
 html.pip .join-prompt { display: none; }
+
+/* Icon-only buttons (music, inbox, settings…): the icon sits in the middle, with no gap after
+   it like icon + text buttons; the menu's top-right ones stay square on phones */
+.btn.icon-btn > .ico:first-child { margin: 0; vertical-align: 0; }
+.menu-tools .btn.icon-btn > .ico:first-child { width: 18px; height: 18px; }
+#menu .menu-tools .icon-btn { min-height: 0; }
+@media (max-width: 400px) { .menu-tools .btn.icon-btn > .ico:first-child { width: 17px; height: 17px; } }
