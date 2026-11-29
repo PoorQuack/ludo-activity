@@ -3228,6 +3228,11 @@ html.pip .join-prompt { display: none; }
 /* chat: a framed picture gets a little more room, so the frame doesn't touch the bubble */
 :is([data-chat], #lobby-chat) .chat-log .chat-av[data-frame] { margin-inline: 6px 9px; }
 
+/* the message you tap or hover (and its Reply / react menu) comes above the pictures: the chat
+   picture sits on a raised layer so big frames show over the bubble's tail */
+:is([data-chat], #lobby-chat) .chat-log .chat-msg:is(:hover, :focus-within) { position: relative; z-index: 5; }
+:is([data-chat], #lobby-chat) .chat-log .chat-line:is(:hover, :focus-within) { position: relative; z-index: 4; }
+
 /* every frame effect picks up where the wall clock says (frames.js sets --pf-t), so a picture
    rebuilt on a game update carries on its glint or pulse instead of starting over */
 [data-frame]::before, [data-frame]::after { animation-delay: var(--pf-t, 0s) !important; }
