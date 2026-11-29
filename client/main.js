@@ -1162,6 +1162,21 @@ function fitPicker(pop) {
 }
 const refitPickers = () => document.querySelectorAll('.emoji-pop:not(.hidden)').forEach(fitPicker);
 window.visualViewport?.addEventListener('resize', refitPickers);
+// Chat logs stay pinned to the newest message when they shrink or grow (the phone keyboard
+// opening, the reply bar appearing): a log that was at the bottom is put back at the bottom,
+// instead of keeping its distance from the top and hiding the last messages under the keyboard.
+// One that was scrolled up to read older messages is left where it is.
+for (const log of document.querySelectorAll('.chat-log')) {
+  let atBottom = true;
+  const near = () => log.scrollHeight - log.scrollTop - log.clientHeight < 40;
+  log.addEventListener('scroll', () => (atBottom = near()), { passive: true });
+  let lastH = log.clientHeight;
+  new ResizeObserver(() => {
+    const h = log.clientHeight;
+    if (h !== lastH && atBottom) log.scrollTop = log.scrollHeight;
+    lastH = h;
+  }).observe(log);
+}
 window.addEventListener('resize', refitPickers);
 window.visualViewport?.addEventListener('scroll', refitPickers);
 // the page or a panel scrolled under it (but not the picker's own sticker list)
