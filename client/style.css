@@ -2878,7 +2878,6 @@ button, .btn { touch-action: manipulation; }
 :is([data-chat], #lobby-chat) .chat-log { gap: 10px; padding-inline: 10px; }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg { align-items: flex-end; gap: 6px; max-width: calc(100% - 56px); }
 :is([data-chat], #lobby-chat) .chat-log .chat-av { width: 28px; height: 28px; margin: 0 0 1px; }
-:is([data-chat], #lobby-chat) .chat-log .chat-msg.me .chat-av { display: none; }
 :is([data-chat], #lobby-chat) .chat-log .chat-col { gap: 2px; }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg .who { font-size: 11.5px; font-weight: 700; color: #7a6c5f; margin: 0 0 1px 12px; display: inline-flex; align-items: center; gap: 5px; }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg .who::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--seat-col, #b9a996); flex: none; }
@@ -3227,6 +3226,8 @@ html.pip .join-prompt { display: none; }
 
 /* chat: a framed picture gets a little more room, so the frame doesn't touch the bubble */
 :is([data-chat], #lobby-chat) .chat-log .chat-av[data-frame] { margin-inline: 6px 9px; }
+/* your own messages show your picture too (on the right), so you see your frame like everyone else's */
+:is([data-chat], #lobby-chat) .chat-log .chat-msg.me .chat-av[data-frame] { margin-inline: 9px 6px; }
 
 /* the message you tap or hover (and its Reply / react menu) comes above the pictures: the chat
    picture sits on a raised layer so big frames show over the bubble's tail */
