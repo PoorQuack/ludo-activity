@@ -1326,7 +1326,7 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
   let fitQueued = false;
   let shown = '';
   const applyKbVars = (allowClose = true) => {
-    const h = Math.round(vv ? vv.height : window.innerHeight);
+    let h = Math.round(vv ? vv.height : window.innerHeight);
     const top = Math.round(vv ? vv.offsetTop : 0);
     // The keyboard went away but the box kept its focus (iPhones do this when you swipe it
     // down, or leave the app and come back): leave typing mode, or the game stays squeezed
@@ -1334,6 +1334,17 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
     if (allowClose && h > fullH - 24) {
       if (kbSeen || performance.now() - openedAt > 1500) return closeKeyboardMode();
     } else if (h <= fullH - 100) kbSeen = true;
+    // Room made ahead for a keyboard we know (see startKb): hold that height while it slides in,
+    // so the box never drops behind it and the browser has nothing to push up
+    if (predictH) {
+      if (h <= predictH + 30 || performance.now() - openedAt > 1200) predictH = 0;
+      else h = predictH;
+    }
+    // remember this keyboard's height for next time
+    if (!predictH && kbSeen && top === 0 && Math.abs(fullH - h - kbKnown) > 10) {
+      kbKnown = fullH - h;
+      try { localStorage.setItem(KB_KEY, JSON.stringify({ full: fullH, kb: kbKnown })); } catch {}
+    }
     // When the browser already resizes the layout viewport (Android interactive-widget=resizes-content),
     // CSS height: 100% tracks the keyboard animation smoothly without JS chasing every frame.
     const resizedByBrowser = Math.abs(h - window.innerHeight) <= 4 && top === 0;
@@ -1356,28 +1367,53 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
     });
   };
   let fullH = 0; // the visible height before the keyboard came up
+  const KB_KEY = 'ludo-kb-h'; // { full, kb }: this phone's keyboard height, learnt the first time
+  let kbKnown = 0;
+  let predictH = 0; // the height made ahead for the keyboard while it opens (0: none)
   let kbSeen = false;
   let openedAt = 0;
   const closeKeyboardMode = () => {
     if (!root.classList.contains('kb-open')) return;
     root.classList.remove('kb-open');
     shown = '';
+    predictH = 0;
     root.style.removeProperty('--kb-pad-top');
     if (isChat(document.activeElement)) document.activeElement.blur();
     window.scrollTo(0, 0); // iPhones leave the page scrolled after the keyboard goes
   };
-  document.addEventListener('focusin', (e) => {
-    if (!isChat(e.target) || (screen !== 'game' && screen !== 'menu')) return;
-    if (!root.classList.contains('kb-open')) {
-      fullH = Math.round(vv ? vv.height : window.innerHeight);
-      kbSeen = false;
-      openedAt = performance.now();
-      const activeScreen = $(screen);
-      if (activeScreen) root.style.setProperty('--kb-pad-top', getComputedStyle(activeScreen).paddingTop);
-    }
+  // Typing mode starts the moment a finger touches the box, before the keyboard opens. If we know
+  // this keyboard's height, the game already fits above it: the box is clear of the keyboard as it
+  // slides up, so the browser doesn't shove the whole page up (which then fell back into place).
+  const startKb = () => {
+    if (root.classList.contains('kb-open')) return;
+    fullH = Math.round(vv ? vv.height : window.innerHeight);
+    kbSeen = false;
+    openedAt = performance.now();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KB_KEY) || 'null'); } catch {}
+    predictH = saved && Math.abs(saved.full - fullH) < 60 && saved.kb > 100 ? fullH - saved.kb : 0;
+    if (saved) kbKnown = saved.kb;
+    const activeScreen = $(screen);
+    if (activeScreen) root.style.setProperty('--kb-pad-top', getComputedStyle(activeScreen).paddingTop);
     shown = '';
     applyKbVars(false);
     root.classList.add('kb-open');
+  };
+  document.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (e.pointerType === 'mouse' || !isChat(e.target) || (screen !== 'game' && screen !== 'menu')) return;
+      startKb();
+      // the touch didn't end up in the box (a drag, a cancelled tap): back to normal
+      setTimeout(() => !isChat(document.activeElement) && closeKeyboardMode(), 800);
+    },
+    true,
+  );
+  document.addEventListener('focusin', (e) => {
+    if (!isChat(e.target) || (screen !== 'game' && screen !== 'menu')) return;
+    startKb();
+    shown = '';
+    applyKbVars(false);
     setTimeout(fit, 1600); // no keyboard showed up at all (e.g. a keyboard plugged in): back to normal
   });
   // Leaving the app (or the tab) always ends typing mode
