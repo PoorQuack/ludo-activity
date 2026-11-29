@@ -1400,12 +1400,31 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
     applyKbVars(false);
     root.classList.add('kb-open');
   };
-  document.addEventListener('focusin', (e) => {
-    if (!isChat(e.target) || (screen !== 'game' && screen !== 'menu')) return;
+  const beginTyping = () => {
+    if (!isChat(document.activeElement)) return;
     startKb();
     shown = '';
     applyKbVars(false);
     setTimeout(fit, 1600); // no keyboard showed up at all (e.g. a keyboard plugged in): back to normal
+  };
+  // Android opens the keyboard only if the tap ENDS on the box: resizing while the finger is still
+  // down moved the box from under it, so the tap missed, no keyboard came, and the screen dropped
+  // back. So the room is made once the tap is over (still before the keyboard slides up).
+  // (focus can come before or after the finger lifts, and the tap's click comes after both)
+  let touchAt = -1e9;
+  document.addEventListener('pointerdown', (e) => e.pointerType !== 'mouse' && (touchAt = performance.now()), { capture: true, passive: true });
+  document.addEventListener('focusin', (e) => {
+    if (!isChat(e.target) || (screen !== 'game' && screen !== 'menu')) return;
+    if (performance.now() - touchAt > 1000) return beginTyping();
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      document.removeEventListener('click', go, true);
+      setTimeout(beginTyping, 0);
+    };
+    document.addEventListener('click', go, true);
+    setTimeout(go, 350); // (no click came: a long press)
   });
   // Leaving the app (or the tab) always ends typing mode
   document.addEventListener('visibilitychange', () => document.hidden && closeKeyboardMode());
