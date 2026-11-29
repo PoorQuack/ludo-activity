@@ -1392,6 +1392,23 @@ if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
   });
   vv?.addEventListener('resize', fit);
   vv?.addEventListener('scroll', fit);
+  // When the box is tapped, the browser scrolls the page (and the boxes round the chat) to bring
+  // it into view before the keyboard layout takes over, so the top of the screen slid up for a
+  // moment and came back. While typing, those scrolls are undone at once: only the chat's own
+  // list moves.
+  const holdStill = (e) => {
+    const active = document.activeElement;
+    if (!isChat(active)) return;
+    const el = e.target === document ? document.scrollingElement : e.target;
+    if (!el || el.classList?.contains('chat-log') || !el.contains?.(active)) return;
+    if (el.scrollTop) el.scrollTop = 0;
+  };
+  document.addEventListener('scroll', holdStill, { capture: true, passive: true });
+  document.addEventListener('focusin', (e) => {
+    if (!isChat(e.target)) return;
+    if (window.scrollY) window.scrollTo(0, 0);
+    for (let el = e.target.parentElement; el; el = el.parentElement) if (el.scrollTop && !el.classList.contains('chat-log')) el.scrollTop = 0;
+  });
 }
 
 // "● 12 players online · 3 games in progress" at the top of the menu
