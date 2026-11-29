@@ -491,13 +491,16 @@ export function paintPawn(ctx, r, hex, style, sign) {
     if (img) {
       const h = r * 2.75 * bundleScale(style.bundle, img);
       const w = (h * img.naturalWidth) / img.naturalHeight;
+      // stands on its square: the bottom of the picture's stand sits just below the centre, like
+      // the classic pawn's base disc (pictures have an empty strip under the art: measured)
+      const top = r * 0.3 - h * (bundleFeet.get(style.bundle) ?? 0.96);
       if (glow) {
         ctx.save();
         ctx.globalAlpha *= 0.65;
-        ctx.drawImage(glow, -w / 2, -h + r * 0.14, w, h);
+        ctx.drawImage(glow, -w / 2, top, w, h);
         ctx.restore();
       }
-      ctx.drawImage(img, -w / 2, -h + r * 0.14, w, h);
+      ctx.drawImage(img, -w / 2, top, w, h);
       return;
     }
     return paintPawn(ctx, r, hex, {}, sign);
@@ -705,7 +708,7 @@ export function drawBundleShield(ctx, x, y, r, skin, part, { lift = 0, grow = 1,
   ctx.save();
   ctx.translate(x, y + r * 0.2 - lift);
   ctx.globalAlpha *= Math.min(1, grow) * (part === 'front' ? 0.82 + 0.1 * Math.sin(t / 420) : 1);
-  ctx.drawImage(img, -w / 2, -h + r * 0.14, w, h);
+  ctx.drawImage(img, -w / 2, r * 0.3 - h * (bundleFeet.get(dir) ?? 0.96), w, h); // (lined up with the token)
   ctx.restore();
 }
 
@@ -734,6 +737,7 @@ export function bundleCaptureArt(skin) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 const bundleScales = new Map();
+const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
   if (bundleScales.has(dir)) return bundleScales.get(dir);
   const pic = img || bundleTokenPic(dir, 'token_red');
@@ -760,6 +764,7 @@ function bundleScale(dir, img = null) {
     const tall = (bottom - top + 1) / c.height;
     const wide = ((right - left + 1) / c.width) * (c.width / c.height);
     if (tall > 0 && wide > 0) k = Math.max(1, Math.min(2, 3.35 / (2.75 * tall), 3.3 / (2.75 * wide)));
+    if (bottom > top) bundleFeet.set(dir, (bottom + 1) / c.height); // where the art ends
   } catch {
     k = 1;
   }
