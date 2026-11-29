@@ -3,6 +3,17 @@
 Newest entry first. Whoever finishes a piece of work adds an entry: date, who, branch, what
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
+## 29 Nov 2026, Antigravity: remake 6 taunt voices with Gemini TTS Puck (`antigravity/taunt-puck`)
+- Branch: `antigravity/taunt-puck` (sound-only, no code changes).
+- Remade 6 MP3s in `art/incoming/sounds/` using Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice
+  with `speech_metadata`; plus `Kore`/`Charon` layered crowd for fireworks) + `numpy` SFX +
+  `ffmpeg` (`silenceremove`, `loudnorm`): mono, 44.1 kHz, 96 kbps, ~-16 LUFS, peaks <= -1 dB,
+  17.2–27.9 KB each. Notes in `art/incoming/NOTES.md`.
+- Item ids: `taunt-bonk` (1.60 s), `taunt-chicken` (1.41 s), `taunt-clown` (1.59 s),
+  `taunt-l` (1.68 s), `taunt-cackle` (1.96 s), `taunt-fireworks` (2.32 s).
+- Left `taunt-violin`, `taunt-bye`, `taunt-ggez-v2`, and `taunt-skill-v2` untouched.
+- Ready for Claude to review, move to `client/public/sounds/`, and update timings/credits.
+
 ## 29 Nov 2026, Antigravity: remake taunt-bye (`antigravity/taunt-bye`)
 - Branch: `antigravity/taunt-bye` (sound-only, no code changes).
 - Remade `art/incoming/sounds/taunt-bye.mp3` (item id: `taunt-bye`): clear cheeky sing-song
