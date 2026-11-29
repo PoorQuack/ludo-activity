@@ -3141,3 +3141,19 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-angel']::after { background: radial-gradient(ellipse 24% 9% at 51% 16%, rgba(255, 240, 170, 0.85) 0, rgba(255, 220, 120, 0.35) 55%, rgba(255, 220, 120, 0) 100%); animation: pf-halo 2.4s ease-in-out infinite; }
 @keyframes pf-eye { 0%, 100% { opacity: 0.15; } 45%, 60% { opacity: 1; } }
 @keyframes pf-halo { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+
+/* Clockwork: the picture is the clock's face; gears turn behind the ring, the hands keep the real
+   time over the picture (frames.js MOVING) */
+[data-frame='frame-clock'] { --img: url('/frames/clock/ring.webp'); --s: 1.687; box-shadow: none; isolation: isolate; }
+[data-frame='frame-clock']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; z-index: 2; }
+[data-frame='frame-clock'] > .pf-face, [data-frame='frame-clock'] > img { position: relative; z-index: 1; }
+.pf-moving { position: absolute; inset: 0; pointer-events: none; }
+.pf-moving > i { position: absolute; display: block; background: center / 100% 100% no-repeat; }
+.pf-gear { z-index: 0; animation: pf-spin 14s linear infinite; }
+.pf-gear.big { width: 82%; height: 82%; left: -52%; top: -50%; background-image: url('/frames/clock/gear_big.webp'); }
+.pf-gear.small { width: 56%; height: 56%; right: -40%; top: -34%; background-image: url('/frames/clock/gear_small.webp'); animation-duration: 7s; animation-direction: reverse; }
+.pf-hand { z-index: 3; left: 50%; top: 50%; animation: pf-spin linear infinite; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55)); }
+.pf-hand.hour { width: 62%; height: 62%; margin: -31% 0 0 -31%; background-image: url('/frames/clock/hand_hour.webp'); animation-duration: 43200s; }
+.pf-hand.min { width: 88%; height: 88%; margin: -44% 0 0 -44%; background-image: url('/frames/clock/hand_min.webp'); animation-duration: 3600s; }
+@media (prefers-reduced-motion: reduce) { .pf-gear { animation: none; } }
+
