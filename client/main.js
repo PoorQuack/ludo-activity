@@ -2060,15 +2060,18 @@ function fillAvatar(el, person) {
   const key = `${person.id}|${person.avatar}`;
   if (el.dataset.for === key) return;
   el.dataset.for = key;
-  el.textContent = (person.name || '?').trim().charAt(0).toUpperCase() || '?';
+  // (only the letter or picture is replaced: a frame's moving parts, like the clock's hands, stay)
+  const clear = () => [...el.childNodes].forEach((n) => n.classList?.contains('pf-moving') || n.remove());
+  clear();
+  el.prepend((person.name || '?').trim().charAt(0).toUpperCase() || '?');
   el.style.background = `hsl(${[...String(person.id)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 0)} 45% 38%)`;
   if (!person.avatar) return;
   const img = new Image();
   img.alt = '';
   img.onload = () => {
-    el.textContent = '';
+    clear();
     el.style.background = '';
-    el.appendChild(img);
+    el.prepend(img);
   };
   img.src = `${BASE}/api/avatar/${encodeURIComponent(person.id)}`;
 }

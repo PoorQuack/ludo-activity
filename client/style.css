@@ -3185,3 +3185,7 @@ html.pip .join-prompt { display: none; }
 #game.three-col .panel .chat { flex: 1 1 auto; min-height: 220px; }
 #game.three-col .panel .chat-log { flex: 1; height: auto; min-height: 0; }
 .players-col .seat-actions { display: none; }
+/* every frame effect picks up where the wall clock says (frames.js sets --pf-t), so a picture
+   rebuilt on a game update carries on its glint or pulse instead of starting over */
+[data-frame]::before, [data-frame]::after { animation-delay: var(--pf-t, 0s) !important; }
+

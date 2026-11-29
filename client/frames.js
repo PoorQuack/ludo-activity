@@ -19,6 +19,9 @@ export function framedAvatar(frameId, inner = null, size = 40) {
 export function setFrame(pf, frameId) {
   if (frameId && frameId !== 'frame-none') pf.dataset.frame = frameId;
   else delete pf.dataset.frame;
+  // Frame effects (glints, pulses, a glowing eye) run on the wall clock: pictures are rebuilt on
+  // every game update, and an effect started from zero each time kept fading in and out
+  pf.style.setProperty('--pf-t', `-${(Date.now() / 1000).toFixed(3)}s`);
   setMoving(pf, frameId);
 }
 
@@ -33,6 +36,11 @@ const MOVING = {
     box.innerHTML = '<i class="pf-gear big"></i><i class="pf-gear small"></i><i class="pf-hand hour"></i><i class="pf-hand min"></i>';
     box.querySelector('.hour').style.animationDelay = `-${sec % 43200}s`;
     box.querySelector('.min').style.animationDelay = `-${sec % 3600}s`;
+    // the gears too: cards are rebuilt on every game update, and a gear started from zero each
+    // time jumped back; set from the clock, a new gear carries on exactly where the old one was
+    const ms = Date.now();
+    box.querySelector('.big').style.animationDelay = `-${(ms % 14000) / 1000}s`;
+    box.querySelector('.small').style.animationDelay = `-${(ms % 7000) / 1000}s`;
   },
 };
 function setMoving(pf, frameId) {
