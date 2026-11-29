@@ -3233,6 +3233,14 @@ html.pip .join-prompt { display: none; }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg:is(:hover, :focus-within) { position: relative; z-index: 5; }
 :is([data-chat], #lobby-chat) .chat-log .chat-line:is(:hover, :focus-within) { position: relative; z-index: 4; }
 
+/* the Reply / react menu belongs to the message: it starts at the bubble's edge next to the
+   picture and grows over the message, never over the picture (mirrored for your own messages
+   and right-to-left languages) */
+:is([data-chat], #lobby-chat) .chat-log .line-acts { left: 4px; right: auto; }
+:is([data-chat], #lobby-chat) .chat-log .chat-msg.me .line-acts { left: auto; right: 4px; }
+[dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .line-acts { left: auto; right: 4px; }
+[dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg.me .line-acts { left: 4px; right: auto; }
+
 /* every frame effect picks up where the wall clock says (frames.js sets --pf-t), so a picture
    rebuilt on a game update carries on its glint or pulse instead of starting over */
 [data-frame]::before, [data-frame]::after { animation-delay: var(--pf-t, 0s) !important; }
