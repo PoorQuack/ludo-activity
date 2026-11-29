@@ -478,6 +478,41 @@ const dist = path.join(__dirname, '..', 'dist');
 // The page itself is never cached, so players always get the newest version after an update.
 // Built files have a hash in their name that changes with every build, so those can be kept.
 const noCache = (res) => res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+// The sound list, with each file's address stamped with a fingerprint of its content
+// (taunt-bye.mp3?v=1a2b3c4d): sounds are cached for a week, so a file replaced under the same
+// name would otherwise keep playing the old one for days. Fingerprints are worked out once per
+// file version (by size and time) and kept.
+const soundPrints = new Map();
+function soundPrint(file) {
+  try {
+    const full = path.join(dist, 'sounds', file);
+    const st = fs.statSync(full);
+    const key = `${file}|${st.size}|${st.mtimeMs}`;
+    if (!soundPrints.has(key)) soundPrints.set(key, createHash('md5').update(fs.readFileSync(full)).digest('hex').slice(0, 8));
+    return soundPrints.get(key);
+  } catch {
+    return null;
+  }
+}
+function stampSounds(v) {
+  if (typeof v === 'string') {
+    if (!/^[\w.-]+\.(mp3|ogg|wav|m4a)$/i.test(v)) return v;
+    const h = soundPrint(v);
+    return h ? `${v}?v=${h}` : v;
+  }
+  if (Array.isArray(v)) return v.map(stampSounds);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, stampSounds(x)]));
+  return v;
+}
+app.get('/sounds/sounds.json', (_req, res, next) => {
+  try {
+    const list = JSON.parse(fs.readFileSync(path.join(dist, 'sounds', 'sounds.json'), 'utf8'));
+    noCache(res);
+    res.json(stampSounds(list));
+  } catch {
+    next();
+  }
+});
 app.use(
   express.static(dist, {
     setHeaders(res, file) {
