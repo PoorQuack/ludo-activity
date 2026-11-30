@@ -99,7 +99,6 @@
   "All three weekly quests": "週間クエスト3つすべて",
   "All time": "歴代",
   "Already claimed": "受け取り済み",
-  "Already in {lang}": "すでに{lang}です",
   "Already rolled": "もう振りました",
   "Already rolled today: come back after midnight UTC": "今日はもう振りました：UTCの午前0時以降にまた来てね",
   "Already sent: waiting for {name} to answer": "送信済み：{name}さんの返事待ち",
@@ -1217,5 +1216,10 @@
   "Bought": "購入した",
   "Buy failed": "購入失敗",
   "Shop, last 7 days": "ショップ(過去7日)",
-  "Why buys failed": "購入失敗の理由"
+  "Why buys failed": "購入失敗の理由",
+  "Empty LLM response": "AIの応答が空です",
+  "Missing XML sticker placeholder": "スタンプのXMLプレースホルダーがありません",
+  "Non-JSON LLM response": "AIの応答がJSONではありません",
+  "Missing sticker placeholder": "スタンプのプレースホルダーがありません",
+  "Missing translated text": "翻訳文がありません"
 }

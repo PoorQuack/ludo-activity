@@ -99,7 +99,6 @@
   "All three weekly quests": "全部三个每周任务",
   "All time": "历史总榜",
   "Already claimed": "已领取",
-  "Already in {lang}": "已经是{lang}",
   "Already rolled": "已经掷过了",
   "Already rolled today: come back after midnight UTC": "今天已经掷过了：UTC 午夜后再来吧",
   "Already sent: waiting for {name} to answer": "已发送：等待 {name} 回复",
@@ -1217,5 +1216,10 @@
   "Bought": "购买",
   "Buy failed": "购买失败",
   "Shop, last 7 days": "商店(最近 7 天)",
-  "Why buys failed": "购买失败原因"
+  "Why buys failed": "购买失败原因",
+  "Empty LLM response": "AI 返回为空",
+  "Missing XML sticker placeholder": "缺少贴纸的 XML 占位符",
+  "Non-JSON LLM response": "AI 返回的不是 JSON",
+  "Missing sticker placeholder": "缺少贴纸占位符",
+  "Missing translated text": "缺少译文"
 }

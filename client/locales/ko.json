@@ -99,7 +99,6 @@
   "All three weekly quests": "주간 퀘스트 3개 모두",
   "All time": "역대",
   "Already claimed": "이미 받음",
-  "Already in {lang}": "이미 {lang}입니다",
   "Already rolled": "이미 굴렸어요",
   "Already rolled today: come back after midnight UTC": "오늘은 이미 굴렸어요: UTC 자정 이후에 다시 오세요",
   "Already sent: waiting for {name} to answer": "이미 보냄: {name}님의 답을 기다리는 중",
@@ -1217,5 +1216,10 @@
   "Bought": "구매함",
   "Buy failed": "구매 실패",
   "Shop, last 7 days": "상점, 지난 7일",
-  "Why buys failed": "구매 실패 이유"
+  "Why buys failed": "구매 실패 이유",
+  "Empty LLM response": "AI 응답이 비어 있어요",
+  "Missing XML sticker placeholder": "스티커 XML 자리표시자가 없어요",
+  "Non-JSON LLM response": "AI 응답이 JSON이 아니에요",
+  "Missing sticker placeholder": "스티커 자리표시자가 없어요",
+  "Missing translated text": "번역문이 없어요"
 }

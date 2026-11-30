@@ -5888,14 +5888,14 @@ function showTranslation(li, r) {
   li.querySelector('.tr-btn')?.remove();
   li.querySelector('.tr-out')?.remove();
   const out = document.createElement('span');
-  out.className = `tr-out${r.error ? ' err' : ''}`;
+  out.className = 'tr-out';
   const body = document.createElement('span');
   body.className = 'tr-text';
   body.dir = 'auto';
   const meta = document.createElement('span');
   meta.className = 'tr-meta';
-  if (r.error) body.textContent = translateServer(r.error);
-  else if (r.already) body.textContent = t('Already in {lang}', { lang: langInMine(r.to || chatLanguage()) });
+  // couldn't translate it, or it's already in their language: the message itself, as it was
+  if (r.error || r.already) body.textContent = r.orig || li.dataset.trOrig || '';
   else {
     body.textContent = r.text;
     const note = document.createElement('small');
@@ -6028,16 +6028,8 @@ function onTranslated(msg) {
   const r = msg.error ? { error: msg.error, orig, to } : { text: msg.text, from: msg.from, already: !!msg.already, approved: !!msg.approved, orig, to };
   if (msg.error) translations.delete(cacheKey); // they can try again
   else translations.set(cacheKey, r);
-  for (const li of nodes) {
-    if (msg.error) {
-      showTranslation(li, r);
-      setTimeout(() => {
-        if (li.dataset.trOrig !== orig || li.dataset.trKey !== cacheKey) return;
-        li.querySelector('.tr-out')?.remove();
-        if (!li.querySelector('.tr-btn')) addTranslate(li, li.dataset.trScope, Number(li.dataset.trId), orig);
-      }, 4000);
-    } else showTranslation(li, r);
-  }
+  // (a failed one isn't kept: Undo brings the AI chip back, and tapping it tries again)
+  for (const li of nodes) showTranslation(li, r);
 }
 
 // ---------------- the Battle Pass ----------------

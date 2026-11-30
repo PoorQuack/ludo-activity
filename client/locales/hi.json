@@ -99,7 +99,6 @@
   "All three weekly quests": "तीनों साप्ताहिक क्वेस्ट",
   "All time": "सर्वकालिक",
   "Already claimed": "पहले ही ले लिया",
-  "Already in {lang}": "पहले से {lang} में",
   "Already rolled": "पहले ही फेंक चुके",
   "Already rolled today: come back after midnight UTC": "आज आप पहले ही फेंक चुके हैं: UTC आधी रात के बाद वापस आएँ",
   "Already sent: waiting for {name} to answer": "पहले ही भेजा: {name} के जवाब का इंतज़ार",
@@ -1217,5 +1216,10 @@
   "Bought": "ख़रीदा",
   "Buy failed": "ख़रीदारी विफल",
   "Shop, last 7 days": "दुकान, पिछले 7 दिन",
-  "Why buys failed": "ख़रीदारी क्यों विफल हुई"
+  "Why buys failed": "ख़रीदारी क्यों विफल हुई",
+  "Empty LLM response": "AI का जवाब ख़ाली",
+  "Missing XML sticker placeholder": "स्टिकर का XML निशान ग़ायब",
+  "Non-JSON LLM response": "AI का जवाब JSON नहीं",
+  "Missing sticker placeholder": "स्टिकर का निशान ग़ायब",
+  "Missing translated text": "अनुवादित पाठ ग़ायब"
 }

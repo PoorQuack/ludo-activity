@@ -99,7 +99,6 @@
   "All three weekly quests": "المهام الأسبوعية الثلاث",
   "All time": "كل الأوقات",
   "Already claimed": "تم الاستلام بالفعل",
-  "Already in {lang}": "بالفعل باللغة {lang}",
   "Already rolled": "رميت بالفعل",
   "Already rolled today: come back after midnight UTC": "رميت اليوم بالفعل: عُد بعد منتصف الليل بتوقيت UTC",
   "Already sent: waiting for {name} to answer": "أُرسل بالفعل: بانتظار رد {name}",
@@ -1217,5 +1216,10 @@
   "Bought": "اشتروا",
   "Buy failed": "فشل الشراء",
   "Shop, last 7 days": "المتجر، آخر 7 أيام",
-  "Why buys failed": "أسباب فشل الشراء"
+  "Why buys failed": "أسباب فشل الشراء",
+  "Empty LLM response": "رد فارغ من النموذج",
+  "Missing XML sticker placeholder": "عنصر الملصق مفقود في XML",
+  "Non-JSON LLM response": "رد النموذج ليس JSON",
+  "Missing sticker placeholder": "عنصر الملصق مفقود",
+  "Missing translated text": "النص المترجم مفقود"
 }

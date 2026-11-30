@@ -99,7 +99,6 @@
   "All three weekly quests": "Wszystkie trzy zadania tygodniowe",
   "All time": "Wszech czasów",
   "Already claimed": "Już odebrane",
-  "Already in {lang}": "Już w języku: {lang}",
   "Already rolled": "Już rzucono",
   "Already rolled today: come back after midnight UTC": "Już dziś rzucałeś: wróć po północy UTC",
   "Already sent: waiting for {name} to answer": "Już wysłane: czekamy na odpowiedź {name}",
@@ -1217,5 +1216,10 @@
   "Bought": "Kupili",
   "Buy failed": "Zakup nieudany",
   "Shop, last 7 days": "Sklep, ostatnie 7 dni",
-  "Why buys failed": "Dlaczego zakupy się nie udały"
+  "Why buys failed": "Dlaczego zakupy się nie udały",
+  "Empty LLM response": "Pusta odpowiedź AI",
+  "Missing XML sticker placeholder": "Brak znacznika XML naklejki",
+  "Non-JSON LLM response": "Odpowiedź AI to nie JSON",
+  "Missing sticker placeholder": "Brak znacznika naklejki",
+  "Missing translated text": "Brak przetłumaczonego tekstu"
 }

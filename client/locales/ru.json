@@ -99,7 +99,6 @@
   "All three weekly quests": "Все три недельных задания",
   "All time": "За всё время",
   "Already claimed": "Уже получено",
-  "Already in {lang}": "Уже на языке: {lang}",
   "Already rolled": "Уже брошено",
   "Already rolled today: come back after midnight UTC": "Сегодня вы уже бросали: возвращайтесь после полуночи по UTC",
   "Already sent: waiting for {name} to answer": "Уже отправлено: ждём ответа от {name}",
@@ -1217,5 +1216,10 @@
   "Bought": "Купили",
   "Buy failed": "Покупка не удалась",
   "Shop, last 7 days": "Магазин, последние 7 дней",
-  "Why buys failed": "Почему покупки не удались"
+  "Why buys failed": "Почему покупки не удались",
+  "Empty LLM response": "Пустой ответ ИИ",
+  "Missing XML sticker placeholder": "Нет XML-метки стикера",
+  "Non-JSON LLM response": "Ответ ИИ не в JSON",
+  "Missing sticker placeholder": "Нет метки стикера",
+  "Missing translated text": "Нет переведённого текста"
 }

@@ -99,7 +99,6 @@
   "All three weekly quests": "Alle drie de weekopdrachten",
   "All time": "Aller tijden",
   "Already claimed": "Al opgehaald",
-  "Already in {lang}": "Al in het {lang}",
   "Already rolled": "Al gegooid",
   "Already rolled today: come back after midnight UTC": "Vandaag al gegooid: kom terug na middernacht UTC",
   "Already sent: waiting for {name} to answer": "Al verstuurd: wachten tot {name} antwoordt",
@@ -1217,5 +1216,10 @@
   "Bought": "Kochten",
   "Buy failed": "Aankoop mislukt",
   "Shop, last 7 days": "Winkel, laatste 7 dagen",
-  "Why buys failed": "Waarom aankopen mislukten"
+  "Why buys failed": "Waarom aankopen mislukten",
+  "Empty LLM response": "Leeg AI-antwoord",
+  "Missing XML sticker placeholder": "XML-plaatshouder voor sticker ontbreekt",
+  "Non-JSON LLM response": "AI-antwoord is geen JSON",
+  "Missing sticker placeholder": "Plaatshouder voor sticker ontbreekt",
+  "Missing translated text": "Vertaalde tekst ontbreekt"
 }

@@ -99,7 +99,6 @@
   "All three weekly quests": "Üç haftalık görevin hepsi",
   "All time": "Tüm zamanlar",
   "Already claimed": "Zaten alındı",
-  "Already in {lang}": "Zaten {lang}",
   "Already rolled": "Zaten atıldı",
   "Already rolled today: come back after midnight UTC": "Bugün zaten attın: gece yarısı UTC'den sonra tekrar gel",
   "Already sent: waiting for {name} to answer": "Zaten gönderildi: {name} yanıt bekleniyor",
@@ -1217,5 +1216,10 @@
   "Bought": "Satın aldı",
   "Buy failed": "Satın alma başarısız",
   "Shop, last 7 days": "Mağaza, son 7 gün",
-  "Why buys failed": "Satın almalar neden başarısız oldu"
+  "Why buys failed": "Satın almalar neden başarısız oldu",
+  "Empty LLM response": "Yapay zekâ yanıtı boş",
+  "Missing XML sticker placeholder": "Çıkartmanın XML yer tutucusu eksik",
+  "Non-JSON LLM response": "Yapay zekâ yanıtı JSON değil",
+  "Missing sticker placeholder": "Çıkartmanın yer tutucusu eksik",
+  "Missing translated text": "Çevrilmiş metin eksik"
 }

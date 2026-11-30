@@ -99,7 +99,6 @@
   "All three weekly quests": "Усі три тижневі завдання",
   "All time": "За весь час",
   "Already claimed": "Вже отримано",
-  "Already in {lang}": "Уже мовою: {lang}",
   "Already rolled": "Уже кинуто",
   "Already rolled today: come back after midnight UTC": "Сьогодні ви вже кидали: повертайтеся після опівночі за UTC",
   "Already sent: waiting for {name} to answer": "Уже надіслано: чекаємо на відповідь від {name}",
@@ -1217,5 +1216,10 @@
   "Bought": "Купили",
   "Buy failed": "Покупка не вдалася",
   "Shop, last 7 days": "Крамниця, останні 7 днів",
-  "Why buys failed": "Чому покупки не вдалися"
+  "Why buys failed": "Чому покупки не вдалися",
+  "Empty LLM response": "Порожня відповідь ШІ",
+  "Missing XML sticker placeholder": "Немає XML-мітки стікера",
+  "Non-JSON LLM response": "Відповідь ШІ не в JSON",
+  "Missing sticker placeholder": "Немає мітки стікера",
+  "Missing translated text": "Немає перекладеного тексту"
 }

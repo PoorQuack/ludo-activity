@@ -99,7 +99,6 @@
   "All three weekly quests": "Alle drei Wochenquests",
   "All time": "Allzeit",
   "Already claimed": "Schon abgeholt",
-  "Already in {lang}": "Schon auf {lang}",
   "Already rolled": "Schon gewürfelt",
   "Already rolled today: come back after midnight UTC": "Heute schon gewürfelt: Komm nach Mitternacht UTC wieder",
   "Already sent: waiting for {name} to answer": "Schon gesendet: wir warten auf {name}",
@@ -1217,5 +1216,10 @@
   "Bought": "Gekauft",
   "Buy failed": "Kauf fehlgeschlagen",
   "Shop, last 7 days": "Shop, letzte 7 Tage",
-  "Why buys failed": "Warum Käufe fehlschlugen"
+  "Why buys failed": "Warum Käufe fehlschlugen",
+  "Empty LLM response": "Leere KI-Antwort",
+  "Missing XML sticker placeholder": "XML-Platzhalter für Sticker fehlt",
+  "Non-JSON LLM response": "KI-Antwort ist kein JSON",
+  "Missing sticker placeholder": "Platzhalter für Sticker fehlt",
+  "Missing translated text": "Übersetzter Text fehlt"
 }
