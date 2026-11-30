@@ -45,9 +45,28 @@ const DETECT_PROMPT =
   `${[...CHAT_CODES].join(', ')}. Players write casually: slang, typos, no accents, gamer words (gg, lol, wp, ez). ` +
   'If the message mixes English with another language, even one word of it (callate, bhai, kurwa), reply with the other language. ' +
   'Portuguese from Portugal (pá, estás a, fixe) is pt-PT; from Brazil is pt. Serbian or Bosnian counts as hr; Malay counts as id. ' +
+  'For another clear language outside the list (such as Albanian sq, Catalan ca, Tagalog tl, Afrikaans af, Swahili sw, Persian fa, Urdu ur, Bengali bn), reply with its two-letter ISO 639-1 code. ' +
   'If it is only laughter, emoji or a word used in every language (ok, haha, gg), reply: und';
 // what the detector might say that isn't one of ours
 const DETECT_ALIAS = { ms: 'id', sr: 'hr', bs: 'hr', sh: 'hr', mk: 'bg', be: 'ru', nb: 'no', nn: 'no', 'pt-br': 'pt', 'zh-cn': 'zh', 'zh-hans': 'zh', 'zh-hant': 'zh-TW', 'zh-tw': 'zh-TW', 'es-es': 'es', 'es-us': 'es-419', 'es-mx': 'es-419', 'pt-pt': 'pt-PT' };
+// Real source languages beyond the 37 UI/Riva languages that DeepL / Azure / Google can translate from
+// (intentionally excludes noise detectors like 'wo' on "gg wp").
+const EXTRA_SCRIPT = {
+  sq: 'latin', ca: 'latin', gl: 'latin', eu: 'latin', cy: 'latin', ga: 'latin', is: 'latin', mt: 'latin', lb: 'latin',
+  af: 'latin', sw: 'latin', tl: 'latin', fil: 'latin', jv: 'latin', su: 'latin', mg: 'latin', mi: 'latin', az: 'latin',
+  uz: 'latin', tk: 'latin', ha: 'latin', yo: 'latin', ig: 'latin', zu: 'latin', xh: 'latin', st: 'latin', sn: 'latin',
+  rw: 'latin', ht: 'latin',
+  kk: 'cyrillic', ky: 'cyrillic', tg: 'cyrillic', mn: 'cyrillic',
+  fa: 'arabic', ur: 'arabic', ps: 'arabic', ku: 'arabic', sd: 'arabic',
+  he: 'hebrew', iw: 'hebrew', yi: 'hebrew',
+  bn: 'bengali', pa: 'gurmukhi', gu: 'gujarati', mr: 'devanagari', ne: 'devanagari', si: 'sinhala',
+  ta: 'tamil', te: 'telugu', kn: 'kannada', ml: 'malayalam', km: 'khmer', lo: 'lao', my: 'myanmar',
+  ka: 'georgian', hy: 'armenian', am: 'ethiopic', ti: 'ethiopic',
+};
+const SOURCE_LANGS = new Set([...CHAT_CODES, ...Object.keys(EXTRA_SCRIPT)]);
+// Source languages where DeepL lacks native classic support — let Azure/Google handle them cleanly
+const NON_DEEPL_SRC = new Set(Object.keys(EXTRA_SCRIPT).filter((c) => !['he', 'iw'].includes(c)));
+const scriptForLang = (code) => CHAT_LANG[code]?.script || EXTRA_SCRIPT[code] || null;
 // languages close enough that the writer's own setting is the better pick between them
 const FAMILY = [['es', 'es-419'], ['pt', 'pt-PT'], ['zh', 'zh-TW'], ['no', 'da', 'sv'], ['cs', 'sk']];
 const sameFamily = (a, b) => a === b || FAMILY.some((f) => f.includes(a) && f.includes(b));
@@ -134,16 +153,18 @@ export class Translator {
       const opinion = async (ask) => {
         try {
           const g = await ask();
-          const said = normalizeDetected(g.from);
-          return CHAT_CODES.has(said) && !sameFamily(said, to) && g.texts.join('') !== pieces.join('') ? g : null;
+          const raw = normalizeDetected(g.from);
+          const said = DETECT_ALIAS[raw] || raw;
+          return SOURCE_LANGS.has(said) && !sameFamily(said, to) && g.texts.join('') !== pieces.join('') ? { ...g, from: said } : null;
         } catch (err) {
           console.error(`Translation (second opinion) failed: ${err.message}`);
           return null;
         }
       };
       const byDeepl = this.deeplKey && (await opinion(() => this.deepl(pieces, null, to)));
-      got = byDeepl || (await opinion(() => (this.azureKey ? this.azure(pieces, null, to) : this.google(pieces, to))));
-      if (got) got.done = !!byDeepl; // DeepL's is a finished translation; Azure/Google only found the language (Azure skipped on source, Google redo)
+      const byAzure = !byDeepl && this.azureKey && (await opinion(() => this.azure(pieces, null, to)));
+      got = byDeepl || byAzure || (!this.azureKey && (await opinion(() => this.google(pieces, to))));
+      if (got) got.done = !!(byDeepl || byAzure); // DeepL/Azure already translated cleanly; Google only found the language
       if (!got) {
         const result = { text, from: to };
         this.cache.set(key, result);
@@ -159,7 +180,7 @@ export class Translator {
     // Indonesian chat slang, rewritten into the Indonesian translators know
     const plain = lang === 'id' ? pieces.map(plainIndonesian) : pieces;
     const chain = [
-      ['DeepL', () => this.deeplKey && this.deepl(plain, lockLang, to)],
+      ['DeepL', () => this.deeplKey && !(lockLang && NON_DEEPL_SRC.has(lockLang)) && this.deepl(plain, lockLang, to)],
       ['Azure', () => this.azureKey && this.azure(plain, lockLang, to)],
       ['Riva', () => this.nvidiaKey && lang && CHAT_CODES.has(lang) && this.riva(plain, lang, to)],
       ['Google', () => this.google(plain, to)],
@@ -264,7 +285,7 @@ export class Translator {
     };
     if (script !== 'latin') {
       const az = await ask();
-      const confident = !!(az && CHAT_LANG[az.code]?.script === script);
+      const confident = !!(az && scriptForLang(az.code) === script);
       const code = confident ? az.code : guessSource(text, hint);
       return { source: code && h && sameFamily(code, h) ? h : code, confident: confident || !h };
     }
@@ -272,7 +293,7 @@ export class Translator {
     if (looksEnglish(text)) return { source: 'en', confident: true };
     const az = await ask();
     // Azure reads romanised Hindi as "hi-Latn": that's Hindi, in Latin letters
-    if (az && az.score >= 0.8 && (CHAT_LANG[az.code]?.script === 'latin' || az.latn)) {
+    if (az && (az.score >= 0.8 || (az.score >= 0.6 && az.code !== 'en')) && (scriptForLang(az.code) === 'latin' || az.latn)) {
       // "Callate ik u aint…" reads as English to Azure; let Lightning check mixed slang if configured,
       // or fall back to writer's non-English hint only when the message lacks clear English structure
       if (az.code === 'en' && h && h !== 'en' && CHAT_LANG[h].script === 'latin') {
@@ -301,7 +322,7 @@ export class Translator {
     if (!d?.language) return null;
     const raw = String(d.language).toLowerCase();
     const code = DETECT_ALIAS[raw] || DETECT_ALIAS[raw.split('-')[0]] || normalizeDetected(raw.replace(/-latn$/, ''));
-    return CHAT_CODES.has(code) ? { code, score: Number(d.score) || 0, latn: raw.endsWith('-latn') } : null;
+    return SOURCE_LANGS.has(code) ? { code, score: Number(d.score) || 0, latn: raw.endsWith('-latn') } : null;
   }
 
   azureHeaders() {
@@ -320,7 +341,7 @@ export class Translator {
     }
     // a language written in another alphabet than the message can't be it ("Maghrib" is an Arabic
     // word, but "Maghrib woy" in Latin letters isn't Arabic)
-    if (d && d !== 'und' && CHAT_LANG[d] && CHAT_LANG[d].script !== scriptOf(text)) d = null;
+    if (d && d !== 'und' && scriptForLang(d) && scriptForLang(d) !== scriptOf(text)) d = null;
     if (d && d !== 'und') return { source: CHAT_CODES.has(hint) && sameFamily(d, hint) ? hint : d, confident: true };
     const guessed = guessSource(text, hint);
     return { source: guessed, confident: !!(guessed && guessed !== hint) };
@@ -347,7 +368,7 @@ export class Translator {
       2500,
     );
     const raw = String(body?.choices?.[0]?.message?.content ?? '').trim().toLowerCase().replace(/[^a-z-]/g, '');
-    const code = DETECT_ALIAS[raw] || [...CHAT_CODES].find((c) => c.toLowerCase() === raw) || 'und';
+    const code = DETECT_ALIAS[raw] || [...SOURCE_LANGS].find((c) => c.toLowerCase() === raw) || 'und';
     return code;
   }
 

@@ -5899,7 +5899,8 @@ function showTranslation(li, r) {
   else {
     body.textContent = r.text;
     const note = document.createElement('small');
-    note.textContent = r.approved ? t('Translated by players') : r.from && CHAT_LANG[r.from] ? t('Translated from {lang}', { lang: langInMine(r.from) }) : t('Translated');
+    const label = r.from && langInMine(r.from);
+    note.textContent = r.approved ? t('Translated by players') : label && label !== r.from ? t('Translated from {lang}', { lang: label }) : t('Translated');
     meta.appendChild(note);
     meta.appendChild(rateRow(li, r));
   }

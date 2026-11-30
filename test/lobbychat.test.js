@@ -360,3 +360,25 @@ test('plain English from non-English speakers is not forced into their UI langua
   await quiet(() => trHint.translate('ann', 'Main', 'en', 'fr'));
   assert.equal(perHint.length, 2);
 });
+
+test('non-37 source languages like Albanian (sq) are not mislabelled as "Already in English"', async () => {
+  const calls = [];
+  const detect = { 'a po luan ludo': ['sq', 0.99] };
+  const tr = new Translator({ fetch: fakeDeeplAzure(calls, { detect }), deeplKey: 'k:fx', azureKey: 'a', azureRegion: 'uksouth' });
+  const r1 = await tr.translate('ann', 'a po luan ludo', 'en', 'en');
+  assert.equal(r1.from, 'sq');
+  assert.equal(r1.text, 'azure>en: a po luan ludo');
+  assert.ok(!calls.some((c) => c.deepl), 'Unsupported DeepL source language should skip DeepL cleanly');
+
+  // Even if Azure/NVIDIA missed it initially and returned hint ('en'), second opinion from Google/Azure must accept 'sq'
+  const tr2 = new Translator({
+    fetch: async (url) => {
+      if (url.includes('translate_a')) return { ok: true, json: async () => [['are you playing ludo', 'sq']] };
+      return { ok: false, status: 503 };
+    },
+    nvidiaKey: 'k',
+  });
+  const r2 = await quiet(() => tr2.translate('ann', 'a po luan ludo', 'en', 'en'));
+  assert.equal(r2.from, 'sq');
+  assert.equal(r2.text, 'are you playing ludo');
+});
