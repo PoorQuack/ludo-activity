@@ -786,21 +786,36 @@ const stickerWatch = new ResizeObserver(() => liveStickers.forEach(placeSticker)
 stickerWatch.observe(els.canvas);
 stickerWatch.observe(els.canvas.parentElement);
 
-// ---- phones, during a game: the chat folds into one line under the board ----
-let chatMin = true; // folded (only matters where the phone layout applies, while playing)
+// ---- phones, during a game: the chat is behind a big Chat button that swaps the board for it ----
+let chatMin = true; // board showing, chat hidden (only matters where the phone layout applies, while playing)
 let chatUnread = 0;
 const gameEl = document.getElementById('game');
 // Is the chat folded right now? (the input is hidden then: by the fold, or by chat being off)
-const chatFolded = () => {
-  const input = els.chats[0]?.querySelector('.chat-form input');
-  return !!input && getComputedStyle(input).display === 'none';
-};
+const PHONE_GAME = matchMedia('(max-aspect-ratio: 1/1), (hover: none) and (pointer: coarse) and (max-width: 820px)');
+const chatFolded = () => chatMin && PHONE_GAME.matches && gameEl.dataset.phase === 'playing';
 function setChatMin(min) {
   chatMin = min;
   gameEl.classList.toggle('chat-min', min);
   if (!min) chatUnread = 0;
   renderChatPeek(null, false);
+  renderChatToggle();
+  if (!min) for (const box of els.chats) keepAtBottom(box.querySelector('.chat-log'));
+  else window.dispatchEvent(new Event('resize')); // the board comes back: size it again
 }
+// The Chat button: "Chat" with how many came in, or "Board" while the chat is open (and a nudge
+// when it's your turn, so the chat doesn't make you miss it)
+const chatToggle = $('chat-toggle');
+function renderChatToggle() {
+  if (!chatToggle) return;
+  const mine = !chatMin && myGo();
+  chatToggle.setAttribute('aria-pressed', String(!chatMin));
+  chatToggle.classList.toggle('your-turn', mine);
+  chatToggle.querySelector('.chat-toggle-label').textContent = chatMin ? t('Chat') : mine ? t('Your turn!') : t('Board');
+  const n = chatToggle.querySelector('.chat-toggle-count');
+  n.textContent = chatUnread > 9 ? '9+' : String(chatUnread);
+  n.classList.toggle('hidden', !chatUnread || !chatMin);
+}
+chatToggle?.addEventListener('click', () => setChatMin(!chatMin));
 gameEl.classList.add('chat-min');
 for (const box of els.chats) {
   box.querySelector('[data-chat-peek]')?.addEventListener('click', () => setChatMin(false));
@@ -845,6 +860,12 @@ function renderChatPeek(msgs, flash) {
       peek.classList.add('fresh');
     }
   }
+  renderChatToggle();
+  if (flash && chatFolded() && chatToggle) {
+    chatToggle.classList.remove('fresh');
+    void chatToggle.offsetWidth;
+    chatToggle.classList.add('fresh');
+  }
 }
 
 function renderChat() {
@@ -865,7 +886,11 @@ function renderChat() {
   // @mentioned in the game's chat while you weren't typing in it: a notice (tap: the chat box)
   if (fromOthers && ![...els.chats].some((b) => b.contains(document.activeElement))) {
     const hit = msgs.find((m) => m.id > shownChatId && m.userId !== me?.id && mentionsMe(m) && !isHiddenUser(m.userId));
-    if (hit) mentionNotice(hit.name, () => els.chats[0]?.querySelector('.chat-form input')?.focus());
+    if (hit)
+      mentionNotice(hit.name, () => {
+        if (chatFolded()) setChatMin(false);
+        els.chats[0]?.querySelector('.chat-form input')?.focus();
+      });
   }
   shownChatId = latest;
   if (!onlyReactionsChanged) renderChatPeek(msgs, fromOthers);
@@ -3800,6 +3825,7 @@ function renderPanel() {
   els.surrenderBtn.classList.toggle('hidden', !racing);
   updateTurnNudge();
   els.screens.game.dataset.phase = phase; // the phone layout hides the seat cards while playing
+  renderChatToggle();
   els.screens.game.dataset.arms = String(board.arms);
   placeSeats();
 
