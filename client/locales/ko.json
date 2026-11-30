@@ -1199,5 +1199,7 @@
   "this message": "이 메시지",
   "until {time}": "{time}까지",
   "was {name}": "이전 이름 {name}",
-  "{n} watching or playing": "{n}명이 보거나 플레이 중"
+  "{n} watching or playing": "{n}명이 보거나 플레이 중",
+  "Watch hidden": "몰래 관전",
+  "You're watching hidden: leave the room to play or chat": "몰래 관전 중이에요: 플레이하거나 채팅하려면 방을 나가세요"
 }

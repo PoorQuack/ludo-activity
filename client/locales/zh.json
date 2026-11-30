@@ -1199,5 +1199,7 @@
   "this message": "这条消息",
   "until {time}": "直到 {time}",
   "was {name}": "原名 {name}",
-  "{n} watching or playing": "{n} 人在观看或游玩"
+  "{n} watching or playing": "{n} 人在观看或游玩",
+  "Watch hidden": "隐身观战",
+  "You're watching hidden: leave the room to play or chat": "你正在隐身观战:离开房间才能游玩或聊天"
 }

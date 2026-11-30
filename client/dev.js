@@ -54,7 +54,7 @@ function render() {
           (r) => `<li class="dev-room">
             <div><b>${esc(r.name)}</b> <small>${esc(r.code || '')} · ${esc(r.visibility === 'public' ? t('Public') : t('Private'))} · ${esc(r.phase === 'playing' ? t('In game') : r.phase === 'finished' ? t('Finished') : t('Lobby'))}${r.stake ? ` · 🪙${r.stake}` : ''}</small>
             <small>${r.seats.map((seat) => esc(seat.bot ? `🤖 ${seat.name}` : seat.name)).join(', ') || esc(t('No one seated'))} · ${esc(t('{n} watching or playing', { n: r.people }))}</small></div>
-            <span class="dev-acts"><button type="button" class="btn small" data-dev-watch="${esc(r.id)}">${esc(t('Watch'))}</button>${r.phase === 'playing' ? `<button type="button" class="btn small danger" data-dev-end="${esc(r.id)}">${esc(t('End game'))}</button>` : ''}</span>
+            <span class="dev-acts"><button type="button" class="btn small" data-dev-watch="${esc(r.id)}" data-hidden="1">👁 ${esc(t('Watch hidden'))}</button><button type="button" class="btn small quiet" data-dev-watch="${esc(r.id)}">${esc(t('Watch'))}</button>${r.phase === 'playing' ? `<button type="button" class="btn small danger" data-dev-end="${esc(r.id)}">${esc(t('End game'))}</button>` : ''}</span>
           </li>`,
         )
         .join('')
@@ -96,7 +96,7 @@ function lookupHtml(u) {
   return `<div class="dev-card">
     <div class="dev-card-head"><b>${u.online ? '🟢 ' : ''}${esc(u.name)}</b>${u.owner ? ' <span class="dev-tag">DEV</span>' : ''}<button type="button" class="set-close" data-dev-close aria-label="${esc(t('Close'))}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
     <small class="dev-id">${esc(u.id)}${u.exists ? '' : ` · ${esc(t('never played'))}`}</small>
-    ${u.room ? `<small>${esc(t('In {room}', { room: u.room.name }))} <button type="button" class="link-btn" data-dev-watch="${esc(u.room.id)}">${esc(t('Watch'))}</button></small>` : ''}
+    ${u.room ? `<small>${esc(t('In {room}', { room: u.room.name }))} <button type="button" class="link-btn" data-dev-watch="${esc(u.room.id)}" data-hidden="1">${esc(t('Watch hidden'))}</button></small>` : ''}
     <div class="dev-stats">
       <span>🪙 <b>${(u.coins || 0).toLocaleString()}</b></span><span>💎 <b>${(u.gems || 0).toLocaleString()}</b></span>
       <span>${esc(t('Games'))} <b>${pl.games || 0}</b></span><span>${esc(t('Wins'))} <b>${pl.wins || st.win || 0}</b></span>
@@ -142,7 +142,10 @@ function onClick(e) {
   const d = b.dataset;
   if ('devSwitch' in d) return dev({ op: d.devSwitch, on: b.getAttribute('aria-checked') !== 'true' });
   if ('devRefresh' in d) return dev({ op: 'state' });
-  if (d.devWatch) return dev({ op: 'watch', roomId: d.devWatch });
+  if (d.devWatch) {
+    ctx.closePage?.();
+    return dev({ op: 'watch', roomId: d.devWatch, hidden: d.hidden === '1' });
+  }
   if (d.devEnd) {
     if (!armed(`end:${d.devEnd}`, t('Tap End game again: nobody gets coins and stakes are given back.'))) return;
     return dev({ op: 'end', roomId: d.devEnd });

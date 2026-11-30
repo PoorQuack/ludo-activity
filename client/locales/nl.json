@@ -1199,5 +1199,7 @@
   "this message": "dit bericht",
   "until {time}": "tot {time}",
   "was {name}": "was {name}",
-  "{n} watching or playing": "{n} kijken of spelen"
+  "{n} watching or playing": "{n} kijken of spelen",
+  "Watch hidden": "Onzichtbaar kijken",
+  "You're watching hidden: leave the room to play or chat": "Je kijkt onzichtbaar mee: verlaat de kamer om te spelen of te chatten"
 }

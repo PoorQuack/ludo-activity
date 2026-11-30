@@ -1199,5 +1199,7 @@
   "this message": "यह संदेश",
   "until {time}": "{time} तक",
   "was {name}": "पहले {name}",
-  "{n} watching or playing": "{n} देख या खेल रहे हैं"
+  "{n} watching or playing": "{n} देख या खेल रहे हैं",
+  "Watch hidden": "छिपकर देखें",
+  "You're watching hidden: leave the room to play or chat": "आप छिपकर देख रहे हैं: खेलने या चैट करने के लिए कमरा छोड़ें"
 }

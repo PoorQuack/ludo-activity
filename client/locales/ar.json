@@ -1199,5 +1199,7 @@
   "this message": "هذه الرسالة",
   "until {time}": "حتى {time}",
   "was {name}": "كان {name}",
-  "{n} watching or playing": "{n} يشاهدون أو يلعبون"
+  "{n} watching or playing": "{n} يشاهدون أو يلعبون",
+  "Watch hidden": "مشاهدة خفية",
+  "You're watching hidden: leave the room to play or chat": "أنت تشاهد بشكل خفي: غادر الغرفة لتلعب أو تدردش"
 }

@@ -1199,5 +1199,7 @@
   "this message": "このメッセージ",
   "until {time}": "{time}まで",
   "was {name}": "元の名前 {name}",
-  "{n} watching or playing": "{n}人が観戦・プレイ中"
+  "{n} watching or playing": "{n}人が観戦・プレイ中",
+  "Watch hidden": "こっそり観戦",
+  "You're watching hidden: leave the room to play or chat": "こっそり観戦中です:プレイやチャットをするには部屋を出てください"
 }

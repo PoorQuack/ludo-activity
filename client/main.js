@@ -1887,6 +1887,7 @@ initDev({
   send: (obj) => ws?.readyState === WebSocket.OPEN && ws.send(JSON.stringify(obj)),
   toast: (text, kind, ms) => toast(text, kind, ms),
   inspectPlayer: (id, name) => inspectPlayer(id, name),
+  closePage: () => closeSettings(),
   openPage: () => {
     closePlayerCardModal();
     if (settingsEl.classList.contains('hidden') || settingsTab !== 'dev') openSettings('dev');

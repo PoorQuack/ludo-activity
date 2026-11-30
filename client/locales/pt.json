@@ -1199,5 +1199,7 @@
   "this message": "esta mensagem",
   "until {time}": "até {time}",
   "was {name}": "antes {name}",
-  "{n} watching or playing": "{n} assistindo ou jogando"
+  "{n} watching or playing": "{n} assistindo ou jogando",
+  "Watch hidden": "Assistir escondido",
+  "You're watching hidden: leave the room to play or chat": "Você está assistindo escondido: saia da sala para jogar ou conversar"
 }

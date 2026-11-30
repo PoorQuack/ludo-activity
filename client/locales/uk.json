@@ -1199,5 +1199,7 @@
   "this message": "це повідомлення",
   "until {time}": "до {time}",
   "was {name}": "було {name}",
-  "{n} watching or playing": "{n} дивляться або грають"
+  "{n} watching or playing": "{n} дивляться або грають",
+  "Watch hidden": "Дивитися непомітно",
+  "You're watching hidden: leave the room to play or chat": "Ти дивишся непомітно: вийди з кімнати, щоб грати чи писати в чат"
 }

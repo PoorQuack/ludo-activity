@@ -1199,5 +1199,7 @@
   "this message": "это сообщение",
   "until {time}": "до {time}",
   "was {name}": "было {name}",
-  "{n} watching or playing": "{n} смотрят или играют"
+  "{n} watching or playing": "{n} смотрят или играют",
+  "Watch hidden": "Смотреть незаметно",
+  "You're watching hidden: leave the room to play or chat": "Ты смотришь незаметно: выйди из комнаты, чтобы играть или писать в чат"
 }

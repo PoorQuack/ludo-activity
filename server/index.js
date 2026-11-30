@@ -915,7 +915,15 @@ const directory = new RoomDirectory({
       listsChanged();
     },
   },
-  onRemove: listsChanged,
+  onRemove: (room) => {
+    // the owner watching hidden is the only one left: back to the menu
+    for (const c of [...room.clients]) {
+      c.ctx.room = null;
+      c.ctx.hidden = false;
+      if (c.readyState === 1) c.send(JSON.stringify({ type: 'left', message: 'That room has closed' }));
+    }
+    listsChanged();
+  },
 });
 const roomExtra = (id) => ({ onKick: (userId) => kickFromRoom(directory.get(id), userId) });
 
@@ -1037,6 +1045,12 @@ function leaveRoom(ws, message = null) {
   if (!room) return;
   ws.ctx.room = null;
   room.clients.delete(ws);
+  if (ws.ctx.hidden) {
+    // the owner watching hidden: never counted in the room, so nothing to take away
+    ws.ctx.hidden = false;
+    if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'left', message }));
+    return;
+  }
   room.disconnect(user);
   directory.left(room);
   if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'left', message }));
@@ -1218,6 +1232,14 @@ function handleDev(ws, msg) {
       if (!room) throw new Error('That room has closed');
       if (room === ws.ctx.room) return broadcast(room);
       leaveRoom(ws);
+      if (msg.hidden) {
+        // hidden: gets the room's updates, but isn't in it (no name in the list, not counted)
+        ws.ctx.hidden = true;
+        ws.ctx.room = room;
+        room.clients.add(ws);
+        broadcast(room);
+        return done(`watching ${room.name} hidden`);
+      }
       directory.keep(room);
       room.connect(ws.ctx.user); // watching: in the room, but not taking a seat
       enterRoom(ws, room);
@@ -1558,6 +1580,10 @@ wss.on('connection', (ws, req) => {
       }
       if (msg.type === 'action') {
         if (!ctx.room) throw new Error('Join a room first');
+        if (ctx.hidden) {
+          if (msg.action === 'typing') return;
+          throw new Error("You're watching hidden: leave the room to play or chat");
+        }
         if (msg.action === 'chat') dev.checkChat(ctx.user.id);
         return ctx.room.handle(ctx.user, msg);
       }
@@ -1591,7 +1617,8 @@ wss.on('connection', (ws, req) => {
       listsChanged(); // one fewer online
       friendsChanged(user.id);
     }
-    if (room) {
+    if (room && ws.ctx.hidden) room.clients.delete(ws);
+    else if (room) {
       ws.ctx.room = null;
       room.clients.delete(ws);
       room.disconnect(user);

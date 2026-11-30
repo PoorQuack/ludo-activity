@@ -1199,5 +1199,7 @@
   "this message": "bu mesaj",
   "until {time}": "{time} saatine kadar",
   "was {name}": "eski adı {name}",
-  "{n} watching or playing": "{n} izliyor ya da oynuyor"
+  "{n} watching or playing": "{n} izliyor ya da oynuyor",
+  "Watch hidden": "Gizlice izle",
+  "You're watching hidden: leave the room to play or chat": "Gizlice izliyorsun: oynamak ya da sohbet etmek için odadan çık"
 }

@@ -1199,5 +1199,7 @@
   "this message": "ce message",
   "until {time}": "jusqu'à {time}",
   "was {name}": "avant : {name}",
-  "{n} watching or playing": "{n} regardent ou jouent"
+  "{n} watching or playing": "{n} regardent ou jouent",
+  "Watch hidden": "Regarder en secret",
+  "You're watching hidden: leave the room to play or chat": "Tu regardes en secret : quitte le salon pour jouer ou discuter"
 }
