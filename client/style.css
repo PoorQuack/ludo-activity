@@ -2455,7 +2455,6 @@ button, .btn { touch-action: manipulation; }
 [data-frame='frame-gold'], [data-frame='frame-flame'] { box-shadow: none; }
 [data-frame='frame-gold']::before, [data-frame='frame-flame']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
 [data-frame='frame-gold'] { --img: url('/frames/frame-gold.webp'); --s: 1.56; }
-[data-frame='frame-gold']::before { animation: pf-glint 3.4s ease-in-out infinite; }
 [data-frame='frame-flame'] { --img: url('/frames/frame-flame.webp'); --s: 1.69; }
 [data-frame='frame-flame']::before { animation: pf-burn 1.1s ease-in-out infinite alternate; transform-origin: 50% 55%; }
 @keyframes pf-burn { from { filter: brightness(0.92) saturate(1); transform: scale(1); } to { filter: brightness(1.18) saturate(1.25); transform: scale(1.025); } }
@@ -3128,11 +3127,6 @@ html.pip .join-prompt { display: none; }
 /* their effects: the rainbow flows round Prism, Bat Wing's runes pulse, the dragon's eye glows,
    the angel's halo shimmers, gems catch the light (all still with reduced motion) */
 [data-frame='frame-prism']::after { inset: calc(-50% * (var(--s) - 1)); background: conic-gradient(#ff3b3b, #ffb13b, #fff23b, #3bff6b, #3bd8ff, #4b5bff, #d03bff, #ff3b3b); -webkit-mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mix-blend-mode: color; opacity: 0.85; animation: pf-spin 4s linear infinite; }
-[data-frame='frame-bat']::before { animation: pf-pulse 2.2s ease-in-out infinite; }
-[data-frame='frame-grove']::before { animation: pf-glint 4.2s ease-in-out infinite; }
-[data-frame='frame-pharaoh']::before { animation: pf-glint 3.6s ease-in-out infinite; }
-[data-frame='frame-velvet']::before { animation: pf-glint 3.1s ease-in-out infinite; }
-[data-frame='frame-dragon']::before { animation: pf-glint 4.8s ease-in-out infinite; }
 [data-frame='frame-dragon']::after, [data-frame='frame-angel']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; }
 [data-frame='frame-dragon']::after { background: radial-gradient(circle at 50.1% 83%, rgba(255, 170, 60, 0.95) 0, rgba(255, 90, 0, 0.5) 3.2%, rgba(255, 60, 0, 0) 8%); animation: pf-eye 2.8s ease-in-out infinite; }
 [data-frame='frame-angel']::after { background: radial-gradient(ellipse 24% 9% at 51% 16%, rgba(255, 240, 170, 0.85) 0, rgba(255, 220, 120, 0.35) 55%, rgba(255, 220, 120, 0) 100%); animation: pf-halo 2.4s ease-in-out infinite; }
@@ -3193,19 +3187,16 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-frost'] { --img: url('/frames/frame-frost.webp'); --s: 1.822; }
 [data-frame='frame-synth'] { --img: url('/frames/frame-synth.webp'); --s: 1.677; }
 /* Galaxy Orbit: stars twinkle and drift slowly round the ring */
-[data-frame='frame-galaxy']::before { animation: pf-glint 4.4s ease-in-out infinite; }
 [data-frame='frame-galaxy']::after { background: radial-gradient(circle at 50% 4%, #fff 0 1.2%, transparent 2.4%), radial-gradient(circle at 92% 38%, #ffe9a8 0 1%, transparent 2.2%), radial-gradient(circle at 70% 93%, #fff 0 1.1%, transparent 2.3%), radial-gradient(circle at 8% 62%, #cfe0ff 0 1%, transparent 2.2%), radial-gradient(circle at 22% 14%, #fff 0 0.9%, transparent 2%); animation: pf-spin 40s linear infinite, pf-twinkle 2.6s ease-in-out infinite; }
 /* Molten Rock: the lava glows and flickers in its cracks */
 [data-frame='frame-lava']::before { animation: pf-burn 1.3s ease-in-out infinite alternate; transform-origin: 50% 50%; }
 [data-frame='frame-lava']::after { background: radial-gradient(circle closest-side, transparent 50%, rgba(255, 110, 20, 0.55) 70%, transparent 100%); -webkit-mask: radial-gradient(circle closest-side, transparent 56.0%, #000 59.0%, #000 86.0%, transparent 90.0%); mask: radial-gradient(circle closest-side, transparent 56.0%, #000 59.0%, #000 86.0%, transparent 90.0%); animation: pf-heat 1.9s ease-in-out infinite; }
 /* Bone Crypt: ghostly green fire breathing round the bones */
-[data-frame='frame-skulls']::before { animation: pf-pulse 3s ease-in-out infinite; }
 [data-frame='frame-skulls']::after { background: radial-gradient(circle closest-side, transparent 45%, rgba(90, 255, 170, 0.5) 72%, transparent 100%); -webkit-mask: radial-gradient(circle closest-side, transparent 44.3%, #000 47.3%, #000 92.3%, transparent 96.3%); mask: radial-gradient(circle closest-side, transparent 44.3%, #000 47.3%, #000 92.3%, transparent 96.3%); animation: pf-heat 2.6s ease-in-out infinite; }
 /* Void Thorns: a dark swirl turns round it, the gems pulse */
 [data-frame='frame-void']::before { animation: pf-pulse 2.8s ease-in-out infinite; }
 [data-frame='frame-void']::after { background: conic-gradient(rgba(170, 80, 255, 0.5), transparent 22%, rgba(120, 40, 220, 0.4) 50%, transparent 72%, rgba(170, 80, 255, 0.5)); -webkit-mask: radial-gradient(circle closest-side, transparent 58.2%, #000 64.2%, #000 78.2%, transparent 88.2%); mask: radial-gradient(circle closest-side, transparent 58.2%, #000 64.2%, #000 78.2%, transparent 88.2%); animation: pf-spin 9s linear infinite; }
 /* Frostbite: the ice catches the light, and frost sparkles */
-[data-frame='frame-frost']::before { animation: pf-glint 3.2s ease-in-out infinite; }
 [data-frame='frame-frost']::after { background: radial-gradient(circle at 14% 22%, #fff 0 1.1%, transparent 2.4%), radial-gradient(circle at 86% 30%, #e6f8ff 0 1%, transparent 2.2%), radial-gradient(circle at 80% 84%, #fff 0 1.1%, transparent 2.3%), radial-gradient(circle at 18% 80%, #e6f8ff 0 0.9%, transparent 2%); animation: pf-twinkle 1.9s ease-in-out infinite; }
 /* Synthwave: the neon hums and flickers */
 [data-frame='frame-synth']::before { animation: pf-neon 3.4s steps(1, end) infinite; }
@@ -3244,7 +3235,7 @@ html.pip .join-prompt { display: none; }
 /* Kitty Cuddle: the cat's gold sparkles twinkle and its bells catch the light */
 [data-frame='frame-kitty'] { --img: url('/frames/frame-kitty.webp?v=2'); --s: 2.103; box-shadow: none; scale: min(1, calc(1.6 / var(--s))); }
 .players-col .seat-avatar[data-frame='frame-kitty'] { scale: none; }
-[data-frame='frame-kitty']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; animation: pf-glint 3.8s ease-in-out infinite; }
+[data-frame='frame-kitty']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
 [data-frame='frame-kitty']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; background: radial-gradient(circle at 21% 50%, #fff6c8 0 1.1%, transparent 2.4%), radial-gradient(circle at 79% 47%, #fff6c8 0 1.1%, transparent 2.4%), radial-gradient(circle at 27% 37%, #fff 0 0.8%, transparent 1.8%), radial-gradient(circle at 74% 40%, #fff 0 0.8%, transparent 1.8%); animation: pf-twinkle 2.2s ease-in-out infinite; }
 
 /* a run of messages from one person: the picture only beside the last one (markRun) */
@@ -3305,7 +3296,8 @@ html.pip .join-prompt { display: none; }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg:not(.me) .chat-line:is(:hover, :focus-within, .acts-on) .chat-line-content > .tr-btn { left: calc(100% + 80px); }
 [dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg:not(.me) .chat-line:is(:hover, :focus-within, .acts-on) .chat-line-content > .tr-btn { left: auto; right: calc(100% + 80px); }
 
-/* Sakura Blossom: the copper ring catches the light, and its blossoms' pink hearts twinkle */
+/* Sakura Blossom: no glow; a few faint petals drift slowly round the ring */
 [data-frame='frame-sakura'] { --img: url('/frames/frame-sakura.webp'); --s: 1.5; box-shadow: none; }
-[data-frame='frame-sakura']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; animation: pf-glint 4s ease-in-out infinite; }
-[data-frame='frame-sakura']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; background: radial-gradient(circle at 17% 15%, #fff0f6 0 1.1%, transparent 2.6%), radial-gradient(circle at 80% 79%, #fff0f6 0 1.1%, transparent 2.6%), radial-gradient(circle at 9% 30%, #fff 0 0.7%, transparent 1.8%), radial-gradient(circle at 90% 66%, #fff 0 0.7%, transparent 1.8%); animation: pf-twinkle 2.6s ease-in-out infinite; }
+[data-frame='frame-sakura']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
+[data-frame='frame-sakura']::after { inset: calc(-50% * (var(--s) - 1) - 6%); background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(18 30) rotate(20) scale(1.0)' opacity='0.9'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(82 22) rotate(-35) scale(0.8)' opacity='0.75'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(94 58) rotate(60) scale(0.9)' opacity='0.85'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(70 92) rotate(140) scale(0.75)' opacity='0.7'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(28 88) rotate(-120) scale(0.85)' opacity='0.8'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(6 60) rotate(95) scale(0.7)' opacity='0.65'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(50 6) rotate(10) scale(0.65)' opacity='0.6'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 0.7; animation: pf-spin 26s linear infinite, pf-drift 6s ease-in-out infinite; }
+@keyframes pf-drift { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.95; } }
