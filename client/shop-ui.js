@@ -1,5 +1,5 @@
 // The shop screen: tabs plus a grid of item cards with drawn previews.
-import { SHOP_ITEMS, ITEMS, ownsItem, setPrice, SET_DISCOUNT, RARITIES, rarityOf, setRarity, ownsItem as owns, dailyDeals, priceOf, DEAL_DISCOUNT, currencyOf, setCurrency, featured, featuredEnds, setsNow, setsEnd, limitedNow, limitedEnds, inShop, dayKeyOf, STARTER } from '../shared/shop.js';
+import { SHOP_ITEMS, ITEMS, ownsItem, setPrice, SET_DISCOUNT, RARITIES, rarityOf, setRarity, ownsItem as owns, dailyDeals, priceOf, DEAL_DISCOUNT, currencyOf, setCurrency, featured, featuredEnds, setsNow, setsEnd, forYourCoins, limitedNow, limitedEnds, inShop, dayKeyOf, STARTER } from '../shared/shop.js';
 import { passItemInfo } from '../shared/pass.js';
 import { BOARDS } from '../shared/board.js';
 import { BoardRenderer, drawToken, drawDice } from './renderer.js';
@@ -446,6 +446,15 @@ function renderFront(grid, opts) {
   const cardCtx = { profile, freeShop, onBuy, onEquip, onView };
   const theme = profile?.equipped?.board || 'board-classic';
 
+  // 0. what your coins already buy, first of all: the Featured Legendary costs gems, so a
+  // coin-only player has to see straight away what's theirs to get
+  const mine = freeShop ? { items: [] } : forYourCoins(profile, day, 4);
+  const coinsRow = (m) => {
+    section(grid, `🪙 ${m.affordable ? t('Your coins can buy') : t('Start saving for')}`, m.affordable ? t('You have {n} coins', { n: (profile?.coins ?? 0).toLocaleString() }) : t('Win games to earn coins'), 'coins-head');
+    for (const item of m.items) grid.appendChild(itemCard(item, cardCtx));
+  };
+  if (mine.affordable) coinsRow(mine);
+
   // 1. the featured Legendary: big, with what it is and when it changes
   const star = featured(day);
   if (star) {
@@ -472,6 +481,9 @@ function renderFront(grid, opts) {
     hero.appendChild(info);
     grid.appendChild(hero);
   }
+
+  // 1b. short of coins for anything: the cheapest to save up for, under the Legendary
+  if (!mine.affordable && mine.items.length) coinsRow(mine);
 
   // 2. the Starter Pack, until you have it (and only when it's on sale)
   if (profile && !profile.starter && opts.starterOnSale && !freeShop) {

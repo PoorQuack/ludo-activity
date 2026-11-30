@@ -1201,5 +1201,21 @@
   "was {name}": "было {name}",
   "{n} watching or playing": "{n} смотрят или играют",
   "Watch hidden": "Смотреть незаметно",
-  "You're watching hidden: leave the room to play or chat": "Ты смотришь незаметно: выйди из комнаты, чтобы играть или писать в чат"
+  "You're watching hidden: leave the room to play or chat": "Ты смотришь незаметно: выйди из комнаты, чтобы играть или писать в чат",
+  "Your coins can buy": "На твои монеты можно купить",
+  "Start saving for": "Копи на",
+  "You have {n} coins": "У тебя {n} монет",
+  "Win games to earn coins": "Побеждай в играх, чтобы получать монеты",
+  "Your coins can buy {item}": "На твои монеты можно купить {item}",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "У тебя {n} монет. Новые фишки, кубики и доски ждут в магазине.",
+  "Open shop": "Открыть магазин",
+  "Played": "Играли",
+  "Saw nudge": "Видели подсказку",
+  "Tapped it": "Нажали",
+  "Opened shop": "Открыли магазин",
+  "Opened an item": "Открыли предмет",
+  "Bought": "Купили",
+  "Buy failed": "Покупка не удалась",
+  "Shop, last 7 days": "Магазин, последние 7 дней",
+  "Why buys failed": "Почему покупки не удались"
 }

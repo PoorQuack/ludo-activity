@@ -71,6 +71,8 @@ function render() {
     <form class="dev-find" data-dev-form="find"><input name="q" type="search" maxlength="40" autocomplete="off" placeholder="${esc(t('Name or Discord ID'))}" value="${esc(found.q)}" /><button type="submit" class="btn small">${esc(t('Search'))}</button></form>
     <ul class="dev-list">${found.players.map((p) => `<li><button type="button" class="link-btn" data-dev-open="${esc(p.id)}">${p.online ? '🟢 ' : ''}${esc(p.name)}</button> <small>${esc(p.id)}</small></li>`).join('') || (found.q ? `<li class="dev-empty">${esc(t('No one found'))}</li>` : '')}</ul>
 
+    ${funnelHtml(s.funnel || [])}
+
     <div class="set-label">${esc(t('Testing'))}</div>
     ${sw('free', s.free, t('Free shop'), t('Everything costs 0 for you, sets too, even when they aren’t on offer.'))}
     ${sw('rig', s.rigged, t('Rigged dice'), t('You start every turn with two 6s for an hour. Those games pay no coins or points.'))}
@@ -83,6 +85,27 @@ function render() {
     <div class="set-label">${esc(t('Banned'))}</div><ul class="dev-list">${people(s.banned, 'banned')}</ul>
     <div class="set-label">${esc(t('Names reset'))}</div><ul class="dev-list">${people(s.renamed, 'renamed')}</ul>
     <small class="set-note">${esc(t('Announcements to everyone are posted from the Inbox.'))}</small>`;
+}
+
+// How players use the shop, day by day (players, not taps)
+function funnelHtml(days) {
+  if (!days.length) return '';
+  const cols = [
+    ['menu', t('Played')],
+    ['nudgeSeen', t('Saw nudge')],
+    ['nudgeTap', t('Tapped it')],
+    ['shopOpen', t('Opened shop')],
+    ['itemView', t('Opened an item')],
+    ['buy', t('Bought')],
+    ['buyFail', t('Buy failed')],
+  ];
+  const fails = {};
+  for (const d of days) for (const [why, n] of Object.entries(d.fails || {})) fails[why] = (fails[why] || 0) + n;
+  return `<div class="set-label">${esc(t('Shop, last 7 days'))}</div>
+    <div class="dev-funnel"><table><thead><tr><th></th>${cols.map(([, label]) => `<th>${esc(label)}</th>`).join('')}</tr></thead><tbody>${days
+      .map((d) => `<tr><th>${esc(d.day.slice(5))}</th>${cols.map(([k]) => `<td>${d.counts[k] || 0}</td>`).join('')}</tr>`)
+      .join('')}</tbody></table></div>
+    ${Object.keys(fails).length ? `<small class="set-note">${esc(t('Why buys failed'))}: ${Object.entries(fails).map(([why, n]) => `${esc(why)} ×${n}`).join(' · ')}</small>` : ''}`;
 }
 
 function lookupHtml(u) {

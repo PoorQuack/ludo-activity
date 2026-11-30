@@ -76,6 +76,16 @@
               <button data-i18n-attr="aria-label,title" id="invite-no" class="invite-x" type="button" aria-label="No thanks" title="No thanks"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
               <button data-i18n id="invite-never" class="invite-never" type="button">Don't ask again</button>
             </section>
+            <!-- "Your coins can buy …": until they open the shop that day, or close it for the day -->
+            <section id="shop-nudge" class="invite-card shop-nudge hidden" aria-labelledby="shop-nudge-title">
+              <span class="shop-nudge-art" id="shop-nudge-art" aria-hidden="true"></span>
+              <div class="invite-body">
+                <h2 id="shop-nudge-title" class="invite-title"></h2>
+                <p id="shop-nudge-text" class="invite-text"></p>
+              </div>
+              <button data-i18n id="shop-nudge-go" class="btn small primary">Open shop</button>
+              <button data-i18n-attr="aria-label,title" id="shop-nudge-x" class="invite-x" type="button" aria-label="Not now" title="Not now"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+            </section>
             <!-- The room you're in (when you're in one) -->
             <section id="my-room" class="game-card hidden">
               <div class="game-card-head">

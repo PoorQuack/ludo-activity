@@ -1201,5 +1201,21 @@
   "was {name}": "原名 {name}",
   "{n} watching or playing": "{n} 人在观看或游玩",
   "Watch hidden": "隐身观战",
-  "You're watching hidden: leave the room to play or chat": "你正在隐身观战:离开房间才能游玩或聊天"
+  "You're watching hidden: leave the room to play or chat": "你正在隐身观战:离开房间才能游玩或聊天",
+  "Your coins can buy": "你的金币可以买",
+  "Start saving for": "开始攒金币买",
+  "You have {n} coins": "你有 {n} 金币",
+  "Win games to earn coins": "赢得对局来赚金币",
+  "Your coins can buy {item}": "你的金币可以买 {item}",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "你有 {n} 金币。新的棋子、骰子和棋盘正在商店等你。",
+  "Open shop": "打开商店",
+  "Played": "玩过",
+  "Saw nudge": "看到提示",
+  "Tapped it": "点了提示",
+  "Opened shop": "打开商店",
+  "Opened an item": "打开物品",
+  "Bought": "购买",
+  "Buy failed": "购买失败",
+  "Shop, last 7 days": "商店(最近 7 天)",
+  "Why buys failed": "购买失败原因"
 }

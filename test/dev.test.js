@@ -76,3 +76,32 @@ test('retired items: taken off their owners, refunded once, and a worn one comes
   assert.ok(!p.owned.includes('frame-old'));
   assert.deepEqual(store.retireItems(retired), [], 'only once');
 });
+
+test('shop funnel: counts players (not taps) per day, keeps why buys failed, ignores guests', async () => {
+  const { Funnel } = await import('../server/funnel.js');
+  let now = Date.parse('2026-11-30T12:00:00Z');
+  const f = new Funnel(null, { now: () => now });
+  f.hit('1', 'shopOpen');
+  f.hit('1', 'shopOpen');
+  f.hit('2', 'shopOpen');
+  f.hit('guest-abc12345', 'shopOpen');
+  f.hit('2', 'buyFail', 'Not enough coins');
+  f.hit('2', 'nope');
+  now += 86_400_000;
+  f.hit('3', 'buy');
+  const [today, yesterday] = f.report(7);
+  assert.equal(today.counts.buy, 1);
+  assert.equal(yesterday.counts.shopOpen, 2);
+  assert.deepEqual(yesterday.fails, { 'Not enough coins': 1 });
+});
+
+test('forYourCoins: what your coins buy (different looks first), or the cheapest to save for', async () => {
+  const { forYourCoins } = await import('../shared/shop.js');
+  const rich = forYourCoins({ coins: 1000, owned: [] });
+  assert.ok(rich.affordable && rich.items.length === 4);
+  assert.equal(new Set(rich.items.map((i) => i.name)).size, 4, 'four different looks');
+  assert.ok(rich.items.every((i) => i.price <= 1000 && !i.priceCurrency));
+  const poor = forYourCoins({ coins: 10, owned: [] });
+  assert.equal(poor.affordable, false);
+  assert.ok(poor.items.length > 0);
+});

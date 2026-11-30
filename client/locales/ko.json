@@ -1201,5 +1201,21 @@
   "was {name}": "이전 이름 {name}",
   "{n} watching or playing": "{n}명이 보거나 플레이 중",
   "Watch hidden": "몰래 관전",
-  "You're watching hidden: leave the room to play or chat": "몰래 관전 중이에요: 플레이하거나 채팅하려면 방을 나가세요"
+  "You're watching hidden: leave the room to play or chat": "몰래 관전 중이에요: 플레이하거나 채팅하려면 방을 나가세요",
+  "Your coins can buy": "코인으로 살 수 있어요",
+  "Start saving for": "모아서 살 수 있어요",
+  "You have {n} coins": "코인 {n}개가 있어요",
+  "Win games to earn coins": "게임에서 이겨 코인을 모으세요",
+  "Your coins can buy {item}": "코인으로 {item}을(를) 살 수 있어요",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "코인 {n}개가 있어요. 새 말, 주사위, 보드가 상점에서 기다려요.",
+  "Open shop": "상점 열기",
+  "Played": "플레이",
+  "Saw nudge": "알림 봄",
+  "Tapped it": "눌렀음",
+  "Opened shop": "상점 열었음",
+  "Opened an item": "아이템 열었음",
+  "Bought": "구매함",
+  "Buy failed": "구매 실패",
+  "Shop, last 7 days": "상점, 지난 7일",
+  "Why buys failed": "구매 실패 이유"
 }

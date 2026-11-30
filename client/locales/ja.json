@@ -1201,5 +1201,21 @@
   "was {name}": "元の名前 {name}",
   "{n} watching or playing": "{n}人が観戦・プレイ中",
   "Watch hidden": "こっそり観戦",
-  "You're watching hidden: leave the room to play or chat": "こっそり観戦中です:プレイやチャットをするには部屋を出てください"
+  "You're watching hidden: leave the room to play or chat": "こっそり観戦中です:プレイやチャットをするには部屋を出てください",
+  "Your coins can buy": "コインで買えるもの",
+  "Start saving for": "貯めて狙おう",
+  "You have {n} coins": "{n}コイン持っています",
+  "Win games to earn coins": "ゲームに勝ってコインを稼ごう",
+  "Your coins can buy {item}": "コインで{item}が買えます",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "{n}コイン持っています。新しいコマ、サイコロ、ボードがショップで待っています。",
+  "Open shop": "ショップを開く",
+  "Played": "プレイ",
+  "Saw nudge": "お知らせを見た",
+  "Tapped it": "タップした",
+  "Opened shop": "ショップを開いた",
+  "Opened an item": "アイテムを開いた",
+  "Bought": "購入した",
+  "Buy failed": "購入失敗",
+  "Shop, last 7 days": "ショップ(過去7日)",
+  "Why buys failed": "購入失敗の理由"
 }

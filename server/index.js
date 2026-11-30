@@ -15,6 +15,7 @@ import { QuestBook } from './quests.js';
 import { TokenBucket, KeyedLimiter, TtlCache } from './limits.js';
 import { rig, unrig, riggedList, isRigged } from './rig.js';
 import { DevBook } from './dev.js';
+import { Funnel } from './funnel.js';
 import { ITEMS } from '../shared/shop.js';
 import { SupportDesk, SUPPORT_MAX_FILE } from './support.js';
 import { ServerInvite, SNOOZE_MS } from './invite.js';
@@ -53,6 +54,7 @@ const ALLOW_GUESTS = (process.env.ALLOW_GUESTS ?? 'true') === 'true';
 const FREE_SHOP = process.env.FREE_SHOP === 'true';
 const INBOX_FILE = process.env.INBOX_FILE || path.join(path.dirname(DATA_FILE), 'inbox.json');
 const DEV_FILE = process.env.DEV_FILE || path.join(path.dirname(DATA_FILE), 'dev.json');
+const FUNNEL_FILE = process.env.FUNNEL_FILE || path.join(path.dirname(DATA_FILE), 'funnel.json');
 // Discord user ids (comma-separated) who can post announcements from inside the game
 const ADMIN_IDS = new Set((process.env.ADMIN_IDS || '').split(',').map((s) => s.trim()).filter(Boolean));
 const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://ludo.commontern.com').trim().replace(/\/+$/, '');
@@ -562,6 +564,8 @@ const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 16 * 1024 });
 const userSockets = new Map();
 // The owner's tools (Settings → Developer): mutes, bans, names reset, the owner's free shop
 const dev = new DevBook(DEV_FILE);
+// How players use the shop (shown on the Developer page)
+const funnel = new Funnel(FUNNEL_FILE);
 const store = new ProfileStore(DATA_FILE, { onChange: sendProfile, onBadge: (id, reached) => sendTo(id, { type: 'badges', reached }), freeShop: FREE_SHOP, freeFor: (id) => ADMIN_IDS.has(id) && dev.isFree(id) });
 // Coin packs and coffees bought with real money through Discord (SHOP_SKUS in .env)
 const purchases = new Purchases({
@@ -1125,6 +1129,7 @@ function devState(userId) {
     banned: list.banned.map(named),
     renamed: list.renamed.map((r) => ({ ...named(r.id), was: r.was })),
     rooms: devRooms(),
+    funnel: funnel.report(7),
   };
 }
 
@@ -1399,6 +1404,7 @@ wss.on('connection', (ws, req) => {
         notifier.cancel(user.id); // back in the game: waiting pings are read here
         const isNew = !store.peek(user.id);
         store.get(user.id);
+        funnel.hit(user.id, 'menu'); // opened the game today
         const loginXp = store.passLogin(user.id); // the day's first visit: Battle Pass XP
         // A first visit through someone's invite: Discord's share link says who shared it; a DM
         // invite sent while they were away counts too.
@@ -1587,9 +1593,19 @@ wss.on('connection', (ws, req) => {
         if (msg.action === 'chat') dev.checkChat(ctx.user.id);
         return ctx.room.handle(ctx.user, msg);
       }
+      if (msg.type === 'track') return funnel.hit(ctx.user.id, ['shopOpen', 'itemView', 'nudgeSeen', 'nudgeTap'].includes(msg.ev) ? msg.ev : '');
       if (msg.type === 'shop') {
-        if (msg.op === 'buy') store.buy(ctx.user.id, msg.item);
-        else if (msg.op === 'buySet') store.buySet(ctx.user.id, msg.item);
+        if (msg.op === 'buy' || msg.op === 'buySet') {
+          try {
+            if (msg.op === 'buy') store.buy(ctx.user.id, msg.item);
+            else store.buySet(ctx.user.id, msg.item);
+            funnel.hit(ctx.user.id, 'buy');
+          } catch (err) {
+            funnel.hit(ctx.user.id, 'buyFail', err.message);
+            console.log(`Buy failed for ${ctx.user.id} (${msg.item}): ${err.message}`);
+            throw err;
+          }
+        }
         else if (msg.op === 'equip') store.equip(ctx.user.id, msg.item);
         // badges: the title under your name, and the badges pinned beside it
         else if (msg.op === 'title') store.setTitle(ctx.user.id, typeof msg.badge === 'string' ? msg.badge : '');
@@ -1664,6 +1680,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
     support.save();
     social.flush();
     dev.flush();
+    funnel.flush();
     inbox.flush();
     for (const ws of wss.clients) ws.close(1012, 'Server update');
     setTimeout(() => process.exit(0), 300); // a moment for those messages to go out

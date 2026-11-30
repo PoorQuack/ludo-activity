@@ -1201,5 +1201,21 @@
   "was {name}": "كان {name}",
   "{n} watching or playing": "{n} يشاهدون أو يلعبون",
   "Watch hidden": "مشاهدة خفية",
-  "You're watching hidden: leave the room to play or chat": "أنت تشاهد بشكل خفي: غادر الغرفة لتلعب أو تدردش"
+  "You're watching hidden: leave the room to play or chat": "أنت تشاهد بشكل خفي: غادر الغرفة لتلعب أو تدردش",
+  "Your coins can buy": "يمكن لعملاتك شراء",
+  "Start saving for": "ابدأ الادخار من أجل",
+  "You have {n} coins": "لديك {n} عملة",
+  "Win games to earn coins": "اربح مباريات لتكسب عملات",
+  "Your coins can buy {item}": "يمكن لعملاتك شراء {item}",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "لديك {n} عملة. قطع وزهر ولوحات جديدة بانتظارك في المتجر.",
+  "Open shop": "افتح المتجر",
+  "Played": "لعبوا",
+  "Saw nudge": "رأوا التنبيه",
+  "Tapped it": "ضغطوا عليه",
+  "Opened shop": "فتحوا المتجر",
+  "Opened an item": "فتحوا عنصرًا",
+  "Bought": "اشتروا",
+  "Buy failed": "فشل الشراء",
+  "Shop, last 7 days": "المتجر، آخر 7 أيام",
+  "Why buys failed": "أسباب فشل الشراء"
 }

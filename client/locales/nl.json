@@ -1201,5 +1201,21 @@
   "was {name}": "was {name}",
   "{n} watching or playing": "{n} kijken of spelen",
   "Watch hidden": "Onzichtbaar kijken",
-  "You're watching hidden: leave the room to play or chat": "Je kijkt onzichtbaar mee: verlaat de kamer om te spelen of te chatten"
+  "You're watching hidden: leave the room to play or chat": "Je kijkt onzichtbaar mee: verlaat de kamer om te spelen of te chatten",
+  "Your coins can buy": "Je munten kunnen kopen",
+  "Start saving for": "Spaar voor",
+  "You have {n} coins": "Je hebt {n} munten",
+  "Win games to earn coins": "Win spellen om munten te verdienen",
+  "Your coins can buy {item}": "Je munten kunnen {item} kopen",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "Je hebt {n} munten. Nieuwe pionnen, dobbelstenen en borden wachten in de winkel.",
+  "Open shop": "Winkel openen",
+  "Played": "Speelden",
+  "Saw nudge": "Zagen de melding",
+  "Tapped it": "Tikten erop",
+  "Opened shop": "Openden de winkel",
+  "Opened an item": "Openden een item",
+  "Bought": "Kochten",
+  "Buy failed": "Aankoop mislukt",
+  "Shop, last 7 days": "Winkel, laatste 7 dagen",
+  "Why buys failed": "Waarom aankopen mislukten"
 }

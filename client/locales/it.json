@@ -1201,5 +1201,21 @@
   "was {name}": "prima {name}",
   "{n} watching or playing": "{n} guardano o giocano",
   "Watch hidden": "Guarda di nascosto",
-  "You're watching hidden: leave the room to play or chat": "Stai guardando di nascosto: esci dalla stanza per giocare o chattare"
+  "You're watching hidden: leave the room to play or chat": "Stai guardando di nascosto: esci dalla stanza per giocare o chattare",
+  "Your coins can buy": "Le tue monete bastano per",
+  "Start saving for": "Inizia a risparmiare per",
+  "You have {n} coins": "Hai {n} monete",
+  "Win games to earn coins": "Vinci partite per guadagnare monete",
+  "Your coins can buy {item}": "Le tue monete bastano per {item}",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "Hai {n} monete. Nuove pedine, dadi e tabelloni ti aspettano nel negozio.",
+  "Open shop": "Apri il negozio",
+  "Played": "Hanno giocato",
+  "Saw nudge": "Hanno visto l'avviso",
+  "Tapped it": "L'hanno toccato",
+  "Opened shop": "Hanno aperto il negozio",
+  "Opened an item": "Hanno aperto un oggetto",
+  "Bought": "Hanno comprato",
+  "Buy failed": "Acquisto fallito",
+  "Shop, last 7 days": "Negozio, ultimi 7 giorni",
+  "Why buys failed": "Perché gli acquisti sono falliti"
 }

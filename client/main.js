@@ -22,6 +22,7 @@ import { playerColor, SYMBOLS, isColorBlind, colorBlindMode, setColorBlindMode, 
 import { t, translateServer, setLanguage, languagePref, setAutoLocale, LANGUAGES, applyI18n, currentLanguage as currentLang, chatLanguage, chatLanguagePref, setChatLanguage } from './i18n.js';
 import { CHAT_LANGUAGES, CHAT_LANG } from '../shared/chatlangs.js';
 import { initDev, openDevPage, openDevLookup, onDevMessage } from './dev.js';
+import { forYourCoins } from '../shared/shop.js';
 import { unlockAudio, playedJustNow, sfx, setMusic, setSound, setVolume, nextTrack, prevTrack, playTrack, audioSettings } from './audio.js';
 
 // The menu's chat: which channel is shown, what's in each (see "the menu's chat" below)
@@ -2944,6 +2945,7 @@ function showScreen(name) {
   if (chatShown || lchat.open) lobbyChatPanel(chatShown);
   for (const [id, el] of Object.entries(els.screens)) el.classList.toggle('hidden', id !== name);
   if (name === 'shop') {
+    shopOpenedToday();
     drawShop();
     if (discordSdk) preloadPrices(coinStoreContext()); // for "≈ £…" under gem prices
   }
@@ -3033,7 +3035,10 @@ function drawShop() {
         shopTab = tab;
         drawShop();
       },
-      onView: (item) => openItemView(item, shopContext()),
+      onView: (item) => {
+        track('itemView');
+        openItemView(item, shopContext());
+      },
     },
   );
   refreshItemView(ctx);
@@ -3070,6 +3075,7 @@ function renderMenu() {
   els.createCard.classList.toggle('hidden', !!state); // one room at a time: leave yours to make another
   $('play-card').classList.toggle('hidden', !!state);
   renderDeal();
+  renderShopNudge();
 
   for (const b of els.visibilityPicker.querySelectorAll('[data-visibility]')) {
     b.classList.toggle('active', b.dataset.visibility === newVisibility);
@@ -3319,6 +3325,53 @@ window.addEventListener('resize', () => {
 // ---------------- menu: today's deal ----------------
 // One item a day at 30% off (the same for everyone). Hidden once you own it. Tap: its close-up.
 let dealKey = '';
+// ---------- the shop nudge: "Your coins can buy …" ----------
+// Most players never spend their coins, and may not know what they can already get. The card (and
+// a dot on the Shop button) shows until they open the shop that day, or close the card for the day.
+const NUDGE_SEEN = 'ludo-shop-opened';
+const NUDGE_OFF = 'ludo-shop-nudge-off';
+const trackSent = new Set();
+function track(ev) {
+  if (trackSent.has(ev)) return; // once a session is enough: the server counts players, not taps
+  trackSent.add(ev);
+  if (ws?.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: 'track', ev }));
+}
+const today = () => dayKeyOf(Date.now() + clockOffset);
+function shopOpenedToday() {
+  store_.set(NUDGE_SEEN, today());
+  track('shopOpen');
+  renderShopNudge();
+}
+let shopNudgeKey = '';
+function renderShopNudge() {
+  const card = $('shop-nudge');
+  const day = today();
+  const pick = profile && !freeShop && !profile.free ? forYourCoins(profile, day, 1) : { items: [] };
+  const can = pick.affordable && pick.items.length > 0;
+  const opened = store_.get(NUDGE_SEEN) === day;
+  const show = can && !opened && store_.get(NUDGE_OFF) !== day && !state;
+  for (const b of document.querySelectorAll('.dock-shop')) b.classList.toggle('has-new', can && !opened);
+  card.classList.toggle('hidden', !show);
+  if (!show) return;
+  const item = pick.items[0];
+  const key = [item.id, profile.coins, currentLang()].join('|');
+  if (key === shopNudgeKey) return;
+  shopNudgeKey = key;
+  $('shop-nudge-art').replaceChildren(itemPreview(item, myTheme() || 'board-classic'));
+  $('shop-nudge-title').textContent = t('Your coins can buy {item}', { item: t(item.name) });
+  $('shop-nudge-text').textContent = t('You have {n} coins. New tokens, dice and boards are waiting in the Shop.', { n: coinText(profile.coins) });
+  track('nudgeSeen');
+}
+$('shop-nudge-go').addEventListener('click', () => {
+  track('nudgeTap');
+  shopTab = 'featured';
+  showScreen('shop');
+});
+$('shop-nudge-x').addEventListener('click', () => {
+  store_.set(NUDGE_OFF, today());
+  renderShopNudge();
+});
+
 function renderDeal() {
   const card = $('deal-card');
   const day = dayKeyOf(Date.now() + clockOffset);

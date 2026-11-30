@@ -1201,5 +1201,21 @@
   "was {name}": "war {name}",
   "{n} watching or playing": "{n} schauen zu oder spielen",
   "Watch hidden": "Unsichtbar zuschauen",
-  "You're watching hidden: leave the room to play or chat": "Du schaust unsichtbar zu: Verlass den Raum, um zu spielen oder zu chatten"
+  "You're watching hidden: leave the room to play or chat": "Du schaust unsichtbar zu: Verlass den Raum, um zu spielen oder zu chatten",
+  "Your coins can buy": "Deine Münzen reichen für",
+  "Start saving for": "Spar auf",
+  "You have {n} coins": "Du hast {n} Münzen",
+  "Win games to earn coins": "Gewinne Spiele, um Münzen zu verdienen",
+  "Your coins can buy {item}": "Deine Münzen reichen für {item}",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "Du hast {n} Münzen. Neue Figuren, Würfel und Bretter warten im Shop.",
+  "Open shop": "Shop öffnen",
+  "Played": "Gespielt",
+  "Saw nudge": "Hinweis gesehen",
+  "Tapped it": "Angetippt",
+  "Opened shop": "Shop geöffnet",
+  "Opened an item": "Gegenstand geöffnet",
+  "Bought": "Gekauft",
+  "Buy failed": "Kauf fehlgeschlagen",
+  "Shop, last 7 days": "Shop, letzte 7 Tage",
+  "Why buys failed": "Warum Käufe fehlschlugen"
 }

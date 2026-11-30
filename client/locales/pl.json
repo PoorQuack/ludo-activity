@@ -1201,5 +1201,21 @@
   "was {name}": "wcześniej {name}",
   "{n} watching or playing": "{n} ogląda lub gra",
   "Watch hidden": "Oglądaj ukryty",
-  "You're watching hidden: leave the room to play or chat": "Oglądasz jako ukryty: wyjdź z pokoju, by grać lub pisać"
+  "You're watching hidden: leave the room to play or chat": "Oglądasz jako ukryty: wyjdź z pokoju, by grać lub pisać",
+  "Your coins can buy": "Za twoje monety kupisz",
+  "Start saving for": "Zacznij odkładać na",
+  "You have {n} coins": "Masz {n} monet",
+  "Win games to earn coins": "Wygrywaj gry, by zdobywać monety",
+  "Your coins can buy {item}": "Za twoje monety kupisz {item}",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "Masz {n} monet. Nowe pionki, kości i plansze czekają w sklepie.",
+  "Open shop": "Otwórz sklep",
+  "Played": "Grali",
+  "Saw nudge": "Widzieli podpowiedź",
+  "Tapped it": "Stuknęli",
+  "Opened shop": "Otworzyli sklep",
+  "Opened an item": "Otworzyli przedmiot",
+  "Bought": "Kupili",
+  "Buy failed": "Zakup nieudany",
+  "Shop, last 7 days": "Sklep, ostatnie 7 dni",
+  "Why buys failed": "Dlaczego zakupy się nie udały"
 }

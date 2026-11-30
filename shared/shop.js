@@ -460,6 +460,24 @@ export const limitedEnds = (day = dayKeyOf()) => ((Math.floor((dayNum(day) + 3) 
 export const priceOf = (item, day = dayKeyOf()) =>
   dailyDeals(day).some((d) => d.id === item.id) ? Math.round((item.price * (1 - DEAL_DISCOUNT)) / 10) * 10 : item.price;
 
+// Coin items you don't own yet that your coins already cover, the dearest first (what the menu
+// nudge and the shop's "For your coins" row offer). none: the cheapest ones, to save up for.
+export function forYourCoins(profile, day = dayKeyOf(), n = 4) {
+  const coins = profile?.coins ?? 0;
+  const pool = SHOP_ITEMS.filter((i) => sellable(i) && currencyOf(i) === 'coins' && inShop(i, day) && !ownsItem(profile, i.id) && !['emote', 'emote-pack'].includes(i.type));
+  const can = pool.filter((i) => priceOf(i, day) <= coins).sort((a, b) => priceOf(b, day) - priceOf(a, day) || a.id.localeCompare(b.id));
+  // different looks first (one Street Playground, one Woodland Grove...), a mix of kinds, then the rest
+  const mix = (list) => {
+    const names = new Set();
+    const kinds = new Set();
+    const first = list.filter((i) => !names.has(i.name) && !kinds.has(i.type) && names.add(i.name) && kinds.add(i.type));
+    const second = list.filter((i) => !first.includes(i) && !names.has(i.name) && names.add(i.name));
+    return [...first, ...second, ...list.filter((i) => !first.includes(i) && !second.includes(i))].slice(0, n);
+  };
+  if (can.length) return { affordable: true, items: mix(can) };
+  return { affordable: false, items: mix(pool.sort((a, b) => priceOf(a, day) - priceOf(b, day) || a.id.localeCompare(b.id))) };
+}
+
 // Sets: a matching token, dice and board (or two of them). They're sold as sets only while
 // they're on the Featured page (setsNow: two at a time, one for coins and one for gems, changing
 // every FEATURE_DAYS days), 25% off what they cost apart. Already own some of a set? You pay for

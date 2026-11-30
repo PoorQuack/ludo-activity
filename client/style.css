@@ -3276,3 +3276,14 @@ html.pip .join-prompt { display: none; }
 .dev-owned p { margin: 4px 0; font-size: 12px; opacity: 0.8; }
 .seat-top > .dev-tag { flex: none; margin-inline-start: -4px; }
 .players-col .seat-top > .dev-tag { grid-column: 2; grid-row: 1; justify-self: end; align-self: end; margin: 0 0 3px; }
+
+/* "Your coins can buy …" on the menu (main.js renderShopNudge) */
+.shop-nudge { border-color: rgba(242, 191, 63, 0.45); background: linear-gradient(100deg, rgba(242, 191, 63, 0.12), var(--panel) 60%); }
+.shop-nudge-art { width: 44px; height: 44px; flex: none; border-radius: 10px; background: rgba(0, 0, 0, 0.25); display: grid; place-items: center; overflow: hidden; }
+.shop-nudge-art > * { max-width: 100%; max-height: 100%; }
+.shop-nudge .invite-title { white-space: normal; }
+.dev-funnel { overflow-x: auto; margin: 0 0 6px; }
+.dev-funnel table { border-collapse: collapse; font-size: 12px; width: 100%; }
+.dev-funnel th, .dev-funnel td { padding: 5px 6px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06); white-space: nowrap; }
+.dev-funnel thead th { font-weight: 600; opacity: 0.7; font-size: 11px; white-space: normal; }
+.dev-funnel tbody th { text-align: start; opacity: 0.7; font-weight: 600; }

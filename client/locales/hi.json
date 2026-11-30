@@ -1201,5 +1201,21 @@
   "was {name}": "पहले {name}",
   "{n} watching or playing": "{n} देख या खेल रहे हैं",
   "Watch hidden": "छिपकर देखें",
-  "You're watching hidden: leave the room to play or chat": "आप छिपकर देख रहे हैं: खेलने या चैट करने के लिए कमरा छोड़ें"
+  "You're watching hidden: leave the room to play or chat": "आप छिपकर देख रहे हैं: खेलने या चैट करने के लिए कमरा छोड़ें",
+  "Your coins can buy": "आपके सिक्कों से ख़रीद सकते हैं",
+  "Start saving for": "इसके लिए बचत शुरू करें",
+  "You have {n} coins": "आपके पास {n} सिक्के हैं",
+  "Win games to earn coins": "सिक्के कमाने के लिए गेम जीतें",
+  "Your coins can buy {item}": "आपके सिक्कों से {item} ख़रीद सकते हैं",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "आपके पास {n} सिक्के हैं। नए टोकन, पासे और बोर्ड दुकान में आपका इंतज़ार कर रहे हैं।",
+  "Open shop": "दुकान खोलें",
+  "Played": "खेले",
+  "Saw nudge": "नज़र आया",
+  "Tapped it": "टैप किया",
+  "Opened shop": "दुकान खोली",
+  "Opened an item": "कोई चीज़ खोली",
+  "Bought": "ख़रीदा",
+  "Buy failed": "ख़रीदारी विफल",
+  "Shop, last 7 days": "दुकान, पिछले 7 दिन",
+  "Why buys failed": "ख़रीदारी क्यों विफल हुई"
 }

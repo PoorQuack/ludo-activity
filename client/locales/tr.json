@@ -1201,5 +1201,21 @@
   "was {name}": "eski adı {name}",
   "{n} watching or playing": "{n} izliyor ya da oynuyor",
   "Watch hidden": "Gizlice izle",
-  "You're watching hidden: leave the room to play or chat": "Gizlice izliyorsun: oynamak ya da sohbet etmek için odadan çık"
+  "You're watching hidden: leave the room to play or chat": "Gizlice izliyorsun: oynamak ya da sohbet etmek için odadan çık",
+  "Your coins can buy": "Jetonların bunlara yeter",
+  "Start saving for": "Bunun için biriktir",
+  "You have {n} coins": "{n} jetonun var",
+  "Win games to earn coins": "Jeton kazanmak için oyun kazan",
+  "Your coins can buy {item}": "Jetonların {item} almaya yeter",
+  "You have {n} coins. New tokens, dice and boards are waiting in the Shop.": "{n} jetonun var. Yeni piyonlar, zarlar ve tahtalar mağazada seni bekliyor.",
+  "Open shop": "Mağazayı aç",
+  "Played": "Oynadı",
+  "Saw nudge": "Uyarıyı gördü",
+  "Tapped it": "Dokundu",
+  "Opened shop": "Mağazayı açtı",
+  "Opened an item": "Bir eşya açtı",
+  "Bought": "Satın aldı",
+  "Buy failed": "Satın alma başarısız",
+  "Shop, last 7 days": "Mağaza, son 7 gün",
+  "Why buys failed": "Satın almalar neden başarısız oldu"
 }
