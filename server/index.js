@@ -50,6 +50,13 @@ const CLIENT_ID = process.env.DISCORD_CLIENT_ID || '';
 const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET || '';
 // Guests = playing in a normal browser tab without Discord (handy for testing).
 const ALLOW_GUESTS = (process.env.ALLOW_GUESTS ?? 'true') === 'true';
+// The website's guests play (bots, public rooms, codes) but don't chat, add friends or shop until
+// they log in with Discord. Off for local testing.
+const GUEST_LIMITS = process.env.GUEST_LIMITS === 'true';
+const GUEST_ONLY = 'Log in with Discord to chat, add friends and use the shop';
+const guestCheck = (user) => {
+  if (GUEST_LIMITS && String(user?.id || '').startsWith('guest-')) throw new Error(GUEST_ONLY);
+};
 // For testing skins: every shop item costs 0 coins.
 const FREE_SHOP = process.env.FREE_SHOP === 'true';
 const INBOX_FILE = process.env.INBOX_FILE || path.join(path.dirname(DATA_FILE), 'inbox.json');
@@ -123,6 +130,7 @@ app.get('/api/config', async (_req, res) => {
   res.json({
     clientId: CLIENT_ID,
     allowGuests: ALLOW_GUESTS,
+    webLogin: !!(CLIENT_ID && CLIENT_SECRET), // the website: "Log in with Discord"
     freeShop: FREE_SHOP,
     paid: {
       skus: purchases.enabled ? purchases.list() : [],
@@ -411,10 +419,12 @@ app.get('/store', async (req, res) => {
   res.type('html').send(renderStorePage({ user, profile, prices, enabled: stripe.enabled, notice, authUrl: CLIENT_ID ? '/store/auth' : '' }));
 });
 
-app.get('/store/auth', (_req, res) => {
+app.get('/store/auth', (req, res) => {
   if (!CLIENT_ID) return res.status(503).send('Discord sign-in is not configured.');
   const nonce = randomUUID();
-  const state = stripe.signToken({ nonce }, 10 * 60_000);
+  // ?next=/ : the game on the website (only our own paths)
+  const next = /^\/(?!\/)[\w\-./?=&%]*$/.test(String(req.query.next || '')) ? String(req.query.next) : '/store';
+  const state = stripe.signToken({ nonce, next }, 10 * 60_000);
   res.setHeader('Set-Cookie', `${OAUTH_COOKIE}=${encodeURIComponent(nonce)}; ${cookieOpts(600)}`);
   const params = new URLSearchParams({
     client_id: CLIENT_ID,
@@ -454,15 +464,22 @@ app.get('/store/callback', async (req, res) => {
     const me = await meRes.json();
     if (!meRes.ok || !/^\d{5,25}$/.test(String(me?.id || ''))) throw new Error('Could not read Discord profile');
     const name = String(me.global_name || me.username || 'Player').slice(0, 40);
-    const sessionTok = stripe.signToken({ userId: String(me.id), name }, 7 * 86_400_000);
+    // the same sign-in for the store and the game on the website (30 days)
+    const sessionTok = stripe.signToken({ userId: String(me.id), name, avatar: String(me.avatar || '') }, 30 * 86_400_000);
     res.setHeader('Set-Cookie', [
-      `${STORE_COOKIE}=${encodeURIComponent(sessionTok)}; ${cookieOpts(7 * 86_400)}`,
+      `${STORE_COOKIE}=${encodeURIComponent(sessionTok)}; ${cookieOpts(30 * 86_400)}`,
       `${OAUTH_COOKIE}=; ${cookieOpts(0)}`,
     ]);
-    res.redirect(302, '/store');
+    res.redirect(302, parsedState.next || '/store');
   } catch (err) {
     res.status(400).type('html').send(renderResultPage({ ok: false, title: 'Sign-in failed', body: err.message || 'Please try again.' }));
   }
+});
+
+// The website: log out of the game (and the store), back to playing as a guest
+app.get('/logout', (_req, res) => {
+  res.setHeader('Set-Cookie', `${STORE_COOKIE}=; ${cookieOpts(0)}`);
+  res.redirect(302, '/');
 });
 
 app.post('/store/logout', (_req, res) => {
@@ -647,6 +664,7 @@ function handleLobbyChat(ws, msg) {
   };
   if (msg.op === 'say') {
     if (!lobbyListeners.has(ws)) throw new Error('Open the chat first');
+    guestCheck(ctx.user);
     dev.checkChat(ctx.user.id);
     const m = lobbyChat.say(ctx.user, id, msg.text, { replyId: msg.replyId, mentions: msg.mentions, nameOf: (uid) => social.names.get(uid) });
     if (m) {
@@ -699,6 +717,7 @@ function handleDm(ws, msg) {
     return send({ type: 'dmHistory', friendId, friend: h.friend, msgs: h.msgs, unread: dms.unreadCount(ctx.user.id), threads: dms.threadsFor(ctx.user.id) });
   }
   if (msg.op === 'say') {
+    guestCheck(ctx.user);
     dev.checkChat(ctx.user.id);
     const toId = String(msg.toId || '');
     const res = dms.send(ctx.user, toId, msg.text, { replyId: msg.replyId });
@@ -1356,7 +1375,7 @@ function handleLobby(ws, msg) {
   if (msg.op === 'list') return sendList(ws);
 }
 
-async function resolveUser(hello) {
+async function resolveUser(hello, req = null) {
   if (hello.accessToken) {
     const tokenKey = createHash('sha256').update(hello.accessToken).digest('hex');
     const cached = tokenCache.get(tokenKey);
@@ -1369,6 +1388,11 @@ async function resolveUser(hello) {
     const user = { id: u.id, name: u.global_name || u.username, avatar: u.avatar || '' };
     tokenCache.set(tokenKey, user);
     return user;
+  }
+  // The website: signed in with Discord (the store's sign-in cookie, sent with the socket)
+  if (req && !hello.accessToken) {
+    const data = stripe.verifyToken(readCookies(req)[STORE_COOKIE]);
+    if (data?.userId && /^\d{5,25}$/.test(String(data.userId))) return { id: String(data.userId), name: String(data.name || 'Player').slice(0, 40), avatar: String(data.avatar || '') };
   }
   if (!ALLOW_GUESTS) throw new Error('Open this inside Discord');
   const name = String(hello.guestName || 'Guest').slice(0, 24);
@@ -1431,7 +1455,7 @@ wss.on('connection', (ws, req) => {
         ctx.helloPending = true;
         let user;
         try {
-          user = await resolveUser(msg);
+          user = await resolveUser(msg, req);
         } finally {
           ctx.helloPending = false;
         }
@@ -1514,6 +1538,7 @@ wss.on('connection', (ws, req) => {
         else if (msg.op === 'pings') social.setPings(ctx.user.id, msg.kind === 'dm' ? 'dm' : 'mention', !!msg.on);
         else if (msg.op === 'quiet') social.setQuiet(ctx.user.id, msg.quiet || null);
         else if (msg.op === 'add') {
+          guestCheck(ctx.user);
           const r = social.request(ctx.user.id, id);
           if (r === 'sent') sendTo(id, { type: 'friendRequest', from: { id: ctx.user.id, name: ctx.user.name } });
           if (r === 'accepted') inbox.add(id, { kind: 'friendAccepted', from: ctx.user.id, name: ctx.user.name });
@@ -1640,6 +1665,7 @@ wss.on('connection', (ws, req) => {
           throw new Error("You're watching hidden: leave the room to play or chat");
         }
         if (msg.action === 'chat') {
+          guestCheck(ctx.user);
           dev.checkChat(ctx.user.id);
           return ctx.room.handle(ctx.user, { ...msg, lang: ctx.chatLang || '' });
         }
@@ -1648,6 +1674,7 @@ wss.on('connection', (ws, req) => {
       if (msg.type === 'track') return funnel.hit(ctx.user.id, ['shopOpen', 'itemView', 'nudgeSeen', 'nudgeTap'].includes(msg.ev) ? msg.ev : '');
       if (msg.type === 'shop') {
         if (msg.op === 'buy' || msg.op === 'buySet') {
+          guestCheck(ctx.user);
           try {
             if (msg.op === 'buy') store.buy(ctx.user.id, msg.item);
             else store.buySet(ctx.user.id, msg.item);

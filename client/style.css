@@ -3387,3 +3387,7 @@ html.pip .join-prompt { display: none; }
 /* Admins: the owner's helpers, in lilac */
 .dev-tag.admin-tag { background: #b69ae6; color: #2a1d3d; }
 .btn.small.admin-btn { background: #b69ae6; color: #2a1d3d; }
+/* the website's guest login card */
+#web-login-btn { text-decoration: none; display: inline-flex; align-items: center; }
+.web-login .invite-logo { background: #5865f2; }
+#web-account .btn { text-decoration: none; }

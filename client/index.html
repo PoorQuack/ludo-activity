@@ -4,11 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="theme-color" content="#15110d" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
-    <title>Ludo</title>
+    <title>Ludo Online – Play Free with Friends in Your Browser or on Discord</title>
+    <meta name="description" content="Play Ludo online for free with friends, family or bots. No download: 2, 4 or 6 players, team games, quick games, chat, stickers and cool skins. Play in your browser or as a Discord Activity." />
+    <link rel="canonical" href="https://ludo.commontern.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ludo" />
+    <meta property="og:url" content="https://ludo.commontern.com/" />
+    <meta property="og:title" content="Ludo Online – Play Free with Friends" />
+    <meta property="og:description" content="Roll, race and capture: play Ludo with friends or bots in your browser or on Discord. Free, no download." />
+    <meta property="og:image" content="https://ludo.commontern.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ludo Online – Play Free with Friends" />
+    <meta name="twitter:description" content="Play Ludo with friends or bots in your browser or on Discord. Free, no download." />
+    <meta name="twitter:image" content="https://ludo.commontern.com/og.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Ludo","url":"https://ludo.commontern.com/","image":"https://ludo.commontern.com/og.jpg","description":"Play Ludo online for free with friends or bots, in your browser or as a Discord Activity. 2, 4 or 6 players, team modes, quick games, chat and stickers.","genre":["Board game","Party game"],"gamePlatform":["Web browser","Discord"],"applicationCategory":"Game","operatingSystem":"Any","numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":6},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
     <link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
+    <noscript>
+      <h1>Ludo Online – play free with friends</h1>
+      <p>Ludo is the classic race-to-home board game. Play online for free with friends, family or bots, right in your browser or as a Discord Activity: 2, 4 or 6 players, 2 vs 2 and 3 vs 3 teams, quick games, chat, stickers, leaderboards and skins. Turn on JavaScript to play.</p>
+    </noscript>
     <div id="app">
       <!-- Discord's mini window: a preview card (see setPip in main.js) -->
       <div id="pip-card" class="pip-card" aria-hidden="true">
@@ -75,6 +95,15 @@
               <button data-i18n id="invite-join" class="btn small primary">Join</button>
               <button data-i18n-attr="aria-label,title" id="invite-no" class="invite-x" type="button" aria-label="No thanks" title="No thanks"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
               <button data-i18n id="invite-never" class="invite-never" type="button">Don't ask again</button>
+            </section>
+            <!-- The website, playing as a guest: log in with Discord to chat, add friends, shop and keep progress everywhere -->
+            <section id="web-login" class="invite-card web-login hidden" aria-labelledby="web-login-title">
+              <svg class="invite-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.6A16.7 16.7 0 0 0 15.5 4.3l-.5 1a15.4 15.4 0 0 0-6 0l-.5-1a16.7 16.7 0 0 0-4.1 1.3C1.8 9.6 1.1 13.5 1.4 17.4a16.9 16.9 0 0 0 5.1 2.6l1.1-1.8a10.9 10.9 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a16.8 16.8 0 0 0 5.1-2.6c.4-4.6-.7-8.4-3-11.8zM8.7 15c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm6.6 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z" /></svg>
+              <div class="invite-body">
+                <h2 id="web-login-title" class="invite-title" data-i18n>You're playing as a guest</h2>
+                <p class="invite-text" data-i18n>Log in with Discord to chat, add friends, use the shop and keep your progress.</p>
+              </div>
+              <a id="web-login-btn" class="btn small primary" href="/store/auth?next=/" data-i18n>Log in</a>
             </section>
             <!-- "Your coins can buy …": until they open the shop that day, or close it for the day -->
             <section id="shop-nudge" class="invite-card shop-nudge hidden" aria-labelledby="shop-nudge-title">
@@ -500,6 +529,7 @@
                 <button data-i18n class="btn" data-go="menu">← Main menu</button>
                 <button id="leave-room-btn" class="btn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5H7a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 7 19.5h7" /><path d="M11 12h9.5M17.5 8.5 21 12l-3.5 3.5" /></svg><span data-i18n>Leave room</span></button>
               </div>
+              <button id="room-link-btn" class="btn room-invite-friends-btn hidden" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1" /><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1" /></svg><span data-i18n>Copy room link</span></button>
               <button id="room-invite-friends-btn" class="btn room-invite-friends-btn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.5" /><path d="M3 19.5c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5" /><path d="M18.5 8v6M15.5 11h6" /></svg><span data-i18n>Invite friends</span></button>
 
               <!-- Host only -->
@@ -602,6 +632,11 @@
             </div>
 
             <section class="set-page" data-set-page="general">
+              <!-- The website only: who you're logged in as, and log out -->
+              <div id="web-account" class="set-row hidden">
+                <div class="set-row-text"><b id="web-account-name"></b><small data-i18n>Logged in with Discord on this browser</small></div>
+                <a class="btn small" href="/logout" data-i18n>Log out</a>
+              </div>
               <div class="set-label" data-i18n>In a game</div>
               <div class="set-row">
                 <span class="set-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 19 17h-8l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z" /></svg></span>

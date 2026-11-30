@@ -170,6 +170,7 @@ async function main() {
     const config = await fetch(`${BASE}/api/config`).then((r) => r.json());
     freeShop = !!config.freeShop;
     paidConfig = config.paid || { skus: [], tipUrl: '' };
+    paidConfig.webLogin = !!config.webLogin;
     if (inDiscord) {
       hello = await discordLogin(config.clientId);
     } else {
@@ -234,13 +235,15 @@ async function discordLogin(clientId) {
   return { type: 'hello', accessToken: access_token, instanceId: sdk.instanceId, referrerId: sdk.referrerId || undefined };
 }
 
+// The website: the server signs you in from your Discord login cookie when there is one; otherwise
+// you're a guest, kept on this browser (localStorage), so your coins and items are there next time.
 function guestLogin() {
   let id = null;
   try {
-    id = sessionStorage.getItem('ludo-guest-id');
+    id = sessionStorage.getItem('ludo-guest-id') || localStorage.getItem('ludo-guest-id');
     if (!id) {
       id = crypto.randomUUID();
-      sessionStorage.setItem('ludo-guest-id', id);
+      localStorage.setItem('ludo-guest-id', id);
     }
   } catch {
     id = crypto.randomUUID();
@@ -290,6 +293,7 @@ function connect() {
       devIds = new Set(msg.devs || []);
       adminIds = new Set(msg.admins || []);
       showStaffTab();
+      showWebAccount();
       chatLangSent = null; // a new connection: tell this one
       sendChatLang();
       els.loading.classList.add('hidden');
@@ -421,6 +425,8 @@ function connect() {
     else if (msg.type === 'left') onLeft(msg.message);
     else if (msg.type === 'error') {
       toast(translateServer(msg.message));
+      // a guest on the website tried something that needs Discord: the login card, right there
+      if (/^Log in with Discord/.test(msg.message)) loginNudge();
       // A roll or move that was already playing out but the server refused: undo it
       if (current?.predicted) {
         current = null;
@@ -1920,6 +1926,24 @@ let devIds = new Set(); // owners whose DEV badge shows
 let adminIds = new Set(); // Admins: the owner's helpers (lilac badge)
 const devTag = (userId) => (devIds.has(userId) ? '<span class="dev-tag">DEV</span>' : adminIds.has(userId) ? '<span class="dev-tag admin-tag">ADMIN</span>' : '');
 const isStaff = () => !!(me?.dev || me?.admin);
+// The website: the guest's login card, or who you're logged in as (Settings)
+const webGuest = () => !inDiscord && !!me?.id?.startsWith('guest-');
+function showWebAccount() {
+  $('web-login')?.classList.toggle('hidden', !webGuest() || !paidConfig?.webLogin);
+  $('web-account')?.classList.toggle('hidden', inDiscord || webGuest());
+  if ($('web-account-name')) $('web-account-name').textContent = me?.name || '';
+  // a room link (?join=CODE): straight into that room once we're in
+  const code = params.get('join');
+  if (code && !joinedFromLink) {
+    joinedFromLink = true;
+    ws?.send(JSON.stringify({ type: 'lobby', op: 'join', code: code.toUpperCase().slice(0, 8) }));
+  }
+}
+let joinedFromLink = false;
+function loginNudge() {
+  if (!webGuest()) return;
+  els.toast.onclick = () => (location.href = '/store/auth?next=' + encodeURIComponent(location.pathname + location.search));
+}
 // The staff page in Settings: "Dev" for the owner, "Admin" for admins
 function showStaffTab() {
   const tab = $('set-tab-dev');
@@ -2687,6 +2711,19 @@ function renderRoomFriends() {
     : t('People you play games with show up here.');
   else hint.textContent = '';
 }
+// The website: a link that opens the game straight into this room (?join=CODE)
+$('room-link-btn')?.addEventListener('click', async () => {
+  const code = state?.code;
+  if (!code) return;
+  const url = `${location.origin}/?join=${code}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    toast(t('Room link copied: send it to a friend'), 'ok', 2500);
+  } catch {
+    toast(url, 'notice', 6000);
+  }
+});
+$('room-link-btn')?.classList.toggle('hidden', inDiscord);
 $('room-invite-friends-btn').addEventListener('click', () => {
   setDrawer(false);
   $('room-friends-modal').classList.remove('hidden');
@@ -3390,7 +3427,7 @@ let shopNudgeKey = '';
 function renderShopNudge() {
   const card = $('shop-nudge');
   const day = today();
-  const pick = profile && !freeShop && !profile.free ? forYourCoins(profile, day, 1) : { items: [] };
+  const pick = profile && !freeShop && !profile.free && !webGuest() ? forYourCoins(profile, day, 1) : { items: [] };
   const can = pick.affordable && pick.items.length > 0;
   const opened = store_.get(NUDGE_SEEN) === day;
   const show = can && !opened && store_.get(NUDGE_OFF) !== day && !state;

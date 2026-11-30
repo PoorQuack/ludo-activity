@@ -1229,5 +1229,13 @@
   "Admins": "Admins",
   "Make admin": "Admin maken",
   "Remove admin": "Admin weghalen",
-  "That's an admin account": "Dat is een admin-account"
+  "That's an admin account": "Dat is een admin-account",
+  "Log in": "Inloggen",
+  "Log out": "Uitloggen",
+  "Logged in with Discord on this browser": "Ingelogd met Discord in deze browser",
+  "Log in with Discord to chat, add friends and use the shop": "Log in met Discord om te chatten, vrienden toe te voegen en de winkel te gebruiken",
+  "Copy room link": "Kamerlink kopiëren",
+  "Room link copied: send it to a friend": "Link gekopieerd: stuur hem naar een vriend",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Log in met Discord om te chatten, vrienden toe te voegen, de winkel te gebruiken en je voortgang te bewaren.",
+  "You're playing as a guest": "Je speelt als gast"
 }

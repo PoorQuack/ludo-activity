@@ -1229,5 +1229,13 @@
   "Admins": "管理者",
   "Make admin": "管理者にする",
   "Remove admin": "管理者を外す",
-  "That's an admin account": "管理者のアカウントです"
+  "That's an admin account": "管理者のアカウントです",
+  "Log in": "ログイン",
+  "Log out": "ログアウト",
+  "Logged in with Discord on this browser": "このブラウザでDiscordにログイン中",
+  "Log in with Discord to chat, add friends and use the shop": "チャット、フレンド追加、ショップの利用にはDiscordでログインしてください",
+  "Copy room link": "部屋のリンクをコピー",
+  "Room link copied: send it to a friend": "リンクをコピーしました:友達に送ろう",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Discordでログインすると、チャット、フレンド追加、ショップ、進行状況の保存ができます。",
+  "You're playing as a guest": "ゲストとしてプレイ中"
 }

@@ -1229,5 +1229,13 @@
   "Admins": "المشرفون",
   "Make admin": "اجعله مشرفًا",
   "Remove admin": "إزالة المشرف",
-  "That's an admin account": "هذا حساب مشرف"
+  "That's an admin account": "هذا حساب مشرف",
+  "Log in": "تسجيل الدخول",
+  "Log out": "تسجيل الخروج",
+  "Logged in with Discord on this browser": "مسجّل عبر Discord في هذا المتصفح",
+  "Log in with Discord to chat, add friends and use the shop": "سجّل الدخول عبر Discord للدردشة وإضافة الأصدقاء واستخدام المتجر",
+  "Copy room link": "نسخ رابط الغرفة",
+  "Room link copied: send it to a friend": "تم نسخ رابط الغرفة: أرسله إلى صديق",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "سجّل الدخول عبر Discord للدردشة وإضافة الأصدقاء واستخدام المتجر والاحتفاظ بتقدّمك.",
+  "You're playing as a guest": "أنت تلعب كضيف"
 }

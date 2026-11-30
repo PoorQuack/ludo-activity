@@ -1229,5 +1229,13 @@
   "Admins": "Yöneticiler",
   "Make admin": "Yönetici yap",
   "Remove admin": "Yöneticiliği kaldır",
-  "That's an admin account": "Bu bir yönetici hesabı"
+  "That's an admin account": "Bu bir yönetici hesabı",
+  "Log in": "Giriş yap",
+  "Log out": "Çıkış yap",
+  "Logged in with Discord on this browser": "Bu tarayıcıda Discord ile giriş yapıldı",
+  "Log in with Discord to chat, add friends and use the shop": "Sohbet etmek, arkadaş eklemek ve mağazayı kullanmak için Discord ile giriş yap",
+  "Copy room link": "Oda bağlantısını kopyala",
+  "Room link copied: send it to a friend": "Bağlantı kopyalandı: bir arkadaşına gönder",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Sohbet etmek, arkadaş eklemek, mağazayı kullanmak ve ilerlemeni saklamak için Discord ile giriş yap.",
+  "You're playing as a guest": "Misafir olarak oynuyorsun"
 }

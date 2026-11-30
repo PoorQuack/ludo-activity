@@ -1229,5 +1229,13 @@
   "Admins": "Адміни",
   "Make admin": "Зробити адміном",
   "Remove admin": "Зняти адміна",
-  "That's an admin account": "Це акаунт адміна"
+  "That's an admin account": "Це акаунт адміна",
+  "Log in": "Увійти",
+  "Log out": "Вийти",
+  "Logged in with Discord on this browser": "Вхід через Discord у цьому браузері",
+  "Log in with Discord to chat, add friends and use the shop": "Увійди через Discord, щоб писати в чат, додавати друзів і користуватися крамницею",
+  "Copy room link": "Скопіювати посилання на кімнату",
+  "Room link copied: send it to a friend": "Посилання скопійовано: надішли його другові",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Увійди через Discord, щоб писати в чат, додавати друзів, користуватися крамницею й зберігати прогрес.",
+  "You're playing as a guest": "Ти граєш як гість"
 }

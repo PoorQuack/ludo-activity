@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /store/
+Disallow: /logout
+
+Sitemap: https://ludo.commontern.com/sitemap.xml

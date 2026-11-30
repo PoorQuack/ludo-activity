@@ -1229,5 +1229,13 @@
   "Admins": "Admini",
   "Make admin": "Nadaj admina",
   "Remove admin": "Odbierz admina",
-  "That's an admin account": "To konto admina"
+  "That's an admin account": "To konto admina",
+  "Log in": "Zaloguj się",
+  "Log out": "Wyloguj się",
+  "Logged in with Discord on this browser": "Zalogowano przez Discord w tej przeglądarce",
+  "Log in with Discord to chat, add friends and use the shop": "Zaloguj się przez Discord, by czatować, dodawać znajomych i korzystać ze sklepu",
+  "Copy room link": "Kopiuj link do pokoju",
+  "Room link copied: send it to a friend": "Link skopiowany: wyślij go znajomemu",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Zaloguj się przez Discord, by czatować, dodawać znajomych, korzystać ze sklepu i zachować postępy.",
+  "You're playing as a guest": "Grasz jako gość"
 }

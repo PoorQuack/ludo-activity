@@ -1229,5 +1229,13 @@
   "Admins": "管理员",
   "Make admin": "设为管理员",
   "Remove admin": "取消管理员",
-  "That's an admin account": "这是管理员账号"
+  "That's an admin account": "这是管理员账号",
+  "Log in": "登录",
+  "Log out": "退出登录",
+  "Logged in with Discord on this browser": "已在此浏览器用 Discord 登录",
+  "Log in with Discord to chat, add friends and use the shop": "用 Discord 登录后即可聊天、加好友和使用商店",
+  "Copy room link": "复制房间链接",
+  "Room link copied: send it to a friend": "链接已复制:发给好友吧",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "用 Discord 登录即可聊天、加好友、使用商店并保存进度。",
+  "You're playing as a guest": "你正在以游客身份游玩"
 }

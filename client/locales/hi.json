@@ -1229,5 +1229,13 @@
   "Admins": "एडमिन",
   "Make admin": "एडमिन बनाएँ",
   "Remove admin": "एडमिन हटाएँ",
-  "That's an admin account": "यह एडमिन खाता है"
+  "That's an admin account": "यह एडमिन खाता है",
+  "Log in": "लॉग इन",
+  "Log out": "लॉग आउट",
+  "Logged in with Discord on this browser": "इस ब्राउज़र पर Discord से लॉग इन",
+  "Log in with Discord to chat, add friends and use the shop": "चैट करने, दोस्त जोड़ने और दुकान इस्तेमाल करने के लिए Discord से लॉग इन करें",
+  "Copy room link": "कमरे का लिंक कॉपी करें",
+  "Room link copied: send it to a friend": "लिंक कॉपी हो गया: किसी दोस्त को भेजें",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "चैट करने, दोस्त जोड़ने, दुकान इस्तेमाल करने और अपनी प्रगति बचाने के लिए Discord से लॉग इन करें।",
+  "You're playing as a guest": "आप मेहमान के रूप में खेल रहे हैं"
 }

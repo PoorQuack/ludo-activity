@@ -1229,5 +1229,13 @@
   "Admins": "관리자",
   "Make admin": "관리자로 지정",
   "Remove admin": "관리자 해제",
-  "That's an admin account": "관리자 계정이에요"
+  "That's an admin account": "관리자 계정이에요",
+  "Log in": "로그인",
+  "Log out": "로그아웃",
+  "Logged in with Discord on this browser": "이 브라우저에서 Discord로 로그인됨",
+  "Log in with Discord to chat, add friends and use the shop": "채팅, 친구 추가, 상점 이용은 Discord로 로그인하세요",
+  "Copy room link": "방 링크 복사",
+  "Room link copied: send it to a friend": "링크를 복사했어요: 친구에게 보내세요",
+  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Discord로 로그인하면 채팅, 친구 추가, 상점 이용, 진행 저장을 할 수 있어요.",
+  "You're playing as a guest": "게스트로 플레이 중이에요"
 }
