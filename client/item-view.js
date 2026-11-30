@@ -334,6 +334,8 @@ function buildStage(item, profile) {
       const cell = document.createElement('figure');
       if (e.img) {
         const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
         img.src = e.img;
         img.alt = e.name;
         if (e.anim) img.dataset.anim = e.anim;
