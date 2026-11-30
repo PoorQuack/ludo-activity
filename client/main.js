@@ -798,14 +798,15 @@ stickerWatch.observe(els.canvas);
 stickerWatch.observe(els.canvas.parentElement);
 
 // ---- phones, during a game: the chat is behind a big Chat button that swaps the board for it ----
-let chatMin = true; // board showing, chat hidden (only matters where the phone layout applies, while playing)
+let chatMin = true;
+let chatRoomCode = null; // the room the chat button's state belongs to // board showing, chat hidden (only matters where the phone layout applies, while playing)
 let chatUnread = 0;
 const gameEl = document.getElementById('game');
 // Is the chat folded right now? (the input is hidden then: by the fold, or by chat being off)
 const PHONE_GAME = matchMedia('(max-aspect-ratio: 1/1), (hover: none) and (pointer: coarse) and (max-width: 820px)');
 // short laptop windows too: there the board stays, and the side panel swaps the players for the chat
 const SHORT_PC = matchMedia('(min-aspect-ratio: 1/1) and (min-width: 821px) and (max-height: 620px)');
-const chatFolded = () => chatMin && (PHONE_GAME.matches || SHORT_PC.matches) && gameEl.dataset.phase === 'playing';
+const chatFolded = () => chatMin && (gameEl.dataset.phase === 'lobby' || (gameEl.dataset.phase === 'playing' && (PHONE_GAME.matches || SHORT_PC.matches)));
 function setChatMin(min) {
   chatMin = min;
   gameEl.classList.toggle('chat-min', min);
@@ -823,7 +824,7 @@ function renderChatToggle() {
   const mine = !chatMin && myGo();
   chatToggle.setAttribute('aria-pressed', String(!chatMin));
   chatToggle.classList.toggle('your-turn', mine);
-  const back = SHORT_PC.matches && !PHONE_GAME.matches ? t('Players') : t('Board');
+  const back = gameEl.dataset.phase === 'lobby' ? t('Room') : SHORT_PC.matches && !PHONE_GAME.matches ? t('Players') : t('Board');
   chatToggle.querySelector('.chat-toggle-label').textContent = chatMin ? t('Chat') : mine ? t('Your turn!') : back;
   const n = chatToggle.querySelector('.chat-toggle-count');
   n.textContent = chatUnread > 9 ? '9+' : String(chatUnread);
@@ -3880,6 +3881,11 @@ function renderPanel() {
   els.surrenderBtn.classList.toggle('hidden', !racing);
   updateTurnNudge();
   els.screens.game.dataset.phase = phase; // the phone layout hides the seat cards while playing
+  // a new room starts with the chat put away (behind the Chat button)
+  if (state.code !== chatRoomCode) {
+    chatRoomCode = state.code;
+    if (!chatMin) setChatMin(true);
+  }
   renderChatToggle();
   els.screens.game.dataset.arms = String(board.arms);
   placeSeats();

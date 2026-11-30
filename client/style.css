@@ -1954,14 +1954,6 @@ img[src*="/emotes/aliaa/"] { image-rendering: pixelated; }
   #game[data-phase='lobby'] .panel .chat { min-height: 150px; }
   #game[data-phase='lobby'] .seats .seat { padding: 10px 12px; }
 }
-/* Short PC windows: the room's options go behind ☰ again, so the chat has the whole right column */
-@media (min-aspect-ratio: 1/1) and (min-width: 900px) and (max-height: 620px) {
-  #game[data-phase='lobby'] .drawer:not(.open) { display: none; }
-  #game[data-phase='lobby'] #drawer-btn { display: inline-flex; }
-  #game[data-phase='lobby'] .lobby-side { overflow: hidden; }
-  #game[data-phase='lobby'] .lobby-side #drawer.open { max-height: 55%; overflow-y: auto; flex-shrink: 1; }
-  #game[data-phase='lobby'] .panel .chat { min-height: 0; }
-}
 
 /* Buttons at the end of a settings row keep their size: the text beside them wraps instead */
 .set-row > .btn { flex: none; width: auto; min-width: 72px; }
@@ -3391,3 +3383,21 @@ html.pip .join-prompt { display: none; }
 #web-login-btn { text-decoration: none; display: inline-flex; align-items: center; }
 .web-login .invite-logo { background: #5865f2; }
 #web-account .btn { text-decoration: none; }
+
+/* The lobby, everywhere: the chat waits behind the Chat button too. On PCs the right column shows
+   the room (menu, invite, people) until you open the chat; on phones the chat takes the panel. */
+#game[data-phase='lobby'] .chat-toggle { display: inline-flex; min-height: 34px; padding: 0 14px; font-size: 14px; }
+#game[data-phase='lobby'].chat-min .panel .chat { display: none; }
+#game[data-phase='lobby']:not(.chat-min) .panel .chat { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+#game[data-phase='lobby']:not(.chat-min) .panel .chat .chat-log { flex: 1 1 auto; height: auto; min-height: 0; max-height: none; }
+@media (min-aspect-ratio: 1/1) and (min-width: 900px) {
+  #game[data-phase='lobby']:not(.chat-min) #drawer { display: none !important; }
+  #game[data-phase='lobby']:not(.chat-min) .lobby-side { overflow: hidden; }
+}
+@media (max-aspect-ratio: 1/1), (hover: none) and (pointer: coarse) and (max-width: 899px) {
+  #game[data-phase='lobby']:not(.chat-min) .lobby-main,
+  #game[data-phase='lobby']:not(.chat-min) #room-info,
+  #game[data-phase='lobby']:not(.chat-min) #drawer { display: none !important; }
+  #game[data-phase='lobby']:not(.chat-min) .lobby-side { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+  #game[data-phase='lobby']:not(.chat-min) .panel { overflow: hidden; }
+}
