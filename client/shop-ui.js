@@ -1,5 +1,5 @@
 // The shop screen: tabs plus a grid of item cards with drawn previews.
-import { SHOP_ITEMS, ITEMS, ownsItem, SETS, setPrice, SET_DISCOUNT, RARITIES, rarityOf, setRarity, ownsItem as owns, dailyDeals, priceOf, DEAL_DISCOUNT, currencyOf, setCurrency, featured, featuredEnds, limitedNow, limitedEnds, inShop, dayKeyOf, STARTER } from '../shared/shop.js';
+import { SHOP_ITEMS, ITEMS, ownsItem, setPrice, SET_DISCOUNT, RARITIES, rarityOf, setRarity, ownsItem as owns, dailyDeals, priceOf, DEAL_DISCOUNT, currencyOf, setCurrency, featured, featuredEnds, setsNow, setsEnd, limitedNow, limitedEnds, inShop, dayKeyOf, STARTER } from '../shared/shop.js';
 import { passItemInfo } from '../shared/pass.js';
 import { BOARDS } from '../shared/board.js';
 import { BoardRenderer, drawToken, drawDice } from './renderer.js';
@@ -15,7 +15,6 @@ const IN_BASE = [0, 1, 2, 3].map(() => [-1, -1, -1, -1]);
 
 export const SHOP_TABS = [
   { type: 'featured', label: 'Featured' },
-  { type: 'set', label: 'Sets' },
   { type: 'token', label: 'Tokens' },
   { type: 'dice', label: 'Dice' },
   { type: 'board', label: 'Boards' },
@@ -73,7 +72,7 @@ export function renderShop({ tabs, grid }, opts) {
   tabs.innerHTML = '';
   for (const st of SHOP_TABS) {
     const b = document.createElement('button');
-    b.className = `tab${st.type === tab ? ' active' : ''}${st.type === 'set' ? ' sets-tab' : ''}`;
+    b.className = `tab${st.type === tab ? ' active' : ''}`;
     b.textContent = t(st.label);
     // a dot on tabs with something new (not the one you're on)
     const inTab = (i) => i.type === st.type || (st.type === 'emote' && i.type === 'emote-pack');
@@ -115,14 +114,6 @@ export function renderShop({ tabs, grid }, opts) {
     p.textContent = filter === 'owned' ? t("You don't own anything here yet.") : t('You own everything here!');
     grid.appendChild(p);
   };
-  if (tab === 'set') {
-    // cheapest first, like the rarity groups
-    const fullPrice = (set) => set.items.reduce((sum, id) => sum + ITEMS[id].price, 0);
-    for (const set of [...SETS].sort((a, b) => fullPrice(a) - fullPrice(b))) {
-      if (keep(!setPrice(set, profile).missing.length)) grid.appendChild(setCard(set, { profile, freeShop, onBuySet, onView }));
-    }
-    return emptyNote();
-  }
   // Grouped by rarity, cheapest first (Common up to Legendary), each group under its own heading
   const items = SHOP_ITEMS.filter((i) => i.type === tab || (tab === 'emote' && i.type === 'emote-pack'));
   // Today's deal, on top of its own tab (until you own it)
@@ -256,7 +247,7 @@ function itemCard(item, { profile, freeShop, onBuy, onEquip, onView }) {
   return card;
 }
 
-// A set: its pieces side by side, what's in it, and the price 10% off.
+// A set: its pieces side by side, what's in it, and the price at the set discount.
 function setCard(set, { profile, freeShop, onBuySet, onView }) {
   const { full, price, missing, currency } = setPrice(set, profile);
   const card = document.createElement('div');
@@ -520,18 +511,14 @@ function renderFront(grid, opts) {
     for (const item of limited) grid.appendChild(itemCard(item, cardCtx));
   }
 
-  // 5. a few sets you don't have yet (cheapest first), and the way to the rest
-  const sets = SETS.filter((set) => setPrice(set, profile).missing.length)
-    .sort((a, b) => setPrice(a, profile).price - setPrice(b, profile).price)
-    .slice(0, 2);
+  // 5. the sets on offer (two, changing every few days, 25% off)
+  const sets = setsNow(day);
   if (sets.length) {
-    section(grid, `✦ ${t('Bundles')}`, t('{n}% off as a set', { n: Math.round(SET_DISCOUNT * 100) }));
+    section(grid, `✦ ${t('Sets on offer')}`, t('{n}% off · new sets in {time}', { n: Math.round(SET_DISCOUNT * 100), time: left(setsEnd(day) - now) }));
     for (const set of sets) grid.appendChild(setCard(set, { profile, freeShop, onBuySet, onView }));
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'btn front-more';
-    more.textContent = t('See all sets');
-    more.addEventListener('click', () => onTab('set'));
-    grid.appendChild(more);
+    const note = document.createElement('p');
+    note.className = 'front-note';
+    note.textContent = t('Sets rotate every 3 days. Every item can also be bought on its own.');
+    grid.appendChild(note);
   }
 }

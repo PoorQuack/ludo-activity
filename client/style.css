@@ -1995,7 +1995,7 @@ img[src*="/emotes/aliaa/"] { image-rendering: pixelated; }
 .set-off { flex: none; font-size: 12px; font-weight: 800; color: #04140c; background: var(--ludo-green); border-radius: 99px; padding: 2px 8px; }
 .set-list { font-size: 12px; color: var(--muted); line-height: 1.35; }
 .set-card .btn s, .item .btn s { opacity: 0.6; font-weight: 600; margin-inline-start: 4px; }
-.sets-tab { font-weight: 800; }
+.front-note { grid-column: 1 / -1; margin: 2px 2px 8px; font-size: 12px; opacity: .7; text-align: center; }
 @media (max-width: 520px) { .set-card { grid-column: 1 / -1; } }
 
 /* Settings → Sound: the music credits, folded away under the sliders */

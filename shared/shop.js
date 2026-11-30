@@ -463,9 +463,12 @@ export const limitedEnds = (day = dayKeyOf()) => ((Math.floor((dayNum(day) + 3) 
 export const priceOf = (item, day = dayKeyOf()) =>
   dailyDeals(day).some((d) => d.id === item.id) ? Math.round((item.price * (1 - DEAL_DISCOUNT)) / 10) * 10 : item.price;
 
-// Sets: a matching token, dice and board (or two of them), 10% off what they cost apart. Already
-// own some of a set? You pay for the rest, still 10% off.
-export const SET_DISCOUNT = 0.1;
+// Sets: a matching token, dice and board (or two of them). They're sold as sets only while
+// they're on the Featured page (setsNow: two at a time, one for coins and one for gems, changing
+// every FEATURE_DAYS days), 25% off what they cost apart. Already own some of a set? You pay for
+// the rest, still 25% off. (Prices are worked out from the full prices, so a daily deal on one of
+// the items never stacks on top: only the bigger discount counts.)
+export const SET_DISCOUNT = 0.25;
 export const SETS = [
   { id: 'set-constellation', name: 'Constellation set', items: ['token-constellation', 'dice-constellation', 'board-constellation'] },
   { id: 'set-royal', name: 'Royal set', items: ['token-crown', 'dice-gold', 'board-royal'] },
@@ -500,6 +503,24 @@ export const SETS = [
   { id: 'set-steampunk-workshop', name: 'Steampunk Workshop set', items: ['token-steampunk-workshop', 'dice-steampunk-workshop', 'board-steampunk-workshop'] },
 ];
 export const SETS_BY_ID = Object.fromEntries(SETS.map((set) => [set.id, set]));
+
+// Seasonal sets: only on offer in their months (1-12), and then always one of the two
+const SEASONAL_SETS = { 'set-christmas-holiday': [12] };
+const inSeason = (set, day) => !SEASONAL_SETS[set.id] || SEASONAL_SETS[set.id].includes(Number(day.slice(5, 7)));
+// The two sets on offer on `day` (the same for everyone): one paid in coins, one in gems
+export function setsNow(day = dayKeyOf()) {
+  const period = Math.floor(dayNum(day) / FEATURE_DAYS);
+  const pool = SETS.filter((set) => inSeason(set, day) && set.items.every((id) => sellable(ITEMS[id]) && !ITEMS[id].limited));
+  const slot = (currency, k) => {
+    const all = pool.filter((set) => setCurrency(set) === currency);
+    const season = all.find((set) => SEASONAL_SETS[set.id]);
+    if (season) return season;
+    return all.length ? all[(period + k) % all.length] : null;
+  };
+  return [slot('coins', 0), slot('gems', 7)].filter(Boolean);
+}
+// When the sets on offer change next (ms): with the featured Legendary
+export const setsEnd = (day = dayKeyOf()) => featuredEnds(day);
 
 // What a set costs this player: { full, price, missing, currency } (price 0 and no missing items:
 // owned). Every item in a set is paid in the same currency (test/sets.test.js checks).

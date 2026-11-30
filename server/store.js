@@ -5,7 +5,7 @@ import path from 'node:path';
 import { randomInt } from 'node:crypto';
 import { BADGES, BADGES_BY_ID, BADGE_STATS, LEVELS, MAX_PINS, badgeValue, levelFor } from '../shared/badges.js';
 import { PASS_TIERS, PASS_XP, passRewards, seasonMonth, seasonEnd, tierFor, XP_PER_TIER } from '../shared/pass.js';
-import { FIRST_PACK_BONUS, ITEMS, STARTING_COINS, DEFAULT_EQUIPPED, DAILY_COIN_CAP, ownsItem, SETS_BY_ID, setPrice, priceOf, currencyOf, inShop } from '../shared/shop.js';
+import { FIRST_PACK_BONUS, ITEMS, STARTING_COINS, DEFAULT_EQUIPPED, DAILY_COIN_CAP, ownsItem, SETS_BY_ID, setsNow, setPrice, priceOf, currencyOf, inShop } from '../shared/shop.js';
 
 const SAVE_DELAY_MS = 1000;
 // The daily chest: a d20, 5 coins a pip
@@ -485,10 +485,12 @@ export class ProfileStore {
     this.checkBadges(id); // (Collector)
   }
 
-  // A whole set: the missing items at 10% off, and the whole look put on.
+  // A whole set: the missing items at the set discount, and the whole look put on. Only the sets
+  // on offer today (setsNow) can be bought as sets.
   buySet(id, setId) {
     const set = SETS_BY_ID[setId];
     if (!set) throw new Error('Unknown item');
+    if (!this.freeShop && !setsNow(this.dayKey()).includes(set)) throw new Error("That set isn't on offer right now");
     const p = this.get(id);
     const { price, missing, currency } = setPrice(set, p);
     if (!missing.every((m) => inShop(ITEMS[m], this.dayKey()))) throw new Error("That isn't in the shop right now");

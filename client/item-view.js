@@ -264,7 +264,7 @@ function renderInfo() {
   }
 }
 
-// A set: what's in it, what it would cost apart, and 10% off that.
+// A set: what's in it, what it would cost apart, and the set discount off that.
 function renderSetInfo() {
   sceneRow(open.item.items.find((id) => id.startsWith('board-')));
   const { item: set, ctx } = open;
@@ -277,7 +277,7 @@ function renderSetInfo() {
   el.querySelector('.item-title').textContent = t(set.name);
   el.querySelector('.item-desc').textContent = t('Everything in it: {items}.', { items: set.items.map((id) => t(ITEMS[id].name) + ' (' + t(TYPE[ITEMS[id].type].label) + ')').join(', ') });
   el.querySelector('.item-note').innerHTML = `${ico('eye')}<span></span>`;
-  el.querySelector('.item-note span').textContent = t('Buying the set puts the whole look on at once. Already own some of it? You pay for the rest, still 10% off.');
+  el.querySelector('.item-note span').textContent = t('Buying the set puts the whole look on at once. Already own some of it? You pay for the rest, still {n}% off.', { n: Math.round(SET_DISCOUNT * 100) });
   el.querySelector('.item-close').setAttribute('aria-label', t('Close'));
   const action = el.querySelector('.item-action');
   const hasDice = set.items.some((id) => ITEMS[id].type === 'dice');
