@@ -3270,7 +3270,7 @@ html.pip .join-prompt { display: none; }
 .dev-owned summary { cursor: pointer; font-size: 13px; opacity: 0.85; }
 .dev-owned p { margin: 4px 0; font-size: 12px; opacity: 0.8; }
 .seat-top > .dev-tag { flex: none; margin-inline-start: -4px; }
-.players-col .seat-top > .dev-tag { grid-column: 2; grid-row: 1; justify-self: end; align-self: end; margin: 0 0 3px; }
+.players-col .seat-top > .dev-tag { grid-column: 1; grid-row: 1 / span 3; justify-self: end; align-self: end; margin: 0; position: relative; z-index: 4; box-shadow: 0 0 0 2px var(--panel); }
 
 /* "Your coins can buy …" on the menu (main.js renderShopNudge) */
 .shop-nudge { border-color: rgba(242, 191, 63, 0.45); background: linear-gradient(100deg, rgba(242, 191, 63, 0.12), var(--panel) 60%); }
