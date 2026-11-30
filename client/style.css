@@ -3232,13 +3232,14 @@ html.pip .join-prompt { display: none; }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg:is(:hover, :focus-within) { position: relative; z-index: 5; }
 :is([data-chat], #lobby-chat) .chat-log .chat-line:is(:hover, :focus-within) { position: relative; z-index: 4; }
 
-/* the Reply / react menu belongs to the message: it starts at the bubble's edge next to the
-   picture and grows over the message, never over the picture (mirrored for your own messages
-   and right-to-left languages) */
-:is([data-chat], #lobby-chat) .chat-log .line-acts { left: 4px; right: auto; }
-:is([data-chat], #lobby-chat) .chat-log .chat-msg.me .line-acts { left: auto; right: 4px; }
-[dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .line-acts { left: auto; right: 4px; }
-[dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg.me .line-acts { left: 4px; right: auto; }
+/* the Reply / react menu sits beside the bubble, at its far end (away from the picture): never on
+   the name above or the words. Others' messages: right of the bubble, above the AI chip; your
+   own: left of it (mirrored for right-to-left languages) */
+:is([data-chat], #lobby-chat) .chat-log .chat-line-row { position: relative; }
+:is([data-chat], #lobby-chat) .chat-log .line-acts { top: 50%; translate: 0 -50%; bottom: auto; left: calc(100% + 6px); right: auto; }
+:is([data-chat], #lobby-chat) .chat-log .chat-msg.me .line-acts { top: 50%; translate: 0 -50%; left: auto; right: calc(100% + 6px); }
+[dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .line-acts { left: auto; right: calc(100% + 6px); }
+[dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg.me .line-acts { right: auto; left: calc(100% + 6px); }
 
 /* Kitty Cuddle: the cat's gold sparkles twinkle and its bells catch the light */
 [data-frame='frame-kitty'] { --img: url('/frames/frame-kitty.webp?v=2'); --s: 2.103; box-shadow: none; scale: min(1, calc(1.6 / var(--s))); }
@@ -3300,3 +3301,6 @@ html.pip .join-prompt { display: none; }
 }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg.me .chat-av:is([data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-']) { margin-inline: 16px 14px; }
 :is([data-chat], #lobby-chat) .chat-log .chat-msg.run-on .chat-av:is([data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-']) { margin-block: 0; }
+/* while the menu is out beside a message, the AI chip moves along to sit after it (still tappable) */
+:is([data-chat], #lobby-chat) .chat-log .chat-msg:not(.me) .chat-line:is(:hover, :focus-within, .acts-on) .chat-line-content > .tr-btn { left: calc(100% + 80px); }
+[dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg:not(.me) .chat-line:is(:hover, :focus-within, .acts-on) .chat-line-content > .tr-btn { left: auto; right: calc(100% + 80px); }
