@@ -550,7 +550,7 @@ test('a sticker-only chat message also floats over your base', () => {
   room.host(u); // seated at 0
   room.say(u, ':bonk:');
   assert.equal(room.chat.at(-1).text, ':bonk:');
-  assert.equal(room.emotes.at(-1).img, '/emotes/hamster/bonk.png');
+  assert.equal(room.emotes.at(-1).img, '/emotes/hamster/bonk.webp?v=2');
   assert.equal(room.emotes.at(-1).seat, 0);
   room.lastChat.clear();
   room.say(u, 'nice :bonk: move'); // a sticker inside text stays chat-only
@@ -569,7 +569,7 @@ test('emote packs: idx picks an image entry, ownership is required', () => {
   store.get('u').owned.push('emote-pack-hamster');
   assert.throws(() => room.emote(u, 'emote-pack-hamster', 99), /Unknown emote/);
   room.emote(u, 'emote-pack-hamster', 0);
-  assert.equal(room.emotes[0].img, '/emotes/hamster/thumbsup.png');
+  assert.equal(room.emotes[0].img, '/emotes/hamster/thumbsup.webp?v=2');
   assert.equal(room.emotes[0].emoji, undefined);
   assert.throws(() => store.equip('u', 'emote-pack-hamster'), /can't be equipped/);
   room.destroy();

@@ -336,6 +336,7 @@ function buildStage(item, profile) {
         const img = document.createElement('img');
         img.src = e.img;
         img.alt = e.name;
+        if (e.anim) img.dataset.anim = e.anim;
         cell.appendChild(img);
       } else cell.textContent = e.emoji;
       if (list.length > 1) {

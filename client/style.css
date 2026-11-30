@@ -3301,3 +3301,48 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-sakura']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
 [data-frame='frame-sakura']::after { inset: calc(-50% * (var(--s) - 1) - 6%); background: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='translate(18 30) rotate(20) scale(1.0)' opacity='0.9'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(82 22) rotate(-35) scale(0.8)' opacity='0.75'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(94 58) rotate(60) scale(0.9)' opacity='0.85'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(70 92) rotate(140) scale(0.75)' opacity='0.7'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(28 88) rotate(-120) scale(0.85)' opacity='0.8'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(6 60) rotate(95) scale(0.7)' opacity='0.65'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3Cg transform='translate(50 6) rotate(10) scale(0.65)' opacity='0.6'%3E%3Cpath d='M0-6C4-5 5 1 0 6C-5 1-4-5 0-6Z' fill='%23ffc2d6'/%3E%3Cpath d='M0-6C1-3 1 2 0 6' stroke='%23f39ab8' stroke-width='.6' fill='none'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; opacity: 0.7; animation: pf-spin 26s linear infinite, pf-drift 6s ease-in-out infinite; }
 @keyframes pf-drift { 0%, 100% { opacity: 0.6; } 50% { opacity: 0.95; } }
+
+/* ---------- stickers that move (shared/shop.js `anim`) ----------
+   Each sticker is a still picture; its loop is played here, so they cost nothing extra to load.
+   In chat and the shop they always move; in the picker, when you point at one. Everything turns
+   about the sticker's foot, so portraits cut off at the bottom stay on their line. */
+:is(.chat-sticker, .item-stickers img, .emoji-pop img)[data-anim] { transform-origin: 50% 96%; animation: var(--st) var(--st-t, 1.4s) ease-in-out infinite; animation-play-state: running; }
+.emoji-pop img[data-anim] { animation-play-state: paused; }
+.emoji-pop :is(button:hover, button:focus-visible) img[data-anim] { animation-play-state: running; }
+[data-anim='bounce'] { --st: st-bounce; --st-t: 1.1s; }
+[data-anim='hop'] { --st: st-hop; --st-t: 0.8s; }
+[data-anim='breathe'] { --st: st-breathe; --st-t: 2.6s; }
+[data-anim='tilt'] { --st: st-tilt; --st-t: 1.8s; }
+[data-anim='stare'] { --st: st-stare; --st-t: 3.2s; }
+[data-anim='wave'] { --st: st-wave; --st-t: 1.2s; }
+[data-anim='wiggle'] { --st: st-wiggle; --st-t: 0.9s; }
+[data-anim='pulse'] { --st: st-pulse; --st-t: 1.2s; }
+[data-anim='recoil'] { --st: st-recoil; --st-t: 1.6s; }
+[data-anim='droop'] { --st: st-droop; --st-t: 2.8s; }
+[data-anim='shake'] { --st: st-shake; --st-t: 0.9s; }
+[data-anim='tremble'] { --st: st-tremble; --st-t: 0.5s; }
+[data-anim='cackle'] { --st: st-cackle; --st-t: 0.7s; }
+[data-anim='wobble'] { --st: st-wobble; --st-t: 1.3s; }
+[data-anim='rock'] { --st: st-rock; --st-t: 1.6s; }
+[data-anim='nod'] { --st: st-nod; --st-t: 1.8s; }
+[data-anim='bonk'] { --st: st-bonk; --st-t: 1.1s; }
+[data-anim='pant'] { --st: st-pant; --st-t: 0.6s; }
+@keyframes st-bounce { 0%, 100% { transform: none; } 30% { transform: translateY(-7%) scale(0.97, 1.05); } 55% { transform: translateY(0) scale(1.05, 0.95); } 75% { transform: scale(0.99, 1.01); } }
+@keyframes st-hop { 0%, 100% { transform: scale(1.04, 0.96); } 45% { transform: translateY(-10%) scale(0.97, 1.05); } }
+@keyframes st-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.03); } }
+@keyframes st-tilt { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-5deg); } 60% { transform: rotate(3deg); } }
+@keyframes st-stare { 0%, 70%, 100% { transform: none; } 78% { transform: scale(1.04); } 86% { transform: scale(1.02); } }
+@keyframes st-wave { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes st-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-4deg) scale(1.02); } 75% { transform: rotate(4deg) scale(1.02); } }
+@keyframes st-pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.08); } 60% { transform: scale(1.03); } }
+@keyframes st-recoil { 0%, 100% { transform: none; } 20% { transform: translateX(-4%) rotate(-5deg) scale(0.98, 1.03); } 50% { transform: translateX(-3%) rotate(-4deg); } }
+@keyframes st-droop { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.02, 0.96) translateY(1%); } }
+@keyframes st-shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50% { transform: translateX(-4%) rotate(-1deg); } 20%, 40% { transform: translateX(4%) rotate(1deg); } 60% { transform: none; } }
+@keyframes st-tremble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.6%); } 75% { transform: translateX(1.6%); } }
+@keyframes st-cackle { 0%, 100% { transform: rotate(0) scale(1); } 25% { transform: rotate(-3deg) scale(1.03, 0.97); } 50% { transform: translateY(-3%) scale(0.98, 1.03); } 75% { transform: rotate(3deg) scale(1.03, 0.97); } }
+@keyframes st-wobble { 0%, 100% { transform: scale(1, 1); } 25% { transform: scale(1.04, 0.96) rotate(-1.5deg); } 75% { transform: scale(0.97, 1.03) rotate(1.5deg); } }
+@keyframes st-rock { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes st-nod { 0%, 60%, 100% { transform: none; } 20% { transform: rotate(-3deg) scale(1, 0.97); } 40% { transform: rotate(2deg); } }
+@keyframes st-bonk { 0%, 55%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 40% { transform: rotate(5deg) scale(1.03, 0.97); } }
+@keyframes st-pant { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.98); } }
+@media (prefers-reduced-motion: reduce) { [data-anim] { animation: none !important; } }

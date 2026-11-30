@@ -1049,7 +1049,7 @@ function stickerGroups() {
     if (!ownsItem(profile, i.id)) continue;
     if (i.type === 'emote' && i.img) singles.push({ img: i.img, name: i.name, insert: `:${i.slug}:` });
     else if (i.type === 'emote-pack') {
-      const entries = i.emotes.map((e) => ({ img: e.img, name: e.name, insert: `:${e.slug}:` }));
+      const entries = i.emotes.map((e) => ({ img: e.img, name: e.name, insert: `:${e.slug}:`, anim: e.anim || '' }));
       groups.push({ id: i.id, name: i.name, icon: entries[0]?.img, entries });
     }
   }
@@ -1135,6 +1135,7 @@ function renderEmojiPop(box, groups, current, onPick) {
     img.src = e.img;
     img.alt = e.name;
     img.loading = 'lazy';
+    if (e.anim) img.dataset.anim = e.anim; // moves when you point at it (style.css)
     b.appendChild(img);
     b.addEventListener('click', () => {
       // Tap = send: the sticker goes straight to chat (and floats over your base in a room).
@@ -5415,6 +5416,7 @@ function renderChatTokens(target, text, logEl, stickerOnly, mentions = null) {
       const img = document.createElement('img');
       img.className = stickerOnly ? 'chat-sticker' : 'chat-emote';
       img.src = hit.img;
+      if (hit.anim) img.dataset.anim = hit.anim; // its little loop (style.css .st-*)
       img.alt = `:${slug}:`;
       img.title = hit.name;
       img.addEventListener('load', () => keepAtBottom(logEl));

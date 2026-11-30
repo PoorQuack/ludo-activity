@@ -1222,5 +1222,7 @@
   "Non-JSON LLM response": "Ответ ИИ не в JSON",
   "Missing sticker placeholder": "Нет метки стикера",
   "Missing translated text": "Нет переведённого текста",
-  "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "Кольцо из розовой меди с золотой филигранью, цветами сакуры и летящими лепестками."
+  "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "Кольцо из розовой меди с золотой филигранью, цветами сакуры и летящими лепестками.",
+  "Tabby pack": "Набор полосатого кота",
+  "Calico pack": "Набор трёхцветной кошки"
 }
