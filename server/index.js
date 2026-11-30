@@ -821,6 +821,12 @@ function sendFriends(userId) {
 }
 // The inbox: personal notices, announcements, and (from the friends book) requests waiting
 const inbox = new Inbox(INBOX_FILE);
+// Items taken out of the game (shared/shop.js RETIRED): refund their owners, with a note
+for (const r of store.retireItems()) {
+  const back = [r.coins && `${r.coins} coins`, r.gems && `${r.gems} gems`].filter(Boolean).join(' and ');
+  inbox.message(r.id, `${r.items.join(', ')} ${r.items.length > 1 ? 'have' : 'has'} left the shop`, `We took ${r.items.length > 1 ? 'these frames' : 'this frame'} out of the game, so you got back what you paid: ${back}.`);
+  console.log(`Retired ${r.items.join(', ')} from ${r.id}: refunded ${back}`);
+}
 function sendInbox(userId) {
   sendTo(userId, { type: 'inbox', ...inbox.view(userId), requests: social.requests(userId), canAnnounce: ADMIN_IDS.has(userId) });
 }

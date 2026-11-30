@@ -5,7 +5,7 @@ import path from 'node:path';
 import { randomInt } from 'node:crypto';
 import { BADGES, BADGES_BY_ID, BADGE_STATS, LEVELS, MAX_PINS, badgeValue, levelFor } from '../shared/badges.js';
 import { PASS_TIERS, PASS_XP, passRewards, seasonMonth, seasonEnd, tierFor, XP_PER_TIER } from '../shared/pass.js';
-import { FIRST_PACK_BONUS, ITEMS, STARTING_COINS, DEFAULT_EQUIPPED, DAILY_COIN_CAP, ownsItem, SETS_BY_ID, setsNow, setPrice, priceOf, currencyOf, inShop } from '../shared/shop.js';
+import { FIRST_PACK_BONUS, ITEMS, STARTING_COINS, DEFAULT_EQUIPPED, DAILY_COIN_CAP, ownsItem, SETS_BY_ID, setsNow, setPrice, RETIRED, priceOf, currencyOf, inShop } from '../shared/shop.js';
 
 const SAVE_DELAY_MS = 1000;
 // The daily chest: a d20, 5 coins a pip
@@ -323,6 +323,29 @@ export class ProfileStore {
     p.coins = Math.max(0, p.coins + amount);
     this.changed(id);
     return p.coins;
+  }
+
+  // Takes retired items (shared/shop.js RETIRED) off everyone who owns one and gives back what they
+  // cost; one being worn comes off. Returns [{ id, items: [names], coins, gems }] for the notes.
+  retireItems(retired = RETIRED) {
+    const out = [];
+    for (const [id, p] of this.profiles) {
+      const gone = p.owned.filter((itemId) => retired[itemId]);
+      if (!gone.length) continue;
+      const back = { id, items: [], coins: 0, gems: 0 };
+      for (const itemId of gone) {
+        const r = retired[itemId];
+        back.items.push(r.name);
+        back[r.currency === 'gems' ? 'gems' : 'coins'] += r.price;
+        if (p.equipped[r.type] === itemId) p.equipped[r.type] = DEFAULT_EQUIPPED[r.type];
+      }
+      p.owned = p.owned.filter((itemId) => !retired[itemId]);
+      p.coins += back.coins;
+      p.gems += back.gems;
+      this.changed(id);
+      out.push(back);
+    }
+    return out;
   }
 
   // Admin: the same for gems. Never below 0. Returns the new balance.

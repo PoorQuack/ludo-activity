@@ -61,3 +61,18 @@ test("the owner's free shop: their buys cost nothing, any set too; everyone else
   player.coins = 0;
   assert.throws(() => store.buy('1', 'token-neon'), /Not enough/);
 });
+
+test('retired items: taken off their owners, refunded once, and a worn one comes off', () => {
+  const store = new ProfileStore(null);
+  const p = store.get('1');
+  p.owned.push('frame-old', 'frame-oldgem');
+  p.equipped.frame = 'frame-old';
+  const coins = p.coins;
+  const retired = { 'frame-old': { name: 'Old', type: 'frame', price: 250, currency: 'coins' }, 'frame-oldgem': { name: 'Gem one', type: 'frame', price: 560, currency: 'gems' } };
+  assert.deepEqual(store.retireItems(retired), [{ id: '1', items: ['Old', 'Gem one'], coins: 250, gems: 560 }]);
+  assert.equal(p.coins, coins + 250);
+  assert.equal(p.gems, 560);
+  assert.equal(p.equipped.frame, 'frame-none');
+  assert.ok(!p.owned.includes('frame-old'));
+  assert.deepEqual(store.retireItems(retired), [], 'only once');
+});

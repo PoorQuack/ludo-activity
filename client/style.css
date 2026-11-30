@@ -2452,15 +2452,12 @@ button, .btn { touch-action: manipulation; }
 .avatar[data-frame]::before, .pf[data-frame]::before, .avatar[data-frame]::after, .pf[data-frame]::after { content: ''; position: absolute; pointer-events: none; }
 /* The shop's frames are painted pictures (/frames/*.webp, the ring centred, its hole the size of
    the picture times 1/--s): Walnut, Gold (a glint), Flame (it flickers), Crown (the crown glints) */
-[data-frame='frame-bronze'], [data-frame='frame-gold'], [data-frame='frame-flame'], [data-frame='frame-crown'] { box-shadow: none; }
-[data-frame='frame-bronze']::before, [data-frame='frame-gold']::before, [data-frame='frame-flame']::before, [data-frame='frame-crown']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
-[data-frame='frame-bronze'] { --img: url('/frames/frame-walnut.webp'); --s: 1.37; }
+[data-frame='frame-gold'], [data-frame='frame-flame'] { box-shadow: none; }
+[data-frame='frame-gold']::before, [data-frame='frame-flame']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; }
 [data-frame='frame-gold'] { --img: url('/frames/frame-gold.webp'); --s: 1.56; }
 [data-frame='frame-gold']::before { animation: pf-glint 3.4s ease-in-out infinite; }
 [data-frame='frame-flame'] { --img: url('/frames/frame-flame.webp'); --s: 1.69; }
 [data-frame='frame-flame']::before { animation: pf-burn 1.1s ease-in-out infinite alternate; transform-origin: 50% 55%; }
-[data-frame='frame-crown'] { --img: url('/frames/frame-crown.webp'); --s: 1.75; }
-[data-frame='frame-crown']::before { animation: pf-glint 2.6s ease-in-out infinite; }
 @keyframes pf-burn { from { filter: brightness(0.92) saturate(1); transform: scale(1); } to { filter: brightness(1.18) saturate(1.25); transform: scale(1.025); } }
 @keyframes pf-spin { to { transform: rotate(360deg); } }
 @keyframes pf-flicker { from { opacity: 0.75; } to { opacity: 1; } }
@@ -2575,13 +2572,11 @@ button, .btn { touch-action: manipulation; }
   #shop .screen-head { grid-template-columns: auto 1fr auto; gap: 8px; }
   #shop .screen-head h2 { font-size: 18px; text-align: center; }
 }
-/* Image frames (Cyber Neon, the leaderboard's rank frames): a picture drawn around the avatar.
+/* Image frames (the leaderboard's rank frames): a picture drawn around the avatar.
    --s: the picture's size against the avatar's, --dy: nudged up or down to centre its ring */
-[data-frame='frame-neon'], [data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-'],
+[data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-'],
 [data-pod-frame^='frame-rank-'], [data-pod-frame^='frame-month-'], [data-pod-frame^='frame-all-'] { box-shadow: none; }
-[data-frame='frame-neon']::before, [data-frame^='frame-rank-']::before, [data-frame^='frame-month-']::before, [data-frame^='frame-all-']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; transform: translateY(var(--dy, 0%)); }
-[data-frame='frame-neon'] { --img: url('/frames/frame-cyber-neon.webp'); --s: 1.62; }
-[data-frame='frame-neon']::before { animation: pf-pulse 2.4s ease-in-out infinite; }
+[data-frame^='frame-rank-']::before, [data-frame^='frame-month-']::before, [data-frame^='frame-all-']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; transform: translateY(var(--dy, 0%)); }
 [data-frame='frame-rank-1'], [data-pod-frame='frame-rank-1'] { --img: url('/frames/frame-rank-1.webp'); --s: 2.55; --dy: -4%; }
 [data-frame='frame-rank-2'], [data-pod-frame='frame-rank-2'] { --img: url('/frames/frame-rank-2.webp'); --s: 2.3; --dy: -6%; }
 [data-frame='frame-rank-3'], [data-pod-frame='frame-rank-3'] { --img: url('/frames/frame-rank-3.webp'); --s: 1.92; --dy: 7.4%; }

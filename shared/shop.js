@@ -361,11 +361,8 @@ export const SHOP_ITEMS = [
     ],
   },
   { id: 'frame-none', type: 'frame', name: 'No frame', rarity: 'common', price: 0 },
-  { id: 'frame-bronze', type: 'frame', name: 'Walnut', rarity: 'rare', price: 250, img: '/frames/frame-walnut.webp', desc: 'A turned walnut ring with a deep, polished grain.' },
   { id: 'frame-gold', type: 'frame', name: 'Gold', rarity: 'epic', price: 150, priceCurrency: 'gems', img: '/frames/frame-gold.webp', desc: 'Ornate gold scrollwork set with little jewels, catching the light.' },
   { id: 'frame-flame', type: 'frame', name: 'Flame', rarity: 'legendary', price: 500, priceCurrency: 'gems', limited: true, img: '/frames/frame-flame.webp', perk: 'Real flames curl round your picture, flickering and breathing.' },
-  { id: 'frame-crown', type: 'frame', name: 'Crown', rarity: 'legendary', price: 600, priceCurrency: 'gems', limited: true, img: '/frames/frame-crown.webp', perk: 'A royal gold crown sits on top of your picture, glinting.' },
-  { id: 'frame-neon', type: 'frame', name: 'Cyber Neon', rarity: 'legendary', price: 560, priceCurrency: 'gems', limited: true, vip: true, img: '/frames/frame-cyber-neon.webp', perk: 'Neon circuits in cyan and magenta, softly pulsing.' },
   { id: 'frame-grove', type: 'frame', name: 'Enchanted Grove', rarity: 'rare', price: 300, img: '/frames/frame-grove.webp?v=2', desc: 'Twisted vines with leaves, little flowers and green gems.' },
   { id: 'frame-coral', type: 'frame', name: 'Coral Reef', rarity: 'rare', price: 300, img: '/frames/frame-coral.webp?v=2', desc: 'A curling wave with coral, starfish, shells and pearls.' },
   { id: 'frame-pirate', type: 'frame', name: 'Pirate’s Rope', rarity: 'rare', price: 300, img: '/frames/frame-pirate.webp?v=2', desc: 'Weathered planks and rope under a skull-and-crossbones hat.' },
@@ -543,6 +540,14 @@ for (const item of SHOP_ITEMS) {
 }
 
 
+// Items taken out of the game. Anyone who owned one gets back what it cost (server/store.js
+// retireItems, on start-up) and an inbox note; one they were wearing comes off.
+export const RETIRED = {
+  'frame-bronze': { name: 'Walnut', type: 'frame', price: 250, currency: 'coins' },
+  'frame-neon': { name: 'Cyber Neon', type: 'frame', price: 560, currency: 'gems' },
+  'frame-crown': { name: 'Crown', type: 'frame', price: 600, currency: 'gems' },
+};
+
 export const DEFAULT_EQUIPPED = { token: 'token-classic', dice: 'dice-classic', board: 'board-classic', taunt: 'taunt-none', frame: 'frame-none' };
 
 // Free items are owned by everyone.
@@ -590,4 +595,4 @@ export const PAID_ITEMS = Object.fromEntries([
 // Shop items new in the latest update: tagged "New" in the shop until the player has looked at
 // them (on each device). Change this list with each update that adds items; items added later
 // than a player's first visit are tagged automatically anyway.
-export const NEW_ITEMS = new Set(['frame-kitty', 'frame-galaxy', 'frame-lava', 'frame-skulls', 'frame-void', 'frame-frost', 'frame-synth', 'frame-clock', 'frame-grove', 'frame-coral', 'frame-pirate', 'frame-fluff', 'frame-jester', 'frame-candy-cane', 'frame-velvet', 'frame-pharaoh', 'frame-porthole', 'frame-bat', 'frame-prism', 'frame-angel', 'frame-dragon', 'frame-neon', 'frame-rank-1', 'frame-rank-2', 'frame-rank-3', 'frame-bronze', 'frame-gold', 'frame-flame', 'frame-crown', 'emote-buffcat', 'emote-eatingchips', 'emote-cozykitten', 'emote-wadafak', 'emote-cathello', 'token-dino', 'board-crystal', 'emote-blepcat', 'token-sakura', 'dice-sakura', 'token-robot', 'token-penguin', 'token-ufo', 'token-dragon', 'dice-bubble', 'dice-slime', 'dice-robot', 'dice-ghost', 'dice-duck', 'dice-snowball', 'dice-comet', 'dice-alien', 'dice-dragon', 'taunt-bonk', 'taunt-bye', 'taunt-chicken', 'taunt-violin', 'taunt-clown', 'taunt-l', 'taunt-ggez', 'taunt-skill', 'taunt-cackle', 'taunt-fireworks', 'board-desert', 'board-sakura', 'board-arcade', 'board-haunted', 'board-swamp', 'board-factory', 'board-space', 'board-lair', 'token-woodland-grove', 'dice-woodland-grove', 'board-woodland-grove', 'token-street-playground', 'dice-street-playground', 'board-street-playground', 'token-space-odyssey', 'dice-space-odyssey', 'board-space-odyssey', 'token-pharaohs-oasis', 'dice-pharaohs-oasis', 'board-pharaohs-oasis', 'token-mystic-alchemy', 'dice-mystic-alchemy', 'board-mystic-alchemy', 'token-christmas-holiday', 'dice-christmas-holiday', 'board-christmas-holiday', 'token-turtle-lotus', 'dice-turtle-lotus', 'board-turtle-lotus', 'token-pirates-cove', 'dice-pirates-cove', 'board-pirates-cove', 'token-celestial-olympus', 'dice-celestial-olympus', 'board-celestial-olympus', 'token-steampunk-workshop', 'dice-steampunk-workshop', 'board-steampunk-workshop']);
+export const NEW_ITEMS = new Set(['frame-kitty', 'frame-galaxy', 'frame-lava', 'frame-skulls', 'frame-void', 'frame-frost', 'frame-synth', 'frame-clock', 'frame-grove', 'frame-coral', 'frame-pirate', 'frame-fluff', 'frame-jester', 'frame-candy-cane', 'frame-velvet', 'frame-pharaoh', 'frame-porthole', 'frame-bat', 'frame-prism', 'frame-angel', 'frame-dragon', 'frame-rank-1', 'frame-rank-2', 'frame-rank-3', 'frame-gold', 'frame-flame', 'emote-buffcat', 'emote-eatingchips', 'emote-cozykitten', 'emote-wadafak', 'emote-cathello', 'token-dino', 'board-crystal', 'emote-blepcat', 'token-sakura', 'dice-sakura', 'token-robot', 'token-penguin', 'token-ufo', 'token-dragon', 'dice-bubble', 'dice-slime', 'dice-robot', 'dice-ghost', 'dice-duck', 'dice-snowball', 'dice-comet', 'dice-alien', 'dice-dragon', 'taunt-bonk', 'taunt-bye', 'taunt-chicken', 'taunt-violin', 'taunt-clown', 'taunt-l', 'taunt-ggez', 'taunt-skill', 'taunt-cackle', 'taunt-fireworks', 'board-desert', 'board-sakura', 'board-arcade', 'board-haunted', 'board-swamp', 'board-factory', 'board-space', 'board-lair', 'token-woodland-grove', 'dice-woodland-grove', 'board-woodland-grove', 'token-street-playground', 'dice-street-playground', 'board-street-playground', 'token-space-odyssey', 'dice-space-odyssey', 'board-space-odyssey', 'token-pharaohs-oasis', 'dice-pharaohs-oasis', 'board-pharaohs-oasis', 'token-mystic-alchemy', 'dice-mystic-alchemy', 'board-mystic-alchemy', 'token-christmas-holiday', 'dice-christmas-holiday', 'board-christmas-holiday', 'token-turtle-lotus', 'dice-turtle-lotus', 'board-turtle-lotus', 'token-pirates-cove', 'dice-pirates-cove', 'board-pirates-cove', 'token-celestial-olympus', 'dice-celestial-olympus', 'board-celestial-olympus', 'token-steampunk-workshop', 'dice-steampunk-workshop', 'board-steampunk-workshop']);
