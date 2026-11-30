@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "خصم {n}% · أطقم جديدة بعد {time}",
   "A message needs a title": "يجب أن تحتوي الرسالة على عنوان",
   "From the Ludo team": "من فريق لودو",
-  "+{n} coins": "+{n} عملة"
+  "+{n} coins": "+{n} عملة",
+  "This player isn't taking friend requests": "هذا اللاعب لا يستقبل طلبات صداقة",
+  "This player only gets messages from friends": "هذا اللاعب يستقبل الرسائل من أصدقائه فقط"
 }

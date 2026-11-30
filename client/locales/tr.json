@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "%{n} indirim · yeni setlere {time}",
   "A message needs a title": "Mesajın bir başlığı olmalı",
   "From the Ludo team": "Ludo ekibinden",
-  "+{n} coins": "+{n} jeton"
+  "+{n} coins": "+{n} jeton",
+  "This player isn't taking friend requests": "Bu oyuncu arkadaşlık isteği kabul etmiyor",
+  "This player only gets messages from friends": "Bu oyuncu yalnızca arkadaşlarından mesaj alıyor"
 }

@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "{n}% 折扣 · {time} 后换新套装",
   "A message needs a title": "消息需要标题",
   "From the Ludo team": "来自 Ludo 团队",
-  "+{n} coins": "+{n} 金币"
+  "+{n} coins": "+{n} 金币",
+  "This player isn't taking friend requests": "该玩家不接受好友请求",
+  "This player only gets messages from friends": "该玩家只接收好友的消息"
 }

@@ -784,7 +784,7 @@ async function maybeInvite(ws, userId) {
   if (member === true) return; // already in
   if (ws.readyState === 1 && store.wantsInvite(userId)) ws.send(JSON.stringify({ type: 'invite', url: invite.url }));
 }
-const social = new SocialBook(SOCIAL_FILE);
+const social = new SocialBook(SOCIAL_FILE, { closed: ADMIN_IDS });
 const isOnline = (id) => userSockets.has(id);
 // Away from the game: @mentions and friends' messages reach them as a Discord DM (see notify.js)
 const notifier = new DiscordNotifier({

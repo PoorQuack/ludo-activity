@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "{n}% छूट · नए सेट {time} में",
   "A message needs a title": "संदेश का शीर्षक होना चाहिए",
   "From the Ludo team": "लूडो टीम की ओर से",
-  "+{n} coins": "+{n} सिक्के"
+  "+{n} coins": "+{n} सिक्के",
+  "This player isn't taking friend requests": "यह खिलाड़ी फ़्रेंड रिक्वेस्ट नहीं ले रहा",
+  "This player only gets messages from friends": "यह खिलाड़ी सिर्फ़ दोस्तों से संदेश लेता है"
 }

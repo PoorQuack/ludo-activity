@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "Знижка {n}% · нові набори через {time}",
   "A message needs a title": "Повідомлення має мати заголовок",
   "From the Ludo team": "Від команди Ludo",
-  "+{n} coins": "+{n} монет"
+  "+{n} coins": "+{n} монет",
+  "This player isn't taking friend requests": "Цей гравець не приймає запити в друзі",
+  "This player only gets messages from friends": "Цей гравець отримує повідомлення лише від друзів"
 }

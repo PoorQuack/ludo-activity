@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "Скидка {n}% · новые наборы через {time}",
   "A message needs a title": "У сообщения должен быть заголовок",
   "From the Ludo team": "От команды Ludo",
-  "+{n} coins": "+{n} монет"
+  "+{n} coins": "+{n} монет",
+  "This player isn't taking friend requests": "Этот игрок не принимает заявки в друзья",
+  "This player only gets messages from friends": "Этот игрок получает сообщения только от друзей"
 }

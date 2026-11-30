@@ -127,3 +127,28 @@ test('DirectMessages: only real players, and a few new chats with strangers a da
   clock += 86_400_000;
   dms.send(spammer, ids[DM_NEW_PER_DAY], 'a new day'); // tomorrow: allowed again
 });
+
+test("the owner's account: nobody can send a friend request or start a DM, but the owner can reach anyone", () => {
+  let clock = 1_700_000_000_000;
+  const owner = { id: '100000000000000009', name: 'Owner' };
+  const fan = { id: '100000000000000008', name: 'Fan' };
+  const pal = { id: '100000000000000007', name: 'Pal' };
+  const social = new SocialBook(null, { now: () => clock, closed: [owner.id] });
+  for (const u of [owner, fan, pal]) social.seen(u.id, u.name, '');
+  social.played([owner, fan, pal].map((u) => ({ userId: u.id, name: u.name })));
+  const dms = new DirectMessages(null, { social, now: () => (clock += 60_000) });
+
+  assert.throws(() => social.request(fan.id, owner.id), /isn't taking friend requests/);
+  assert.throws(() => dms.send(fan, owner.id, 'hi'), /only gets messages from friends/);
+  // other players are unaffected
+  assert.equal(social.request(fan.id, pal.id), 'sent');
+  dms.send(fan, pal.id, 'hi pal');
+
+  // the owner messages someone first: they can answer in that chat
+  dms.send(owner, fan.id, 'thanks for the bug report');
+  dms.send(fan, owner.id, 'no problem');
+  // the owner adds someone: once friends, they can message
+  assert.equal(social.request(owner.id, pal.id), 'sent');
+  assert.equal(social.request(pal.id, owner.id), 'accepted');
+  dms.send(pal, owner.id, 'hey');
+});

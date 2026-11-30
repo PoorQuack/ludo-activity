@@ -79,6 +79,10 @@ export class DirectMessages {
     if (this.last.size > 10_000) this.last.clear();
 
     const key = pairKey(fromId, targetId);
+    // Someone who only hears from people they added: friends, or replying to a chat they started
+    if (this.social?.closed?.has(targetId) && !this.social.isFriend(fromId, targetId) && !this.threads[key]?.msgs.some((m) => m.from === targetId)) {
+      throw new Error('This player only gets messages from friends');
+    }
     if (!this.threads[key] && !this.social?.isFriend?.(fromId, targetId)) {
       const day = new Date(t).toISOString().slice(0, 10);
       const n = this.started.get(fromId);

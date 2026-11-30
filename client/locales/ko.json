@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "{n}% 할인 · 새 세트까지 {time}",
   "A message needs a title": "메시지에는 제목이 필요해요",
   "From the Ludo team": "루도 팀이 보냄",
-  "+{n} coins": "+{n} 코인"
+  "+{n} coins": "+{n} 코인",
+  "This player isn't taking friend requests": "이 플레이어는 친구 요청을 받지 않아요",
+  "This player only gets messages from friends": "이 플레이어는 친구의 메시지만 받아요"
 }

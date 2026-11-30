@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "{n}%オフ · 新しいセットまで {time}",
   "A message needs a title": "メッセージにはタイトルが必要です",
   "From the Ludo team": "Ludoチームより",
-  "+{n} coins": "+{n}コイン"
+  "+{n} coins": "+{n}コイン",
+  "This player isn't taking friend requests": "このプレイヤーはフレンド申請を受け付けていません",
+  "This player only gets messages from friends": "このプレイヤーはフレンドからのメッセージのみ受け取ります"
 }

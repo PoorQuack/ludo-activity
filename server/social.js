@@ -19,9 +19,12 @@ const API = 'https://discord.com/api/v10';
 const isGuest = (id) => String(id).startsWith('guest-');
 
 export class SocialBook {
-  constructor(file, { now = Date.now } = {}) {
+  constructor(file, { now = Date.now, closed = [] } = {}) {
     this.file = file;
     this.now = now;
+    // Players (the game's owner) who only hear from people they added themselves: nobody can send
+    // them a friend request or start a DM with them, but they can add and message anyone.
+    this.closed = new Set(closed);
     this.users = new Map(); // id -> { met: [{ id, at }], friends: [id], in: [{ id, at }], out: [{ id, at }] }
     this.names = new Map(); // id -> latest display name
     this.avatars = new Map(); // id -> Discord avatar hash ('' for the default avatar)
@@ -117,6 +120,7 @@ export class SocialBook {
       return 'accepted';
     }
     if (u.out.some((r) => r.id === other)) return 'pending';
+    if (this.closed.has(other)) throw new Error("This player isn't taking friend requests");
     if (!u.met.some((m) => m.id === other) && (isGuest(other) || !this.names.has(other))) throw new Error('You can add people you have played with');
     if (u.friends.length >= MAX_FRIENDS) throw new Error(`You can have up to ${MAX_FRIENDS} friends`);
     if (u.out.length >= MAX_REQUESTS) throw new Error('You have a lot of requests waiting: give people time to answer');

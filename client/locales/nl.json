@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "{n}% korting · nieuwe sets over {time}",
   "A message needs a title": "Een bericht heeft een titel nodig",
   "From the Ludo team": "Van het Ludo-team",
-  "+{n} coins": "+{n} munten"
+  "+{n} coins": "+{n} munten",
+  "This player isn't taking friend requests": "Deze speler neemt geen vriendschapsverzoeken aan",
+  "This player only gets messages from friends": "Deze speler krijgt alleen berichten van vrienden"
 }

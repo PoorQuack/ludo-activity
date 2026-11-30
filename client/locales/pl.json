@@ -1139,5 +1139,7 @@
   "{n}% off · new sets in {time}": "{n}% taniej · nowe zestawy za {time}",
   "A message needs a title": "Wiadomość musi mieć tytuł",
   "From the Ludo team": "Od zespołu Ludo",
-  "+{n} coins": "+{n} monet"
+  "+{n} coins": "+{n} monet",
+  "This player isn't taking friend requests": "Ten gracz nie przyjmuje zaproszeń do znajomych",
+  "This player only gets messages from friends": "Ten gracz dostaje wiadomości tylko od znajomych"
 }
