@@ -86,18 +86,19 @@ export class Translator {
    *  nvidiaKey: NVIDIA's API key (build.nvidia.com); deeplKey: DeepL's (free keys end in ":fx");
    *  azureKey / azureRegion: Azure Translator's. Without any, Google and MyMemory only.
    */
-  constructor({ fetch: f = globalThis.fetch, now = Date.now, perUser = 20, perServer = 400, nvidiaKey = '', deeplKey = '', azureKey = '', azureRegion = '', feedback = null } = {}) {
+  constructor({ fetch: f = globalThis.fetch, now = Date.now, perUser = 20, perServer = 400, nvidiaKey = '', llmModel = '', deeplKey = '', azureKey = '', azureRegion = '', feedback = null } = {}) {
     this.fetch = f;
     this.feedback = feedback; // players' approved translations (server/tr-feedback.js)
     this.nvidiaKey = String(nvidiaKey || '').trim();
+    this.llmModel = String(llmModel || '').trim();
     this.deeplKey = String(deeplKey || '').trim();
     this.azureKey = String(azureKey || '').trim();
     this.azureRegion = String(azureRegion || '').trim();
     this.now = now;
     this.perUser = perUser;
     this.perServer = perServer;
-    this.cache = new Map(); // `${to}|${text}` -> { text, from }
-    this.detected = new Map(); // text -> language code, or 'und'
+    this.cache = new Map(); // `${ctxKey}|${hint}|${to}|${text}` -> { text, from }
+    this.detected = new Map(); // text -> { source, confident }
     this.windows = new Map(); // userId -> { start, count }
     this.server = { start: 0, count: 0 };
   }
@@ -117,7 +118,7 @@ export class Translator {
   /** Translates `text` into `to` (a game language code). Resolves to { text, from } ("from": the
    *  detected language; text is unchanged when it was already in `to`). `hint`: the language the
    *  writer chats in, a guess at what it's written in (Riva has to be told). */
-  async translate(userId, text, to, hint = '') {
+  async translate(userId, text, to, hint = '', { context = [] } = {}) {
     if (!LANGS.has(to)) throw new Error('Unknown language');
     const parts = String(text).split(STICKER);
     const words = parts.map((p, i) => (i % 2 === 0 ? p : null));
@@ -126,7 +127,8 @@ export class Translator {
     // the players' own translation, once enough of them agreed on it, beats any machine
     const players = this.feedback?.approvedFor(to, text);
     if (players) return { text: players.text, from: players.from || hint || '', approved: true };
-    const key = `${hint}|${to}|${text}`;
+    const ctxTag = String(text).trim().length <= 28 && context.length ? String(context.at(-1)?.text || '').slice(0, 60) : '';
+    const key = `${ctxTag}|${hint}|${to}|${text}`;
     const hit = this.cache.get(key);
     if (hit) {
       this.cache.delete(key); // most recently used goes to the back
@@ -134,6 +136,18 @@ export class Translator {
       return hit;
     }
     this.allowed(userId);
+    if (this.nvidiaKey && this.llmModel) {
+      try {
+        const llm = await this.llmTranslate(text, to, { hint, context });
+        if (llm) {
+          this.cache.set(key, llm);
+          if (this.cache.size > CACHE_MAX) this.cache.delete(this.cache.keys().next().value);
+          return llm;
+        }
+      } catch (err) {
+        console.error(`Translation (LLM ${this.llmModel}) failed: ${err.message}`);
+      }
+    }
     const pieces = sendable.map((p) => p.replace(/\s+/g, ' ').trim());
     let got = null;
     const joined = pieces.join(' ');
@@ -453,6 +467,74 @@ export class Translator {
     out = out.replace(/^(translation|traducción|traduction|terjemahan|übersetzung|traduzione|tradução|перевод|переклад|الترجمة|번역|翻訳|翻译)\s*:\s*/i, '');
     if (/^["“«].*["”»]$/s.test(out) && !/^["“«].*["”»]$/s.test(text)) out = out.slice(1, -1).trim();
     return out;
+  }
+
+  // Single-call context-aware chat translator (using Scottbott's NVIDIA NIM model, e.g. Kimi K2.6).
+  // Detects language, understands slang/code-switching/Ludo context, keeps `[S0]` sticker tags
+  // intact inside the full sentence, and falls back to the NMT chain cleanly if anything looks off.
+  async llmTranslate(text, to, { hint = '', context = [] } = {}) {
+    const stickers = [];
+    const masked = String(text).replace(STICKER, (m) => {
+      const idx = stickers.length;
+      stickers.push(m);
+      return `[S${idx}]`;
+    });
+    const targetName = CHAT_LANG[to]?.native ? `${CHAT_LANG[to].native} (${to})` : to;
+    const recent = (Array.isArray(context) ? context : [])
+      .slice(-3)
+      .map((c) => `${String(c?.name || 'Player').slice(0, 24)}: ${String(c?.text || '').replace(/\s+/g, ' ').trim().slice(0, 140)}`)
+      .filter(Boolean);
+    const system =
+      'You translate casual chat in an online Ludo board game (dice, sixes, pawns/tokens, captures, bases, rematch, gamer slang, Indonesian slang like gw/lu/udh/bgt/nyerah/mabar/klo/maen/hrs/gpp). ' +
+      `Translate ONLY the final message into ${targetName}. Return ONLY valid JSON with no extra prose: {"from":"<code>","text":"<translation>"}. ` +
+      'Rules: (1) "from" is the ISO 639-1 code of the message\'s main language (or es-419, pt-PT, zh-TW; use hr for Serbian/Bosnian, id for Malay, und for pure laughter/emoji/gg). ' +
+      '(2) Keep tone, mild swearing, URLs, @mentions, and exact placeholders [S0], [S1] unchanged in natural positions. ' +
+      '(3) Handle typos, missing accents, SMS shorthand, and code-switching cleanly. ' +
+      `(4) If the message is already purely in ${targetName}, keep "text" equal to the original message and set "from" accordingly. ` +
+      '(5) Never translate or include Context lines in "text".';
+    const hintLine = hint && CHAT_LANG[hint] ? `Writer's app language (hint only, ignore if text is another language): ${hint}\n` : '';
+    const ctxBlock = recent.length ? `Context (read-only previous messages):\n${recent.join('\n')}\n\n` : '';
+    const userMsg = `${ctxBlock}${hintLine}Message:\n${masked.slice(0, 1900)}`;
+    const req = (withEffort) => ({
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json', authorization: `Bearer ${this.nvidiaKey}` },
+      body: JSON.stringify({
+        model: this.llmModel,
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: userMsg },
+        ],
+        temperature: 0,
+        max_tokens: 700,
+        ...(withEffort ? { reasoning_effort: 'low' } : {}),
+        stream: false,
+      }),
+    });
+    let body;
+    try {
+      body = await this.get(NVIDIA, req(true), TIMEOUT_MS);
+    } catch (err) {
+      if (!String(err?.message || '').includes('HTTP 400')) throw err;
+      body = await this.get(NVIDIA, req(false), TIMEOUT_MS);
+    }
+    const rawContent = String(body?.choices?.[0]?.message?.content ?? '')
+      .replace(/<think>[\s\S]*?<\/think>/gi, '')
+      .trim();
+    if (!rawContent) throw new Error('Empty LLM response');
+    const jsonMatch = /\{[\s\S]*\}/.exec(rawContent);
+    if (!jsonMatch) throw new Error('Non-JSON LLM response');
+    const parsed = JSON.parse(jsonMatch[0]);
+    const outMasked = String(parsed?.text ?? '').trim();
+    if (!outMasked) throw new Error('Missing translated text');
+    for (let i = 0; i < stickers.length; i++) {
+      if (!outMasked.includes(`[S${i}]`)) throw new Error('Missing sticker placeholder');
+    }
+    const restored = outMasked.replace(/\[S(\d+)\]/g, (_, n) => stickers[Number(n)] ?? _);
+    const rawFrom = normalizeDetected(parsed?.from);
+    const aliased = DETECT_ALIAS[rawFrom] || rawFrom;
+    const from = !aliased || aliased === 'und' ? to : SOURCE_LANGS.has(aliased) ? aliased : '';
+    if (!from) throw new Error(`Unsupported detected source "${rawFrom}"`);
+    return { text: restored, from };
   }
 }
 

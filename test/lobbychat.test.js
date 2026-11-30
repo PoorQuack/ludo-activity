@@ -382,3 +382,61 @@ test('non-37 source languages like Albanian (sq) are not mislabelled as "Already
   assert.equal(r2.from, 'sq');
   assert.equal(r2.text, 'are you playing ludo');
 });
+
+test('single-call LLM mode uses context, keeps stickers intact, strips think tags, and falls back on error', async () => {
+  const seen = [];
+  const tr = new Translator({
+    nvidiaKey: 'k',
+    llmModel: 'moonshotai/kimi-k2.6',
+    deeplKey: 'd:fx',
+    fetch: async (url, init = {}) => {
+      const body = init.body ? JSON.parse(init.body) : {};
+      seen.push({ url, body });
+      if (url.includes('integrate.api.nvidia.com')) {
+        const userText = body.messages[1].content;
+        if (userText.includes('TRIGGER_FAIL')) return { ok: false, status: 503 };
+        if (userText.includes('RETRY_EFFORT') && body.reasoning_effort) {
+          return { ok: false, status: 400 };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            choices: [
+              {
+                message: {
+                  content: '<think>albanian chat</think>\n```json\n{"from":"sq","text":"are you playing [S0] buddy"}\n```',
+                },
+              },
+            ],
+          }),
+        };
+      }
+      if (url.includes('deepl.com')) {
+        return {
+          ok: true,
+          json: async () => ({ translations: body.text.map((t) => ({ text: `deepl:${t}`, detected_source_language: 'ES' })) }),
+        };
+      }
+      return { ok: false, status: 500 };
+    },
+  });
+
+  // Preserves sticker as [S0] inside one sentence and forwards recent context
+  const r = await tr.translate('ann', 'a po luan :buffcat: shok', 'en', 'en', {
+    context: [{ name: 'Bob', text: 'ku je' }],
+  });
+  assert.deepEqual(r, { text: 'are you playing :buffcat: buddy', from: 'sq' });
+  assert.equal(seen[0].body.model, 'moonshotai/kimi-k2.6');
+  assert.match(seen[0].body.messages[1].content, /Bob: ku je/);
+  assert.match(seen[0].body.messages[1].content, /\[S0\]/);
+
+  // Retries once without reasoning_effort when HTTP 400 occurs
+  const rRetry = await tr.translate('ann', 'RETRY_EFFORT', 'en', 'en');
+  assert.equal(rRetry.from, 'sq');
+  assert.equal(seen.filter((s) => s.body.model === 'moonshotai/kimi-k2.6').at(-1).body.reasoning_effort, undefined);
+
+  // Falls back cleanly to DeepL/NMT when LLM fails
+  const rFallback = await quiet(() => tr.translate('ann', 'TRIGGER_FAIL amigo', 'en', ''));
+  assert.equal(rFallback.text, 'deepl:TRIGGER_FAIL amigo');
+  assert.equal(rFallback.from, 'es');
+});

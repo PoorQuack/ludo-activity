@@ -16,6 +16,10 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
     `Rate`, `Undo`) so metadata no longer runs inline into the translated sentence or indents when
     wrapping.
 - Server (`server/translate.js`, `server/room.js`, `server/index.js`):
+  - Added Scottbott's NVIDIA NIM LLM translator (`moonshotai/kimi-k2.6` via `NVIDIA_API_KEY` /
+    `NIM_API_KEY` and `NVIDIA_TRANSLATE_MODEL`) as Tier 1 single-call JSON translation (`from` +
+    `text`) with up to 3 prior messages (`chatContext`) and inline `[S0]` sticker preservation,
+    falling back seamlessly to DeepL → Azure → Riva → Google → MyMemory on errors/timeouts.
   - Separated confident language detection from blind UI-language `hint` fallbacks so DeepL/Azure
     auto-detect instead of locking `source_lang` on wrong-language guesses (and expanded `ENGLISH`
     vocabulary + Azure tie-breaking so plain English from non-English users isn't forced to their

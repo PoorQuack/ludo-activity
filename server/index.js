@@ -604,7 +604,8 @@ const lobbyChat = new LobbyChat(LOBBY_CHAT_FILE, { profiles: store });
 const trFeedback = new TranslationFeedback(TR_FEEDBACK_FILE);
 const translator = new Translator({
   feedback: trFeedback,
-  nvidiaKey: process.env.NVIDIA_API_KEY,
+  nvidiaKey: process.env.NVIDIA_API_KEY || process.env.NIM_API_KEY,
+  llmModel: (process.env.NVIDIA_TRANSLATE_MODEL ?? process.env.NIM_MODEL ?? 'moonshotai/kimi-k2.6').trim(),
   deeplKey: process.env.DEEPL_API_KEY,
   azureKey: process.env.AZURE_TRANSLATOR_KEY,
   azureRegion: process.env.AZURE_TRANSLATOR_REGION,
@@ -718,6 +719,18 @@ function chatMessage(ctx, scope, msgId) {
   return null;
 }
 
+// Up to 3 prior messages in the same thread so ambiguous short replies ("Main", "One more?") have context.
+function chatContext(ctx, scope, msgId, limit = 3) {
+  let list = null;
+  if (scope === 'room') list = ctx.room?.chat.filter((m) => !m.system);
+  else if (scope === 'global' || scope === 'lang') list = lobbyChat.channel(channelId(scope, ctx.lobbyLang || 'en'))?.msgs;
+  else if (scope.startsWith('dm:')) list = dms.threads[pairKey(ctx.user.id, scope.slice(3))]?.msgs;
+  if (!list?.length) return [];
+  const i = list.findIndex((m) => m.id === msgId);
+  if (i <= 0) return [];
+  return list.slice(Math.max(0, i - limit), i).map((m) => ({ name: m.name || '', text: m.text || '' }));
+}
+
 // 👍 / 👎 on a translation, or a player's better one
 function handleTrFeedback(ws, msg) {
   const { ctx } = ws;
@@ -749,8 +762,9 @@ function handleTranslate(ws, msg) {
   let hint = found.lang || '';
   if (!hint) for (const c of userSockets.get(found.userId) || []) hint ||= c.ctx?.chatLang || '';
   const normCmp = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const context = chatContext(ctx, scope, msgId);
   translator
-    .translate(ctx.user.id, found.text, String(msg.to), hint)
+    .translate(ctx.user.id, found.text, String(msg.to), hint, { context })
     .then((r) => {
       const to = String(msg.to);
       // already in their language (Spanish from Spain for a Latin American player counts, unless it changed)
