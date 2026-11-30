@@ -3287,3 +3287,13 @@ html.pip .join-prompt { display: none; }
 .dev-funnel th, .dev-funnel td { padding: 5px 6px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06); white-space: nowrap; }
 .dev-funnel thead th { font-weight: 600; opacity: 0.7; font-size: 11px; white-space: normal; }
 .dev-funnel tbody th { text-align: start; opacity: 0.7; font-weight: 600; }
+
+/* chat: the leaderboard frames (weekly / monthly / all-time) are drawn far bigger than the picture,
+   so in chat they're trimmed a little and get room round them: off the bubble, and off the
+   messages above and below */
+:is([data-chat], #lobby-chat) .chat-log .chat-av:is([data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-']) {
+  scale: min(1, calc(2 / var(--s)));
+  margin: 12px 16px 12px 14px;
+}
+:is([data-chat], #lobby-chat) .chat-log .chat-msg.me .chat-av:is([data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-']) { margin-inline: 16px 14px; }
+:is([data-chat], #lobby-chat) .chat-log .chat-msg.run-on .chat-av:is([data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-']) { margin-block: 0; }
