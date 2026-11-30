@@ -137,18 +137,6 @@ export class Translator {
       return hit;
     }
     this.allowed(userId);
-    if (this.nvidiaKey && this.llmModel) {
-      try {
-        const llm = await this.llmTranslate(text, to, { hint, context });
-        if (llm) {
-          this.cache.set(key, llm);
-          if (this.cache.size > CACHE_MAX) this.cache.delete(this.cache.keys().next().value);
-          return llm;
-        }
-      } catch (err) {
-        console.error(`Translation (LLM ${this.llmModel}) failed: ${err.message}`);
-      }
-    }
     const pieces = sendable.map((p) => p.replace(/\s+/g, ' ').trim());
     let got = null;
     const joined = pieces.join(' ');
@@ -176,7 +164,7 @@ export class Translator {
           return null;
         }
       };
-      const byDeepl = this.deeplKey && (await opinion(() => this.deepl(pieces, null, to)));
+      const byDeepl = this.deeplKey && (await opinion(() => this.deepl(pieces, null, to, context)));
       const byAzure = !byDeepl && this.azureKey && (await opinion(() => this.azure(pieces, null, to)));
       got = byDeepl || byAzure || (!this.azureKey && (await opinion(() => this.google(pieces, to))));
       if (got) got.done = !!(byDeepl || byAzure); // DeepL/Azure already translated cleanly; Google only found the language
@@ -194,9 +182,11 @@ export class Translator {
     const lockLang = got || det.confident ? lang : null;
     // Indonesian chat slang, rewritten into the Indonesian translators know
     const plain = lang === 'id' ? pieces.map(plainIndonesian) : pieces;
+    const hasStickers = parts.length > 1;
     const chain = [
-      ['DeepL', () => this.deeplKey && !(lockLang && NON_DEEPL_SRC.has(lockLang)) && this.deepl(plain, lockLang, to)],
+      ['DeepL', () => this.deeplKey && !(lockLang && NON_DEEPL_SRC.has(lockLang)) && (hasStickers ? this.deeplXml(parts, lockLang, to, context) : this.deepl(plain, lockLang, to, context))],
       ['Azure', () => this.azureKey && this.azure(plain, lockLang, to)],
+      ['LLM', () => this.nvidiaKey && this.llmModel && this.llmTranslate(text, to, { hint, context })],
       ['Riva', () => this.nvidiaKey && lang && CHAT_CODES.has(lang) && this.riva(plain, lang, to)],
       ['Google', () => this.google(plain, to)],
       ['MyMemory', () => this.myMemory(pieces, to)],
@@ -208,6 +198,13 @@ export class Translator {
         try {
           const r = await run();
           if (r) {
+            if (typeof r.text === 'string' && !r.texts) {
+              // Whole-message result (e.g. DeepL XML or LLM): already includes restored stickers
+              const res = { text: r.text || text, from: r.from || lang || '' };
+              this.cache.set(key, res);
+              if (this.cache.size > CACHE_MAX) this.cache.delete(this.cache.keys().next().value);
+              return res;
+            }
             got = r;
             break;
           }
@@ -388,8 +385,17 @@ export class Translator {
   }
 
   // DeepL: told the language when we know it (its own guess goes wrong on short slang: "gg ez" read
-  // as Hungarian), and that this is Ludo chat. Free keys (ending ":fx") use the free address.
-  async deepl(pieces, from, to) {
+  // as Hungarian), that this is Ludo chat, and the last 2–3 chat messages as free `context`.
+  deeplContext(from, context = []) {
+    const base = from && DEEPL_SLANG[from] ? `${DEEPL_CONTEXT} ${DEEPL_SLANG[from]}` : DEEPL_CONTEXT;
+    const recent = (Array.isArray(context) ? context : [])
+      .slice(-3)
+      .map((c) => `${String(c?.name || 'Player').slice(0, 20)}: ${String(c?.text || '').replace(/\s+/g, ' ').trim().slice(0, 90)}`)
+      .filter(Boolean);
+    return recent.length ? `${base} Recent messages: ${recent.join(' | ')}` : base;
+  }
+
+  async deepl(pieces, from, to, context = []) {
     const host = this.deeplKey.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
     const body = await this.get(
       `${host}/v2/translate`,
@@ -400,7 +406,7 @@ export class Translator {
           text: pieces,
           target_lang: DEEPL_TARGET[to] || to.toUpperCase(),
           ...(from ? { source_lang: deeplSource(from) } : {}),
-          context: from && DEEPL_SLANG[from] ? `${DEEPL_CONTEXT} ${DEEPL_SLANG[from]}` : DEEPL_CONTEXT,
+          context: this.deeplContext(from, context),
         }),
       },
       4000,
@@ -408,6 +414,49 @@ export class Translator {
     const tr = body?.translations;
     if (!Array.isArray(tr) || tr.length !== pieces.length) throw new Error('Unexpected answer');
     return { texts: tr.map((x) => String(x.text ?? '')), from: from || String(tr[0].detected_source_language || '').toLowerCase() };
+  }
+
+  // Translates a full message containing `:sticker:` codes in a single DeepL XML call so grammar
+  // stays intact around `<x>i</x>` placeholders instead of chopping fragments apart.
+  async deeplXml(parts, from, to, context = []) {
+    const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    const stickers = [];
+    const xml = parts
+      .map((p, i) => {
+        if (i % 2 === 1) {
+          const idx = stickers.length;
+          stickers.push(p);
+          return `<x>${idx}</x>`;
+        }
+        return esc(from === 'id' ? plainIndonesian(p) : p);
+      })
+      .join('');
+    const host = this.deeplKey.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
+    const body = await this.get(
+      `${host}/v2/translate`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `DeepL-Auth-Key ${this.deeplKey}` },
+        body: JSON.stringify({
+          text: [xml],
+          target_lang: DEEPL_TARGET[to] || to.toUpperCase(),
+          ...(from ? { source_lang: deeplSource(from) } : {}),
+          context: this.deeplContext(from, context),
+          tag_handling: 'xml',
+          ignore_tags: ['x'],
+        }),
+      },
+      4000,
+    );
+    const out = body?.translations?.[0]?.text;
+    if (typeof out !== 'string') throw new Error('Unexpected answer');
+    for (let i = 0; i < stickers.length; i++) {
+      if (!out.includes(`<x>${i}</x>`)) throw new Error('Missing XML sticker placeholder');
+    }
+    const text = unesc(out.replace(/<x>(\d+)<\/x>/g, (_, n) => stickers[Number(n)] ?? _));
+    const rawFrom = normalizeDetected(from || body.translations[0].detected_source_language || '');
+    return { text, from: DETECT_ALIAS[rawFrom] || rawFrom };
   }
 
   // Azure Translator: also detects for itself when we don't know the language
@@ -506,8 +555,8 @@ export class Translator {
           { role: 'user', content: userMsg },
         ],
         temperature: 0,
-        max_tokens: 900,
-        ...(withKwargs ? { chat_template_kwargs: { enable_thinking: true } } : {}),
+        max_tokens: 350,
+        ...(withKwargs ? { chat_template_kwargs: { enable_thinking: false } } : {}),
         stream: false,
       }),
     });

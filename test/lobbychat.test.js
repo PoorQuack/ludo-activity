@@ -383,61 +383,58 @@ test('non-37 source languages like Albanian (sq) are not mislabelled as "Already
   assert.equal(r2.text, 'are you playing ludo');
 });
 
-test('single-call LLM mode uses context, keeps stickers intact, strips think tags, and falls back on error', async () => {
+test('DeepL receives live conversation context and XML sticker continuity; Nemotron 3.5 Super acts as slang/fallback booster', async () => {
   const seen = [];
   const tr = new Translator({
     nvidiaKey: 'k',
-    llmModel: 'nvidia/nemotron-3.5-lightning-30b-a3b',
+    llmModel: 'nvidia/nemotron-3.5-super-vl-120b-a12b',
     deeplKey: 'd:fx',
     fetch: async (url, init = {}) => {
       const body = init.body ? JSON.parse(init.body) : {};
       seen.push({ url, body });
-      if (url.includes('integrate.api.nvidia.com')) {
-        const userText = body.messages[1].content;
-        if (userText.includes('TRIGGER_FAIL')) return { ok: false, status: 503 };
-        if (userText.includes('RETRY_KWARGS') && body.chat_template_kwargs) {
-          return { ok: false, status: 400 };
-        }
-        return {
-          ok: true,
-          json: async () => ({
-            choices: [
-              {
-                message: {
-                  content: '<think>albanian chat</think>\n```json\n{"from":"sq","text":"are you playing [S0] buddy"}\n```',
-                },
-              },
-            ],
-          }),
-        };
-      }
       if (url.includes('deepl.com')) {
+        if (String(body.text?.[0]).includes('DEEPL_DOWN')) return { ok: false, status: 456 };
         return {
           ok: true,
           json: async () => ({ translations: body.text.map((t) => ({ text: `deepl:${t}`, detected_source_language: 'ES' })) }),
+        };
+      }
+      if (url.includes('integrate.api.nvidia.com')) {
+        if (body.model.includes('lightning')) return { ok: true, json: async () => ({ choices: [{ message: { content: body.messages[1].content.includes('hola') ? 'es' : 'id' } }] }) };
+        const userText = body.messages[1].content;
+        if (userText.includes('RETRY_KWARGS') && body.chat_template_kwargs) return { ok: false, status: 400 };
+        return {
+          ok: true,
+          json: async () => ({
+            choices: [{ message: { content: '```json\n{"from":"id","text":"play? [S0]"}\n```' } }],
+          }),
         };
       }
       return { ok: false, status: 500 };
     },
   });
 
-  // Preserves sticker as [S0] inside one sentence and forwards recent context
-  const r = await tr.translate('ann', 'a po luan :buffcat: shok', 'en', 'en', {
-    context: [{ name: 'Bob', text: 'ku je' }],
+  // 1. DeepL receives prior messages in `context` and translates `:sticker:` whole via XML
+  const rDeepl = await tr.translate('ann', 'hola :buffcat: amigo', 'en', 'es', {
+    context: [{ name: 'Bob', text: 'que tal' }],
   });
-  assert.deepEqual(r, { text: 'are you playing :buffcat: buddy', from: 'sq' });
-  assert.equal(seen[0].body.model, 'nvidia/nemotron-3.5-lightning-30b-a3b');
-  assert.equal(seen[0].body.chat_template_kwargs?.enable_thinking, true);
-  assert.match(seen[0].body.messages[1].content, /Bob: ku je/);
-  assert.match(seen[0].body.messages[1].content, /\[S0\]/);
+  assert.equal(rDeepl.text, 'deepl:hola :buffcat: amigo');
+  assert.equal(rDeepl.from, 'es');
+  const dCall = seen.find((s) => s.url.includes('deepl.com'));
+  assert.match(dCall.body.context, /Recent messages: Bob: que tal/);
+  assert.equal(dCall.body.tag_handling, 'xml');
+  assert.match(dCall.body.text[0], /<x>0<\/x>/);
 
-  // Retries once without chat_template_kwargs when HTTP 400 occurs
-  const rRetry = await tr.translate('ann', 'RETRY_KWARGS', 'en', 'en');
-  assert.equal(rRetry.from, 'sq');
-  assert.equal(seen.filter((s) => s.body.model === 'nvidia/nemotron-3.5-lightning-30b-a3b').at(-1).body.chat_template_kwargs, undefined);
+  // 2. When DeepL is down/unavailable, Nemotron 3.5 Super (enable_thinking: false) translates with context & [S0]
+  const rLlm = await quiet(() =>
+    tr.translate('ann', 'DEEPL_DOWN :buffcat:', 'en', 'id', { context: [{ name: 'A', text: 'ayo mabar' }] }),
+  );
+  assert.deepEqual(rLlm, { text: 'play? :buffcat:', from: 'id' });
+  const nimCall = seen.find((s) => s.body?.model === 'nvidia/nemotron-3.5-super-vl-120b-a12b');
+  assert.equal(nimCall.body.chat_template_kwargs?.enable_thinking, false);
+  assert.match(nimCall.body.messages[1].content, /A: ayo mabar/);
 
-  // Falls back cleanly to DeepL/NMT when LLM fails
-  const rFallback = await quiet(() => tr.translate('ann', 'TRIGGER_FAIL amigo', 'en', ''));
-  assert.equal(rFallback.text, 'deepl:TRIGGER_FAIL amigo');
-  assert.equal(rFallback.from, 'es');
+  // 3. Retries once without chat_template_kwargs when HTTP 400 occurs
+  const rRetry = await quiet(() => tr.translate('ann', 'DEEPL_DOWN RETRY_KWARGS', 'en', 'en'));
+  assert.equal(rRetry.from, 'id');
 });

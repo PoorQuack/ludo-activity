@@ -605,7 +605,7 @@ const trFeedback = new TranslationFeedback(TR_FEEDBACK_FILE);
 const translator = new Translator({
   feedback: trFeedback,
   nvidiaKey: process.env.NVIDIA_API_KEY || process.env.NIM_API_KEY,
-  llmModel: (process.env.NVIDIA_TRANSLATE_MODEL ?? 'nvidia/nemotron-3.5-lightning-30b-a3b').trim(),
+  llmModel: (process.env.NVIDIA_TRANSLATE_MODEL ?? 'nvidia/nemotron-3.5-super-vl-120b-a12b').trim(),
   deeplKey: process.env.DEEPL_API_KEY,
   azureKey: process.env.AZURE_TRANSLATOR_KEY,
   azureRegion: process.env.AZURE_TRANSLATOR_REGION,

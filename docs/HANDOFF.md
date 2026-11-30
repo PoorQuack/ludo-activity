@@ -16,11 +16,11 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
     `Rate`, `Undo`) so metadata no longer runs inline into the translated sentence or indents when
     wrapping.
 - Server (`server/translate.js`, `server/room.js`, `server/index.js`):
-  - Added NVIDIA NIM LLM translator (`nvidia/nemotron-3.5-lightning-30b-a3b` with
-    `enable_thinking: true`, configurable via `NVIDIA_TRANSLATE_MODEL`, using `NVIDIA_API_KEY` /
-    `NIM_API_KEY`) as Tier 1 single-call JSON translation (`from` + `text`) with up to 3 prior
-    messages (`chatContext`) and inline `[S0]` sticker preservation, falling back seamlessly to
-    DeepL → Azure → Riva → Google → MyMemory on errors/timeouts (`4500ms` LLM timeout).
+  - Upgraded routing to DeepL (with dynamic unbilled `context` carrying up to 3 prior chat lines
+    from `chatContext()` plus XML `<x>` whole-sentence sticker continuity) → Azure (covers
+    Albanian `sq` and other non-DeepL languages) → Nemotron 3.5 Super 120B
+    (`nvidia/nemotron-3.5-super-vl-120b-a12b`, `enable_thinking: false`, `NVIDIA_TRANSLATE_MODEL`)
+    → Riva → Google → MyMemory.
   - Separated confident language detection from blind UI-language `hint` fallbacks so DeepL/Azure
     auto-detect instead of locking `source_lang` on wrong-language guesses (and expanded `ENGLISH`
     vocabulary + Azure tie-breaking so plain English from non-English users isn't forced to their
