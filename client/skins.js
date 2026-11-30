@@ -289,7 +289,7 @@ export const BOARD_THEMES = {
       // (Settings) the board is the plain one, with the `fx` petals.
       scene: 'golden',
       pins: 'blossom', decor: 'sakura', hub: 'blossom',
-      shield: { kind: 'orbit', motif: 'heart', colors: ['#ff9ec0', '#ffffff'], glow: 'rgba(255, 170, 200, 0.45)' },
+      shield: 'sakura', // a pink glass globe with petals drifting inside (draw-board.js)
     },
     bg: '#e5a4ba',
     cell: '#fff6f8',
@@ -730,7 +730,7 @@ export const DICE_STYLES = {
   'dice-constellation': { bundle: 'legendary/constellation', face: '#232a63', edge: '#141743', pip: '#fff1c2', outline: '#d9b25a', prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
   'dice-cat': { face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', art: 'tabby', pips: 'paw', prop: 'cat' },
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
-  'dice-sakura': { face: '#ffe3ec', shine: '#fff6f9', edge: '#e88aac', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
+  'dice-sakura': { bundle: 'epic/sakura', face: '#ffe3ec', shine: '#fff6f9', edge: '#c98a78', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
   'dice-bubble': { face: '#58c8e8', edge: '#2a86b0', pip: '#ffffff', pipDark: '#a8dff0', art: 'water', pips: 'pearl', prop: 'bubbles' },
   'dice-slime': { face: '#7ed957', edge: '#2f8a26', pip: '#1f4a1a', pipDark: '#0d2a0b', art: 'goo', pips: 'pearl', prop: 'slime' },
   'dice-robot': { face: '#9aa6ba', edge: '#4a5466', pip: '#5cf2ff', art: 'steel', pips: 'glow', prop: 'robot' },

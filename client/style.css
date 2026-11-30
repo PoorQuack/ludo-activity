@@ -3217,7 +3217,7 @@ html.pip .join-prompt { display: none; }
 /* The painted frames reach further out than the older ones: past 1.6x the picture they shrink the
    picture a little (scale, so the layout doesn't move), keeping them inside shop boxes, off the
    name on a profile and out of the neighbouring chat lines. The players' column sizes its own. */
-:is([data-frame='frame-grove'], [data-frame='frame-coral'], [data-frame='frame-pirate'], [data-frame='frame-fluff'], [data-frame='frame-jester'], [data-frame='frame-candy-cane'], [data-frame='frame-velvet'], [data-frame='frame-pharaoh'], [data-frame='frame-porthole'], [data-frame='frame-bat'], [data-frame='frame-prism'], [data-frame='frame-angel'], [data-frame='frame-dragon'], [data-frame='frame-galaxy'], [data-frame='frame-lava'], [data-frame='frame-skulls'], [data-frame='frame-void'], [data-frame='frame-frost'], [data-frame='frame-synth'], [data-frame='frame-clock']):not(.players-col .seat-avatar) { scale: min(1, calc(1.6 / var(--s))); }
+:is([data-frame='frame-grove'], [data-frame='frame-coral'], [data-frame='frame-pirate'], [data-frame='frame-fluff'], [data-frame='frame-jester'], [data-frame='frame-candy-cane'], [data-frame='frame-velvet'], [data-frame='frame-pharaoh'], [data-frame='frame-porthole'], [data-frame='frame-bat'], [data-frame='frame-prism'], [data-frame='frame-angel'], [data-frame='frame-dragon'], [data-frame='frame-galaxy'], [data-frame='frame-lava'], [data-frame='frame-skulls'], [data-frame='frame-void'], [data-frame='frame-frost'], [data-frame='frame-synth'], [data-frame='frame-clock'], [data-frame='frame-sakura']):not(.players-col .seat-avatar) { scale: min(1, calc(1.6 / var(--s))); }
 
 /* the profile popup: a framed picture gets room round it, so the frame stays in the card and off the name */
 .pcard-av[data-frame] { margin: 16px 24px 16px 22px; }
@@ -3304,3 +3304,8 @@ html.pip .join-prompt { display: none; }
 /* while the menu is out beside a message, the AI chip moves along to sit after it (still tappable) */
 :is([data-chat], #lobby-chat) .chat-log .chat-msg:not(.me) .chat-line:is(:hover, :focus-within, .acts-on) .chat-line-content > .tr-btn { left: calc(100% + 80px); }
 [dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg:not(.me) .chat-line:is(:hover, :focus-within, .acts-on) .chat-line-content > .tr-btn { left: auto; right: calc(100% + 80px); }
+
+/* Sakura Blossom: the copper ring catches the light, and its blossoms' pink hearts twinkle */
+[data-frame='frame-sakura'] { --img: url('/frames/frame-sakura.webp'); --s: 1.5; box-shadow: none; }
+[data-frame='frame-sakura']::before { inset: calc(-50% * (var(--s) - 1)); background: var(--img) center / 100% 100% no-repeat; animation: pf-glint 4s ease-in-out infinite; }
+[data-frame='frame-sakura']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; background: radial-gradient(circle at 17% 15%, #fff0f6 0 1.1%, transparent 2.6%), radial-gradient(circle at 80% 79%, #fff0f6 0 1.1%, transparent 2.6%), radial-gradient(circle at 9% 30%, #fff 0 0.7%, transparent 1.8%), radial-gradient(circle at 90% 66%, #fff 0 0.7%, transparent 1.8%); animation: pf-twinkle 2.6s ease-in-out infinite; }

@@ -376,6 +376,106 @@ export const SHIELDS = {
     ctx.fill();
   },
 
+  // Sakura: a pink glass globe round the token, petals drifting down inside it, on a gold ring
+  sakura(ctx, spec, x, gy, r, hex, t, k, part) {
+    // big enough for the tallest pawns (the Sakura dolls stand about 2.6 r tall)
+    const rx = r * 1.5 * k;
+    const ry = r * 1.62 * k;
+    const cy = gy - r * 1.42;
+    // petals inside the globe, falling and swaying (the ones behind the token are drawn first)
+    const petals = (back) => {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(x, cy, rx * 0.92, ry * 0.92, 0, 0, TAU);
+      ctx.clip();
+      for (let i = 0; i < 7; i++) {
+        if ((i % 2 === 0) !== back) continue;
+        const life = (t * 0.22 + i * 0.37) % 1;
+        const px = x + Math.sin(i * 2.4 + t * 0.9) * rx * 0.55 + Math.sin(life * TAU) * rx * 0.08;
+        const py = cy - ry * 0.85 + life * ry * 1.7;
+        const s = r * (0.12 + (i % 3) * 0.025) * k;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(t * 1.3 + i * 1.1);
+        ctx.globalAlpha *= Math.min(1, life * 5, (1 - life) * 5) * (back ? 0.65 : 0.9);
+        ctx.fillStyle = i % 3 ? '#ffb3cc' : '#ffd6e4';
+        ctx.beginPath();
+        ctx.moveTo(0, -s);
+        ctx.bezierCurveTo(s * 0.9, -s * 0.6, s * 0.7, s * 0.7, 0, s);
+        ctx.bezierCurveTo(-s * 0.7, s * 0.7, -s * 0.9, -s * 0.6, 0, -s);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    };
+    if (part === 'back') {
+      aura(ctx, x, gy - r * 0.35, r, k * 1.3, 'rgba(255, 140, 185, 0.55)');
+      // the gold ring the globe stands on (its back half)
+      ctx.lineWidth = Math.max(1.5, r * 0.1);
+      ctx.strokeStyle = '#c9933a';
+      ctx.beginPath();
+      ctx.ellipse(x, gy - r * 0.02, rx * 0.86, r * 0.3 * k, 0, Math.PI, TAU);
+      ctx.stroke();
+      // the glass behind the token: a faint pink tint
+      ctx.fillStyle = 'rgba(255, 175, 205, 0.28)';
+      ctx.beginPath();
+      ctx.ellipse(x, cy, rx, ry, 0, 0, TAU);
+      ctx.fill();
+      petals(true);
+      return;
+    }
+    petals(false);
+    // the glass in front: clear in the middle, pink towards the rim, a glowing pink edge
+    const g = ctx.createRadialGradient(x, cy, ry * 0.5, x, cy, ry);
+    g.addColorStop(0, 'rgba(255, 220, 235, 0)');
+    g.addColorStop(0.72, 'rgba(255, 160, 200, 0.2)');
+    g.addColorStop(1, 'rgba(255, 120, 175, 0.7)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.ellipse(x, cy, rx, ry, 0, 0, TAU);
+    ctx.fill();
+    ctx.save();
+    ctx.shadowColor = 'rgba(255, 120, 180, 0.9)';
+    ctx.shadowBlur = r * 0.45;
+    ctx.lineWidth = Math.max(1.4, r * 0.085);
+    ctx.strokeStyle = `rgba(255, 150, 195, ${0.85 + 0.15 * Math.sin(t * 2.2)})`;
+    ctx.stroke();
+    ctx.restore();
+    // shine: a long soft highlight top-left and a small bright spot
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+    ctx.beginPath();
+    ctx.ellipse(x - rx * 0.46, cy - ry * 0.42, rx * 0.12, ry * 0.26, 0.55, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+    ctx.beginPath();
+    ctx.arc(x - rx * 0.2, cy - ry * 0.74, Math.max(1, r * 0.075), 0, TAU);
+    ctx.fill();
+    // the gold ring's front half, with a small blossom badge in the middle
+    ctx.lineWidth = Math.max(1.5, r * 0.1);
+    ctx.strokeStyle = '#e8b54d';
+    ctx.beginPath();
+    ctx.ellipse(x, gy - r * 0.02, rx * 0.86, r * 0.3 * k, 0, 0, Math.PI);
+    ctx.stroke();
+    const by = gy - r * 0.02 + r * 0.3 * k;
+    const bs = r * 0.17 * k;
+    ctx.fillStyle = '#f6c65b';
+    ctx.strokeStyle = '#9a6a22';
+    ctx.lineWidth = Math.max(1, r * 0.035);
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++) {
+      const a = -Math.PI / 2 + (i / 5) * TAU;
+      const px = x + Math.cos(a) * bs * 0.55;
+      const py = by + Math.sin(a) * bs * 0.55;
+      ctx.moveTo(px + bs * 0.5, py);
+      ctx.arc(px, py, bs * 0.5, 0, TAU);
+    }
+    ctx.fill();
+    ctx.fillStyle = '#ff8fb3';
+    ctx.beginPath();
+    ctx.arc(x, by, bs * 0.32, 0, TAU);
+    ctx.fill();
+  },
+
   // A ring of flickering flames round the base, taller at the back
   fire(ctx, spec, x, gy, r, hex, t, k, part) {
     ctx.globalCompositeOperation = 'lighter';

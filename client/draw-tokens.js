@@ -479,7 +479,7 @@ export const PAWN_STYLES = {
   'token-cat': { shape: 'cat' },
   'token-robot': { shape: 'robot' },
   'token-penguin': { shape: 'penguin' },
-  'token-sakura': { shape: 'sakura' },
+  'token-sakura': { bundle: 'epic/sakura' }, // kokeshi dolls in kimono (was the drawn blossom pawn: shape 'sakura')
   'token-dino': { shape: 'dino' },
   // Cosmetic bundle tokens: /bundles/<tier>/<dir>/token_<col>.webp + token_glow.webp
   'token-woodland-grove': { bundle: 'common/woodland_grove' },
