@@ -289,7 +289,8 @@ export const BOARD_THEMES = {
       // (Settings) the board is the plain one, with the `fx` petals.
       scene: 'golden',
       pins: 'blossom', decor: 'sakura', hub: 'blossom',
-      shield: 'sakura', // a pink glass globe with petals drifting inside (draw-board.js)
+      // a pink glass globe with petals on the glass (painted; draw-board.js picture shields)
+      shield: { kind: 'picture', src: '/bundles/epic/sakura/shield.webp', R: 139.5, cut: 117.5, glow: 'rgba(255, 140, 185, 0.45)' },
     },
     bg: '#e5a4ba',
     cell: '#fff6f8',
