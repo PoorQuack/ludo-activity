@@ -792,7 +792,9 @@ let chatUnread = 0;
 const gameEl = document.getElementById('game');
 // Is the chat folded right now? (the input is hidden then: by the fold, or by chat being off)
 const PHONE_GAME = matchMedia('(max-aspect-ratio: 1/1), (hover: none) and (pointer: coarse) and (max-width: 820px)');
-const chatFolded = () => chatMin && PHONE_GAME.matches && gameEl.dataset.phase === 'playing';
+// short laptop windows too: there the board stays, and the side panel swaps the players for the chat
+const SHORT_PC = matchMedia('(min-aspect-ratio: 1/1) and (min-width: 821px) and (max-height: 620px)');
+const chatFolded = () => chatMin && (PHONE_GAME.matches || SHORT_PC.matches) && gameEl.dataset.phase === 'playing';
 function setChatMin(min) {
   chatMin = min;
   gameEl.classList.toggle('chat-min', min);
@@ -810,12 +812,14 @@ function renderChatToggle() {
   const mine = !chatMin && myGo();
   chatToggle.setAttribute('aria-pressed', String(!chatMin));
   chatToggle.classList.toggle('your-turn', mine);
-  chatToggle.querySelector('.chat-toggle-label').textContent = chatMin ? t('Chat') : mine ? t('Your turn!') : t('Board');
+  const back = SHORT_PC.matches && !PHONE_GAME.matches ? t('Players') : t('Board');
+  chatToggle.querySelector('.chat-toggle-label').textContent = chatMin ? t('Chat') : mine ? t('Your turn!') : back;
   const n = chatToggle.querySelector('.chat-toggle-count');
   n.textContent = chatUnread > 9 ? '9+' : String(chatUnread);
   n.classList.toggle('hidden', !chatUnread || !chatMin);
 }
 chatToggle?.addEventListener('click', () => setChatMin(!chatMin));
+for (const q of [PHONE_GAME, SHORT_PC]) q.addEventListener?.('change', () => renderChatToggle());
 gameEl.classList.add('chat-min');
 for (const box of els.chats) {
   box.querySelector('[data-chat-peek]')?.addEventListener('click', () => setChatMin(false));

@@ -1954,6 +1954,14 @@ img[src*="/emotes/aliaa/"] { image-rendering: pixelated; }
   #game[data-phase='lobby'] .panel .chat { min-height: 150px; }
   #game[data-phase='lobby'] .seats .seat { padding: 10px 12px; }
 }
+/* Short PC windows: the room's options go behind ☰ again, so the chat has the whole right column */
+@media (min-aspect-ratio: 1/1) and (min-width: 900px) and (max-height: 620px) {
+  #game[data-phase='lobby'] .drawer:not(.open) { display: none; }
+  #game[data-phase='lobby'] #drawer-btn { display: inline-flex; }
+  #game[data-phase='lobby'] .lobby-side { overflow: hidden; }
+  #game[data-phase='lobby'] .lobby-side #drawer.open { max-height: 55%; overflow-y: auto; flex-shrink: 1; }
+  #game[data-phase='lobby'] .panel .chat { min-height: 0; }
+}
 
 /* Buttons at the end of a settings row keep their size: the text beside them wraps instead */
 .set-row > .btn { flex: none; width: auto; min-width: 72px; }
@@ -3360,3 +3368,19 @@ html.pip .join-prompt { display: none; }
 @keyframes st-bonk { 0%, 55%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 40% { transform: rotate(5deg) scale(1.03, 0.97); } }
 @keyframes st-pant { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, 0.98); } }
 @media (prefers-reduced-motion: reduce) { [data-anim] { animation: none !important; } }
+
+/* Short laptop windows in a game: the board keeps the window's height; the side panel shows the
+   players or (Chat button) the chat */
+@media (min-aspect-ratio: 1/1) and (min-width: 821px) and (max-height: 620px) {
+  #game[data-phase='playing'] .chat-toggle { display: inline-flex; min-height: 34px; padding: 0 12px; font-size: 14px; }
+  #game[data-phase='playing'].chat-min .panel .chat { display: none; }
+  #game[data-phase='playing']:not(.chat-min) .panel { overflow: hidden; }
+  #game[data-phase='playing']:not(.chat-min) :is(#seats, #room-info, #surrender-btn, #players-col) { display: none !important; }
+  #game[data-phase='playing']:not(.chat-min) .panel .chat { flex: 1 1 auto; min-height: 0; }
+  #game[data-phase='playing']:not(.chat-min) .lobby-side { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+  #game[data-phase='playing'] .panel-head { gap: 6px; }
+  #game[data-phase='playing'] .panel-head #phase-tag { display: none; }
+  #game[data-phase='playing'] .panel-head .chat-toggle { margin-inline-start: 0; margin-inline-end: auto; }
+  #game[data-phase='playing']:not(.chat-min) .panel .chat { display: flex; flex-direction: column; }
+  #game[data-phase='playing']:not(.chat-min) .panel .chat .chat-log { flex: 1 1 auto; height: auto; min-height: 0; max-height: none; }
+}
