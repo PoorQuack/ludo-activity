@@ -24,12 +24,16 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
     stay isolated per speaker language.
   - Applied `plainIndonesian` + local Indonesian/English detection even without NVIDIA/Azure keys,
     expanded Indonesian chat slang (`maen`, `klo`, `kalo`, `hrs`, `nyerah`, `gpp`, keeping `'W'`),
-    passed `plain` to Google too, applied `DETECT_ALIAS` (`ms` -> `id`) to fallback responses, and
-    recorded `lang` on room chat messages (`Room.say`).
-- Verified with `npm run build`, `npm test` (304/304 passing, including new regression tests in
-  `test/lobbychat.test.js`), and headless Edge checks on desktop and 390px mobile (0 console errors).
-  Note: pre-existing `npm run smoke` fails at `scripts/smoke-browser.mjs:162` (`7 !== 8`) due to
-  earlier commit `ff36917` removing the Sets shop tab.
+    passed `plain` to Google too, applied `DETECT_ALIAS` (`ms` -> `id`) to fallback responses,
+    recorded `lang` on room chat messages (`Room.say`), and expanded supported source language
+    detection beyond the 37 UI/Riva languages (`SOURCE_LANGS` including Albanian `sq`, `NON_DEEPL_SRC`
+    skip so Azure/Google translate unsupported DeepL source languages cleanly, and `langInMine`
+    display in `client/main.js` so non-37 detections aren't discarded as `"Already in English"`).
+- Verified with `npm run build`, `npm test` (305/305 passing, including new regression tests in
+  `test/lobbychat.test.js`), and headless Edge checks on desktop and 390px mobile (Indonesian +
+  Albanian live translations, 0 console errors). Note: pre-existing `npm run smoke` fails at
+  `scripts/smoke-browser.mjs:162` (`7 !== 8`) due to earlier commit `ff36917` removing the Sets
+  shop tab.
 
 ## 29 Nov 2026, Antigravity: remake 6 taunt voices with Gemini TTS Puck (`antigravity/taunt-puck`)
 - Branch: `antigravity/taunt-puck` (sound-only, no code changes).
