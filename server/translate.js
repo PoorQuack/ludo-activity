@@ -107,7 +107,7 @@ export class Translator {
     // the players' own translation, once enough of them agreed on it, beats any machine
     const players = this.feedback?.approvedFor(to, text);
     if (players) return { text: players.text, from: players.from || hint || '', approved: true };
-    const key = `${to}|${text}`;
+    const key = `${hint}|${to}|${text}`;
     const hit = this.cache.get(key);
     if (hit) {
       this.cache.delete(key); // most recently used goes to the back
@@ -119,7 +119,14 @@ export class Translator {
     let got = null;
     const joined = pieces.join(' ');
     const smart = this.nvidiaKey || this.azureKey;
-    const source = smart ? await this.sourceOf(joined, hint) : null;
+    const det = smart
+      ? await this.detectSource(joined, hint)
+      : looksIndonesian(joined) && !looksEnglish(joined)
+        ? { source: 'id', confident: true }
+        : looksEnglish(joined)
+          ? { source: 'en', confident: true }
+          : { source: null, confident: false };
+    const source = det.source;
     if (source === to) {
       // Looks like it's already in their language. The check can be wrong on short lines ("Maghrib
       // woy" came back as English), so a translator that detects for itself gets a say first.
@@ -135,23 +142,27 @@ export class Translator {
         }
       };
       const byDeepl = this.deeplKey && (await opinion(() => this.deepl(pieces, null, to)));
-      got = byDeepl || (await opinion(() => this.google(pieces, to)));
-      if (got) got.done = !!byDeepl; // DeepL's is a finished translation; Google only found the language
+      got = byDeepl || (await opinion(() => (this.azureKey ? this.azure(pieces, null, to) : this.google(pieces, to))));
+      if (got) got.done = !!byDeepl; // DeepL's is a finished translation; Azure/Google only found the language (Azure skipped on source, Google redo)
       if (!got) {
         const result = { text, from: to };
         this.cache.set(key, result);
         return result;
       }
     }
-    // the translators, best first; each one skipped without its key, or when it fails
+    // the translators, best first; each one skipped without its key, or when it fails.
+    // Confident detection (or second opinion) is safe to lock as source_lang for DeepL/Azure;
+    // a blind writer-language hint fallback should NOT lock DeepL/Azure (let them auto-detect),
+    // and is only passed to Riva (which always needs a source pair).
     const lang = got ? normalizeDetected(got.from) : source;
+    const lockLang = got || det.confident ? lang : null;
     // Indonesian chat slang, rewritten into the Indonesian translators know
     const plain = lang === 'id' ? pieces.map(plainIndonesian) : pieces;
     const chain = [
-      ['DeepL', () => this.deeplKey && this.deepl(plain, lang, to)],
-      ['Azure', () => this.azureKey && this.azure(plain, lang, to)],
+      ['DeepL', () => this.deeplKey && this.deepl(plain, lockLang, to)],
+      ['Azure', () => this.azureKey && this.azure(plain, lockLang, to)],
       ['Riva', () => this.nvidiaKey && lang && CHAT_CODES.has(lang) && this.riva(plain, lang, to)],
-      ['Google', () => this.google(pieces, to)],
+      ['Google', () => this.google(plain, to)],
       ['MyMemory', () => this.myMemory(pieces, to)],
     ];
     // (DeepL's own second opinion already is a DeepL translation; Google's gets redone by the best)
@@ -170,7 +181,8 @@ export class Translator {
       }
     }
     if (!got) throw new Error("Couldn't translate that right now");
-    const from = normalizeDetected(got.from) || lang || '';
+    const normFrom = normalizeDetected(got.from);
+    const from = DETECT_ALIAS[normFrom] || normFrom || lang || '';
     let n = 0;
     const rebuilt = parts
       .map((p, i) => {
@@ -223,7 +235,7 @@ export class Translator {
   /** What `text` is written in, for Riva: the detector model, with the writer's chat language to
    *  choose between near neighbours and the alphabet checks when the detector can't help (busy,
    *  down, or "und"). null: no good guess (Google, which detects, does it). */
-  async sourceOf(text, hint) {
+  async detectSource(text, hint) {
     const key = `${hint}|${text}`;
     if (this.detected.has(key)) return this.detected.get(key);
     const found = this.azureKey ? await this.sourceByAzure(text, hint) : await this.sourceByModel(text, hint);
@@ -232,11 +244,15 @@ export class Translator {
     return found;
   }
 
+  async sourceOf(text, hint) {
+    return (await this.detectSource(text, hint)).source;
+  }
+
   /** With Azure's detector: the alphabet first, then common English and gamer words, then Azure
    *  (when sure), then NVIDIA's model, then the writer's own chat language. */
   async sourceByAzure(text, hint) {
     const script = scriptOf(text);
-    if (!script) return null;
+    if (!script) return { source: null, confident: false };
     const h = CHAT_LANG[hint] ? hint : '';
     const ask = async () => {
       try {
@@ -248,23 +264,31 @@ export class Translator {
     };
     if (script !== 'latin') {
       const az = await ask();
-      const code = az && CHAT_LANG[az.code]?.script === script ? az.code : guessSource(text, hint);
-      return code && h && sameFamily(code, h) ? h : code;
+      const confident = !!(az && CHAT_LANG[az.code]?.script === script);
+      const code = confident ? az.code : guessSource(text, hint);
+      return { source: code && h && sameFamily(code, h) ? h : code, confident: confident || !h };
     }
-    if (looksIndonesian(text) && !looksEnglish(text)) return h && sameFamily('id', h) ? h : 'id';
-    if (looksEnglish(text)) return 'en';
+    if (looksIndonesian(text) && !looksEnglish(text)) return { source: h && sameFamily('id', h) ? h : 'id', confident: true };
+    if (looksEnglish(text)) return { source: 'en', confident: true };
     const az = await ask();
     // Azure reads romanised Hindi as "hi-Latn": that's Hindi, in Latin letters
     if (az && az.score >= 0.8 && (CHAT_LANG[az.code]?.script === 'latin' || az.latn)) {
-      // "Callate ik u aint…" reads as English to Azure; a Spanish player wrote it, so it's Spanish
-      if (az.code === 'en' && h && h !== 'en' && CHAT_LANG[h].script === 'latin') return h;
-      return h && sameFamily(az.code, h) ? h : az.code;
+      // "Callate ik u aint…" reads as English to Azure; let Lightning check mixed slang if configured,
+      // or fall back to writer's non-English hint only when the message lacks clear English structure
+      if (az.code === 'en' && h && h !== 'en' && CHAT_LANG[h].script === 'latin') {
+        if (this.nvidiaKey) {
+          const d = await this.sourceByModel(text, '');
+          if (d.source) return { source: sameFamily(d.source, h) ? h : d.source, confident: true };
+        }
+        return { source: h, confident: true };
+      }
+      return { source: h && sameFamily(az.code, h) ? h : az.code, confident: true };
     }
     if (this.nvidiaKey) {
       const d = await this.sourceByModel(text, '');
-      if (d) return h && sameFamily(d, h) ? h : d;
+      if (d.source) return { source: h && sameFamily(d.source, h) ? h : d.source, confident: d.confident };
     }
-    return h && CHAT_LANG[h].script === 'latin' ? h : null;
+    return { source: h && CHAT_LANG[h].script === 'latin' ? h : null, confident: false };
   }
 
   async azureDetect(text) {
@@ -297,8 +321,9 @@ export class Translator {
     // a language written in another alphabet than the message can't be it ("Maghrib" is an Arabic
     // word, but "Maghrib woy" in Latin letters isn't Arabic)
     if (d && d !== 'und' && CHAT_LANG[d] && CHAT_LANG[d].script !== scriptOf(text)) d = null;
-    if (d && d !== 'und') return CHAT_CODES.has(hint) && sameFamily(d, hint) ? hint : d;
-    return guessSource(text, hint);
+    if (d && d !== 'und') return { source: CHAT_CODES.has(hint) && sameFamily(d, hint) ? hint : d, confident: true };
+    const guessed = guessSource(text, hint);
+    return { source: guessed, confident: !!(guessed && guessed !== hint) };
   }
 
   async detect(text) {
@@ -404,7 +429,7 @@ export class Translator {
     let out = String(body?.choices?.[0]?.message?.content ?? '').trim();
     if (!out) throw new Error('Empty answer');
     // the odd answer comes back quoted, or with a label in front
-    out = out.replace(/^(translation|traducción|traduction)\s*:\s*/i, '');
+    out = out.replace(/^(translation|traducción|traduction|terjemahan|übersetzung|traduzione|tradução|перевод|переклад|الترجمة|번역|翻訳|翻译)\s*:\s*/i, '');
     if (/^["“«].*["”»]$/s.test(out) && !/^["“«].*["”»]$/s.test(text)) out = out.slice(1, -1).trim();
     return out;
   }
@@ -425,20 +450,39 @@ const SCRIPTS = [
   ['cyrillic', /[\u0400-\u04ff]/g],
   ['latin', /[a-zA-Z\u00c0-\u024f]/g],
 ];
-const ENGLISH = new Set('the you your are is was and not but this that what why how have just its it\'s i\'m im dont don\'t cant can\'t lol gg wp nice good game play win lost lose my me we they hi hello thanks thank please yes no anyone who ez revenge bro lucky so with again one more'.split(' '));
+const ENGLISH = new Set(
+  (
+    "the you your are is was and not but this that what why how have just its it's i'm im dont don't cant can't " +
+    'lol gg wp nice good game play playing won win lost lose losing my me we they them their there where when while ' +
+    'hi hello thanks thank please pls plz yes no anyone someone everyone nobody nothing something anything who ez ' +
+    'revenge rematch match round turn move roll dice board safe base home token tokens piece pieces team teammate ' +
+    'opponent bro buddy dude mate friend friends lucky luck fun sorry wait waiting stop start ready hurry fast slow ' +
+    'lag lagging cheat cheating rigged so with again one two three four five six more want wanna gonna gotta ' +
+    'must should would could will can did does has had been mustn\'t shouldn\'t wouldn\'t couldn\'t won\'t didn\'t ' +
+    "doesn't isn't aren't wasn't weren't what's that's there's here's let's i'll you'll i've you've we're you're they're " +
+    'loser winner surrender always never really actually maybe because before after about around which tomorrow ' +
+    'today tonight going coming winning trying watching joining leaving getting having doing making taking giving'
+  ).split(' '),
+);
 
 // ---- Indonesian chat slang ----
 // Translators read standard Indonesian well and chat slang badly, so slang is rewritten first
 // ("gw udh nunggu lama bgt" -> "aku sudah nunggu lama banget"). Whole words only.
 const ID_SLANG = {
-  gw: 'aku', gue: 'aku', gua: 'aku', w: 'aku', lu: 'kamu', lo: 'kamu', elu: 'kamu', loe: 'kamu',
+  gw: 'aku', gue: 'aku', gua: 'aku', lu: 'kamu', lo: 'kamu', elu: 'kamu', loe: 'kamu', sy: 'saya', sya: 'saya',
+  km: 'kamu', kmu: 'kamu', kt: 'kita', kta: 'kita',
   bgt: 'banget', bngt: 'banget', gak: 'tidak', ga: 'tidak', gk: 'tidak', kagak: 'tidak', nggak: 'tidak', engga: 'tidak', enggak: 'tidak',
-  mulu: 'terus', udh: 'sudah', udah: 'sudah', dah: 'sudah', blm: 'belum', jgn: 'jangan', yg: 'yang', bntr: 'sebentar', bentar: 'sebentar',
+  bkn: 'bukan', mulu: 'terus', udh: 'sudah', udah: 'sudah', dah: 'sudah', blm: 'belum', jgn: 'jangan', yg: 'yang',
+  bntr: 'sebentar', bentar: 'sebentar', dlu: 'dulu', dl: 'dulu', dluan: 'duluan',
   lg: 'lagi', tp: 'tapi', krn: 'karena', sm: 'sama', dgn: 'dengan', aja: 'saja', gmn: 'bagaimana', gimana: 'bagaimana', knp: 'kenapa',
   emg: 'memang', emang: 'memang', bener: 'benar', banget: 'banget', kuy: 'ayo', yuk: 'ayo', gaskeun: 'ayo gas', cuy: 'bro', ngab: 'bro',
   bocil: 'anak kecil', nub: 'noob', ez: 'gampang', hoki: 'beruntung', settingan: 'dicurangi', mager: 'malas gerak', santuy: 'santai',
   baper: 'terbawa perasaan', ampas: 'sampah', mampus: 'rasain', males: 'malas', cabut: 'pergi', kocak: 'lucu banget',
-  dimakan: 'ditangkap', anjir: 'sial', anjay: 'wah', jir: 'sial', anjim: 'sial', sumpah: 'serius',
+  dimakan: 'ditangkap', anjir: 'sial', anjay: 'wah', njir: 'sial', njay: 'wah', jir: 'sial', anjim: 'sial', sumpah: 'serius',
+  maen: 'main', klo: 'kalau', kalo: 'kalau', kl: 'kalau', hrs: 'harus', nyerah: 'menyerah', gpp: 'tidak apa-apa', gapapa: 'tidak apa-apa',
+  dpt: 'dapat', brp: 'berapa', skrg: 'sekarang', bsk: 'besok', mgkn: 'mungkin', bs: 'bisa', bsa: 'bisa',
+  tmn: 'teman', kpn: 'kapan', dmn: 'di mana', dmna: 'di mana', seronde: 'satu ronde', ngakak: 'tertawa',
+  bacot: 'banyak omong', bct: 'diam', cupu: 'lemah', rungkad: 'kalah total', gacor: 'hebat sekali',
 };
 // phrases first (makan = capturing a token in Ludo)
 const ID_PHRASES = [
@@ -453,14 +497,15 @@ export function plainIndonesian(text) {
   let out = String(text);
   for (const [re, to] of ID_PHRASES) out = out.replace(re, to);
   return out.replace(/[A-Za-z]+/g, (w) => {
+    if (w === 'w') return 'aku'; // only lowercase "w" = aku (keep "W" = Win)
     const to = ID_SLANG[w.toLowerCase()];
     if (!to) return w;
     return w[0] === w[0].toUpperCase() && w[0] !== w[0].toLowerCase() ? to[0].toUpperCase() + to.slice(1) : to;
   });
 }
 // words only Indonesian chat uses: any one of these, or two of the common short ones, means Indonesian
-const ID_STRONG = new Set('gw gue bgt wkwk wkwkwk aowkwk anjir anjay mabar gaskeun ngab cuy kuy bocil mulu santuy mager baper udh jgn yg kagak nggak'.split(' '));
-const ID_WEAK = new Set('lu lo gak ga aja udah dong sih deh nih tuh kok lagi enam main sama banget'.split(' '));
+const ID_STRONG = new Set('gw gue gua bgt wkwk wkwkwk aowkwk anjir anjay njir njay mabar gaskeun ngab cuy kuy bocil mulu santuy mager baper udh jgn yg kagak nggak nyerah maen kalo klo gpp gapapa ngakak bacot cupu rungkad gacor seronde'.split(' '));
+const ID_WEAK = new Set('lu lo gak ga aja udah dong sih deh nih tuh kok lagi enam main sama banget hrs dpt brp skrg bsk'.split(' '));
 export function looksIndonesian(text) {
   const words = String(text).toLowerCase().match(/[a-z]+/g) || [];
   if (words.some((w) => ID_STRONG.has(w) || /^w?k(wk)+w?k*$/.test(w))) return true;

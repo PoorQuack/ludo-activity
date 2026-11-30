@@ -2846,7 +2846,7 @@ button, .btn { touch-action: manipulation; }
 .item-pass-sub { color: var(--gold); opacity: 0.9; }
 :is([data-chat], #lobby-chat) .chat-log .chat-line-content[dir='rtl'],
 :is([data-chat], #lobby-chat) .chat-log .chat-line-content[dir='rtl'] .msg-text { direction: rtl; text-align: right; }
-:is([data-chat], #lobby-chat) .chat-log .chat-line-content .tr-out[dir='auto'] { text-align: start; unicode-bidi: plaintext; }
+:is([data-chat], #lobby-chat) .chat-log .chat-line-content .tr-text[dir='auto'] { text-align: start; unicode-bidi: plaintext; }
 [dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-line-content > .tr-btn { left: auto; right: calc(100% + 15px); }
 [dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .chat-msg.me .chat-line-content > .tr-btn { right: auto; left: calc(100% + 15px); }
 [dir='rtl'] :is([data-chat], #lobby-chat) .chat-log .line-acts { right: auto; left: 2px; }
@@ -2919,9 +2919,12 @@ button, .btn { touch-action: manipulation; }
 }
 :is([data-chat], #lobby-chat) .chat-log .chat-line-content > .tr-btn:hover { color: #1b1714; border-color: #b9a996; }
 :is([data-chat], #lobby-chat) .chat-log .chat-line-content > .tr-btn.busy { opacity: 0.6; }
-/* the translation, under the words in the same bubble, with 👍 👎 ✎ */
+/* the translation, under the words in the same bubble, with a neat meta row below it */
 :is([data-chat], #lobby-chat) .chat-log .tr-out { margin-top: 5px; padding: 5px 0 0; border: 0; border-top: 1px solid #ece3d8; font-size: 0.95em; }
-:is([data-chat], #lobby-chat) .chat-log .tr-out small { display: inline; margin-inline-start: 6px; font-size: 10.5px; color: #8a7d70; }
+:is([data-chat], #lobby-chat) .chat-log .tr-out .tr-text { display: block; }
+:is([data-chat], #lobby-chat) .chat-log .tr-out .tr-meta { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; margin-top: 3px; font-size: 10.5px; color: #8a7d70; }
+:is([data-chat], #lobby-chat) .chat-log .tr-out small { display: inline; margin-inline-start: 0; font-size: inherit; color: inherit; }
+:is([data-chat], #lobby-chat) .chat-log .tr-out .tr-meta .tr-rate-link { margin-inline-start: 0; }
 .tr-rate { display: inline-flex; gap: 2px; margin-inline-start: 6px; vertical-align: middle; }
 .tr-rate-btn { border: 0; background: transparent; padding: 0 3px; font-size: 12px; line-height: 1.4; border-radius: 6px; cursor: pointer; opacity: 0.55; filter: grayscale(0.6); color: #6b5d50; }
 .tr-rate-btn:hover, .tr-rate-btn.on { opacity: 1; filter: none; }

@@ -7,6 +7,7 @@ import { newTokens, legalMoves, applyMove, chooseBotMove, bestBotScore, progress
 import { makeReplySnapshot, toggleReaction } from '../shared/chat.js';
 import { cleanText } from './filter.js';
 import { isRigged } from './rig.js';
+import { CHAT_CODES } from '../shared/chatlangs.js';
 
 const BOT_DELAY_MS = 900;
 const NO_MOVE_DELAY_MS = 1800;
@@ -249,7 +250,7 @@ export class Room {
       case 'move': return this.move(user, msg.token, msg.roll, msg.seq);
       case 'emote': return this.emote(user, msg.item, msg.idx);
       case 'typing': return this.typing(user, msg.on !== false);
-      case 'chat': return this.say(user, msg.text, msg.replyId, msg.mentions);
+      case 'chat': return this.say(user, msg.text, msg.replyId, msg.mentions, msg.lang);
       case 'react': return this.react(user, msg.id, msg.emoji);
       case 'surrender': return this.surrender(user);
       case 'newGame': return this.newGame(user);
@@ -498,7 +499,7 @@ export class Room {
 
   // The host can end a game at any time; once a game is over, anyone can start the next one.
   // Chat is open to everyone in the Activity, players and watchers alike.
-  say(user, text, replyId = null, mentions = null) {
+  say(user, text, replyId = null, mentions = null, lang = '') {
     let clean = cleanText(
       String(text ?? '')
         .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -517,6 +518,7 @@ export class Room {
     if (now - (this.lastChat.get(user.id) || 0) < CHAT_COOLDOWN_MS) throw new Error('Slow down a little');
     this.lastChat.set(user.id, now);
     const msg = { id: ++this.chatSeq, userId: user.id, name: this.people.get(user.id) || user.name, text: clean, at: now };
+    if (lang && CHAT_CODES.has(lang)) msg.lang = lang;
     const prof = this.profiles?.peek(user.id);
     if (this.profiles?.passActive?.(prof)) msg.vip = true; // Battle Pass: a gold name with a crown
     if (prof?.equipped?.frame && prof.equipped.frame !== 'frame-none') msg.frame = prof.equipped.frame; // round their picture in the chat

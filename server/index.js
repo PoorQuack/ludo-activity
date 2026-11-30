@@ -748,12 +748,13 @@ function handleTranslate(ws, msg) {
   // what it's probably written in: the writer's chat language (Riva Translate has to be told)
   let hint = found.lang || '';
   if (!hint) for (const c of userSockets.get(found.userId) || []) hint ||= c.ctx?.chatLang || '';
+  const normCmp = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
   translator
     .translate(ctx.user.id, found.text, String(msg.to), hint)
     .then((r) => {
       const to = String(msg.to);
       // already in their language (Spanish from Spain for a Latin American player counts, unless it changed)
-      const already = r.from === to || (r.from.split('-')[0] === to.split('-')[0] && r.text.trim() === found.text.trim());
+      const already = r.from === to || (r.from.split('-')[0] === to.split('-')[0] && normCmp(r.text) === normCmp(found.text));
       send({ ...reply, text: r.text, from: r.from, already: already && !r.approved, approved: !!r.approved });
     })
     .catch((err) => send({ ...reply, error: err.message }));
@@ -1590,7 +1591,10 @@ wss.on('connection', (ws, req) => {
           if (msg.action === 'typing') return;
           throw new Error("You're watching hidden: leave the room to play or chat");
         }
-        if (msg.action === 'chat') dev.checkChat(ctx.user.id);
+        if (msg.action === 'chat') {
+          dev.checkChat(ctx.user.id);
+          return ctx.room.handle(ctx.user, { ...msg, lang: ctx.chatLang || '' });
+        }
         return ctx.room.handle(ctx.user, msg);
       }
       if (msg.type === 'track') return funnel.hit(ctx.user.id, ['shopOpen', 'itemView', 'nudgeSeen', 'nudgeTap'].includes(msg.ev) ? msg.ev : '');

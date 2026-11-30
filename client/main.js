@@ -5337,7 +5337,7 @@ function buildChatLine({ msg: m, isMe, scope, logEl, stickerOnly, showTime, onRe
     content.appendChild(when);
   }
   // (nothing to translate in emoji and stickers alone)
-  if (!stickerOnly && !isMe && scope && hasWords(m.text)) addTranslate(content, scope === 'dm' ? `dm:${dmState.activeId}` : scope, m.id); // (a DM: which friend's conversation)
+  if (!stickerOnly && !isMe && scope && hasWords(m.text)) addTranslate(content, scope === 'dm' ? `dm:${dmState.activeId}` : scope, m.id, m.text); // (a DM: which friend's conversation)
   const acts = document.createElement('div');
   acts.className = 'line-acts';
   for (const ev of ['pointerdown', 'mousedown']) acts.addEventListener(ev, (e) => e.target.closest('button') && e.preventDefault());
@@ -5833,40 +5833,54 @@ $('lobby-chat-input').addEventListener('keydown', (e) => e.key === 'Escape' && l
 attachMentionPicker($('lobby-chat-input'), lobbyMentionCandidates);
 wireEmojiToggle($('lobby-chat'));
 
-// Translate: one small button after someone else's message. The answer is kept, so the message
-// shows it again whenever the chat is redrawn.
-const translations = new Map(); // `${scope}:${id}` -> { text, from } | { error } | 'pending'
+// Translate: one small button after someone else's message. The answer is kept per room / channel /
+// target language and original text so room restarts, room changes, or language switches never show a
+// stale translation under the wrong message.
+const translations = new Map(); // cacheKey -> { text, from, already, approved, orig, to, voted? }
+const trPending = new Map(); // `${scope}:${id}` -> { cacheKey, orig, to }
 // Translations the player put away with "Undo": the result stays cached, so AI brings it straight back
-const trHidden = new Set();
-function addTranslate(li, scope, id) {
+const trHidden = new Set(); // cacheKey
+function trCacheKey(scope, id, to = chatLanguage()) {
+  const ctx = scope === 'room' ? state?.code || state?.id || 'room' : scope === 'lang' ? `lang:${lchat.lang || to}` : scope;
+  return `${ctx}|${to}|${id}`;
+}
+function addTranslate(li, scope, id, orig = '') {
+  const to = chatLanguage();
   const key = `${scope}:${id}`;
+  const cacheKey = trCacheKey(scope, id, to);
+  const text = orig || li.dataset.trOrig || '';
   li.dataset.tr = key;
+  li.dataset.trKey = cacheKey;
   li.dataset.trScope = scope;
   li.dataset.trId = id;
-  const done = translations.get(key);
-  if (done && done !== 'pending' && !trHidden.has(key)) return showTranslation(li, done);
+  li.dataset.trOrig = text;
+  const done = translations.get(cacheKey);
+  if (done && done.orig === text && done.to === to && !trHidden.has(cacheKey)) return showTranslation(li, done);
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'tr-btn';
   b.textContent = 'AI'; // small: a chip beside the bubble
-  b.title = t('Translate into {lang}', { lang: langInMine(chatLanguage()) });
+  b.title = t('Translate into {lang}', { lang: langInMine(to) });
   b.setAttribute('aria-label', b.title);
-  if (done === 'pending') b.disabled = true;
+  const req = trPending.get(key);
+  if (req && req.cacheKey === cacheKey && req.orig === text) b.disabled = true;
   b.addEventListener('click', () => {
-    const cached = translations.get(key);
-    if (cached && cached !== 'pending') {
-      trHidden.delete(key);
-      for (const el of document.querySelectorAll(`[data-tr="${CSS.escape(key)}"]`)) showTranslation(el, cached);
+    const cached = translations.get(cacheKey);
+    if (cached && cached.orig === text && cached.to === to) {
+      trHidden.delete(cacheKey);
+      for (const el of document.querySelectorAll(`[data-tr-key="${CSS.escape(cacheKey)}"]`)) {
+        if (el.dataset.trOrig === text) showTranslation(el, cached);
+      }
       return;
     }
     if (ws?.readyState !== WebSocket.OPEN) return;
-    translations.set(key, 'pending');
-    for (const el of document.querySelectorAll(`[data-tr="${key}"] .tr-btn`)) {
+    trPending.set(key, { cacheKey, orig: text, to });
+    for (const el of document.querySelectorAll(`[data-tr-key="${CSS.escape(cacheKey)}"] .tr-btn`)) {
       el.disabled = true;
       el.textContent = '…';
       el.classList.add('busy');
     }
-    ws.send(JSON.stringify({ type: 'translate', scope, id, to: chatLanguage() }));
+    ws.send(JSON.stringify({ type: 'translate', scope, id, to }));
   });
   li.appendChild(b);
 }
@@ -5875,17 +5889,22 @@ function showTranslation(li, r) {
   li.querySelector('.tr-out')?.remove();
   const out = document.createElement('span');
   out.className = `tr-out${r.error ? ' err' : ''}`;
-  out.dir = 'auto';
-  if (r.error) out.textContent = translateServer(r.error);
-  else if (r.already) out.textContent = t('Already in {lang}', { lang: langInMine(chatLanguage()) });
+  const body = document.createElement('span');
+  body.className = 'tr-text';
+  body.dir = 'auto';
+  const meta = document.createElement('span');
+  meta.className = 'tr-meta';
+  if (r.error) body.textContent = translateServer(r.error);
+  else if (r.already) body.textContent = t('Already in {lang}', { lang: langInMine(r.to || chatLanguage()) });
   else {
-    out.textContent = r.text;
+    body.textContent = r.text;
     const note = document.createElement('small');
     note.textContent = r.approved ? t('Translated by players') : r.from && CHAT_LANG[r.from] ? t('Translated from {lang}', { lang: langInMine(r.from) }) : t('Translated');
-    out.appendChild(note);
-    out.appendChild(rateRow(li, r));
+    meta.appendChild(note);
+    meta.appendChild(rateRow(li, r));
   }
-  out.appendChild(undoTranslation(li));
+  meta.appendChild(undoTranslation(li));
+  out.append(body, meta);
   li.appendChild(out);
   const list = li.closest('.chat-log');
   if (list) keepAtBottom(list);
@@ -5900,12 +5919,12 @@ function undoTranslation(li) {
   b.textContent = t('Undo');
   b.addEventListener('click', (e) => {
     e.stopPropagation();
-    const key = li.dataset.tr;
-    trHidden.add(key);
+    const cacheKey = li.dataset.trKey || li.dataset.tr;
+    trHidden.add(cacheKey);
     document.querySelector('.tr-rate-pop')?.remove();
-    for (const el of document.querySelectorAll(`[data-tr="${CSS.escape(key)}"]`)) {
+    for (const el of document.querySelectorAll(`[data-tr-key="${CSS.escape(cacheKey)}"]`)) {
       el.querySelector('.tr-out')?.remove();
-      addTranslate(el, el.dataset.trScope, Number(el.dataset.trId));
+      addTranslate(el, el.dataset.trScope, Number(el.dataset.trId), el.dataset.trOrig);
     }
   });
   return b;
@@ -5923,7 +5942,8 @@ function rateRow(li, r) {
 }
 function openRatePop(li, r, link) {
   document.querySelector('.tr-rate-pop')?.remove();
-  const [scope, id] = li.dataset.tr.split(':');
+  const scope = li.dataset.trScope || li.dataset.tr.split(':')[0];
+  const id = Number(li.dataset.trId || li.dataset.tr.split(':').at(-1));
   const original = li.querySelector('.msg-text')?.textContent || '';
   const wrap = document.createElement('div');
   wrap.className = 'tr-rate-pop';
@@ -5998,16 +6018,22 @@ function onTrFeedback(msg) {
 }
 function onTranslated(msg) {
   const key = `${msg.scope}:${msg.id}`;
-  const r = msg.error ? { error: msg.error } : { text: msg.text, from: msg.from, already: !!msg.already, approved: !!msg.approved };
-  if (msg.error) translations.delete(key); // they can try again
-  else translations.set(key, r);
-  for (const li of document.querySelectorAll(`[data-tr="${key}"]`)) {
+  const req = trPending.get(key);
+  trPending.delete(key);
+  const to = req?.to || chatLanguage();
+  const cacheKey = req?.cacheKey || trCacheKey(msg.scope, msg.id, to);
+  const nodes = [...document.querySelectorAll(`[data-tr-key="${CSS.escape(cacheKey)}"]`)].filter((li) => !req || li.dataset.trOrig === req.orig);
+  const orig = req?.orig || nodes[0]?.dataset.trOrig || '';
+  const r = msg.error ? { error: msg.error, orig, to } : { text: msg.text, from: msg.from, already: !!msg.already, approved: !!msg.approved, orig, to };
+  if (msg.error) translations.delete(cacheKey); // they can try again
+  else translations.set(cacheKey, r);
+  for (const li of nodes) {
     if (msg.error) {
       showTranslation(li, r);
       setTimeout(() => {
+        if (li.dataset.trOrig !== orig || li.dataset.trKey !== cacheKey) return;
         li.querySelector('.tr-out')?.remove();
-        const [scope, id] = key.split(':');
-        if (!li.querySelector('.tr-btn')) addTranslate(li, scope, Number(id));
+        if (!li.querySelector('.tr-btn')) addTranslate(li, li.dataset.trScope, Number(li.dataset.trId), orig);
       }, 4000);
     } else showTranslation(li, r);
   }

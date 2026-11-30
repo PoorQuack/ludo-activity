@@ -322,3 +322,41 @@ test('Indonesian chat slang is spotted, and rewritten into standard Indonesian b
   assert.ok(!calls.some((c) => c.detect));
   assert.deepEqual(calls.at(-1).deepl.text, ['anak kecil noob, gampang banget']);
 });
+
+test('plain English from non-English speakers is not forced into their UI language, and blind hints do not lock DeepL', async () => {
+  const { plainIndonesian } = await import('../server/translate.js');
+  assert.equal(plainIndonesian('klo maen hrs nyerah gpp'), 'kalau main harus menyerah tidak apa-apa');
+  assert.equal(plainIndonesian('W gacor bgt'), 'W hebat sekali banget');
+
+  const calls = [];
+  const detect = { 'bonjour tout le monde': ['en', 0.2] };
+  const tr = new Translator({ fetch: fakeDeeplAzure(calls, { detect }), deeplKey: 'k:fx', azureKey: 'a' });
+  // English sentence from an Indonesian player -> recognized as English, never forced to 'id'
+  const r1 = await tr.translate('ann', 'The loser must surrender', 'en', 'id');
+  assert.equal(r1.from, 'en');
+  assert.equal(r1.text, 'The loser must surrender');
+  assert.ok(!calls.some((c) => c.deepl?.source_lang === 'ID'));
+
+  // Low-confidence Azure fallback to hint should NOT lock DeepL source_lang
+  await tr.translate('ann', 'bonjour tout le monde', 'en', 'es');
+  assert.equal(calls.at(-1).deepl.source_lang, undefined);
+
+  // Ambiguous short word ("main") stays isolated per writer hint
+  const perHint = [];
+  const trHint = new Translator({
+    fetch: async (url, init) => {
+      if (url.includes('deepl.com')) {
+        const b = JSON.parse(init.body);
+        perHint.push({ text: b.text[0], src: b.source_lang });
+        return { ok: true, json: async () => ({ translations: [{ text: `${b.source_lang}:${b.text[0]}`, detected_source_language: b.source_lang || 'EN' }] }) };
+      }
+      return { ok: true, json: async () => [{ language: 'en', score: 0.2 }] };
+    },
+    deeplKey: 'k:fx',
+    nvidiaKey: 'n',
+  });
+  // Without Azure, fake Nvidia returns 'und' -> blind hint -> DeepL auto-detects, still separate cache keys per hint
+  await quiet(() => trHint.translate('ann', 'Main', 'en', 'id'));
+  await quiet(() => trHint.translate('ann', 'Main', 'en', 'fr'));
+  assert.equal(perHint.length, 2);
+});

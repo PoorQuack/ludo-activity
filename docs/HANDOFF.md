@@ -3,6 +3,34 @@
 Newest entry first. Whoever finishes a piece of work adds an entry: date, who, branch, what
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
+## 30 Nov 2026, Antigravity: fix chat translation caching, layout, and detection (`antigravity/fix-translations`)
+- Client (`client/main.js`, `client/style.css`):
+  - Fixed room / channel / language cache collisions where `translations` keyed only by
+    `${scope}:${id}` could display an old room's or old language's translation under a new
+    message (`room:1` across rooms, switching Settings chat language or language channels). Cache
+    keys now include room code / language channel, target language, and original message text, plus
+    pending race checks in `onTranslated()`.
+  - Fixed `openRatePop()` and `onTranslated()` error recovery splitting `dataset.tr` on `:` (which
+    broke `dm:<friendId>:<msgId>` feedback).
+  - Separated `.tr-out` into `.tr-text` and a clean wrapped `.tr-meta` row (`Translated from …`,
+    `Rate`, `Undo`) so metadata no longer runs inline into the translated sentence or indents when
+    wrapping.
+- Server (`server/translate.js`, `server/room.js`, `server/index.js`):
+  - Separated confident language detection from blind UI-language `hint` fallbacks so DeepL/Azure
+    auto-detect instead of locking `source_lang` on wrong-language guesses (and expanded `ENGLISH`
+    vocabulary + Azure tie-breaking so plain English from non-English users isn't forced to their
+    UI language).
+  - Keyed server translation cache by `${hint}|${to}|${text}` so short ambiguous words (e.g. `Main`)
+    stay isolated per speaker language.
+  - Applied `plainIndonesian` + local Indonesian/English detection even without NVIDIA/Azure keys,
+    expanded Indonesian chat slang (`maen`, `klo`, `kalo`, `hrs`, `nyerah`, `gpp`, keeping `'W'`),
+    passed `plain` to Google too, applied `DETECT_ALIAS` (`ms` -> `id`) to fallback responses, and
+    recorded `lang` on room chat messages (`Room.say`).
+- Verified with `npm run build`, `npm test` (304/304 passing, including new regression tests in
+  `test/lobbychat.test.js`), and headless Edge checks on desktop and 390px mobile (0 console errors).
+  Note: pre-existing `npm run smoke` fails at `scripts/smoke-browser.mjs:162` (`7 !== 8`) due to
+  earlier commit `ff36917` removing the Sets shop tab.
+
 ## 29 Nov 2026, Antigravity: remake 6 taunt voices with Gemini TTS Puck (`antigravity/taunt-puck`)
 - Branch: `antigravity/taunt-puck` (sound-only, no code changes).
 - Remade 6 MP3s in `art/incoming/sounds/` using Gemini TTS (`gemini-3.8-flash-tts`, `Puck` voice
