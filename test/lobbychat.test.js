@@ -387,7 +387,7 @@ test('single-call LLM mode uses context, keeps stickers intact, strips think tag
   const seen = [];
   const tr = new Translator({
     nvidiaKey: 'k',
-    llmModel: 'moonshotai/kimi-k2.6',
+    llmModel: 'nvidia/nemotron-3.5-lightning-30b-a3b',
     deeplKey: 'd:fx',
     fetch: async (url, init = {}) => {
       const body = init.body ? JSON.parse(init.body) : {};
@@ -395,7 +395,7 @@ test('single-call LLM mode uses context, keeps stickers intact, strips think tag
       if (url.includes('integrate.api.nvidia.com')) {
         const userText = body.messages[1].content;
         if (userText.includes('TRIGGER_FAIL')) return { ok: false, status: 503 };
-        if (userText.includes('RETRY_EFFORT') && body.reasoning_effort) {
+        if (userText.includes('RETRY_KWARGS') && body.chat_template_kwargs) {
           return { ok: false, status: 400 };
         }
         return {
@@ -426,14 +426,15 @@ test('single-call LLM mode uses context, keeps stickers intact, strips think tag
     context: [{ name: 'Bob', text: 'ku je' }],
   });
   assert.deepEqual(r, { text: 'are you playing :buffcat: buddy', from: 'sq' });
-  assert.equal(seen[0].body.model, 'moonshotai/kimi-k2.6');
+  assert.equal(seen[0].body.model, 'nvidia/nemotron-3.5-lightning-30b-a3b');
+  assert.equal(seen[0].body.chat_template_kwargs?.enable_thinking, true);
   assert.match(seen[0].body.messages[1].content, /Bob: ku je/);
   assert.match(seen[0].body.messages[1].content, /\[S0\]/);
 
-  // Retries once without reasoning_effort when HTTP 400 occurs
-  const rRetry = await tr.translate('ann', 'RETRY_EFFORT', 'en', 'en');
+  // Retries once without chat_template_kwargs when HTTP 400 occurs
+  const rRetry = await tr.translate('ann', 'RETRY_KWARGS', 'en', 'en');
   assert.equal(rRetry.from, 'sq');
-  assert.equal(seen.filter((s) => s.body.model === 'moonshotai/kimi-k2.6').at(-1).body.reasoning_effort, undefined);
+  assert.equal(seen.filter((s) => s.body.model === 'nvidia/nemotron-3.5-lightning-30b-a3b').at(-1).body.chat_template_kwargs, undefined);
 
   // Falls back cleanly to DeepL/NMT when LLM fails
   const rFallback = await quiet(() => tr.translate('ann', 'TRIGGER_FAIL amigo', 'en', ''));

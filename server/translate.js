@@ -74,6 +74,7 @@ export const LANGS = CHAT_CODES;
 const googleCode = (code) => CHAT_LANG[code]?.google || code;
 const CACHE_MAX = 3000;
 const TIMEOUT_MS = 6000;
+const LLM_TIMEOUT_MS = 4500;
 
 // :slug: sticker codes are kept out of what's sent, and put back afterwards.
 const STICKER = /(:[a-z0-9-]+:)/g;
@@ -495,7 +496,7 @@ export class Translator {
     const hintLine = hint && CHAT_LANG[hint] ? `Writer's app language (hint only, ignore if text is another language): ${hint}\n` : '';
     const ctxBlock = recent.length ? `Context (read-only previous messages):\n${recent.join('\n')}\n\n` : '';
     const userMsg = `${ctxBlock}${hintLine}Message:\n${masked.slice(0, 1900)}`;
-    const req = (withEffort) => ({
+    const req = (withKwargs) => ({
       method: 'POST',
       headers: { 'content-type': 'application/json', accept: 'application/json', authorization: `Bearer ${this.nvidiaKey}` },
       body: JSON.stringify({
@@ -505,17 +506,17 @@ export class Translator {
           { role: 'user', content: userMsg },
         ],
         temperature: 0,
-        max_tokens: 700,
-        ...(withEffort ? { reasoning_effort: 'low' } : {}),
+        max_tokens: 900,
+        ...(withKwargs ? { chat_template_kwargs: { enable_thinking: true } } : {}),
         stream: false,
       }),
     });
     let body;
     try {
-      body = await this.get(NVIDIA, req(true), TIMEOUT_MS);
+      body = await this.get(NVIDIA, req(true), LLM_TIMEOUT_MS);
     } catch (err) {
       if (!String(err?.message || '').includes('HTTP 400')) throw err;
-      body = await this.get(NVIDIA, req(false), TIMEOUT_MS);
+      body = await this.get(NVIDIA, req(false), LLM_TIMEOUT_MS);
     }
     const rawContent = String(body?.choices?.[0]?.message?.content ?? '')
       .replace(/<think>[\s\S]*?<\/think>/gi, '')
