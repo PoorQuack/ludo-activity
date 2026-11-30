@@ -15,10 +15,11 @@ export class DevBook {
     this.renamed = {}; // userId -> { at, was }
     this.free = {}; // ownerId -> true: everything in the shop costs 0 for them
     this.hidden = {}; // ownerId -> true: no DEV badge next to their name
+    this.admins = {}; // userId -> { at }: Admins (lilac badge), the owner's helpers with fewer powers
     if (file && fs.existsSync(file)) {
       try {
         const doc = JSON.parse(fs.readFileSync(file, 'utf8'));
-        for (const k of ['muted', 'banned', 'renamed', 'free', 'hidden']) if (doc[k] && typeof doc[k] === 'object') this[k] = doc[k];
+        for (const k of ['muted', 'banned', 'renamed', 'free', 'hidden', 'admins']) if (doc[k] && typeof doc[k] === 'object') this[k] = doc[k];
       } catch (err) {
         console.error('dev.json unreadable, starting empty:', err.message);
       }
@@ -84,6 +85,16 @@ export class DevBook {
     return !!this.hidden[id];
   }
 
+  // ----- Admins: chosen by the owner -----
+  setAdmin(id, on) {
+    if (on) this.admins[id] = { at: this.now() };
+    else delete this.admins[id];
+    this.save();
+  }
+  isAdmin(id) {
+    return !!this.admins[id];
+  }
+
   // Who's muted, banned or renamed (for the Developer page)
   list() {
     for (const id of Object.keys(this.muted)) this.mutedUntil(id); // drop the ones that ran out
@@ -104,7 +115,7 @@ export class DevBook {
     if (!this.file) return;
     fs.mkdirSync(path.dirname(this.file), { recursive: true });
     const tmp = `${this.file}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify({ muted: this.muted, banned: this.banned, renamed: this.renamed, free: this.free, hidden: this.hidden }));
+    fs.writeFileSync(tmp, JSON.stringify({ muted: this.muted, banned: this.banned, renamed: this.renamed, free: this.free, hidden: this.hidden, admins: this.admins }));
     fs.renameSync(tmp, this.file);
   }
 }

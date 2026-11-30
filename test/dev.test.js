@@ -105,3 +105,14 @@ test('forYourCoins: what your coins buy (different looks first), or the cheapest
   assert.equal(poor.affordable, false);
   assert.ok(poor.items.length > 0);
 });
+
+test('admins are saved with the rest and can be removed', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ludo-dev-')), 'dev.json');
+  const d = new DevBook(file);
+  d.setAdmin('939246794708254730', true);
+  d.flush();
+  const again = new DevBook(file);
+  assert.ok(again.isAdmin('939246794708254730'));
+  again.setAdmin('939246794708254730', false);
+  assert.ok(!again.isAdmin('939246794708254730'));
+});

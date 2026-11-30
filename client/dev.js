@@ -47,7 +47,8 @@ const sw = (op, on, label, note) =>
 function render() {
   const el = ctx?.page;
   if (!el) return;
-  const s = state || { free: false, hidden: false, rigged: false, muted: [], banned: [], renamed: [], rooms: [] };
+  const s = state || { free: false, hidden: false, rigged: false, muted: [], banned: [], renamed: [], rooms: [], admins: [] };
+  const owner = s.role !== 'admin'; // Admins get the moderation part only
   const rooms = s.rooms.length
     ? s.rooms
         .map(
@@ -66,23 +67,24 @@ function render() {
           .join('')
       : `<li class="dev-empty">${esc(t('Nobody'))}</li>`;
   el.innerHTML = `
-    ${lookup ? lookupHtml(lookup) : ''}
+    ${lookup ? lookupHtml(lookup, owner) : ''}
     <div class="set-label">${esc(t('Find a player'))}</div>
     <form class="dev-find" data-dev-form="find"><input name="q" type="search" maxlength="40" autocomplete="off" placeholder="${esc(t('Name or Discord ID'))}" value="${esc(found.q)}" /><button type="submit" class="btn small">${esc(t('Search'))}</button></form>
     <ul class="dev-list">${found.players.map((p) => `<li><button type="button" class="link-btn" data-dev-open="${esc(p.id)}">${p.online ? '🟢 ' : ''}${esc(p.name)}</button> <small>${esc(p.id)}</small></li>`).join('') || (found.q ? `<li class="dev-empty">${esc(t('No one found'))}</li>` : '')}</ul>
 
-    ${funnelHtml(s.funnel || [])}
-
+    ${owner ? funnelHtml(s.funnel || []) : ''}
+    ${owner ? `
     <div class="set-label">${esc(t('Testing'))}</div>
     ${sw('free', s.free, t('Free shop'), t('Everything costs 0 for you, sets too, even when they aren’t on offer.'))}
     ${sw('rig', s.rigged, t('Rigged dice'), t('You start every turn with two 6s for an hour. Those games pay no coins or points.'))}
-    ${sw('hide', s.hidden, t('Hide my DEV badge'), t('Play like a normal player: no DEV badge next to your name.'))}
+    ${sw('hide', s.hidden, t('Hide my DEV badge'), t('Play like a normal player: no DEV badge next to your name.'))}` : ''}
 
     <div class="set-label">${esc(t('Rooms'))} <button type="button" class="btn small quiet" data-dev-refresh>${esc(t('Refresh'))}</button></div>
     <ul class="dev-list">${rooms}</ul>
 
     <div class="set-label">${esc(t('Muted'))}</div><ul class="dev-list">${people(s.muted, 'muted')}</ul>
     <div class="set-label">${esc(t('Banned'))}</div><ul class="dev-list">${people(s.banned, 'banned')}</ul>
+    ${owner ? `<div class="set-label">${esc(t('Admins'))}</div><ul class="dev-list">${people(s.admins || [], 'admins')}</ul>` : ''}
     <div class="set-label">${esc(t('Names reset'))}</div><ul class="dev-list">${people(s.renamed, 'renamed')}</ul>
     <small class="set-note">${esc(t('Announcements to everyone are posted from the Inbox.'))}</small>`;
 }
@@ -108,7 +110,7 @@ function funnelHtml(days) {
     ${Object.keys(fails).length ? `<small class="set-note">${esc(t('Why buys failed'))}: ${Object.entries(fails).map(([why, n]) => `${esc(why)} ×${n}`).join(' · ')}</small>` : ''}`;
 }
 
-function lookupHtml(u) {
+function lookupHtml(u, owner = true) {
   if (u.loading) return `<div class="dev-card"><p>${esc(t('Loading…'))}</p></div>`;
   const items = (u.owned || []).map((id) => ITEMS[id]).filter(Boolean);
   const byType = {};
@@ -117,7 +119,7 @@ function lookupHtml(u) {
   const pl = u.played || {};
   const st = u.stats || {};
   return `<div class="dev-card">
-    <div class="dev-card-head"><b>${u.online ? '🟢 ' : ''}${esc(u.name)}</b>${u.owner ? ' <span class="dev-tag">DEV</span>' : ''}<button type="button" class="set-close" data-dev-close aria-label="${esc(t('Close'))}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+    <div class="dev-card-head"><b>${u.online ? '🟢 ' : ''}${esc(u.name)}</b>${u.owner ? ' <span class="dev-tag">DEV</span>' : u.admin ? ' <span class="dev-tag admin-tag">ADMIN</span>' : ''}<button type="button" class="set-close" data-dev-close aria-label="${esc(t('Close'))}"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
     <small class="dev-id">${esc(u.id)}${u.exists ? '' : ` · ${esc(t('never played'))}`}</small>
     ${u.room ? `<small>${esc(t('In {room}', { room: u.room.name }))} <button type="button" class="link-btn" data-dev-watch="${esc(u.room.id)}" data-hidden="1">${esc(t('Watch hidden'))}</button></small>` : ''}
     <div class="dev-stats">
@@ -131,17 +133,22 @@ function lookupHtml(u) {
       .join('')}</details>
     <button type="button" class="btn small quiet" data-dev-card="${esc(u.id)}">${esc(t('Open player card'))}</button>
 
-    <form class="dev-row" data-dev-form="give"><input name="amount" type="number" inputmode="numeric" step="1" placeholder="${esc(t('Amount (minus to take)'))}" required />
+    ${
+      owner
+        ? `<form class="dev-row" data-dev-form="give"><input name="amount" type="number" inputmode="numeric" step="1" placeholder="${esc(t('Amount (minus to take)'))}" required />
       <button type="submit" class="btn small" name="currency" value="coins">🪙 ${esc(t('Coins'))}</button><button type="submit" class="btn small" name="currency" value="gems">💎 ${esc(t('Gems'))}</button></form>
     <form class="dev-msg" data-dev-form="message"><input name="title" maxlength="80" placeholder="${esc(t('Message title'))}" required /><textarea name="body" maxlength="600" rows="2" placeholder="${esc(t('Message (optional)'))}"></textarea>
-      <div class="dev-row"><input name="coins" type="number" min="0" step="1" inputmode="numeric" placeholder="${esc(t('Coins with it (optional)'))}" /><button type="submit" class="btn small">${esc(t('Send to their inbox'))}</button></div></form>
+      <div class="dev-row"><input name="coins" type="number" min="0" step="1" inputmode="numeric" placeholder="${esc(t('Coins with it (optional)'))}" /><button type="submit" class="btn small">${esc(t('Send to their inbox'))}</button></div></form>`
+        : ''
+    }
     ${
-      u.owner
+      u.owner || (!owner && u.admin)
         ? ''
         : `<div class="dev-acts wrap">
       ${muted ? `<button type="button" class="btn small" data-dev-mute="0">${esc(t('Unmute'))}</button>` : `<button type="button" class="btn small" data-dev-mute="60">${esc(t('Mute 1 hour'))}</button><button type="button" class="btn small" data-dev-mute="1440">${esc(t('Mute 1 day'))}</button><button type="button" class="btn small" data-dev-mute="-1">${esc(t('Mute for good'))}</button>`}
       <button type="button" class="btn small" data-dev-rename="${u.renamed ? 0 : 1}">${esc(u.renamed ? t('Give their name back') : t('Reset their name'))}</button>
-      <button type="button" class="btn small${u.banned ? '' : ' danger'}" data-dev-ban="${u.banned ? 0 : 1}">${esc(u.banned ? t('Unban') : t('Ban from the game'))}</button>
+      ${owner ? `<button type="button" class="btn small${u.banned ? '' : ' danger'}" data-dev-ban="${u.banned ? 0 : 1}">${esc(u.banned ? t('Unban') : t('Ban from the game'))}</button>` : ''}
+      ${owner && u.exists ? `<button type="button" class="btn small admin-btn" data-dev-admin="${u.admin ? 0 : 1}">${esc(u.admin ? t('Remove admin') : t('Make admin'))}</button>` : ''}
     </div>`
     }
   </div>`;
@@ -181,6 +188,7 @@ function onClick(e) {
   }
   if (!lookup?.id) return;
   if (d.devMute) return dev({ op: 'mute', userId: lookup.id, minutes: Number(d.devMute) });
+  if (d.devAdmin) return dev({ op: 'admin', userId: lookup.id, on: d.devAdmin === '1' });
   if (d.devRename) return dev({ op: 'rename', userId: lookup.id, on: d.devRename === '1' });
   if (d.devBan) {
     const on = d.devBan === '1';

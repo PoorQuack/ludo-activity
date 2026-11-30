@@ -40,6 +40,8 @@ const LB_PER_BEATEN = 10; // v1 leaderboard points for each human finished ahead
 const LB_WIN_BONUS = 10; // …and for finishing ahead of every other human
 const TYPING_MS = 2500; // "is typing…" lasts this long after the last ping (clients ping every second)
 const BOT_NAMES = ['Bot Neko', 'Bot Mila', 'Bot Gigi', 'Bot Lizzy', 'Bot SamSam', 'Bot Quack'];
+// A bot's own look (token and dice; bots never pick the board). Others use the defaults.
+const BOT_LOOKS = { 'Bot Mila': { token: 'token-cat', dice: 'dice-cat' } };
 const PLACES = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
 
 // What toSave() keeps of a room (see "surviving a server restart" below).
@@ -1543,7 +1545,7 @@ export class Room {
           s && {
             ...s,
             color: this.board.colors[i],
-            skins: s.bot ? DEFAULT_EQUIPPED : this.equipped(s.userId),
+            skins: s.bot ? { ...DEFAULT_EQUIPPED, ...(BOT_LOOKS[s.name] || {}) } : this.equipped(s.userId),
             look: s.bot ? null : this.profiles?.badgeLook(s.userId) || null, // title and pinned badges
             canPay: this.phase === 'lobby' ? this.canPayStake(i) : true, // enough coins for the stake?
           },

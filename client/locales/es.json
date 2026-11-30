@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "Un aro de cobre rosado con filigrana dorada, flores de cerezo y pétalos al vuelo.",
   "Tabby pack": "Pack atigrado",
   "Calico pack": "Pack calicó",
-  "Players": "Jugadores"
+  "Players": "Jugadores",
+  "Admins": "Admins",
+  "Make admin": "Hacer admin",
+  "Remove admin": "Quitar admin",
+  "That's an admin account": "Esa es una cuenta de admin"
 }

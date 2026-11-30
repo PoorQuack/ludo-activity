@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "حلقة من النحاس الوردي بزخارف ذهبية وأزهار كرز وبتلات متطايرة.",
   "Tabby pack": "حزمة القط المخطط",
   "Calico pack": "حزمة القط الكاليكو",
-  "Players": "اللاعبون"
+  "Players": "اللاعبون",
+  "Admins": "المشرفون",
+  "Make admin": "اجعله مشرفًا",
+  "Remove admin": "إزالة المشرف",
+  "That's an admin account": "هذا حساب مشرف"
 }

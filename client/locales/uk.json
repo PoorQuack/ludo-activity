@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "Кільце з рожевої міді із золотою філігранню, квітами сакури та летючими пелюстками.",
   "Tabby pack": "Набір смугастого кота",
   "Calico pack": "Набір триколірної кішки",
-  "Players": "Гравці"
+  "Players": "Гравці",
+  "Admins": "Адміни",
+  "Make admin": "Зробити адміном",
+  "Remove admin": "Зняти адміна",
+  "That's an admin account": "Це акаунт адміна"
 }

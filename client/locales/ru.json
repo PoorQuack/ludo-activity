@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "Кольцо из розовой меди с золотой филигранью, цветами сакуры и летящими лепестками.",
   "Tabby pack": "Набор полосатого кота",
   "Calico pack": "Набор трёхцветной кошки",
-  "Players": "Игроки"
+  "Players": "Игроки",
+  "Admins": "Админы",
+  "Make admin": "Сделать админом",
+  "Remove admin": "Снять админа",
+  "That's an admin account": "Это аккаунт админа"
 }

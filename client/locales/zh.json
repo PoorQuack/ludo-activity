@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "玫瑰铜色的圆环,饰有金色花丝、樱花和飘落的花瓣。",
   "Tabby pack": "虎斑猫包",
   "Calico pack": "三花猫包",
-  "Players": "玩家"
+  "Players": "玩家",
+  "Admins": "管理员",
+  "Make admin": "设为管理员",
+  "Remove admin": "取消管理员",
+  "That's an admin account": "这是管理员账号"
 }

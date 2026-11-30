@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "金の透かし細工に桜の花と舞う花びらをあしらった、ローズカッパーの輪。",
   "Tabby pack": "トラ猫パック",
   "Calico pack": "三毛猫パック",
-  "Players": "プレイヤー"
+  "Players": "プレイヤー",
+  "Admins": "管理者",
+  "Make admin": "管理者にする",
+  "Remove admin": "管理者を外す",
+  "That's an admin account": "管理者のアカウントです"
 }

@@ -264,6 +264,18 @@ app.post('/api/admin/announce', (req, res) => {
   }
 });
 
+// Make someone an Admin, or not (VM only): { userId, on }
+app.post('/api/admin/staff', (req, res) => {
+  if (!fromVm(req)) return res.status(404).end();
+  const id = String(req.body?.userId || '');
+  if (!/^\d{5,25}$/.test(id)) return res.status(400).json({ error: 'userId should be a Discord user id' });
+  dev.setAdmin(id, req.body?.on !== false);
+  dev.flush();
+  sendStaffBadges();
+  sendTo(id, { type: 'role', admin: dev.isAdmin(id) });
+  res.json({ admins: adminIds() });
+});
+
 // A personal inbox message to some players (scripts/message.sh), VM only, optionally with coins:
 // { userIds: [...], title, body, coins? }. Live if they're online.
 app.post('/api/admin/message', (req, res) => {
@@ -666,7 +678,7 @@ function handleLobbyChat(ws, msg) {
     return;
   }
   if (msg.op === 'delete') {
-    if (!ADMIN_IDS.has(ctx.user.id)) throw new Error("Only the game's owner can remove messages");
+    if (!staffRole(ctx.user.id)) throw new Error("Only the game's owner can remove messages");
     if (lobbyChat.remove(id, Number(msg.id))) reach({ type: 'lobbyChat', op: 'removed', channel, id: Number(msg.id) });
   }
 }
@@ -1087,6 +1099,15 @@ function kickFromRoom(room, userId) {
 
 // The owners whose DEV badge shows (an owner can hide theirs)
 const shownDevs = () => [...ADMIN_IDS].filter((id) => !dev.isHidden(id));
+// Admins: the owner's helpers (lilac ADMIN badge). They can look players up, mute, reset names,
+// remove chat messages, watch rooms and end stuck games; not coins, gems, bans or the owner's switches.
+const adminIds = () => Object.keys(dev.admins).filter((id) => !ADMIN_IDS.has(id));
+const staffRole = (id) => (ADMIN_IDS.has(id) ? 'dev' : dev.isAdmin(id) ? 'admin' : null);
+const ADMIN_OPS = new Set(['state', 'find', 'lookup', 'mute', 'rename', 'watch', 'end']);
+function sendStaffBadges() {
+  const out = JSON.stringify({ type: 'devs', devs: shownDevs(), admins: adminIds() });
+  for (const c of wss.clients) if (c.readyState === 1 && c.ctx?.user) c.send(out);
+}
 const validId = (id) => /^(\d{5,25}|guest-[a-z0-9-]{8,48})$/i.test(id);
 const nameOf = (id) => social.names.get(id) || leaderboard.allTime?.scores?.[id]?.name || 'Player';
 
@@ -1116,6 +1137,7 @@ function devInfo(id) {
     banned: dev.isBanned(id),
     renamed: !!dev.renamed[id],
     owner: ADMIN_IDS.has(id),
+    admin: dev.isAdmin(id),
   };
 }
 
@@ -1144,17 +1166,22 @@ function devState(userId) {
     banned: list.banned.map(named),
     renamed: list.renamed.map((r) => ({ ...named(r.id), was: r.was })),
     rooms: devRooms(),
-    funnel: funnel.report(7),
+    funnel: ADMIN_IDS.has(userId) ? funnel.report(7) : [],
+    role: staffRole(userId),
+    admins: ADMIN_IDS.has(userId) ? adminIds().map(named) : [],
   };
 }
 
 function handleDev(ws, msg) {
   const me = ws.ctx.user.id;
+  const role = staffRole(me);
+  if (role !== 'dev' && !ADMIN_OPS.has(msg.op)) throw new Error('Only the game\'s owner can do that');
   const send = (obj) => ws.readyState === 1 && ws.send(JSON.stringify(obj));
   const target = String(msg.userId || '');
   const needTarget = () => {
     if (!validId(target)) throw new Error('Pick a player first');
     if (ADMIN_IDS.has(target) && target !== me && ['mute', 'ban', 'rename'].includes(msg.op)) throw new Error("That's an owner account");
+    if (role === 'admin' && dev.isAdmin(target) && target !== me && ['mute', 'rename'].includes(msg.op)) throw new Error("That's an admin account");
   };
   const done = (text) => {
     console.log(`Dev ${me}: ${text}`);
@@ -1165,6 +1192,14 @@ function handleDev(ws, msg) {
   switch (msg.op) {
     case 'state':
       return send(devState(me));
+    case 'admin': {
+      needTarget();
+      if (ADMIN_IDS.has(target)) throw new Error("That's an owner account");
+      dev.setAdmin(target, !!msg.on);
+      sendStaffBadges();
+      sendTo(target, { type: 'role', admin: dev.isAdmin(target) });
+      return done(`${msg.on ? 'made' : 'removed'} ${nameOf(target)} ${msg.on ? 'an admin' : 'as admin'}`);
+    }
     case 'find': {
       const q = String(msg.q || '').trim().toLowerCase().slice(0, 40);
       if (!q) return send({ type: 'devFound', q, players: [] });
@@ -1239,8 +1274,7 @@ function handleDev(ws, msg) {
       return done(`free shop ${msg.on ? 'on' : 'off'}`);
     case 'hide': {
       dev.setHidden(me, !!msg.on);
-      const out = JSON.stringify({ type: 'devs', devs: shownDevs() });
-      for (const c of wss.clients) if (c.readyState === 1 && c.ctx?.user) c.send(out);
+      sendStaffBadges();
       return done(`DEV badge ${msg.on ? 'hidden' : 'shown'}`);
     }
     case 'rig':
@@ -1426,7 +1460,7 @@ wss.on('connection', (ws, req) => {
         if (isNew) store.setReferrer(user.id, msg.referrerId || dmInvites.get(user.id)?.from);
         dmInvites.delete(user.id);
         social.seen(user.id, user.name, user.id.startsWith('guest-') ? undefined : user.avatar);
-        send({ type: 'welcome', you: { id: user.id, name: user.name, avatar: !user.id.startsWith('guest-'), dev: ADMIN_IDS.has(user.id) }, devs: shownDevs() });
+        send({ type: 'welcome', you: { id: user.id, name: user.name, avatar: !user.id.startsWith('guest-'), dev: ADMIN_IDS.has(user.id), admin: staffRole(user.id) === 'admin' }, devs: shownDevs(), admins: adminIds() });
         sendProfile(user.id);
         if (loginXp) send({ type: 'passXp', xp: PASS_XP.login, tier: loginXp.tier, tierUp: loginXp.tier > loginXp.before, login: true });
         sendList(ws);
@@ -1554,7 +1588,7 @@ wss.on('connection', (ws, req) => {
         });
       }
       if (msg.type === 'dev') {
-        if (!ADMIN_IDS.has(ctx.user.id)) throw new Error('Only the game\'s owner can do that');
+        if (!staffRole(ctx.user.id)) throw new Error('Only the game\'s owner can do that');
         return handleDev(ws, msg);
       }
       if (msg.type === 'announce') {

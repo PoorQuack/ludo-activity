@@ -3384,3 +3384,6 @@ html.pip .join-prompt { display: none; }
   #game[data-phase='playing']:not(.chat-min) .panel .chat { display: flex; flex-direction: column; }
   #game[data-phase='playing']:not(.chat-min) .panel .chat .chat-log { flex: 1 1 auto; height: auto; min-height: 0; max-height: none; }
 }
+/* Admins: the owner's helpers, in lilac */
+.dev-tag.admin-tag { background: #b69ae6; color: #2a1d3d; }
+.btn.small.admin-btn { background: #b69ae6; color: #2a1d3d; }

@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "금 세공 장식과 벚꽃, 흩날리는 꽃잎이 어우러진 로즈 구리 고리.",
   "Tabby pack": "줄무늬 고양이 팩",
   "Calico pack": "삼색 고양이 팩",
-  "Players": "플레이어"
+  "Players": "플레이어",
+  "Admins": "관리자",
+  "Make admin": "관리자로 지정",
+  "Remove admin": "관리자 해제",
+  "That's an admin account": "관리자 계정이에요"
 }

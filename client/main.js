@@ -288,7 +288,8 @@ function connect() {
     if (msg.type === 'welcome') {
       me = msg.you;
       devIds = new Set(msg.devs || []);
-      $('set-tab-dev')?.classList.toggle('hidden', !me.dev);
+      adminIds = new Set(msg.admins || []);
+      showStaffTab();
       chatLangSent = null; // a new connection: tell this one
       sendChatLang();
       els.loading.classList.add('hidden');
@@ -372,6 +373,10 @@ function connect() {
       refreshInspectedPlayer();
     } else if (msg.type === 'devs') {
       devIds = new Set(msg.devs || []);
+      adminIds = new Set(msg.admins || []);
+    } else if (msg.type === 'role') {
+      if (me) me.admin = !!msg.admin;
+      showStaffTab();
     } else if (msg.type.startsWith?.('dev')) {
       onDevMessage(msg);
     } else if (msg.type === 'playerProfile') {
@@ -1895,7 +1900,7 @@ function showSettingsTab(tab) {
   settingsTab = tab;
   for (const b of document.querySelectorAll('[data-set-tab]')) b.classList.toggle('active', b.dataset.setTab === tab);
   for (const p of document.querySelectorAll('[data-set-page]')) p.classList.toggle('active', p.dataset.setPage === tab);
-  $('settings-title').textContent = t(SETTINGS_TITLES[tab]);
+  $('settings-title').textContent = tab === 'dev' && !me?.dev ? 'Admin' : t(SETTINGS_TITLES[tab]);
   if (tab === 'dev') openDevPage();
 }
 function openSettings(tab = settingsTab) {
@@ -1912,7 +1917,16 @@ function closeSettings() {
 }
 // The owner's tools (client/dev.js)
 let devIds = new Set(); // owners whose DEV badge shows
-const devTag = (userId) => (devIds.has(userId) ? '<span class="dev-tag">DEV</span>' : '');
+let adminIds = new Set(); // Admins: the owner's helpers (lilac badge)
+const devTag = (userId) => (devIds.has(userId) ? '<span class="dev-tag">DEV</span>' : adminIds.has(userId) ? '<span class="dev-tag admin-tag">ADMIN</span>' : '');
+const isStaff = () => !!(me?.dev || me?.admin);
+// The staff page in Settings: "Dev" for the owner, "Admin" for admins
+function showStaffTab() {
+  const tab = $('set-tab-dev');
+  if (!tab) return;
+  tab.classList.toggle('hidden', !isStaff());
+  tab.querySelector('span').textContent = me?.dev ? 'Dev' : 'Admin';
+}
 initDev({
   page: $('dev-page'),
   send: (obj) => ws?.readyState === WebSocket.OPEN && ws.send(JSON.stringify(obj)),
@@ -5394,7 +5408,7 @@ function buildChatLine({ msg: m, isMe, scope, logEl, stickerOnly, showTime, onRe
   });
   acts.append(replyBtn, reactBtn);
   // the owner can take any message down from Global and the language chats
-  if (me?.dev && (scope === 'global' || scope === 'lang')) {
+  if (isStaff() && (scope === 'global' || scope === 'lang')) {
     const delBtn = document.createElement('button');
     delBtn.type = 'button';
     delBtn.className = 'line-act line-act-del';
@@ -5592,7 +5606,7 @@ function renderPlayerCardModal(u) {
       });
       menu.appendChild(item);
     };
-    if (me?.dev) addMenuItem(`🛠️ ${t('Developer tools')}`, '', () => openDevLookup(u.id));
+    if (isStaff()) addMenuItem(`🛠️ ${t('Developer tools')}`, '', () => openDevLookup(u.id));
     addMenuItem(muted.has(u.id) ? t('Unmute') : t('Mute'), '', () => {
       toggleMute(u.id);
       renderPlayerCardModal(u);

@@ -1225,5 +1225,9 @@
   "A rose-copper ring with gold filigree, cherry blossoms and drifting petals.": "सुनहरी नक़्क़ाशी, चेरी के फूलों और उड़ती पंखुड़ियों वाला गुलाबी तांबे का घेरा।",
   "Tabby pack": "धारीदार बिल्ली पैक",
   "Calico pack": "कैलिको बिल्ली पैक",
-  "Players": "खिलाड़ी"
+  "Players": "खिलाड़ी",
+  "Admins": "एडमिन",
+  "Make admin": "एडमिन बनाएँ",
+  "Remove admin": "एडमिन हटाएँ",
+  "That's an admin account": "यह एडमिन खाता है"
 }
