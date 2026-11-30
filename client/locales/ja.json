@@ -1136,5 +1136,8 @@
   "Sets on offer": "セール中のセット",
   "That set isn't on offer right now": "そのセットは今は販売されていません",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "セットは3日ごとに入れ替わります。どのアイテムも単品で買えます。",
-  "{n}% off · new sets in {time}": "{n}%オフ · 新しいセットまで {time}"
+  "{n}% off · new sets in {time}": "{n}%オフ · 新しいセットまで {time}",
+  "A message needs a title": "メッセージにはタイトルが必要です",
+  "From the Ludo team": "Ludoチームより",
+  "+{n} coins": "+{n}コイン"
 }

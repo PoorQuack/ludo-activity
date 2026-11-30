@@ -55,6 +55,13 @@ export class Inbox {
     this.save();
   }
 
+  // A personal message from the team (scripts/message.sh), with coins if it came with a gift.
+  message(userId, title, body, coins = 0) {
+    const t = clean(title, TITLE_MAX);
+    if (!t) throw new Error('A message needs a title');
+    this.add(userId, { kind: 'message', title: t, body: clean(body, BODY_MAX), ...(coins > 0 ? { coins } : {}) });
+  }
+
   // An announcement to everyone. Returns it.
   announce(title, body) {
     const t = clean(title, TITLE_MAX);

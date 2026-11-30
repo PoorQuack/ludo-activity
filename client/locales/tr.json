@@ -1136,5 +1136,8 @@
   "Sets on offer": "İndirimdeki setler",
   "That set isn't on offer right now": "O set şu an satışta değil",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "Setler her 3 günde bir değişir. Her eşya tek başına da alınabilir.",
-  "{n}% off · new sets in {time}": "%{n} indirim · yeni setlere {time}"
+  "{n}% off · new sets in {time}": "%{n} indirim · yeni setlere {time}",
+  "A message needs a title": "Mesajın bir başlığı olmalı",
+  "From the Ludo team": "Ludo ekibinden",
+  "+{n} coins": "+{n} jeton"
 }

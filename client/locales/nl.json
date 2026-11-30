@@ -1136,5 +1136,8 @@
   "Sets on offer": "Sets in de aanbieding",
   "That set isn't on offer right now": "Die set is nu niet in de aanbieding",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "Sets wisselen elke 3 dagen. Elk item is ook los te koop.",
-  "{n}% off · new sets in {time}": "{n}% korting · nieuwe sets over {time}"
+  "{n}% off · new sets in {time}": "{n}% korting · nieuwe sets over {time}",
+  "A message needs a title": "Een bericht heeft een titel nodig",
+  "From the Ludo team": "Van het Ludo-team",
+  "+{n} coins": "+{n} munten"
 }

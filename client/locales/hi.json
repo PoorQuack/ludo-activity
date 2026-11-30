@@ -1136,5 +1136,8 @@
   "Sets on offer": "ऑफ़र पर सेट",
   "That set isn't on offer right now": "यह सेट अभी ऑफ़र पर नहीं है",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "सेट हर 3 दिन में बदलते हैं। हर चीज़ अलग से भी ख़रीदी जा सकती है।",
-  "{n}% off · new sets in {time}": "{n}% छूट · नए सेट {time} में"
+  "{n}% off · new sets in {time}": "{n}% छूट · नए सेट {time} में",
+  "A message needs a title": "संदेश का शीर्षक होना चाहिए",
+  "From the Ludo team": "लूडो टीम की ओर से",
+  "+{n} coins": "+{n} सिक्के"
 }

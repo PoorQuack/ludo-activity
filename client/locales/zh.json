@@ -1136,5 +1136,8 @@
   "Sets on offer": "特惠套装",
   "That set isn't on offer right now": "该套装目前不在售",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "套装每 3 天轮换一次。每件物品也可单独购买。",
-  "{n}% off · new sets in {time}": "{n}% 折扣 · {time} 后换新套装"
+  "{n}% off · new sets in {time}": "{n}% 折扣 · {time} 后换新套装",
+  "A message needs a title": "消息需要标题",
+  "From the Ludo team": "来自 Ludo 团队",
+  "+{n} coins": "+{n} 金币"
 }

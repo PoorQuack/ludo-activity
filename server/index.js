@@ -259,6 +259,31 @@ app.post('/api/admin/announce', (req, res) => {
   }
 });
 
+// A personal inbox message to some players (scripts/message.sh), VM only, optionally with coins:
+// { userIds: [...], title, body, coins? }. Live if they're online.
+app.post('/api/admin/message', (req, res) => {
+  if (!fromVm(req)) return res.status(404).end();
+  const ids = [].concat(req.body?.userIds || []).map(String);
+  const coins = Number(req.body?.coins || 0);
+  if (!ids.length || !ids.every((id) => /^\d{5,25}$/.test(id))) return res.status(400).json({ error: 'userIds should be Discord user ids' });
+  if (!Number.isInteger(coins) || coins < 0 || coins > 1e6) return res.status(400).json({ error: 'coins should be a whole number from 0 to 1,000,000' });
+  try {
+    const out = [];
+    for (const id of ids) {
+      inbox.message(id, req.body?.title, req.body?.body, coins);
+      const now = coins ? store.adminCoins(id, coins) : undefined;
+      sendInbox(id);
+      out.push({ userId: id, coins: now });
+    }
+    inbox.flush();
+    store.flush();
+    console.log(`Admin: messaged ${ids.join(', ')}: "${req.body?.title}"${coins ? ` with ${coins} coins` : ''}`);
+    res.json(out);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
 // Testing (scripts/rig-dice.sh), VM only: a player starts every turn with two 6s for a while.
 // Games with a rigged roll pay no coins or leaderboard points. Cleared by a restart.
 app.post('/api/admin/rig', (req, res) => {

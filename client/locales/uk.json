@@ -1136,5 +1136,8 @@
   "Sets on offer": "Набори зі знижкою",
   "That set isn't on offer right now": "Цього набору зараз немає в продажу",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "Набори змінюються кожні 3 дні. Будь-який предмет можна купити й окремо.",
-  "{n}% off · new sets in {time}": "Знижка {n}% · нові набори через {time}"
+  "{n}% off · new sets in {time}": "Знижка {n}% · нові набори через {time}",
+  "A message needs a title": "Повідомлення має мати заголовок",
+  "From the Ludo team": "Від команди Ludo",
+  "+{n} coins": "+{n} монет"
 }

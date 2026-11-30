@@ -1136,5 +1136,8 @@
   "Sets on offer": "أطقم معروضة",
   "That set isn't on offer right now": "هذا الطقم غير معروض الآن",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "تتغيّر الأطقم كل 3 أيام. ويمكن أيضًا شراء كل قطعة وحدها.",
-  "{n}% off · new sets in {time}": "خصم {n}% · أطقم جديدة بعد {time}"
+  "{n}% off · new sets in {time}": "خصم {n}% · أطقم جديدة بعد {time}",
+  "A message needs a title": "يجب أن تحتوي الرسالة على عنوان",
+  "From the Ludo team": "من فريق لودو",
+  "+{n} coins": "+{n} عملة"
 }

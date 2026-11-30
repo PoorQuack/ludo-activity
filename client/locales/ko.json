@@ -1136,5 +1136,8 @@
   "Sets on offer": "할인 중인 세트",
   "That set isn't on offer right now": "그 세트는 지금 판매 중이 아니에요",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "세트는 3일마다 바뀌어요. 모든 아이템은 따로도 살 수 있어요.",
-  "{n}% off · new sets in {time}": "{n}% 할인 · 새 세트까지 {time}"
+  "{n}% off · new sets in {time}": "{n}% 할인 · 새 세트까지 {time}",
+  "A message needs a title": "메시지에는 제목이 필요해요",
+  "From the Ludo team": "루도 팀이 보냄",
+  "+{n} coins": "+{n} 코인"
 }

@@ -1136,5 +1136,8 @@
   "Sets on offer": "Sets im Angebot",
   "That set isn't on offer right now": "Dieses Set ist gerade nicht im Angebot",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "Die Sets wechseln alle 3 Tage. Jedes Teil gibt es auch einzeln.",
-  "{n}% off · new sets in {time}": "{n} % günstiger · neue Sets in {time}"
+  "{n}% off · new sets in {time}": "{n} % günstiger · neue Sets in {time}",
+  "A message needs a title": "Eine Nachricht braucht einen Titel",
+  "From the Ludo team": "Vom Ludo-Team",
+  "+{n} coins": "+{n} Münzen"
 }

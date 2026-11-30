@@ -1136,5 +1136,8 @@
   "Sets on offer": "Наборы со скидкой",
   "That set isn't on offer right now": "Этого набора сейчас нет в продаже",
   "Sets rotate every 3 days. Every item can also be bought on its own.": "Наборы меняются каждые 3 дня. Любой предмет можно купить и отдельно.",
-  "{n}% off · new sets in {time}": "Скидка {n}% · новые наборы через {time}"
+  "{n}% off · new sets in {time}": "Скидка {n}% · новые наборы через {time}",
+  "A message needs a title": "У сообщения должен быть заголовок",
+  "From the Ludo team": "От команды Ludo",
+  "+{n} coins": "+{n} монет"
 }

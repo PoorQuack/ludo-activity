@@ -2341,6 +2341,13 @@ function renderInbox() {
       txt.querySelector('p').textContent = it.body || '';
       if (!it.body) txt.querySelector('p').remove();
       txt.querySelector('small').textContent = `${t('Announcement')} · ${ago(it.at)}`;
+    } else if (it.kind === 'message') {
+      icon.textContent = it.coins ? '🎁' : '✉️';
+      txt.innerHTML = '<b></b><p></p><small></small>';
+      txt.querySelector('b').textContent = it.title;
+      txt.querySelector('p').textContent = [it.body, it.coins ? t('+{n} coins', { n: it.coins }) : ''].filter(Boolean).join(' ');
+      if (!it.body && !it.coins) txt.querySelector('p').remove();
+      txt.querySelector('small').textContent = `${t('From the Ludo team')} · ${ago(it.at)}`;
     } else {
       icon.textContent = '🤝';
       txt.innerHTML = '<b></b><small></small>';
