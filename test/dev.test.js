@@ -1,0 +1,63 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { DevBook } from '../server/dev.js';
+import { ProfileStore } from '../server/store.js';
+import { SETS, setsNow } from '../shared/shop.js';
+
+test('mutes run out on their own, last for good with -1, and stop chat', () => {
+  let now = 1_800_000_000_000;
+  const dev = new DevBook(null, { now: () => now });
+  dev.mute('1', 60);
+  assert.throws(() => dev.checkChat('1'), /muted/);
+  dev.checkChat('2');
+  now += 61 * 60_000;
+  dev.checkChat('1');
+  dev.mute('1', -1);
+  now += 1e10;
+  assert.equal(dev.mutedUntil('1'), 0);
+  dev.mute('1', 0);
+  assert.equal(dev.mutedUntil('1'), null);
+});
+
+test('bans, reset names and the owner switches are saved and come back', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ludo-dev-')), 'dev.json');
+  const dev = new DevBook(file);
+  dev.ban('5', true);
+  dev.rename('6', true, 'RudeName');
+  dev.setFree('9', true);
+  dev.setHidden('9', true);
+  dev.mute('7', -1);
+  dev.flush();
+  const again = new DevBook(file);
+  assert.ok(again.isBanned('5'));
+  assert.equal(again.nameFor('123456', 'RudeName'), 'RudeName');
+  assert.equal(again.nameFor('6', 'RudeName'), 'Player 6');
+  assert.ok(again.isFree('9') && again.isHidden('9'));
+  assert.deepEqual(again.list(), { muted: [{ id: '7', until: 0 }], banned: ['5'], renamed: [{ id: '6', was: 'RudeName' }] });
+  again.ban('5', false);
+  assert.ok(!again.isBanned('5'));
+});
+
+test("the owner's free shop: their buys cost nothing, any set too; everyone else pays", () => {
+  const free = new Set(['9']);
+  const store = new ProfileStore(null, { freeFor: (id) => free.has(id) });
+  const owner = store.get('9');
+  const player = store.get('1');
+  const day = store.dayKey();
+  const off = SETS.find((set) => !setsNow(day).includes(set));
+  const start = { coins: owner.coins, gems: owner.gems };
+  store.buySet('9', off.id);
+  assert.deepEqual({ coins: owner.coins, gems: owner.gems }, start);
+  assert.ok(off.items.every((id) => owner.owned.includes(id)));
+  assert.equal(store.view('9').free, true);
+  assert.equal(store.view('1').free, undefined);
+  assert.throws(() => store.buySet('1', off.id), /isn't on offer/);
+  const before = { coins: owner.coins, gems: owner.gems };
+  store.buy('9', 'token-neon');
+  assert.deepEqual({ coins: owner.coins, gems: owner.gems }, before);
+  player.coins = 0;
+  assert.throws(() => store.buy('1', 'token-neon'), /Not enough/);
+});

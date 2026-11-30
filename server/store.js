@@ -35,11 +35,12 @@ const MIGRATIONS = [
 export const JOIN_REWARD = 100; // coins for joining our Discord server
 
 export class ProfileStore {
-  constructor(file, { onChange, onBadge, freeShop = false, now = Date.now } = {}) {
+  constructor(file, { onChange, onBadge, freeShop = false, freeFor = () => false, now = Date.now } = {}) {
     this.file = file;
     this.onChange = onChange || (() => {});
     this.onBadge = onBadge || (() => {}); // (id, [{ badge, level, coins }]) when badge levels are reached
     this.freeShop = freeShop; // testing: everything costs 0
+    this.freeFor = freeFor; // the owner's own free-shop switch (server/dev.js)
     this.now = now;
     this.profiles = new Map();
     this.saveTimer = null;
@@ -112,6 +113,7 @@ export class ProfileStore {
       dailyNext: Date.parse(`${this.dayKey()}T00:00:00Z`) + 86_400_000, // next UTC midnight
       referrals: { count: ref.count, coins: ref.count * REFERRAL_COINS, per: REFERRAL_COINS },
       firstPack: !packs, // their first gem pack gives double gems
+      ...(this.freeFor(id) ? { free: true } : {}), // the owner's free-shop switch
     };
   }
 
@@ -359,8 +361,8 @@ export class ProfileStore {
   }
 
   // Takes `price` of `currency` from a profile, or says which one is short
-  charge(p, currency, price) {
-    if (this.freeShop) return; // testing: everything (coins and gems) is free
+  charge(p, currency, price, id = null) {
+    if (this.freeShop || (id && this.freeFor(id))) return; // testing: everything (coins and gems) is free
     if (p[currency] < price) throw new Error(currency === 'gems' ? 'Not enough gems' : 'Not enough coins');
     p[currency] -= price;
   }
@@ -478,7 +480,7 @@ export class ProfileStore {
     if (ownsItem(p, itemId)) throw new Error('You already own that');
     if (item.award) throw new Error("That can't be bought: it's won on the leaderboard");
     if (!inShop(item, this.dayKey())) throw new Error("That isn't in the shop right now");
-    this.charge(p, currencyOf(item), priceOf(item, this.dayKey())); // (today's deals are 30% off)
+    this.charge(p, currencyOf(item), priceOf(item, this.dayKey()), id); // (today's deals are 30% off)
     p.owned.push(itemId);
     if (!['emote', 'emote-pack'].includes(item.type)) p.equipped[item.type] = itemId;
     this.changed(id);
@@ -490,12 +492,12 @@ export class ProfileStore {
   buySet(id, setId) {
     const set = SETS_BY_ID[setId];
     if (!set) throw new Error('Unknown item');
-    if (!this.freeShop && !setsNow(this.dayKey()).includes(set)) throw new Error("That set isn't on offer right now");
+    if (!this.freeShop && !this.freeFor(id) && !setsNow(this.dayKey()).includes(set)) throw new Error("That set isn't on offer right now");
     const p = this.get(id);
     const { price, missing, currency } = setPrice(set, p);
     if (!missing.every((m) => inShop(ITEMS[m], this.dayKey()))) throw new Error("That isn't in the shop right now");
     if (!missing.length) throw new Error('You already own that');
-    this.charge(p, currency, price);
+    this.charge(p, currency, price, id);
     p.owned.push(...missing);
     for (const itemId of set.items) p.equipped[ITEMS[itemId].type] = itemId;
     this.changed(id);

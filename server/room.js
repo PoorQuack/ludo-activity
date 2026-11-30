@@ -1364,11 +1364,11 @@ export class Room {
   }
 
   // Nobody came back in time: the game is over and nobody is paid.
-  abandon() {
+  abandon(why = 'Nobody came back — game over, no coins this time.') {
     if (this.phase !== 'playing') return;
     this.clearPause();
     this.clearTimer();
-    this.addLog('Nobody came back — game over, no coins this time.');
+    this.addLog(why);
     this.refundPot('Everyone got their stake back.');
     this.phase = 'finished';
     this.rolled = false;

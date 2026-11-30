@@ -21,6 +21,7 @@ import { maybeTour, openTour } from './tour.js';
 import { playerColor, SYMBOLS, isColorBlind, colorBlindMode, setColorBlindMode, CB_MODES, BOARD_THEMES, TOKEN_SIGNATURES } from './skins.js';
 import { t, translateServer, setLanguage, languagePref, setAutoLocale, LANGUAGES, applyI18n, currentLanguage as currentLang, chatLanguage, chatLanguagePref, setChatLanguage } from './i18n.js';
 import { CHAT_LANGUAGES, CHAT_LANG } from '../shared/chatlangs.js';
+import { initDev, openDevPage, openDevLookup, onDevMessage } from './dev.js';
 import { unlockAudio, playedJustNow, sfx, setMusic, setSound, setVolume, nextTrack, prevTrack, playTrack, audioSettings } from './audio.js';
 
 // The menu's chat: which channel is shown, what's in each (see "the menu's chat" below)
@@ -285,6 +286,8 @@ function connect() {
     if (msg.type === 'pong') return;
     if (msg.type === 'welcome') {
       me = msg.you;
+      devIds = new Set(msg.devs || []);
+      $('set-tab-dev')?.classList.toggle('hidden', !me.dev);
       chatLangSent = null; // a new connection: tell this one
       sendChatLang();
       els.loading.classList.add('hidden');
@@ -366,6 +369,10 @@ function connect() {
       renderPrefs();
       renderLobbyChat();
       refreshInspectedPlayer();
+    } else if (msg.type === 'devs') {
+      devIds = new Set(msg.devs || []);
+    } else if (msg.type.startsWith?.('dev')) {
+      onDevMessage(msg);
     } else if (msg.type === 'playerProfile') {
       renderPlayerCardModal(msg.user);
     } else if (msg.type === 'inbox') {
@@ -937,7 +944,7 @@ function renderChat() {
       const who = document.createElement('button');
       who.type = 'button';
       who.className = 'who who-btn';
-      who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml((seat >= 0 ? sym(board.colors[seat]) : '') + m.name)}`;
+      who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml((seat >= 0 ? sym(board.colors[seat]) : '') + m.name)}${devTag(m.userId)}`;
       who.addEventListener('click', () => inspectPlayer(m.userId, m.name));
       // their picture (in their frame) beside the name and bubble
       const av = document.createElement('button');
@@ -1852,12 +1859,13 @@ $('replay-tour')?.addEventListener('click', openTour);
 
 const settingsEl = $('settings');
 let settingsTab = 'general';
-const SETTINGS_TITLES = { general: 'General', language: 'Language', sound: 'Sound', display: 'Display', help: 'Help' };
+const SETTINGS_TITLES = { general: 'General', language: 'Language', sound: 'Sound', display: 'Display', help: 'Help', dev: 'Developer' };
 function showSettingsTab(tab) {
   settingsTab = tab;
   for (const b of document.querySelectorAll('[data-set-tab]')) b.classList.toggle('active', b.dataset.setTab === tab);
   for (const p of document.querySelectorAll('[data-set-page]')) p.classList.toggle('active', p.dataset.setPage === tab);
   $('settings-title').textContent = t(SETTINGS_TITLES[tab]);
+  if (tab === 'dev') openDevPage();
 }
 function openSettings(tab = settingsTab) {
   closePlayer();
@@ -1871,6 +1879,19 @@ function openSettings(tab = settingsTab) {
 function closeSettings() {
   settingsEl.classList.add('hidden');
 }
+// The owner's tools (client/dev.js)
+let devIds = new Set(); // owners whose DEV badge shows
+const devTag = (userId) => (devIds.has(userId) ? '<span class="dev-tag">DEV</span>' : '');
+initDev({
+  page: $('dev-page'),
+  send: (obj) => ws?.readyState === WebSocket.OPEN && ws.send(JSON.stringify(obj)),
+  toast: (text, kind, ms) => toast(text, kind, ms),
+  inspectPlayer: (id, name) => inspectPlayer(id, name),
+  openPage: () => {
+    closePlayerCardModal();
+    if (settingsEl.classList.contains('hidden') || settingsTab !== 'dev') openSettings('dev');
+  },
+});
 for (const b of document.querySelectorAll('[data-settings-btn]')) b.addEventListener('click', () => openSettings());
 for (const b of document.querySelectorAll('[data-set-tab]')) b.addEventListener('click', () => showSettingsTab(b.dataset.setTab));
 $('settings-close').addEventListener('click', closeSettings);
@@ -2934,7 +2955,7 @@ function showScreen(name) {
 
 // Not enough coins (or gems) for something? Says so (gems: offers the gem store) and returns true.
 function short(currency, price) {
-  if (freeShop) return false;
+  if (freeShop || profile?.free) return false;
   const have = profile?.[currency] ?? 0;
   if (have >= price) return false;
   if (currency === 'gems') openGemStore(price - have); // (the store says how many, and which pack covers it)
@@ -2945,7 +2966,7 @@ function short(currency, price) {
 function shopContext() {
   return {
     profile,
-    freeShop,
+    freeShop: freeShop || !!profile?.free, // (the owner's free-shop switch too)
     onBuy: (item) => {
       if (short(currencyOf(item), priceOf(item))) return;
       sendShop('buy', item.id);
@@ -3545,6 +3566,7 @@ function renderPanel() {
       top.innerHTML = `<span class="seat-dot"></span><span class="seat-name"></span>`;
       top.querySelector('.seat-name').textContent = s ? s.name : capitalize(colorName);
       top.querySelector('.seat-name').dataset.you = ` (${t('you')})`;
+      if (s && !s.bot && devIds.has(s.userId)) top.querySelector('.seat-name').insertAdjacentHTML('afterend', devTag(s.userId));
       if (s && !s.bot) {
         // their picture, in their profile frame (VIP) if they wear one
         const av = document.createElement('span');
@@ -5286,6 +5308,20 @@ function buildChatLine({ msg: m, isMe, scope, logEl, stickerOnly, showTime, onRe
     openReactPop(reactBtn, m.reactions, (emoji) => onReact(m, emoji));
   });
   acts.append(replyBtn, reactBtn);
+  // the owner can take any message down from Global and the language chats
+  if (me?.dev && (scope === 'global' || scope === 'lang')) {
+    const delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'line-act line-act-del';
+    delBtn.title = t('Remove message');
+    delBtn.setAttribute('aria-label', t('Remove message'));
+    delBtn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.7 8.5h5.6l.7-8.5" /></svg>';
+    delBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (confirmRemove({ id: `lchat:${m.id}`, name: t('this message') })) ws?.send(JSON.stringify({ type: 'lobbyChat', op: 'delete', channel: scope, id: m.id }));
+    });
+    acts.appendChild(delBtn);
+  }
   row.append(content, acts);
   line.appendChild(row);
   syncLineReacts(line, m.reactions, (emoji) => onReact(m, emoji));
@@ -5399,7 +5435,7 @@ function renderPlayerCardModal(u) {
       <div class="pcard-head">
         <span class="avatar pcard-av"></span>
         <div class="pcard-meta">
-          <div class="pcard-name-row"><b class="pcard-name${u.vip ? ' vip' : ''}">${u.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(u.name)}</b><span class="level-badge">${escapeHtml(t('Lv. {n}', { n: u.level || 1 }))}</span></div>
+          <div class="pcard-name-row"><b class="pcard-name${u.vip ? ' vip' : ''}">${u.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(u.name)}</b>${devTag(u.id)}<span class="level-badge">${escapeHtml(t('Lv. {n}', { n: u.level || 1 }))}</span></div>
           <small class="pcard-title">${escapeHtml(titleText)}</small>
           ${pinHtml}
         </div>
@@ -5443,7 +5479,7 @@ function renderPlayerCardModal(u) {
     b.textContent = t('Accept');
     b.addEventListener('click', () => ws?.send(JSON.stringify({ type: 'friend', op: 'accept', id: u.id })));
     topAct.appendChild(b);
-  } else if (u.friendState === 'none' && !u.blocked) {
+  } else if (u.friendState === 'none' && !u.blocked && !u.closed) {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'btn small';
@@ -5470,6 +5506,7 @@ function renderPlayerCardModal(u) {
       });
       menu.appendChild(item);
     };
+    if (me?.dev) addMenuItem(`🛠️ ${t('Developer tools')}`, '', () => openDevLookup(u.id));
     addMenuItem(muted.has(u.id) ? t('Unmute') : t('Mute'), '', () => {
       toggleMute(u.id);
       renderPlayerCardModal(u);
@@ -5497,7 +5534,7 @@ function renderPlayerCardModal(u) {
 
   // Bottom primary Message button (no emoji)
   const foot = pcardEl.querySelector('.pcard-foot');
-  if (u.friendState !== 'self' && u.friendState !== 'guest' && !u.blocked) {
+  if (u.friendState !== 'self' && u.friendState !== 'guest' && !u.blocked && !(u.closed && u.friendState !== 'friends')) {
     const msgBtn = document.createElement('button');
     msgBtn.type = 'button';
     msgBtn.className = 'btn primary pcard-msg-btn';
@@ -5677,7 +5714,7 @@ function renderLobbyChat() {
     const who = document.createElement('button');
     who.type = 'button';
     who.className = `who who-btn${m.vip ? ' vip' : ''}`;
-    who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(m.name || '')}`;
+    who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(m.name || '')}${devTag(m.userId)}`;
     who.addEventListener('click', () => inspectPlayer(m.userId, m.name));
     col2.appendChild(who);
     const bubble = document.createElement('div');

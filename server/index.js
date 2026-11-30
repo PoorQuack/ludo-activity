@@ -13,7 +13,9 @@ import { ProfileStore, JOIN_REWARD } from './store.js';
 import { Leaderboard } from './leaderboard.js';
 import { QuestBook } from './quests.js';
 import { TokenBucket, KeyedLimiter, TtlCache } from './limits.js';
-import { rig, unrig, riggedList } from './rig.js';
+import { rig, unrig, riggedList, isRigged } from './rig.js';
+import { DevBook } from './dev.js';
+import { ITEMS } from '../shared/shop.js';
 import { SupportDesk, SUPPORT_MAX_FILE } from './support.js';
 import { ServerInvite, SNOOZE_MS } from './invite.js';
 import { SocialBook, sendDm } from './social.js';
@@ -50,6 +52,7 @@ const ALLOW_GUESTS = (process.env.ALLOW_GUESTS ?? 'true') === 'true';
 // For testing skins: every shop item costs 0 coins.
 const FREE_SHOP = process.env.FREE_SHOP === 'true';
 const INBOX_FILE = process.env.INBOX_FILE || path.join(path.dirname(DATA_FILE), 'inbox.json');
+const DEV_FILE = process.env.DEV_FILE || path.join(path.dirname(DATA_FILE), 'dev.json');
 // Discord user ids (comma-separated) who can post announcements from inside the game
 const ADMIN_IDS = new Set((process.env.ADMIN_IDS || '').split(',').map((s) => s.trim()).filter(Boolean));
 const PUBLIC_URL = (process.env.PUBLIC_URL || 'https://ludo.commontern.com').trim().replace(/\/+$/, '');
@@ -557,7 +560,9 @@ const wss = new WebSocketServer({ server, path: '/ws', maxPayload: 16 * 1024 });
 
 /** @type {Map<string, Set<import('ws').WebSocket>>} */
 const userSockets = new Map();
-const store = new ProfileStore(DATA_FILE, { onChange: sendProfile, onBadge: (id, reached) => sendTo(id, { type: 'badges', reached }), freeShop: FREE_SHOP });
+// The owner's tools (Settings → Developer): mutes, bans, names reset, the owner's free shop
+const dev = new DevBook(DEV_FILE);
+const store = new ProfileStore(DATA_FILE, { onChange: sendProfile, onBadge: (id, reached) => sendTo(id, { type: 'badges', reached }), freeShop: FREE_SHOP, freeFor: (id) => ADMIN_IDS.has(id) && dev.isFree(id) });
 // Coin packs and coffees bought with real money through Discord (SHOP_SKUS in .env)
 const purchases = new Purchases({
   appId: CLIENT_ID,
@@ -625,6 +630,7 @@ function handleLobbyChat(ws, msg) {
   };
   if (msg.op === 'say') {
     if (!lobbyListeners.has(ws)) throw new Error('Open the chat first');
+    dev.checkChat(ctx.user.id);
     const m = lobbyChat.say(ctx.user, id, msg.text, { replyId: msg.replyId, mentions: msg.mentions, nameOf: (uid) => social.names.get(uid) });
     if (m) {
       m.lang = ctx.lobbyLang || 'en'; // the language they chat in: what Translate guesses it's written in
@@ -676,6 +682,7 @@ function handleDm(ws, msg) {
     return send({ type: 'dmHistory', friendId, friend: h.friend, msgs: h.msgs, unread: dms.unreadCount(ctx.user.id), threads: dms.threadsFor(ctx.user.id) });
   }
   if (msg.op === 'say') {
+    dev.checkChat(ctx.user.id);
     const toId = String(msg.toId || '');
     const res = dms.send(ctx.user, toId, msg.text, { replyId: msg.replyId });
     if (!res) return;
@@ -1037,6 +1044,194 @@ function kickFromRoom(room, userId) {
   }
 }
 
+// ---------- the owner's tools (Settings → Developer) ----------
+
+// The owners whose DEV badge shows (an owner can hide theirs)
+const shownDevs = () => [...ADMIN_IDS].filter((id) => !dev.isHidden(id));
+const validId = (id) => /^(\d{5,25}|guest-[a-z0-9-]{8,48})$/i.test(id);
+const nameOf = (id) => social.names.get(id) || leaderboard.allTime?.scores?.[id]?.name || 'Player';
+
+// Everything the owner might want to know about one player
+function devInfo(id) {
+  const p = store.peek(id);
+  const room = [...directory.rooms.values()].find((r) => r.connected.has(id));
+  const s = social.users.get(id);
+  return {
+    id,
+    name: nameOf(id),
+    exists: !!p,
+    online: isOnline(id),
+    room: room ? { id: room.id, name: room.name, code: room.code, phase: room.phase } : null,
+    coins: p?.coins ?? 0,
+    gems: p?.gems ?? 0,
+    owned: p ? p.owned.filter((itemId) => ITEMS[itemId]) : [],
+    equipped: p?.equipped || {},
+    purchases: (p?.bought || []).length,
+    pass: !!(p && store.passActive(p)),
+    played: p?.played || {},
+    stats: p?.stats || {},
+    streak: p?.streak || 0,
+    lastDaily: p?.daily || '',
+    friends: s?.friends?.length || 0,
+    mutedUntil: dev.mutedUntil(id),
+    banned: dev.isBanned(id),
+    renamed: !!dev.renamed[id],
+    owner: ADMIN_IDS.has(id),
+  };
+}
+
+function devRooms() {
+  return [...directory.rooms.values()].map((r) => ({
+    id: r.id,
+    name: r.name,
+    code: r.code,
+    phase: r.phase,
+    visibility: r.visibility,
+    stake: r.stake,
+    people: r.connected.size,
+    seats: r.seats.filter(Boolean).map((seat) => ({ name: seat.name, bot: !!seat.bot, userId: seat.bot ? null : seat.userId })),
+  }));
+}
+
+function devState(userId) {
+  const named = (id) => ({ id, name: nameOf(id) });
+  const list = dev.list();
+  return {
+    type: 'devState',
+    free: dev.isFree(userId),
+    hidden: dev.isHidden(userId),
+    rigged: isRigged(userId),
+    muted: list.muted.map((m) => ({ ...named(m.id), until: m.until })),
+    banned: list.banned.map(named),
+    renamed: list.renamed.map((r) => ({ ...named(r.id), was: r.was })),
+    rooms: devRooms(),
+  };
+}
+
+function handleDev(ws, msg) {
+  const me = ws.ctx.user.id;
+  const send = (obj) => ws.readyState === 1 && ws.send(JSON.stringify(obj));
+  const target = String(msg.userId || '');
+  const needTarget = () => {
+    if (!validId(target)) throw new Error('Pick a player first');
+    if (ADMIN_IDS.has(target) && target !== me && ['mute', 'ban', 'rename'].includes(msg.op)) throw new Error("That's an owner account");
+  };
+  const done = (text) => {
+    console.log(`Dev ${me}: ${text}`);
+    if (validId(target)) send({ type: 'devInfo', info: devInfo(target) });
+    send(devState(me));
+    send({ type: 'devDone', text });
+  };
+  switch (msg.op) {
+    case 'state':
+      return send(devState(me));
+    case 'find': {
+      const q = String(msg.q || '').trim().toLowerCase().slice(0, 40);
+      if (!q) return send({ type: 'devFound', q, players: [] });
+      const hits = [];
+      for (const [id, name] of social.names) {
+        if (id === q || String(name).toLowerCase().includes(q)) hits.push({ id, name, online: isOnline(id) });
+        if (hits.length >= 25) break;
+      }
+      if (!hits.length && validId(q) && store.peek(q)) hits.push({ id: q, name: nameOf(q), online: isOnline(q) });
+      hits.sort((a, b) => b.online - a.online || a.name.localeCompare(b.name));
+      return send({ type: 'devFound', q, players: hits });
+    }
+    case 'lookup':
+      needTarget();
+      return send({ type: 'devInfo', info: devInfo(target) });
+    case 'give': {
+      needTarget();
+      const amount = Number(msg.amount);
+      if (!Number.isInteger(amount) || amount === 0 || Math.abs(amount) > 1e7) throw new Error('Type a whole number of coins or gems');
+      const gems = msg.currency === 'gems';
+      const now = gems ? store.adminGems(target, amount) : store.adminCoins(target, amount);
+      store.flush();
+      return done(`${amount > 0 ? 'gave' : 'took'} ${Math.abs(amount)} ${gems ? 'gems' : 'coins'} ${amount > 0 ? 'to' : 'from'} ${nameOf(target)} (now ${now})`);
+    }
+    case 'message': {
+      needTarget();
+      const coins = Math.max(0, Math.min(1e6, Math.floor(Number(msg.coins) || 0)));
+      inbox.message(target, msg.title, msg.body, coins);
+      if (coins) store.adminCoins(target, coins);
+      inbox.flush();
+      store.flush();
+      sendInbox(target);
+      return done(`messaged ${nameOf(target)}${coins ? ` with ${coins} coins` : ''}`);
+    }
+    case 'mute': {
+      needTarget();
+      const minutes = Math.trunc(Number(msg.minutes) || 0);
+      dev.mute(target, minutes);
+      if (minutes) sendTo(target, { type: 'error', message: "You're muted and can't chat right now" });
+      return done(minutes ? `muted ${nameOf(target)} ${minutes < 0 ? 'for good' : `for ${minutes} min`}` : `unmuted ${nameOf(target)}`);
+    }
+    case 'ban': {
+      needTarget();
+      dev.ban(target, !!msg.on);
+      if (msg.on) {
+        for (const c of [...(userSockets.get(target) || [])]) {
+          if (c.readyState === 1) c.send(JSON.stringify({ type: 'error', message: "You can't play Ludo any more" }));
+          leaveRoom(c);
+          c.close(4003, 'Banned');
+        }
+      }
+      return done(`${msg.on ? 'banned' : 'unbanned'} ${nameOf(target)}`);
+    }
+    case 'rename': {
+      needTarget();
+      const was = msg.on ? nameOf(target) : dev.renamed[target]?.was;
+      dev.rename(target, !!msg.on, was);
+      const name = msg.on ? dev.nameFor(target, was) : was || nameOf(target);
+      social.names.set(target, name);
+      social.save();
+      for (const c of userSockets.get(target) || []) {
+        c.ctx.user = { ...c.ctx.user, name };
+        const seat = c.ctx.room?.seats.find((st) => st && st.userId === target);
+        if (seat) seat.name = name;
+        if (c.ctx.room) broadcast(c.ctx.room);
+      }
+      return done(msg.on ? `reset ${was}'s name` : `gave ${name} their name back`);
+    }
+    case 'free':
+      dev.setFree(me, !!msg.on);
+      sendProfile(me);
+      return done(`free shop ${msg.on ? 'on' : 'off'}`);
+    case 'hide': {
+      dev.setHidden(me, !!msg.on);
+      const out = JSON.stringify({ type: 'devs', devs: shownDevs() });
+      for (const c of wss.clients) if (c.readyState === 1 && c.ctx?.user) c.send(out);
+      return done(`DEV badge ${msg.on ? 'hidden' : 'shown'}`);
+    }
+    case 'rig':
+      if (msg.on) rig(me, Math.min(24 * 60, Math.max(1, Number(msg.minutes) || 60)));
+      else unrig(me);
+      return done(`rigged dice ${msg.on ? 'on' : 'off'}`);
+    case 'watch': {
+      const room = directory.get(String(msg.roomId || ''));
+      if (!room) throw new Error('That room has closed');
+      if (room === ws.ctx.room) return broadcast(room);
+      leaveRoom(ws);
+      directory.keep(room);
+      room.connect(ws.ctx.user); // watching: in the room, but not taking a seat
+      enterRoom(ws, room);
+      return done(`watching ${room.name}`);
+    }
+    case 'end': {
+      const room = directory.get(String(msg.roomId || ''));
+      if (!room) throw new Error('That room has closed');
+      if (room.phase !== 'playing') throw new Error("That room isn't in a game");
+      room.abandon('The game was ended by the owner. No coins this time; stakes were given back.');
+      room.systemChat('The game was ended by the owner. No coins this time; stakes were given back.');
+      broadcast(room);
+      listsChanged();
+      return done(`ended the game in ${room.name}`);
+    }
+    default:
+      throw new Error('Unknown action');
+  }
+}
+
 function handleLobby(ws, msg) {
   const { user, instanceId } = ws.ctx;
   if (msg.op === 'create') {
@@ -1160,6 +1355,11 @@ wss.on('connection', (ws, req) => {
         }
         if (ws.readyState !== 1) return; // closed while we were checking with Discord
         clearTimeout(helloTimer);
+        if (dev.isBanned(user.id)) {
+          send({ type: 'error', message: "You can't play Ludo any more" });
+          return ws.close(4003, 'Banned');
+        }
+        user = { ...user, name: dev.nameFor(user.id, user.name) }; // (a name the owner reset)
         if ((userSockets.get(user.id)?.size || 0) >= MAX_SOCKETS_PER_USER) {
           send({ type: 'error', message: 'Too many open connections' });
           return ws.close(1008, 'Too many open connections');
@@ -1177,7 +1377,7 @@ wss.on('connection', (ws, req) => {
         if (isNew) store.setReferrer(user.id, msg.referrerId || dmInvites.get(user.id)?.from);
         dmInvites.delete(user.id);
         social.seen(user.id, user.name, user.id.startsWith('guest-') ? undefined : user.avatar);
-        send({ type: 'welcome', you: { id: user.id, name: user.name, avatar: !user.id.startsWith('guest-') } });
+        send({ type: 'welcome', you: { id: user.id, name: user.name, avatar: !user.id.startsWith('guest-'), dev: ADMIN_IDS.has(user.id) }, devs: shownDevs() });
         sendProfile(user.id);
         if (loginXp) send({ type: 'passXp', xp: PASS_XP.login, tier: loginXp.tier, tierUp: loginXp.tier > loginXp.before, login: true });
         sendList(ws);
@@ -1300,8 +1500,13 @@ wss.on('connection', (ws, req) => {
             stats: { games, wins, captures, sixes, botGames },
             friendState,
             blocked: social.isBlocked(ctx.user.id, targetId),
+            closed: social.closed.has(targetId), // only hears from people they added (the owner)
           },
         });
+      }
+      if (msg.type === 'dev') {
+        if (!ADMIN_IDS.has(ctx.user.id)) throw new Error('Only the game\'s owner can do that');
+        return handleDev(ws, msg);
       }
       if (msg.type === 'announce') {
         if (!ADMIN_IDS.has(ctx.user.id)) throw new Error('Only the game\'s owner can post announcements');
@@ -1347,6 +1552,7 @@ wss.on('connection', (ws, req) => {
       }
       if (msg.type === 'action') {
         if (!ctx.room) throw new Error('Join a room first');
+        if (msg.action === 'chat') dev.checkChat(ctx.user.id);
         return ctx.room.handle(ctx.user, msg);
       }
       if (msg.type === 'shop') {
@@ -1424,6 +1630,7 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
     weekly.flush();
     support.save();
     social.flush();
+    dev.flush();
     inbox.flush();
     for (const ws of wss.clients) ws.close(1012, 'Server update');
     setTimeout(() => process.exit(0), 300); // a moment for those messages to go out
