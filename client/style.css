@@ -3172,6 +3172,18 @@ html.pip .join-prompt { display: none; }
 @keyframes pf-flap-l { 0%, 45% { rotate: 0deg; } 72% { rotate: 6deg; } 100% { rotate: 0deg; } }
 @keyframes pf-flap-r { 0%, 45% { rotate: 0deg; } 72% { rotate: -6deg; } 100% { rotate: 0deg; } }
 @media (prefers-reduced-motion: reduce) { .pf-wing { animation: none; } }
+/* Dragon: every 7s its eyes flare and smoke puffs from its nostrils (frames.js MOVING). Parts are placed by --x/--y, a fraction of the picture */
+.pf-dfx { --x: 0.5; --y: 0.5; --w: 0.1; left: calc((var(--s) * var(--x) - (var(--s) - 1) / 2) * 100%); top: calc((var(--s) * var(--y) - (var(--s) - 1) / 2) * 100%); width: calc(var(--s) * var(--w) * 100%); animation: 7s linear infinite both; }
+.pf-dfx.eyes { --x: 0.5; --y: 0.17; --w: 0.3; aspect-ratio: 3 / 1; translate: -50% -50%; mix-blend-mode: screen; background: radial-gradient(circle at 21% 50%, rgba(255, 230, 120, 0.95) 0, rgba(255, 120, 0, 0.5) 9%, transparent 22%), radial-gradient(circle at 79% 50%, rgba(255, 230, 120, 0.95) 0, rgba(255, 120, 0, 0.5) 9%, transparent 22%); animation-name: pf-deyes; z-index: 1; }
+.pf-dfx.smoke { translate: -50% -50%; z-index: 3; }
+.pf-dfx.smoke.a { --x: 0.462; --y: 0.23; --w: 0.11; aspect-ratio: 96 / 90; background-image: url('/frames/dragon/puff_m.webp?v=1'); animation-name: pf-dsmoke-a; }
+.pf-dfx.smoke.b { --x: 0.538; --y: 0.23; --w: 0.085; aspect-ratio: 64 / 59; background-image: url('/frames/dragon/puff_s.webp?v=1'); animation-name: pf-dsmoke-b; }
+.pf-dfx.smoke.c { --x: 0.462; --y: 0.24; --w: 0.09; aspect-ratio: 128 / 117; background-image: url('/frames/dragon/puff_l.webp?v=1'); animation-name: pf-dsmoke-c; }
+@keyframes pf-deyes { 0%, 50% { opacity: 0; } 58% { opacity: 1; } 76% { opacity: 1; } 86%, 100% { opacity: 0; } }
+@keyframes pf-dsmoke-a { 0%, 76% { opacity: 0; transform: translate(-30%, 0) scale(0.4); } 79% { opacity: 0.95; } 96%, 100% { opacity: 0; transform: translate(-190%, -70%) scale(1.15); } }
+@keyframes pf-dsmoke-b { 0%, 78% { opacity: 0; transform: translate(0, 0) scale(0.4); } 81% { opacity: 0.95; } 97%, 100% { opacity: 0; transform: translate(230%, -80%) scale(1.2); } }
+@keyframes pf-dsmoke-c { 0%, 20% { opacity: 0; transform: translate(0, 0) scale(0.35); } 23% { opacity: 0.8; } 40%, 100% { opacity: 0; transform: translate(-150%, -60%) scale(0.9); } }
+@media (prefers-reduced-motion: reduce) { .pf-dfx { display: none; } }
 
 
 /* ---------- wide screens, during a game: players on the left, board in the middle, panel right ---------- */

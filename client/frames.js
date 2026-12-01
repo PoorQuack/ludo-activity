@@ -48,6 +48,12 @@ const MOVING = {
     const d = `-${(Date.now() % 2600) / 1000}s`;
     for (const w of box.children) w.style.animationDelay = d;
   },
+  // Dragon: eyes flare, then smoke puffs from the nostrils; clock-timed
+  'frame-dragon'(box) {
+    box.innerHTML = '<i class="pf-dfx eyes"></i><i class="pf-dfx smoke c"></i><i class="pf-dfx smoke a"></i><i class="pf-dfx smoke b"></i>';
+    const d = `-${(Date.now() % 7000) / 1000}s`;
+    for (const el of box.children) el.style.animationDelay = d;
+  },
 };
 function setMoving(pf, frameId) {
   let box = pf.querySelector(':scope > .pf-moving');
