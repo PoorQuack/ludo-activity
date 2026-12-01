@@ -1237,5 +1237,17 @@
   "Copy room link": "Oda bağlantısını kopyala",
   "Room link copied: send it to a friend": "Bağlantı kopyalandı: bir arkadaşına gönder",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Sohbet etmek, arkadaş eklemek, mağazayı kullanmak ve ilerlemeni saklamak için Discord ile giriş yap.",
-  "You're playing as a guest": "Misafir olarak oynuyorsun"
+  "You're playing as a guest": "Misafir olarak oynuyorsun",
+  "Free game": "Ücretsiz oyun",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Ücretsiz oyun: sıralamaya sayılmaz. Yükselmek için bahis koy.",
+  "Free game: {names} can't cover the {n}-coin stake.": "Ücretsiz oyun: {names}, {n} jetonluk bahsi karşılayamıyor.",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "Ücretsiz oyunlar sıralamaya sayılmaz. Yükselmek için jetonla oyna.",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "Ücretsiz oyunlar sıralamaya sayılmaz. {stake} jetonluk bahisle {n} jeton kazanıp yükselirdin.",
+  "Win 2 public stakes games": "2 herkese açık bahisli oyun kazan",
+  "All-Time Legend": "Tüm Zamanların Efsanesi",
+  "All-Time Elite": "Tüm Zamanların Eliti",
+  "All-Time Contender": "Tüm Zamanların Rakibi",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "Tüm zamanlar sıralamasında 1. sırayı koru (orada kaldığın sürece senin)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "Tüm zamanlar sıralamasında 2. sırayı koru (orada kaldığın sürece senin)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "Tüm zamanlar sıralamasında 3. sırayı koru (orada kaldığın sürece senin)"
 }

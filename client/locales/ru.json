@@ -1237,5 +1237,17 @@
   "Copy room link": "Скопировать ссылку на комнату",
   "Room link copied: send it to a friend": "Ссылка скопирована: отправь её другу",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Войди через Discord, чтобы писать в чат, добавлять друзей, пользоваться магазином и сохранять прогресс.",
-  "You're playing as a guest": "Ты играешь как гость"
+  "You're playing as a guest": "Ты играешь как гость",
+  "Free game": "Бесплатная игра",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Бесплатная игра: не идёт в рейтинг. Поставьте ставку, чтобы подняться.",
+  "Free game: {names} can't cover the {n}-coin stake.": "Бесплатная игра: {names} не может покрыть ставку в {n} монет.",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "Бесплатные игры не идут в рейтинг. Играйте на монеты, чтобы подняться.",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "Бесплатные игры не идут в рейтинг. Со ставкой {stake} монет вы бы выиграли {n} монет и поднялись.",
+  "Win 2 public stakes games": "Выиграйте 2 публичные игры на ставку",
+  "All-Time Legend": "Легенда всех времён",
+  "All-Time Elite": "Элита всех времён",
+  "All-Time Contender": "Претендент всех времён",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "Удерживайте 1-е место в рейтинге за всё время (ваша, пока вы там)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "Удерживайте 2-е место в рейтинге за всё время (ваша, пока вы там)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "Удерживайте 3-е место в рейтинге за всё время (ваша, пока вы там)"
 }

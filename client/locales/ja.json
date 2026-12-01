@@ -1237,5 +1237,17 @@
   "Copy room link": "部屋のリンクをコピー",
   "Room link copied: send it to a friend": "リンクをコピーしました:友達に送ろう",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Discordでログインすると、チャット、フレンド追加、ショップ、進行状況の保存ができます。",
-  "You're playing as a guest": "ゲストとしてプレイ中"
+  "You're playing as a guest": "ゲストとしてプレイ中",
+  "Free game": "無料ゲーム",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "無料ゲーム：ランキングに入りません。上位を目指すならステークを設定しよう。",
+  "Free game: {names} can't cover the {n}-coin stake.": "無料ゲーム：{names}は{n}コインのステークを払えません。",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "無料ゲームはランキングに入りません。コインを賭けてプレイして上位を目指そう。",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "無料ゲームはランキングに入りません。{stake}コインのステークなら{n}コイン獲得して順位が上がっていました。",
+  "Win 2 public stakes games": "公開ステークゲームで2回勝つ",
+  "All-Time Legend": "歴代レジェンド",
+  "All-Time Elite": "歴代エリート",
+  "All-Time Contender": "歴代チャレンジャー",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "歴代ランキング1位をキープ（その座にいる間だけあなたのもの）",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "歴代ランキング2位をキープ（その座にいる間だけあなたのもの）",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "歴代ランキング3位をキープ（その座にいる間だけあなたのもの）"
 }

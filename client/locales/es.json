@@ -1237,5 +1237,17 @@
   "Copy room link": "Copiar enlace de la sala",
   "Room link copied: send it to a friend": "Enlace copiado: envíaselo a un amigo",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Entra con Discord para chatear, añadir amigos, usar la tienda y guardar tu progreso.",
-  "You're playing as a guest": "Estás jugando como invitado"
+  "You're playing as a guest": "Estás jugando como invitado",
+  "Free game": "Partida gratis",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Partida gratis: no cuenta para la clasificación. Pon una apuesta para subir.",
+  "Free game: {names} can't cover the {n}-coin stake.": "Partida gratis: {names} no puede cubrir la apuesta de {n} monedas.",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "Las partidas gratis no cuentan para la clasificación. Juega por monedas para subir.",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "Las partidas gratis no cuentan para la clasificación. Con una apuesta de {stake} monedas habrías ganado {n} monedas y subido.",
+  "Win 2 public stakes games": "Gana 2 partidas públicas con apuesta",
+  "All-Time Legend": "Leyenda histórica",
+  "All-Time Elite": "Élite histórica",
+  "All-Time Contender": "Aspirante histórico",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "Mantén el 1.er puesto de la clasificación histórica (solo tuyo mientras sigas ahí)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "Mantén el 2.º puesto de la clasificación histórica (solo tuyo mientras sigas ahí)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "Mantén el 3.er puesto de la clasificación histórica (solo tuyo mientras sigas ahí)"
 }

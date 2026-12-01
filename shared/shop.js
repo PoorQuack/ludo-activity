@@ -19,6 +19,8 @@ export const DAILY_COIN_CAP = 120;
 //     (POT_SPLIT[n]), on top of Classic placement rewards.
 //   Stakes Rooms (`winnerTakeAll: true`): go big or go home — only 1st place wins 100% of the pot,
 //     with no Classic placement coins, and higher leaderboard points for the extra risk.
+// A new public room starts at this stake (the host can change it), so its games count for the leaderboards
+export const DEFAULT_STAKE = 100;
 export const STAKES = [
   0, 100, 500,
   1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,
@@ -448,6 +450,10 @@ export const SHOP_ITEMS = [
   { id: 'frame-month-1', type: 'frame', name: 'Monthly Champion', rarity: 'legendary', price: 0, award: 'Finish 1st on a monthly leaderboard', img: '/frames/frame-month-1.webp' },
   { id: 'frame-month-2', type: 'frame', name: 'Monthly Runner-up', rarity: 'epic', price: 0, award: 'Finish 2nd on a monthly leaderboard', img: '/frames/frame-month-2.webp' },
   { id: 'frame-month-3', type: 'frame', name: 'Monthly Contender', rarity: 'rare', price: 0, award: 'Finish 3rd on a monthly leaderboard', img: '/frames/frame-month-3.webp' },
+  // Held, not kept: worn only while you're in that place on the all-time leaderboard
+  { id: 'frame-all-1', type: 'frame', name: 'All-Time Legend', rarity: 'legendary', price: 0, award: 'Hold 1st place on the all-time leaderboard (yours only while you stay there)', held: true, img: '/frames/frame-all-1.webp' },
+  { id: 'frame-all-2', type: 'frame', name: 'All-Time Elite', rarity: 'epic', price: 0, award: 'Hold 2nd place on the all-time leaderboard (yours only while you stay there)', held: true, img: '/frames/frame-all-2.webp' },
+  { id: 'frame-all-3', type: 'frame', name: 'All-Time Contender', rarity: 'rare', price: 0, award: 'Hold 3rd place on the all-time leaderboard (yours only while you stay there)', held: true, img: '/frames/frame-all-3.webp' },
 ];
 
 export const ITEMS = Object.fromEntries(SHOP_ITEMS.map((item) => [item.id, item]));

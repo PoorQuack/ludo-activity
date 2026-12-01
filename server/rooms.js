@@ -3,7 +3,7 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { MODES } from '../shared/board.js';
 import { Room } from './room.js';
-import { STAKES } from '../shared/shop.js';
+import { DEFAULT_STAKE, STAKES } from '../shared/shop.js';
 
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I, easy to read out
 const CODE_LENGTH = 4;
@@ -49,6 +49,9 @@ export class RoomDirectory {
     if (stake && STAKES.includes(stake)) {
       room.setStake(user, stake);
       room.winnerTakeAll = !!winnerTakeAll;
+    } else if (room.visibility === 'public' && !winnerTakeAll) {
+      room.stake = DEFAULT_STAKE; // a preset the host can change (see Room.stakeAuto)
+      room.stakeAuto = true;
     }
     return room;
   }
@@ -94,7 +97,7 @@ export class RoomDirectory {
     let bestRank = -Infinity;
     for (const r of this.rooms.values()) {
       if (r.empty || r.phase !== 'lobby' || !r.hostId || r.banned.has(user.id)) continue;
-      if (r.stake) continue; // "Play now" never puts anyone's coins on the line: stakes rooms are joined on purpose
+      if (r.stake && !r.stakeAuto) continue; // "Play now" never joins a stake the host picked: those are joined on purpose (the preset 100 is fine, and drops for anyone who can't cover it)
       const sameCall = !!instanceId && r.instanceId === instanceId;
       if (r.visibility !== 'public' && !sameCall) continue;
       const seats = MODES[r.mode].seats;

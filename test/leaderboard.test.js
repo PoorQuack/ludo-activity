@@ -253,3 +253,39 @@ test('November 2026 keeps v1 scores and pays monthly winners on Dec 1 before swi
   assert.equal(lb.view('bob').all.top[0].points, 500);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('the all-time top three hold its frames only while they keep their place', () => {
+  const c = clock('2026-12-05T10:00Z');
+  const profiles = new ProfileStore(null, { now: c.now });
+  const lb = new Leaderboard(null, { profiles, now: c.now, stakesAt: 0 });
+  lb.record(game(['ann', 300, true], ['bob', 200], ['cat', 100], ['dan', -100]));
+  assert.ok(profiles.peek('ann').owned.includes('frame-all-1'));
+  assert.ok(profiles.peek('bob').owned.includes('frame-all-2'));
+  assert.ok(profiles.peek('cat').owned.includes('frame-all-3'));
+  assert.equal(profiles.peek('ann').equipped.frame, 'frame-all-1'); // put on: nothing else was worn
+  // dan climbs to the top: everyone below moves down a frame
+  lb.record(game(['dan', 1000, true], ['eve', -50]));
+  assert.ok(profiles.peek('dan').owned.includes('frame-all-1'));
+  assert.ok(!profiles.peek('ann').owned.includes('frame-all-1'));
+  assert.notEqual(profiles.peek('ann').equipped.frame, 'frame-all-1'); // taken off too
+  assert.ok(profiles.peek('ann').owned.includes('frame-all-2'));
+  assert.ok(profiles.peek('bob').owned.includes('frame-all-3'));
+  assert.ok(!profiles.peek('cat').owned.some((id) => id.startsWith('frame-all-'))); // out of the top 3
+});
+
+test('a one-off import adds earlier points to the all-time board, once', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-'));
+  const file = path.join(dir, 'leaderboard.json');
+  const c = clock('2026-12-05T10:00Z');
+  fs.writeFileSync(path.join(dir, 'alltime-import.json'), JSON.stringify({ id: 'nov', since: '2026-11', scores: { ann: { name: 'ANN', points: 500, wins: 3, games: 9 }, zed: { name: 'ZED', points: 0 } } }));
+  const lb = new Leaderboard(file, { now: c.now, stakesAt: 0 });
+  lb.record(game(['ann', 100, true], ['bob', -100]));
+  lb.flush();
+  assert.equal(lb.view('ann').all.top[0].points, 600);
+  assert.equal(lb.view('ann').all.since, '2026-11');
+  assert.ok(!lb.view('ann').all.top.some((e) => e.id === 'zed')); // nobody at 0 is added
+  assert.ok(fs.existsSync(path.join(dir, 'alltime-import.json.done')));
+  fs.copyFileSync(path.join(dir, 'alltime-import.json.done'), path.join(dir, 'alltime-import.json'));
+  const again = new Leaderboard(file, { now: c.now, stakesAt: 0 });
+  assert.equal(again.view('ann').all.top[0].points, 600); // not added twice
+});

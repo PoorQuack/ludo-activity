@@ -300,6 +300,18 @@ export class ProfileStore {
     return true;
   }
 
+  // A held item lost (an all-time frame whose place someone else took): gone, and off if worn
+  revokeItem(id, itemId) {
+    const item = ITEMS[itemId];
+    if (!item || id.startsWith('guest-')) return false;
+    const p = this.get(id);
+    if (!p.owned.includes(itemId)) return false;
+    p.owned = p.owned.filter((x) => x !== itemId);
+    if (p.equipped[item.type] === itemId) p.equipped[item.type] = DEFAULT_EQUIPPED[item.type];
+    this.changed(id);
+    return true;
+  }
+
   // Leaderboard prizes: paid in full, outside the daily earning cap.
   grantPrize(id, coins) {
     if (id.startsWith('guest-')) return 0;

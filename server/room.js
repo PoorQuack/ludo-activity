@@ -51,7 +51,7 @@ const SAVED_FIELDS = [
   'lastRoll', 'winners', 'teamOrder', 'forfeited', 'feud', 'streak', 'revenges', 'hits', 'wasLast', 'captures', 'timeouts', 'stuck', 'turnTimedOut',
   'rewards', 'endedEarly', 'rewardCapped', 'rewardPartial', 'lastMove', 'seq', 'log',
   'emoteSeq', 'chat', 'chatSeq', 'noCoins', 'noPoints', 'decider', 'actor', 'racePoints', 'rigged',
-  'stake', 'winnerTakeAll', 'pot', 'potWon',
+  'stake', 'stakeAuto', 'winnerTakeAll', 'pot', 'potWon',
 ];
 
 export class Room {
@@ -68,6 +68,10 @@ export class Room {
     // the pot splits across all places except last; in Stakes Rooms (`winnerTakeAll: true`), only
     // 1st place (or winning team) wins 100% of the pot and earns extra leaderboard points.
     this.stake = 0;
+    // A public room starts at DEFAULT_STAKE (so its games count for the leaderboards) until the
+    // host picks a stake; that preset stake is dropped for a game it can't cover (bots only, or
+    // someone without the coins) instead of stopping the game.
+    this.stakeAuto = false;
     this.winnerTakeAll = false;
     this.pot = null;
     this.potWon = null;
@@ -577,6 +581,11 @@ export class Room {
     this.requireHost(user);
     if (visibility !== 'public' && visibility !== 'private') throw new Error('Unknown setting');
     this.visibility = visibility;
+    if (visibility === 'private' && this.stakeAuto) {
+      // the preset stake was for the public leaderboards: a private room starts free
+      this.stake = 0;
+      this.stakeAuto = false;
+    }
     this.changed();
   }
 
@@ -597,6 +606,7 @@ export class Room {
     if (!STAKES.includes(stake)) throw new Error('Unknown stake');
     if (this.winnerTakeAll && !stake) throw new Error('All In rooms require a stake');
     this.stake = stake;
+    this.stakeAuto = false;
     this.changed();
   }
 
@@ -613,8 +623,13 @@ export class Room {
     this.potWon = null;
     if (!this.stake) return;
     const humans = active.filter((i) => !this.seats[i].bot);
-    if (humans.length < 2) throw new Error('Stakes games need at least 2 people (bots don\'t pay in)');
     const broke = humans.filter((i) => !this.canPayStake(i));
+    if (this.stakeAuto && (humans.length < 2 || broke.length)) {
+      // the preset stake can't be played: this game is free (the room keeps its stake for the next)
+      if (broke.length) this.systemChat(`Free game: ${broke.map((i) => this.seats[i].name).join(', ')} can't cover the ${this.stake}-coin stake.`);
+      return;
+    }
+    if (humans.length < 2) throw new Error('Stakes games need at least 2 people (bots don\'t pay in)');
     if (broke.length) {
       const names = broke.map((i) => this.seats[i].name).join(', ');
       throw new Error(`${names} ${broke.length > 1 ? "don't" : "doesn't"} have ${this.stake} coins for the stake`);
@@ -1246,6 +1261,7 @@ export class Room {
         if (!this.hits[s]) this.stat(s, 'clean');
         if (this.wasLast[s]) this.stat(s, 'comeback');
         if (this.quick) this.stat(s, 'quickwin');
+        if (this.pot && this.visibility === 'public') this.stat(s, 'stakeWin'); // a public stakes game
       }
       if (!coop && place <= (this.teamOrder ? 0 : 1)) this.stat(s, 'top2');
     });

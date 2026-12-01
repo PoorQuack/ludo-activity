@@ -6,7 +6,7 @@ import { Room } from '../server/room.js';
 import { RoomDirectory } from '../server/rooms.js';
 import { ProfileStore } from '../server/store.js';
 import { BOARDS } from '../shared/board.js';
-import { STAKES } from '../shared/shop.js';
+import { STAKES, DEFAULT_STAKE } from '../shared/shop.js';
 
 const B4 = BOARDS[4];
 const done = [B4.finished, B4.finished, B4.finished, B4.finished];
@@ -156,7 +156,8 @@ test('room list shows the stake; "Play now" never puts you in a stakes room', ()
   assert.equal(room.stake, 500);
   assert.equal(dir.list(null).find((r) => r.id === room.id).stake, 500);
   assert.equal(dir.findOpen(b), null);
-  assert.equal(dir.create(c, { stake: 123 }).stake, 0, 'unknown amounts are ignored');
+  assert.equal(dir.create(c, { stake: 123 }).stake, DEFAULT_STAKE, 'unknown amounts are ignored (a public room gets the preset)');
+  assert.equal(dir.create(c, { visibility: 'private' }).stake, 0, 'private rooms start free');
   dir.destroy();
 });
 
@@ -341,4 +342,37 @@ test('All In rooms are people only: no bots can be added, filled or started with
   assert.equal(room.seats.filter((s) => s?.bot).length, 0);
   assert.throws(() => room.handle(ann, { action: 'start' }), /at least 2 players/);
   dir.destroy();
+});
+
+test("a public room's preset stake: paid by people who can, dropped for a game it can't cover", () => {
+  // two people with the coins: a real stakes game
+  let { room, store } = stakeRoom(0, { visibility: 'public' });
+  room.stake = DEFAULT_STAKE;
+  room.stakeAuto = true;
+  room.start(a);
+  assert.equal(room.pot.total, DEFAULT_STAKE * 2);
+  assert.equal(coins(store, a), 1000 - DEFAULT_STAKE);
+  room.destroy();
+  // someone short of coins: the game is free (with a note), not blocked
+  ({ room, store } = stakeRoom(0, { visibility: 'public' }));
+  store.get(b.id).coins = 20;
+  room.stake = DEFAULT_STAKE;
+  room.stakeAuto = true;
+  room.start(a);
+  assert.equal(room.pot, null);
+  assert.equal(coins(store, a), 1000);
+  assert.match(room.chat.at(-1).text, /can't cover the 100-coin stake/);
+  room.destroy();
+  // a stake the host picked still needs everyone to pay
+  ({ room, store } = stakeRoom(DEFAULT_STAKE, { visibility: 'public' }));
+  store.get(b.id).coins = 20;
+  assert.throws(() => room.start(a), /doesn't have 100 coins/);
+  room.destroy();
+  // going private drops the preset
+  ({ room } = stakeRoom(0, { visibility: 'public' }));
+  room.stake = DEFAULT_STAKE;
+  room.stakeAuto = true;
+  room.setVisibility(a, 'private');
+  assert.equal(room.stake, 0);
+  room.destroy();
 });

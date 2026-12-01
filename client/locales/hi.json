@@ -1237,5 +1237,17 @@
   "Copy room link": "कमरे का लिंक कॉपी करें",
   "Room link copied: send it to a friend": "लिंक कॉपी हो गया: किसी दोस्त को भेजें",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "चैट करने, दोस्त जोड़ने, दुकान इस्तेमाल करने और अपनी प्रगति बचाने के लिए Discord से लॉग इन करें।",
-  "You're playing as a guest": "आप मेहमान के रूप में खेल रहे हैं"
+  "You're playing as a guest": "आप मेहमान के रूप में खेल रहे हैं",
+  "Free game": "मुफ़्त गेम",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "मुफ़्त गेम: लीडरबोर्ड में नहीं गिना जाता। ऊपर चढ़ने के लिए दांव लगाएँ।",
+  "Free game: {names} can't cover the {n}-coin stake.": "मुफ़्त गेम: {names} के पास {n} सिक्कों का दांव नहीं है।",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "मुफ़्त गेम लीडरबोर्ड में नहीं गिने जाते। ऊपर चढ़ने के लिए सिक्कों पर खेलें।",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "मुफ़्त गेम लीडरबोर्ड में नहीं गिने जाते। {stake} सिक्कों के दांव पर आप {n} सिक्के जीतते और ऊपर चढ़ते।",
+  "Win 2 public stakes games": "2 सार्वजनिक दांव वाले गेम जीतें",
+  "All-Time Legend": "सर्वकालिक लीजेंड",
+  "All-Time Elite": "सर्वकालिक एलीट",
+  "All-Time Contender": "सर्वकालिक दावेदार",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "सर्वकालिक लीडरबोर्ड पर पहला स्थान बनाए रखें (जब तक आप वहाँ हैं, तभी तक आपका)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "सर्वकालिक लीडरबोर्ड पर दूसरा स्थान बनाए रखें (जब तक आप वहाँ हैं, तभी तक आपका)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "सर्वकालिक लीडरबोर्ड पर तीसरा स्थान बनाए रखें (जब तक आप वहाँ हैं, तभी तक आपका)"
 }

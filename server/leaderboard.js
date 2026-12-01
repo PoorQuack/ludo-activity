@@ -57,11 +57,64 @@ export class Leaderboard {
     this.vs = { day: '', counts: {} }; // today's counted games per pair of players ('a|b' -> n)
     this.last = { week: null, month: null }; // the last finished period's podium
     this.awards = []; // { userId, kind, period, place, coins, paid, seen }
+    this.held = {}; // all-time place ('1'..'3') -> userId: who holds that place's frame right now
     this.saveTimer = null;
     if (file) this.load();
     this.allTime ||= { since: this.isStakes() ? this.boards.month.id : periodId('month', this.stakesAt), scores: {} };
+    this.importAllTime();
     this.payOwed();
     this.rollover();
+    this.syncHeld();
+  }
+
+  // A one-off import into the all-time board (e.g. November 2026's points, scored before stakes):
+  // <file dir>/alltime-import.json = { id, since, scores: { userId: { name, points, wins, games } } }.
+  // Added once (its id is remembered), then the file is renamed to .done.
+  importAllTime() {
+    if (!this.file) return;
+    const f = path.join(path.dirname(this.file), 'alltime-import.json');
+    if (!fs.existsSync(f)) return;
+    try {
+      const doc = JSON.parse(fs.readFileSync(f, 'utf8'));
+      this.allTime.imported ||= [];
+      if (doc.id && !this.allTime.imported.includes(doc.id)) {
+        for (const [userId, v] of Object.entries(doc.scores || {})) {
+          if (!(v.points > 0)) continue;
+          const a = (this.allTime.scores[userId] ||= { name: v.name, points: 0, wins: 0, games: 0, at: 0 });
+          a.points += Math.round(v.points);
+          a.wins += v.wins || 0;
+          a.games += v.games || 0;
+        }
+        if (doc.since && doc.since < this.allTime.since) this.allTime.since = doc.since;
+        this.allTime.imported.push(doc.id);
+        this.flush();
+      }
+      fs.renameSync(f, `${f}.done`);
+    } catch (err) {
+      console.error(`All-time import ${f} failed (${err.message})`);
+    }
+  }
+
+  // The all-time top three wear its frames (frame-all-1..3) only while they hold the place:
+  // whoever moves into a place gets that frame, whoever drops out of it loses it.
+  syncHeld() {
+    if (!this.profiles?.grantItem || !this.profiles?.revokeItem) return;
+    const top = this.ranked(this.allTime).filter((e) => e.points > 0 && (this.rankGuests || !String(e.userId).startsWith('guest-'))).slice(0, 3);
+    let changed = false;
+    for (let place = 1; place <= 3; place++) {
+      const now = top[place - 1]?.userId || null;
+      const was = this.held[place] || null;
+      if (now === was) continue;
+      if (was) this.profiles.revokeItem(was, `frame-all-${place}`);
+      if (now) this.profiles.grantItem(now, `frame-all-${place}`);
+      if (now) this.held[place] = now;
+      else delete this.held[place];
+      changed = true;
+    }
+    if (changed) {
+      this.profiles.flush?.();
+      this.save();
+    }
   }
 
   isStakes(t = this.now()) {
@@ -131,6 +184,7 @@ export class Leaderboard {
       a.games += 1;
       a.at = t;
     }
+    this.syncHeld();
     this.save();
   }
 
@@ -164,6 +218,7 @@ export class Leaderboard {
       ended = true;
     }
     if (!ended) return;
+    this.syncHeld();
     // Written down (as owed) before paying, so a crash can't lose or double a prize
     if (this.awards.length > KEEP_AWARDS) this.awards = this.awards.slice(-KEEP_AWARDS);
     this.flush();
@@ -258,6 +313,7 @@ export class Leaderboard {
         if (Array.isArray(doc.awards)) this.awards = doc.awards;
         if (!fresh && doc.allTime?.scores) this.allTime = doc.allTime;
         if (doc.vs?.counts) this.vs = doc.vs;
+        if (doc.held && !fresh) this.held = doc.held;
         return;
       } catch (err) {
         console.error(`Leaderboard file ${f} is unreadable (${err.message})`);
@@ -276,7 +332,7 @@ export class Leaderboard {
     if (!this.file) return;
     fs.mkdirSync(path.dirname(this.file), { recursive: true });
     const tmp = `${this.file}.tmp`;
-    fs.writeFileSync(tmp, JSON.stringify({ version: this.version, boards: this.boards, last: this.last, awards: this.awards, allTime: this.allTime, vs: this.vs }));
+    fs.writeFileSync(tmp, JSON.stringify({ version: this.version, boards: this.boards, last: this.last, awards: this.awards, allTime: this.allTime, vs: this.vs, held: this.held }));
     if (fs.existsSync(this.file)) fs.copyFileSync(this.file, `${this.file}.bak`);
     fs.renameSync(tmp, this.file);
   }

@@ -1237,5 +1237,17 @@
   "Copy room link": "방 링크 복사",
   "Room link copied: send it to a friend": "링크를 복사했어요: 친구에게 보내세요",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Discord로 로그인하면 채팅, 친구 추가, 상점 이용, 진행 저장을 할 수 있어요.",
-  "You're playing as a guest": "게스트로 플레이 중이에요"
+  "You're playing as a guest": "게스트로 플레이 중이에요",
+  "Free game": "무료 게임",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "무료 게임: 순위표에 반영되지 않아요. 순위를 올리려면 판돈을 거세요.",
+  "Free game: {names} can't cover the {n}-coin stake.": "무료 게임: {names} 님은 {n}코인 판돈을 낼 수 없어요.",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "무료 게임은 순위표에 반영되지 않아요. 코인을 걸고 플레이해 순위를 올리세요.",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "무료 게임은 순위표에 반영되지 않아요. {stake}코인 판돈이었다면 {n}코인을 따고 순위가 올랐을 거예요.",
+  "Win 2 public stakes games": "공개 판돈 게임 2번 이기기",
+  "All-Time Legend": "역대 레전드",
+  "All-Time Elite": "역대 엘리트",
+  "All-Time Contender": "역대 도전자",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "역대 순위표 1위 유지 (그 자리에 있는 동안만 당신의 것)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "역대 순위표 2위 유지 (그 자리에 있는 동안만 당신의 것)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "역대 순위표 3위 유지 (그 자리에 있는 동안만 당신의 것)"
 }

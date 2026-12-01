@@ -1237,5 +1237,17 @@
   "Copy room link": "复制房间链接",
   "Room link copied: send it to a friend": "链接已复制:发给好友吧",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "用 Discord 登录即可聊天、加好友、使用商店并保存进度。",
-  "You're playing as a guest": "你正在以游客身份游玩"
+  "You're playing as a guest": "你正在以游客身份游玩",
+  "Free game": "免费对局",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "免费对局：不计入排行榜。设置筹码才能上榜。",
+  "Free game: {names} can't cover the {n}-coin stake.": "免费对局：{names} 付不起 {n} 金币的筹码。",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "免费对局不计入排行榜。用金币下注才能上榜。",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "免费对局不计入排行榜。若下注 {stake} 金币，你本可赢得 {n} 金币并上升排名。",
+  "Win 2 public stakes games": "赢得 2 场公开下注对局",
+  "All-Time Legend": "历代传奇",
+  "All-Time Elite": "历代精英",
+  "All-Time Contender": "历代竞争者",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "保持历代排行榜第 1 名（只在你保持期间归你）",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "保持历代排行榜第 2 名（只在你保持期间归你）",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "保持历代排行榜第 3 名（只在你保持期间归你）"
 }

@@ -1237,5 +1237,17 @@
   "Copy room link": "Kopiuj link do pokoju",
   "Room link copied: send it to a friend": "Link skopiowany: wyślij go znajomemu",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Zaloguj się przez Discord, by czatować, dodawać znajomych, korzystać ze sklepu i zachować postępy.",
-  "You're playing as a guest": "Grasz jako gość"
+  "You're playing as a guest": "Grasz jako gość",
+  "Free game": "Darmowa gra",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Darmowa gra: nie liczy się do rankingu. Ustaw stawkę, by się wspiąć.",
+  "Free game: {names} can't cover the {n}-coin stake.": "Darmowa gra: {names} nie ma na stawkę {n} monet.",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "Darmowe gry nie liczą się do rankingu. Graj o monety, by się wspiąć.",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "Darmowe gry nie liczą się do rankingu. Przy stawce {stake} monet wygrałbyś {n} monet i awansował.",
+  "Win 2 public stakes games": "Wygraj 2 publiczne gry o stawkę",
+  "All-Time Legend": "Legenda wszech czasów",
+  "All-Time Elite": "Elita wszech czasów",
+  "All-Time Contender": "Pretendent wszech czasów",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "Utrzymaj 1. miejsce w rankingu wszech czasów (twoja tylko, dopóki tam jesteś)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "Utrzymaj 2. miejsce w rankingu wszech czasów (twoja tylko, dopóki tam jesteś)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "Utrzymaj 3. miejsce w rankingu wszech czasów (twoja tylko, dopóki tam jesteś)"
 }

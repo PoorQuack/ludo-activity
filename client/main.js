@@ -12,7 +12,7 @@ import { D20 } from './d20.js';
 import { openCoinStore, preloadPrices, refreshCoinStore, gemsInMoney, paidPrice } from './coin-store.js';
 import { PASS_TIERS, XP_PER_TIER, PASS_XP, passRewards, seasonFor } from '../shared/pass.js';
 import { REACTION_EMOJIS } from '../shared/chat.js';
-import { PASS_SKU_ID, STAKES } from '../shared/shop.js';
+import { PASS_SKU_ID, STAKES, DEFAULT_STAKE, POT_SPLIT, potFee } from '../shared/shop.js';
 import { setFrame } from './frames.js';
 import { ICONS, withIcon } from './icons.js';
 import { attachMentionPicker, holdToMention, mentionIds } from './mention-picker.js';
@@ -3530,7 +3530,12 @@ function renderStakes() {
   const titleEl = box.querySelector('.stake-text b');
   const subEl = box.querySelector('.stake-text small');
   if (titleEl) titleEl.textContent = wta ? t('All In') : t('Cash pot');
-  if (subEl) subEl.textContent = `${wta ? t('Only 1st place wins the pot') : t('Everyone pays in; pot shared by all except last')} · ${t('{n}% house fee', { n: Math.round(POT_FEE * 100) })}`;
+  if (subEl) {
+    subEl.textContent = !state.stake
+      ? (state.visibility === 'public' ? t("Free game: doesn't count for the leaderboard. Set a stake to climb it.") : t('Free game'))
+      : `${wta ? t('Only 1st place wins the pot') : t('Everyone pays in; pot shared by all except last')} · ${t('{n}% house fee', { n: Math.round(POT_FEE * 100) })}`;
+  }
+  box.classList.toggle('nudge', !state.stake && state.visibility === 'public' && host);
   const opts = $('stake-options');
   const key = `${state.stake}|${wta}|${host}|${currentLang()}`;
   if (opts.dataset.key === key) return;
@@ -3947,6 +3952,22 @@ function finishStats(seat) {
 // ---- your game, on the finish card: badge progress it moved, badge levels and quests it completed ----
 let gameLog = null; // { stats at the start, quests completed, badge levels reached } for this game
 const refreshFinish = () => !els.banner.classList.contains('hidden') && showFinish();
+// A free public game against other people: what the same game would have paid at the preset
+// stake, so playing for coins (the only games the leaderboards count) is one tap away next time
+function freeGameNote() {
+  if (state.pot || state.stake || state.noCoins || state.visibility !== 'public') return '';
+  const humans = state.winners.filter((s) => state.seats[s] && !state.seats[s].bot);
+  const mine = humans.indexOf(mySeat());
+  if (humans.length < 2 || mine < 0) return '';
+  const total = DEFAULT_STAKE * humans.length;
+  const share = (POT_SPLIT[humans.length] || [])[mine] || 0;
+  const net = Math.floor(((total - potFee(total)) * share) / 100) - DEFAULT_STAKE;
+  const text = net > 0
+    ? t("Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.", { stake: DEFAULT_STAKE, n: net.toLocaleString(currentLang()) })
+    : t("Free games don't count for the leaderboard. Play for coins to climb it.");
+  return `<div class="banner-note stake-nudge">🪙 ${escapeHtml(text)}</div>`;
+}
+
 function myGameSummary() {
   if (!gameLog || mySeat() < 0 || !profile) return '';
   const rows = BADGES.filter((b) => b.stat)
@@ -3988,7 +4009,7 @@ function showFinish() {
     test: `🧪 ${t('Test game (rigged dice): no coins or points.')}`,
   }[state.noCoins];
   const title = state.noCoins === 'abandoned' ? t('Game ended') : t('Game over!');
-  const note = why ? `<div class="banner-note">${why}</div>` : '';
+  const note = why ? `<div class="banner-note">${why}</div>` : freeGameNote();
   els.banner.innerHTML = `<div class="banner-title">${title}</div>${lines.join('')}${note}${myGameSummary()}`;
   els.banner.classList.remove('hidden');
 }

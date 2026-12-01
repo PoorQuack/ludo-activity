@@ -46,6 +46,7 @@ export const WEEKLY_QUESTS = [
   { id: 'w-capture25', tier: 2, stat: 'capture', goal: 25, title: 'Capture 25 tokens' },
   { id: 'w-top2x8', tier: 2, stat: 'top2', goal: 8, title: 'Finish 1st or 2nd 8 times' },
   { id: 'w-home40', tier: 2, stat: 'home', goal: 40, title: 'Bring 40 tokens home' },
+  { id: 'w-stake2', tier: 2, stat: 'stakeWin', goal: 2, title: 'Win 2 public stakes games' },
   { id: 'w-win5', tier: 3, stat: 'win', goal: 5, title: 'Win 5 games' },
   { id: 'w-capture50', tier: 3, stat: 'capture', goal: 50, title: 'Capture 50 tokens' },
   { id: 'w-top2x12', tier: 3, stat: 'top2', goal: 12, title: 'Finish 1st or 2nd 12 times' },

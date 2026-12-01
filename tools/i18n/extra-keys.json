@@ -266,6 +266,13 @@
     "You can't play Ludo any more",
     "The game was ended by the owner. No coins this time; stakes were given back.",
     "Developer",
-    "Log in with Discord to chat, add friends and use the shop"
+    "Log in with Discord to chat, add friends and use the shop",
+    "Free game: {names} can't cover the {n}-coin stake.",
+    "All-Time Legend",
+    "All-Time Elite",
+    "All-Time Contender",
+    "Hold 1st place on the all-time leaderboard (yours only while you stay there)",
+    "Hold 2nd place on the all-time leaderboard (yours only while you stay there)",
+    "Hold 3rd place on the all-time leaderboard (yours only while you stay there)"
   ]
 }

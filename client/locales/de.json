@@ -1237,5 +1237,17 @@
   "Copy room link": "Raumlink kopieren",
   "Room link copied: send it to a friend": "Raumlink kopiert: schick ihn einem Freund",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Melde dich mit Discord an, um zu chatten, Freunde hinzuzufügen, den Shop zu nutzen und deinen Fortschritt zu behalten.",
-  "You're playing as a guest": "Du spielst als Gast"
+  "You're playing as a guest": "Du spielst als Gast",
+  "Free game": "Kostenloses Spiel",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Kostenloses Spiel: zählt nicht für die Rangliste. Setze einen Einsatz, um aufzusteigen.",
+  "Free game: {names} can't cover the {n}-coin stake.": "Kostenloses Spiel: {names} kann den Einsatz von {n} Münzen nicht zahlen.",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "Kostenlose Spiele zählen nicht für die Rangliste. Spiel um Münzen, um aufzusteigen.",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "Kostenlose Spiele zählen nicht für die Rangliste. Mit einem Einsatz von {stake} Münzen hättest du {n} Münzen gewonnen und wärst aufgestiegen.",
+  "Win 2 public stakes games": "Gewinne 2 öffentliche Einsatzspiele",
+  "All-Time Legend": "Allzeit-Legende",
+  "All-Time Elite": "Allzeit-Elite",
+  "All-Time Contender": "Allzeit-Herausforderer",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "Halte Platz 1 der ewigen Rangliste (deins nur, solange du dort bleibst)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "Halte Platz 2 der ewigen Rangliste (deins nur, solange du dort bleibst)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "Halte Platz 3 der ewigen Rangliste (deins nur, solange du dort bleibst)"
 }

@@ -1237,5 +1237,17 @@
   "Copy room link": "نسخ رابط الغرفة",
   "Room link copied: send it to a friend": "تم نسخ رابط الغرفة: أرسله إلى صديق",
   "Log in with Discord to chat, add friends, use the shop and keep your progress.": "سجّل الدخول عبر Discord للدردشة وإضافة الأصدقاء واستخدام المتجر والاحتفاظ بتقدّمك.",
-  "You're playing as a guest": "أنت تلعب كضيف"
+  "You're playing as a guest": "أنت تلعب كضيف",
+  "Free game": "لعبة مجانية",
+  "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "لعبة مجانية: لا تُحتسب في لوحة الصدارة. ضع رهانًا لتصعد.",
+  "Free game: {names} can't cover the {n}-coin stake.": "لعبة مجانية: {names} لا يملك {n} عملة للرهان.",
+  "Free games don't count for the leaderboard. Play for coins to climb it.": "الألعاب المجانية لا تُحتسب في لوحة الصدارة. العب على العملات لتصعد.",
+  "Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.": "الألعاب المجانية لا تُحتسب في لوحة الصدارة. برهان {stake} عملة كنت ستربح {n} عملة وتصعد.",
+  "Win 2 public stakes games": "اربح لعبتين عامتين برهان",
+  "All-Time Legend": "أسطورة كل الأوقات",
+  "All-Time Elite": "نخبة كل الأوقات",
+  "All-Time Contender": "منافس كل الأوقات",
+  "Hold 1st place on the all-time leaderboard (yours only while you stay there)": "احتفظ بالمركز الأول في لوحة صدارة كل الأوقات (لك فقط ما دمت هناك)",
+  "Hold 2nd place on the all-time leaderboard (yours only while you stay there)": "احتفظ بالمركز الثاني في لوحة صدارة كل الأوقات (لك فقط ما دمت هناك)",
+  "Hold 3rd place on the all-time leaderboard (yours only while you stay there)": "احتفظ بالمركز الثالث في لوحة صدارة كل الأوقات (لك فقط ما دمت هناك)"
 }
