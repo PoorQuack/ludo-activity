@@ -1576,9 +1576,11 @@ function renderLeaderboard() {
   const scoreHtml = (n) => (pointsMode ? `${Number(n).toLocaleString(lang)} <small>${t('pts')}</small>` : `${coin}${chips(n)}`);
   const frameFor = (place) => `${all ? 'frame-all' : month ? 'frame-month' : 'frame-rank'}-${place}`;
   // The podium: 2nd, 1st, 3rd (1st in the middle, highest); empty places wait for someone
+  // (in coins, someone in the red isn't on the podium: prizes only go to those who are up)
+  const onPodium = (pointsMode ? b.top : b.top.filter((e) => e.points > 0)).slice(0, 3);
   const slot = (place) => {
-    const e = b.top[place - 1];
-    const prize = !all && b.prizes ? `<span class="pod-prize">${coin}${b.prizes[place - 1]}</span>` : '';
+    const e = onPodium[place - 1];
+    const prize = !all && b.prizes ? `<span class="pod-prize" title="${escapeHtml(t('prize'))}"><small>${escapeHtml(t('prize'))}</small> ${coin}${b.prizes[place - 1]}</span>` : '';
     if (!e) return `<div class="pod pod${place} empty"><div class="pod-pic"><span>?</span></div><b class="pod-name">—</b>${prize}<div class="pod-step"><span>${place}</span></div></div>`;
     const fid = frameFor(place);
     return `<div class="pod pod${place}${e.you ? ' you' : ''}">
@@ -1595,7 +1597,7 @@ function renderLeaderboard() {
       <span class="lb-name"><span class="avatar lb-avatar" data-lb-avatar="r${e.rank}"></span><span class="lb-name-text">${escapeHtml(e.name)}${mine ? ` <small>${t('(you)')}</small>` : ''}</span></span>
       <b class="lb-pts${!pointsMode && e.points < 0 ? ' neg' : ''}">${scoreHtml(e.points)}</b>
     </li>`;
-  let rows = b.top.slice(3).map((e) => row(e, e.you)).join('');
+  let rows = b.top.filter((e) => !onPodium.includes(e)).map((e) => row(e, e.you)).join('');
   if (b.me && b.me.rank > b.top.length) rows += `<li class="lb-gap">⋯</li>${row({ ...b.me, id: me?.id, avatar: me?.avatar, name: me?.name || t('You') }, true)}`;
   const list = rows ? `<ol class="lb-list">${rows}</ol>` : '';
   const upcomingAll = all && b.startsAt && b.startsAt > Date.now() + clockOffset;

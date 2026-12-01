@@ -81,6 +81,9 @@ function picBox(img) {
   return b;
 }
 
+// A set whose face pictures were fixed after release: a new URL, so nobody keeps the old ones cached
+// (Pharaoh's Oasis had its 4 and 5 faces the wrong way round)
+const DIE_FIX = { 'rare/pharaohs_oasis': 2 };
 function bundleDieImg(dir, file) {
   const key = `${dir}/${file}`;
   let img = dicePics[key];
@@ -90,7 +93,7 @@ function bundleDieImg(dir, file) {
     img.onload = () => {
       if (typeof window !== 'undefined') window.dispatchEvent(new Event('ludo-textures'));
     };
-    img.src = `/bundles/${key}.webp`;
+    img.src = `/bundles/${key}.webp${DIE_FIX[dir] ? `?v=${DIE_FIX[dir]}` : ''}`;
   }
   return img.complete && img.naturalWidth ? img : null;
 }
