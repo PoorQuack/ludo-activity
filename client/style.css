@@ -3136,7 +3136,7 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-porthole'] { --img: url('/frames/frame-porthole.webp?v=2'); --s: 1.775; }
 [data-frame='frame-bat'] { --img: url('/frames/frame-bat.webp?v=2'); --s: 1.95; }
 [data-frame='frame-prism'] { --img: url('/frames/frame-prism.webp?v=2'); --s: 2.037; }
-[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp?v=3'); --s: 1.969; }
+[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp?v=4'); --s: 1.969; }
 [data-frame='frame-dragon'] { --img: url('/frames/frame-dragon.webp?v=2'); --s: 1.911; }
 /* their effects: the rainbow flows round Prism, Bat Wing's runes pulse, the dragon's eye glows,
    the angel's halo shimmers, gems catch the light (all still with reduced motion) */
