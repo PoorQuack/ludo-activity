@@ -978,6 +978,20 @@ html, body {
   transition: opacity 0.12s var(--ease-out), background 0.12s var(--ease-out);
 }
 .emoji-tab img { width: 24px; height: 24px; object-fit: contain; }
+.emoji-tab svg { width: 20px; height: 20px; }
+.emoji-tab-star { color: #f2bf3f; }
+.emoji-tab-clock { color: var(--muted); }
+.emoji-tab-clock.active { color: var(--text); }
+/* ★ on a sticker: with a mouse it shows when you point at it (always on a favourite); phones hold the sticker */
+.emoji-grid .emote { position: relative; -webkit-touch-callout: none; user-select: none; }
+.emote-star { position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; display: none; place-items: center; border-radius: 50%; background: var(--panel); color: var(--muted); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); cursor: pointer; }
+.emote-star svg { width: 12px; height: 12px; }
+.emoji-grid .emote.fav .emote-star { color: #f2bf3f; }
+@media (hover: hover) and (pointer: fine) {
+  .emoji-grid .emote:hover .emote-star { display: grid; }
+  .emote-star:hover { color: #f2bf3f; }
+}
+@media (hover: none) { .emoji-grid .emote.fav .emote-star { display: grid; pointer-events: none; } }
 @media (hover: hover) and (pointer: fine) { .emoji-tab:hover { opacity: 1; background: var(--panel); } }
 .emoji-tab.active { opacity: 1; background: var(--panel); border-color: var(--accent); }
 .emoji-pack-name { font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px; }

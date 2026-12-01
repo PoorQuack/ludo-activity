@@ -1075,6 +1075,30 @@ function recentStickers() {
   }
 }
 
+// Favourites (the ★ tab): held on a phone, or the little star on a sticker with a mouse
+const FAV_KEY = 'ludo-fav-stickers';
+const FAV_MAX = 40;
+function favStickers() {
+  try {
+    return JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+function toggleFavSticker(insert) {
+  const list = favStickers();
+  const on = !list.includes(insert);
+  const next = on ? [insert, ...list].slice(0, FAV_MAX) : list.filter((x) => x !== insert);
+  try {
+    localStorage.setItem(FAV_KEY, JSON.stringify(next));
+  } catch {
+    // not saved: fine
+  }
+  return on;
+}
+const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor"/></svg>';
+const CLOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
 function rememberSticker(insert) {
   const list = [insert, ...recentStickers().filter((x) => x !== insert)].slice(0, RECENT_MAX);
   try {
@@ -1099,10 +1123,12 @@ function stickerGroups() {
   }
   for (const g of groups) for (const e of g.entries) all.set(e.insert, e);
   for (const e of singles) all.set(e.insert, e);
-  // Single stickers first, then your recent ones, then the packs
-  const recent = recentStickers().map((x) => all.get(x)).filter(Boolean);
-  if (recent.length) groups.unshift({ id: 'recent', name: t('Recent'), icon: null, entries: recent });
+  // Favourites (★) and recent ones (🕘) first, then the single stickers, then the packs
   if (singles.length) groups.unshift({ id: 'singles', name: t('Stickers'), icon: singles[0].img, entries: singles });
+  if (!all.size) return groups;
+  const recent = recentStickers().map((x) => all.get(x)).filter(Boolean);
+  groups.unshift({ id: 'recent', name: t('Recent'), icon: 'clock', entries: recent });
+  groups.unshift({ id: 'fav', name: t('Favourites'), icon: 'star', entries: favStickers().map((x) => all.get(x)).filter(Boolean) });
   return groups;
 }
 
@@ -1112,7 +1138,7 @@ let pickerShown = '';
 function renderEmojiPops() {
   const groups = stickerGroups();
   const current = pickedGroup(groups);
-  const key = JSON.stringify([current?.id, groups.map((g) => [g.id, g.entries.map((e) => e.insert)])]);
+  const key = JSON.stringify([current?.id, favStickers(), groups.map((g) => [g.id, g.entries.map((e) => e.insert)])]);
   if (key === pickerShown) return;
   pickerShown = key;
   for (const box of els.chats) renderEmojiPop(box, groups, current, (text) => send('chat', { text }));
@@ -1121,7 +1147,8 @@ function renderEmojiPops() {
 }
 
 function pickedGroup(groups) {
-  return groups.find((g) => g.id === pickerPack) || groups.find((g) => g.id !== 'recent') || groups[0];
+  // the tab you last opened; at first your favourites, or the recent ones, or the first pack
+  return groups.find((g) => g.id === pickerPack) || groups.find((g) => g.entries.length) || groups[0];
 }
 
 function renderEmojiPop(box, groups, current, onPick) {
@@ -1143,12 +1170,15 @@ function renderEmojiPop(box, groups, current, onPick) {
     tab.className = `emoji-tab${g === current ? ' active' : ''}`;
     tab.title = t(g.name);
     tab.setAttribute('aria-label', t(g.name));
-    if (g.icon) {
+    if (g.icon === 'star' || g.icon === 'clock') {
+      tab.classList.add(`emoji-tab-${g.icon}`);
+      tab.innerHTML = g.icon === 'star' ? STAR_SVG : CLOCK_SVG;
+    } else if (g.icon) {
       const img = document.createElement('img');
       img.src = g.icon;
       img.alt = '';
       tab.appendChild(img);
-    } else tab.textContent = '🕘';
+    }
     tab.addEventListener('click', () => {
       pickerPack = g.id;
       try {
@@ -1167,13 +1197,25 @@ function renderEmojiPop(box, groups, current, onPick) {
   label.textContent = current.name;
   pop.appendChild(label);
 
+  if (!current.entries.length) {
+    const hint = document.createElement('p');
+    hint.className = 'emoji-empty';
+    hint.textContent = current.id === 'fav'
+      ? (matchMedia('(hover: none) and (pointer: coarse)').matches ? t('Hold a sticker to add it to your favourites') : t('Point at a sticker and click its star to add it to your favourites'))
+      : t('Stickers you send show up here');
+    pop.appendChild(hint);
+    fitPicker(pop);
+    return;
+  }
+
   // The chosen pack's stickers
+  const favs = new Set(favStickers());
   const grid = document.createElement('div');
   grid.className = 'emoji-grid';
   for (const e of current.entries) {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'emote';
+    b.className = `emote${favs.has(e.insert) ? ' fav' : ''}`;
     b.title = e.name;
     const img = document.createElement('img');
     img.src = e.img;
@@ -1181,7 +1223,42 @@ function renderEmojiPop(box, groups, current, onPick) {
     img.loading = 'lazy';
     if (e.anim) img.dataset.anim = e.anim; // moves when you point at it (style.css)
     b.appendChild(img);
+    // ★: a mouse gets a little star on the sticker; a phone holds the sticker
+    const fav = () => {
+      const on = toggleFavSticker(e.insert);
+      toast(on ? t('Added to favourites') : t('Removed from favourites'), 'ok', 1600);
+      renderEmojiPops();
+    };
+    const star = document.createElement('span');
+    star.className = 'emote-star';
+    star.innerHTML = STAR_SVG;
+    star.title = favs.has(e.insert) ? t('Remove from favourites') : t('Add to favourites');
+    star.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      fav();
+    });
+    b.appendChild(star);
+    let held = false;
+    let holdTimer = null;
+    let start = null;
+    b.addEventListener('pointerdown', (ev) => {
+      if (ev.pointerType === 'mouse') return;
+      held = false;
+      start = [ev.clientX, ev.clientY];
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        held = true;
+        navigator.vibrate?.(15);
+        fav();
+      }, 450);
+    });
+    b.addEventListener('pointermove', (ev) => {
+      if (start && Math.hypot(ev.clientX - start[0], ev.clientY - start[1]) > 8) clearTimeout(holdTimer); // a scroll
+    });
+    for (const end of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(end, () => clearTimeout(holdTimer));
+    b.addEventListener('contextmenu', (ev) => ev.preventDefault());
     b.addEventListener('click', () => {
+      if (held) return void (held = false); // that touch was a hold: it starred, not sent
       // Tap = send: the sticker goes straight to chat (and floats over your base in a room).
       onPick(e.insert);
       pop.classList.add('hidden');
