@@ -5,8 +5,8 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
 ## 2026-12-01 — `antigravity/animated-angel-frame`
-- Animated `frame-angel` (`client/public/frames/frame-angel.webp`, 288×288, 6-frame animated WebP, 109 KB): keeps the center ring, avatar hole, diamonds, and halo completely fixed while the upper and lower wings rest for 1800 ms and occasionally flap gracefully.
-- Refined `[data-frame='frame-angel']::after` in `client/style.css` (`50% 12.2%`, warm golden glow pulse with `transform-origin`) and bumped `?v=3` in `client/style.css` and `shared/shop.js`.
+- Replaced `frame-angel` (`client/public/frames/frame-angel.webp`, 288×288, 6-frame animated WebP, 117 KB) using 4 individually drawn keyframes merged & aligned around the center avatar hole (`--s: 2.167` in `client/style.css`): keeps the frame poised for 1500 ms before the halo glows brighter with golden sparkles and the wings spread open in a crisp flap.
+- Updated `[data-frame='frame-angel']` (`--s: 2.167`, `?v=3`, centered `::after` halo glow at `50% 12.2%`) in `client/style.css` and `shared/shop.js`.
 - Verified `npm run build`, `npm test` (307/307 passing), and dark/light avatar previews.
 
 ## 2026-11-30 — `antigravity/animated-stickers`
