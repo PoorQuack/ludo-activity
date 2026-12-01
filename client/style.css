@@ -3136,16 +3136,16 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-porthole'] { --img: url('/frames/frame-porthole.webp?v=2'); --s: 1.775; }
 [data-frame='frame-bat'] { --img: url('/frames/frame-bat.webp?v=2'); --s: 1.95; }
 [data-frame='frame-prism'] { --img: url('/frames/frame-prism.webp?v=2'); --s: 2.037; }
-[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp?v=2'); --s: 1.969; }
+[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp?v=3'); --s: 1.969; }
 [data-frame='frame-dragon'] { --img: url('/frames/frame-dragon.webp?v=2'); --s: 1.911; }
 /* their effects: the rainbow flows round Prism, Bat Wing's runes pulse, the dragon's eye glows,
    the angel's halo shimmers, gems catch the light (all still with reduced motion) */
 [data-frame='frame-prism']::after { inset: calc(-50% * (var(--s) - 1)); background: conic-gradient(#ff3b3b, #ffb13b, #fff23b, #3bff6b, #3bd8ff, #4b5bff, #d03bff, #ff3b3b); -webkit-mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mix-blend-mode: color; opacity: 0.85; animation: pf-spin 4s linear infinite; }
 [data-frame='frame-dragon']::after, [data-frame='frame-angel']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; }
 [data-frame='frame-dragon']::after { background: radial-gradient(circle at 50.1% 83%, rgba(255, 170, 60, 0.95) 0, rgba(255, 90, 0, 0.5) 3.2%, rgba(255, 60, 0, 0) 8%); animation: pf-eye 2.8s ease-in-out infinite; }
-[data-frame='frame-angel']::after { background: radial-gradient(ellipse 24% 9% at 51% 16%, rgba(255, 240, 170, 0.85) 0, rgba(255, 220, 120, 0.35) 55%, rgba(255, 220, 120, 0) 100%); animation: pf-halo 2.4s ease-in-out infinite; }
+[data-frame='frame-angel']::after { background: radial-gradient(ellipse 26% 10% at 50% 12.2%, rgba(255, 248, 200, 0.95) 0, rgba(255, 224, 120, 0.6) 45%, rgba(255, 210, 90, 0) 100%); transform-origin: 50% 12.2%; animation: pf-halo 2.32s ease-in-out infinite; }
 @keyframes pf-eye { 0%, 100% { opacity: 0.15; } 45%, 60% { opacity: 1; } }
-@keyframes pf-halo { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes pf-halo { 0%, 100% { opacity: 0.35; transform: scale(0.96); } 50% { opacity: 1; transform: scale(1.06); } }
 
 /* Clockwork: the picture is the clock's face; gears turn behind the ring, the hands keep the real
    time over the picture (frames.js MOVING) */

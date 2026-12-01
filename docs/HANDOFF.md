@@ -4,6 +4,11 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 2026-12-01 — `antigravity/animated-angel-frame`
+- Animated `frame-angel` (`client/public/frames/frame-angel.webp`, 288×288, 6-frame animated WebP, 109 KB): keeps the center ring, avatar hole, diamonds, and halo completely fixed while the upper and lower wings rest for 1800 ms and occasionally flap gracefully.
+- Refined `[data-frame='frame-angel']::after` in `client/style.css` (`50% 12.2%`, warm golden glow pulse with `transform-origin`) and bumped `?v=3` in `client/style.css` and `shared/shop.js`.
+- Verified `npm run build`, `npm test` (307/307 passing), and dark/light avatar previews.
+
 ## 2026-11-30 — `antigravity/animated-stickers`
 - Replaced 5 static `calico` stickers (`joy`, `dizzy`, `sob`, `fuming`, `party`) with `256×256` multi-frame animated WebPs (< 60 KB each) built directly from the `origin/main` originals so dark-brown outlines, shading, and transparent backgrounds match the rest of the pack, with >= 8 px margin on all sides and fixed head/body/collar/bell placement.
 - Removed `anim` from those 5 entries in `shared/shop.js` (keeping CSS `[data-anim]` off) and added `loading="lazy"` / `decoding="async"` in `client/item-view.js`.
