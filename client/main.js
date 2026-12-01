@@ -3050,19 +3050,28 @@ function short(currency, price) {
   return true;
 }
 
+// A buy already sent: a second tap before the answer comes back is ignored (it reached the
+// server as a second buy and came back "You already own that", after "Bought!")
+const buying = new Map(); // item or set id -> when sent
+const alreadyBuying = (id) => {
+  if (performance.now() - (buying.get(id) || -1e9) < 4000) return true;
+  buying.set(id, performance.now());
+  return false;
+};
+
 function shopContext() {
   return {
     profile,
     freeShop: freeShop || !!profile?.free, // (the owner's free-shop switch too)
     onBuy: (item) => {
-      if (short(currencyOf(item), priceOf(item))) return;
+      if (short(currencyOf(item), priceOf(item)) || alreadyBuying(item.id)) return;
       sendShop('buy', item.id);
       sfx('buy');
       toast(t('Bought {item}!', { item: t(item.name) }), 'ok');
     },
     onBuySet: (set) => {
       const { price, currency } = setPrice(set, profile);
-      if (short(currency, price)) return;
+      if (short(currency, price) || alreadyBuying(set.id)) return;
       sendShop('buySet', set.id);
       sfx('buy');
       toast(t('Bought {item}!', { item: t(set.name) }), 'ok');
