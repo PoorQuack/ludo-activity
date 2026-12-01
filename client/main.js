@@ -766,7 +766,10 @@ const liveStickers = new Set();
 function placeSticker(st) {
   const b = boardFor(state.mode).bases[st.seat];
   const rect = els.canvas.getBoundingClientRect();
-  if (!b || !rect.width || !renderer.span) return;
+  // The board hidden (the chat swapped in on a phone) or not laid out yet: the sticker waits out of
+  // sight until it can be placed, instead of sitting full size in the corner
+  if (!b || !rect.width || !renderer.span) return void (st.el.style.visibility = 'hidden');
+  st.el.style.visibility = '';
   const wr = els.canvas.parentElement.getBoundingClientRect();
   const cell = rect.width / renderer.span;
   st.el.style.left = `${rect.left - wr.left + (b.x + renderer.span / 2) * cell}px`;
