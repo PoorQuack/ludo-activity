@@ -3136,14 +3136,14 @@ html.pip .join-prompt { display: none; }
 [data-frame='frame-porthole'] { --img: url('/frames/frame-porthole.webp?v=2'); --s: 1.775; }
 [data-frame='frame-bat'] { --img: url('/frames/frame-bat.webp?v=2'); --s: 1.95; }
 [data-frame='frame-prism'] { --img: url('/frames/frame-prism.webp?v=2'); --s: 2.037; }
-[data-frame='frame-angel'] { --img: url('/frames/frame-angel.webp?v=4'); --s: 1.969; }
+[data-frame='frame-angel'] { --img: url('/frames/angel/ring.webp?v=1'); --s: 1.969; isolation: isolate; }
 [data-frame='frame-dragon'] { --img: url('/frames/frame-dragon.webp?v=2'); --s: 1.911; }
 /* their effects: the rainbow flows round Prism, Bat Wing's runes pulse, the dragon's eye glows,
    the angel's halo shimmers, gems catch the light (all still with reduced motion) */
 [data-frame='frame-prism']::after { inset: calc(-50% * (var(--s) - 1)); background: conic-gradient(#ff3b3b, #ffb13b, #fff23b, #3bff6b, #3bd8ff, #4b5bff, #d03bff, #ff3b3b); -webkit-mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mask: radial-gradient(circle closest-side, transparent 49%, #000 51%, #000 56%, transparent 58%); mix-blend-mode: color; opacity: 0.85; animation: pf-spin 4s linear infinite; }
 [data-frame='frame-dragon']::after, [data-frame='frame-angel']::after { inset: calc(-50% * (var(--s) - 1)); mix-blend-mode: screen; }
 [data-frame='frame-dragon']::after { background: radial-gradient(circle at 50.1% 83%, rgba(255, 170, 60, 0.95) 0, rgba(255, 90, 0, 0.5) 3.2%, rgba(255, 60, 0, 0) 8%); animation: pf-eye 2.8s ease-in-out infinite; }
-[data-frame='frame-angel']::after { background: radial-gradient(ellipse 24% 9% at 51% 16%, rgba(255, 240, 170, 0.85) 0, rgba(255, 220, 120, 0.35) 55%, rgba(255, 220, 120, 0) 100%); animation: pf-halo 2.4s ease-in-out infinite; }
+[data-frame='frame-angel']::after { background: radial-gradient(ellipse 22% 8% at 50% 14%, rgba(255, 240, 170, 0.85) 0, rgba(255, 220, 120, 0.35) 55%, rgba(255, 220, 120, 0) 100%); animation: pf-halo 2.4s ease-in-out infinite; }
 @keyframes pf-eye { 0%, 100% { opacity: 0.15; } 45%, 60% { opacity: 1; } }
 @keyframes pf-halo { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 
@@ -3161,6 +3161,17 @@ html.pip .join-prompt { display: none; }
 .pf-hand.hour { width: 62%; height: 62%; margin: -31% 0 0 -31%; background-image: url('/frames/clock/hand_hour.webp'); animation-duration: 43200s; }
 .pf-hand.min { width: 88%; height: 88%; margin: -44% 0 0 -44%; background-image: url('/frames/clock/hand_min.webp'); animation-duration: 3600s; }
 @media (prefers-reduced-motion: reduce) { .pf-gear { animation: none; } }
+/* Angel Wings: the ring is the picture; the upper wings are separate layers behind it that give
+   a slow flap from their gold roots (frames.js MOVING) */
+[data-frame='frame-angel']::before { z-index: 2; }
+[data-frame='frame-angel']::after { z-index: 3; }
+[data-frame='frame-angel'] > .pf-face, [data-frame='frame-angel'] > img { position: relative; z-index: 1; }
+.pf-wing { z-index: 0; inset: calc(-50% * (var(--s) - 1)); background-size: 100% 100%; animation: pf-flap-l 2.6s ease-in-out infinite; }
+.pf-wing.l { background-image: url('/frames/angel/wing_l.webp?v=1'); transform-origin: 22.4% 45.6%; }
+.pf-wing.r { background-image: url('/frames/angel/wing_r.webp?v=1'); transform-origin: 77.6% 45.6%; animation-name: pf-flap-r; }
+@keyframes pf-flap-l { 0%, 45% { rotate: 0deg; } 72% { rotate: 6deg; } 100% { rotate: 0deg; } }
+@keyframes pf-flap-r { 0%, 45% { rotate: 0deg; } 72% { rotate: -6deg; } 100% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .pf-wing { animation: none; } }
 
 
 /* ---------- wide screens, during a game: players on the left, board in the middle, panel right ---------- */

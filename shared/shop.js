@@ -430,7 +430,7 @@ export const SHOP_ITEMS = [
   { id: 'frame-porthole', type: 'frame', name: 'Brass Porthole', rarity: 'epic', price: 180, priceCurrency: 'gems', img: '/frames/frame-porthole.webp?v=2', desc: 'A riveted brass porthole with cogs, pipes and a pressure gauge.' },
   { id: 'frame-bat', type: 'frame', name: 'Bat Wing', rarity: 'epic', price: 200, priceCurrency: 'gems', img: '/frames/frame-bat.webp?v=2', desc: 'A spiked ring of glowing runes between two bat wings.' },
   { id: 'frame-prism', type: 'frame', name: 'Prism', rarity: 'epic', price: 200, priceCurrency: 'gems', img: '/frames/frame-prism.webp?v=2', desc: 'Steel blades round a ring of rainbow light.' },
-  { id: 'frame-angel', type: 'frame', name: 'Angel Wings', rarity: 'legendary', price: 450, priceCurrency: 'gems', img: '/frames/frame-angel.webp?v=4', desc: 'Feathered wings and a golden halo.' },
+  { id: 'frame-angel', type: 'frame', name: 'Angel Wings', rarity: 'legendary', price: 450, priceCurrency: 'gems', img: '/frames/frame-angel.webp?v=5', desc: 'Feathered wings and a golden halo.' },
   { id: 'frame-clock', type: 'frame', name: 'Clockwork', rarity: 'legendary', price: 500, priceCurrency: 'gems', img: '/frames/clock/ring.webp', desc: 'A brass clock round your picture: its hands keep the real time and its gears turn.' },
   { id: 'frame-galaxy', type: 'frame', name: 'Galaxy Orbit', rarity: 'legendary', price: 450, priceCurrency: 'gems', img: '/frames/frame-galaxy.webp', desc: 'A starry ring with crescent moons and planets, circled by a golden orbit.' },
   { id: 'frame-lava', type: 'frame', name: 'Molten Rock', rarity: 'epic', price: 220, priceCurrency: 'gems', img: '/frames/frame-lava.webp', desc: 'Cracked black rock with lava glowing through it.' },

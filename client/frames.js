@@ -42,6 +42,12 @@ const MOVING = {
     box.querySelector('.big').style.animationDelay = `-${(ms % 14000) / 1000}s`;
     box.querySelector('.small').style.animationDelay = `-${(ms % 7000) / 1000}s`;
   },
+  // Angel Wings: the two upper wings flap behind the ring, timed from the clock like the gears
+  'frame-angel'(box) {
+    box.innerHTML = '<i class="pf-wing l"></i><i class="pf-wing r"></i>';
+    const d = `-${(Date.now() % 2600) / 1000}s`;
+    for (const w of box.children) w.style.animationDelay = d;
+  },
 };
 function setMoving(pf, frameId) {
   let box = pf.querySelector(':scope > .pf-moving');
