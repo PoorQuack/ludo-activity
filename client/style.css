@@ -800,8 +800,12 @@ html, body {
 .kb-open #game .lobby-col > :not(.chat) { display: none; }
 .kb-open #game .panel .chat { flex: 1 1 auto; min-height: 0; }
 .kb-open #game .chat-log { flex: 1 1 auto; height: auto; min-height: 48px; }
-/* In the lobby there's no board: the chat gets all of it */
+/* In the lobby there's no board: the chat gets all of it; likewise with the chat swapped in for the
+   board (the Chat button), or it sat at the top with a gap down to the keyboard */
 .kb-open #game[data-phase='lobby'] .panel { flex: 1 1 auto; max-height: none; }
+@media (max-aspect-ratio: 1/1), (hover: none) and (pointer: coarse) and (max-width: 820px) {
+  .kb-open #game:not(.chat-min) .panel { flex: 1 1 auto; max-height: none; }
+}
 
 /* Roomy landscape windows get a wider side panel; the portrait rule above keeps phones at 100% */
 @media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
@@ -3065,7 +3069,7 @@ button, .btn { touch-action: manipulation; }
 /* a mention: the name in bold blue, no background (lighter blue on your own red bubbles) */
 .mention, .mention.me { font-weight: 800; color: #1d6fe0; background: none; padding: 0; border-radius: 0; }
 /* the @ list above the chat box */
-.mention-pop { position: absolute; left: 10px; bottom: calc(100% + 6px); z-index: 30; min-width: 180px; max-width: min(280px, calc(100% - 20px)); margin: 0; padding: 4px; list-style: none; background: #fffaf3; border: 1px solid #d8c8b4; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
+.mention-pop { position: fixed; left: 10px; z-index: 200; overflow-y: auto; overscroll-behavior: contain; min-width: 180px; max-width: min(280px, calc(100% - 20px)); margin: 0; padding: 4px; list-style: none; background: #fffaf3; border: 1px solid #d8c8b4; border-radius: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); }
 .mention-opt { padding: 7px 10px; border-radius: 8px; color: #1b1714; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mention-opt.on, .mention-opt:hover { background: #f1e3d2; }
 .toast.tap { pointer-events: auto; cursor: pointer; }

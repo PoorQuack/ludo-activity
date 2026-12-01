@@ -69,7 +69,23 @@ export function attachMentionPicker(input, candidates) {
       }),
     );
     pop.classList.toggle('hidden', !items.length);
+    place();
   };
+  // Right above the box it's typed in, on top of everything (a panel that clips, or the top of
+  // the chat sitting at the top of the screen, never cuts it off); scrolls if the space is short
+  const place = () => {
+    if (pop.classList.contains('hidden')) return;
+    const anchor = input.closest('form') || input;
+    const r = anchor.getBoundingClientRect();
+    const vv = window.visualViewport;
+    const ceiling = (vv ? vv.offsetTop : 0) + 8;
+    const viewW = vv ? vv.offsetLeft + vv.width : window.innerWidth;
+    Object.assign(pop.style, { position: 'fixed', bottom: 'auto', right: 'auto', top: '0px', maxHeight: `${Math.max(90, Math.floor(r.top - 6 - ceiling))}px` });
+    pop.style.top = `${Math.max(ceiling, r.top - 6 - pop.offsetHeight)}px`;
+    pop.style.left = `${Math.max(8, Math.min(r.left + 4, viewW - pop.offsetWidth - 8))}px`;
+  };
+  window.visualViewport?.addEventListener('resize', place);
+  window.addEventListener('resize', place);
   const update = () => {
     const caret = input.selectionStart ?? input.value.length;
     const m = AT_QUERY.exec(input.value.slice(0, caret));
