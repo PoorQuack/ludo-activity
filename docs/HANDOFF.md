@@ -5,9 +5,9 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
 ## 2026-12-01 — `antigravity/animated-angel-frame`
-- Replaced `frame-angel` (`client/public/frames/frame-angel.webp`, 288×288, 6-frame animated WebP, 117 KB) using 4 individually drawn keyframes merged & aligned around the center avatar hole (`--s: 2.167` in `client/style.css`): keeps the frame poised for 1500 ms before the halo glows brighter with golden sparkles and the wings spread open in a crisp flap.
-- Updated `[data-frame='frame-angel']` (`--s: 2.167`, `?v=3`, centered `::after` halo glow at `50% 12.2%`) in `client/style.css` and `shared/shop.js`.
-- Verified `npm run build`, `npm test` (307/307 passing), and dark/light avatar previews.
+- Replaced `frame-angel` (`client/public/frames/frame-angel.webp`, 384×384, 10-frame animated WebP, 113,014 B): copies ring, halo, and both diamonds pixel-for-pixel from `origin/main` in every frame (exact 189 px centered hole, `--s: 1.969` unchanged), holding the rest frame 2000 ms before one smooth 9-frame up-and-down wingbeat (`68 ms`/frame).
+- Updated `[data-frame='frame-angel']::after` (`50% 12.2%` centered halo glow pulse) in `client/style.css` and bumped `?v=3` in `client/style.css` and `shared/shop.js`.
+- Verified side-by-side vs `origin/main` at 100% (384 px) and 64 px on dark and light backgrounds, `npm run build`, and `npm test`.
 
 ## 2026-11-30 — `antigravity/animated-stickers`
 - Replaced 5 static `calico` stickers (`joy`, `dizzy`, `sob`, `fuming`, `party`) with `256×256` multi-frame animated WebPs (< 60 KB each) built directly from the `origin/main` originals so dark-brown outlines, shading, and transparent backgrounds match the rest of the pack, with >= 8 px margin on all sides and fixed head/body/collar/bell placement.
