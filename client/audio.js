@@ -717,7 +717,7 @@ const VOICE_LINES = {
   'taunt-chicken': 1.59, // Puck voice
   'taunt-clown': 1.77, // Puck voice
   'taunt-l': 1.87, // Puck voice
-  'taunt-violin': 2.45,
+  'taunt-violin': 3.2, // air horn + sad violin (myinstants), cut to the 3.2s effect
   'taunt-fireworks': 2.5, // Puck voice
 };
 

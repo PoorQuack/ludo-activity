@@ -28,7 +28,7 @@ Note: the file names are historical — music-energetic.mp3 ("Faster Does It") i
 ## Sound effects
 
 - `revenge.mp3`, `double.mp3`, `rampage.mp3`, `unstoppable.mp3`: Original arcade finisher announcer voice effects synthesized via Gemini TTS (Algenib voice) with arena stereo delay and sub-bass harmonics. Original and uncopyrighted.
-- `taunt-violin.mp3`: Acoustic solo sad violin performance of the classic "Hearts and Flowers" melancholy motif (Alphons Czibulka, 1893, Public Domain), sampled from FluidR3_GM (Public Domain / CC0).
+- `taunt-violin-v2.mp3`: "Air horn sad violin" from myinstants.com (https://www.myinstants.com/en/instant/air-horn-sad-violin/), cut to its first 3.2 s with a short fade; no author or licence is given on the page.
 
 Files were converted to MP3 (128 kbps stereo, loudness-normalised to about -20 LUFS).
 No changes were made to the underlying works beyond format conversion, trimming and
@@ -48,4 +48,3 @@ trimmed and loudness-normalised with ffmpeg (mono MP3, 44.1 kHz, about -16 LUFS)
 - `taunt-fireworks.mp3`: firework whistle and pop, then a crowd "Oooooh!"
 - `taunt-ggez-v2.mp3`: slide whoosh, sunglasses click, sparkle chord and a smug "GG... EZ!"
 - `taunt-skill-v2.mp3`: stamp slam and a high-pitched "Skill issue!"
-- `taunt-violin.mp3`: an original mock-sad violin phrase (synthesised, no voice)
