@@ -206,6 +206,7 @@ export class Leaderboard {
         ...(this.version < 2 ? { unit: 'pts' } : {}),
         podium: podium.map((e, i) => ({ name: e.name, points: e.points, place: i + 1, coins: PRIZES[kind][i] })),
       };
+      this.archive(kind, board);
       this.boards[kind] = this.fresh(kind);
       ended = true;
     }
@@ -223,6 +224,20 @@ export class Leaderboard {
     if (this.awards.length > KEEP_AWARDS) this.awards = this.awards.slice(-KEEP_AWARDS);
     this.flush();
     this.payOwed();
+  }
+
+  // A finished board, kept in full (every player's score) next to the data file as
+  // boards/<week|month>-<period>.json: only the top 3 stay in leaderboard.json, and November
+  // 2026's full board was lost that way.
+  archive(kind, board) {
+    if (!this.file || !Object.keys(board.scores || {}).length) return;
+    try {
+      const dir = path.join(path.dirname(this.file), 'boards');
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, `${kind}-${board.id}.json`), JSON.stringify({ kind, version: this.version, ...board }));
+    } catch (err) {
+      console.error(`Couldn't keep the finished ${kind} board ${board.id} (${err.message})`);
+    }
   }
 
   payOwed() {

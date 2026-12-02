@@ -289,3 +289,15 @@ test('a one-off import adds earlier points to the all-time board, once', () => {
   const again = new Leaderboard(file, { now: c.now, stakesAt: 0 });
   assert.equal(again.view('ann').all.top[0].points, 600); // not added twice
 });
+
+test('a finished board is kept in full next to the data file', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lb-'));
+  const c = clock('2026-12-05T10:00Z');
+  const lb = new Leaderboard(path.join(dir, 'leaderboard.json'), { now: c.now, stakesAt: 0 });
+  lb.record(game(['ann', 300, true], ['bob', 200], ['cat', 100], ['dan', 50], ['eve', -100]));
+  c.t = at('2027-01-02T10:00Z');
+  lb.rollover();
+  const month = JSON.parse(fs.readFileSync(path.join(dir, 'boards', 'month-2026-12.json'), 'utf8'));
+  assert.equal(Object.keys(month.scores).length, 5); // everyone, not just the podium
+  assert.ok(fs.existsSync(path.join(dir, 'boards', 'week-2026-W49.json')));
+});
