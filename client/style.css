@@ -3448,3 +3448,6 @@ html.pip .join-prompt { display: none; }
   #game[data-phase='lobby']:not(.chat-min) .lobby-side { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
   #game[data-phase='lobby']:not(.chat-min) .panel { overflow: hidden; }
 }
+
+/* DM list and DM header: a frame stays inside its row (a big one ran over the rows above and below) */
+:is(#lobby-chat, body) :is(.dm-row, .dm-bar) .avatar[data-frame] { scale: min(1, calc(1.5 / var(--s))); }
