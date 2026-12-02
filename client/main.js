@@ -3607,7 +3607,11 @@ function renderMyRoom() {
 // "🔒 Private · code K7QX" — the code is what friends type to join.
 function roomInfoText() {
   const kind = state.visibility === 'private' ? t('Private') : t('Public');
-  const stake = state.pot ? ` · ${t('Pot {n} coins', { n: state.pot.total.toLocaleString(currentLang()) })}` : state.stake ? ` · ${t('Stake {n} coins', { n: state.stake.toLocaleString(currentLang()) })}` : '';
+  const stake = state.pot
+    ? ` · ${t('Pot {n} coins', { n: state.pot.total.toLocaleString(currentLang()) })}`
+    : state.stake && state.phase === 'lobby'
+      ? ` · ${t('Stake {n} coins', { n: state.stake.toLocaleString(currentLang()) })}`
+      : state.stake ? ` · ${t('Free game')}` : ''; // under way with no pot: played free
   return `${kind} · ${t('code {code}', { code: state.code })}${stake}`; // the icon goes in front (roomInfo)
 }
 
@@ -3815,7 +3819,8 @@ function renderPanel() {
       if (s && !s.bot && state.stake && s.canPay === false && phase === 'lobby') {
         const warn = document.createElement('small');
         warn.className = 'seat-broke';
-        warn.textContent = t('Not enough coins for the stake');
+        // the preset stake doesn't stop the game: it's played free instead
+        warn.textContent = state.stakeAuto ? t("Short of coins: this game will be free") : t('Not enough coins for the stake');
         card.classList.add('broke');
         top.after(warn);
       }

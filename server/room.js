@@ -220,7 +220,8 @@ export class Room {
       phase: this.phase,
       visibility: this.visibility,
       quick: this.quick,
-      stake: this.stake,
+      // a game under way with no pot is free, whatever the room's stake (the preset dropped for it)
+      stake: this.phase !== 'lobby' && !this.pot ? 0 : this.stake,
       winnerTakeAll: this.winnerTakeAll,
       sameCall: !!instanceId && instanceId === this.instanceId,
     };
@@ -1545,6 +1546,7 @@ export class Room {
       visibility: this.visibility,
       quick: this.quick,
       stake: this.stake,
+      stakeAuto: this.stakeAuto,
       winnerTakeAll: this.winnerTakeAll,
       stakes: STAKES,
       pot: this.pot && { stake: this.pot.stake, total: this.pot.total },
