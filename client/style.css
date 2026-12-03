@@ -2622,7 +2622,9 @@ button, .btn { touch-action: manipulation; }
 [data-frame='frame-all-3'], [data-pod-frame='frame-all-3'] { --img: url('/frames/frame-all-3.webp'); --s: 2.52; --dy: -1.4%; }
 @keyframes pf-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25) saturate(1.2); } }
 /* on the small seat pictures the big rank frames would cover the name: a little more room */
-.seat-avatar[data-frame^='frame-rank-'], .seat-avatar[data-frame^='frame-month-'] { margin: 0 8px; }
+/* the leaderboard frames are drawn 2-2.6x the picture: in a seat row they're shrunk to the same
+   size as the other big frames so they don't spill over the name and title */
+.seat-avatar:is([data-frame^='frame-rank-'], [data-frame^='frame-month-'], [data-frame^='frame-all-']):not(.players-col .seat-avatar) { scale: min(1, calc(1.6 / var(--s))); margin: 0 5px; }
 .item .btn.won { background: var(--panel-2); color: var(--muted); font-size: 11.5px; }
 
 /* ---------- the menu's chat (Global / your language) and Translate ---------- */
