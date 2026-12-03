@@ -5591,7 +5591,7 @@ const isRtlText = (text) => {
   const first = /[\p{L}]/u.exec(String(text).replace(/:[a-z0-9-]+:/g, ''));
   return !!first && /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/.test(first[0]);
 };
-const hasWords = (text) => /\p{L}{2}/u.test(String(text).replace(/:[a-z0-9-]+:/g, ''));
+const hasWords = (text) => /\p{L}/u.test(String(text).replace(/:[a-z0-9-]+:/g, ''));
 
 // "@Name" for each mention, as a highlighted chip (yours stands out more)
 function appendWithMentions(target, text, mentions) {
