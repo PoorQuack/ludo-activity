@@ -10,8 +10,8 @@ import { STAKES, DEFAULT_STAKE } from '../shared/shop.js';
 
 const B4 = BOARDS[4];
 const done = [B4.finished, B4.finished, B4.finished, B4.finished];
-const users = ['a', 'b', 'c', 'd'].map((id) => ({ id, name: id.toUpperCase() }));
-const [a, b, c, d] = users;
+const users = ['a', 'b', 'c', 'd', 'e', 'f'].map((id) => ({ id, name: id.toUpperCase() }));
+const [a, b, c, d, e, f] = users;
 
 // (the house fee is off here, so the splits are easy to read; it has its own test below)
 function stakeRoom(stake, { coins = 1000, mode = '4p', seat = [a, b], visibility = 'private', winnerTakeAll = false, onGameEnd, fee = () => 0 } = {}) {
@@ -96,15 +96,35 @@ test('a bot finishing first does not take the pot: the best-placed human who pai
   room.destroy();
 });
 
-test('team games: the winning team splits the pot (odd coins to the first)', () => {
+test('team games (Classic): the pot goes 70/30 between the teams, split inside each team', () => {
   const { room, store } = stakeRoom(100, { mode: '2v2', seat: [a, b, c, d] });
   room.start(a);
   room.tokens[0] = done;
   room.tokens[2] = done;
   room.winners = [0, 2];
   assert.equal(room.endIfOver(), true);
-  assert.deepEqual(room.potWon, { 0: 200, 2: 200 }); // a + c (team 0) split 400
-  assert.equal(coins(store, b), 900 + (room.rewards[1] || 0));
+  assert.deepEqual(room.potWon, { 0: 140, 2: 140, 1: 60, 3: 60 }); // 400: 280 to a + c, 120 to b + d
+  assert.equal(coins(store, b), 900 + 60 + (room.rewards[1] || 0));
+  room.destroy();
+});
+
+test('3v3 (Classic): 70/30 between the teams too, so the losers get some back', () => {
+  const { room } = stakeRoom(100, { mode: '3v3', seat: [a, b, c, d, e, f] });
+  room.start(a);
+  room.winners = [0, 2, 4, 1, 3, 5];
+  room.teamOrder = [0, 1];
+  room.finish();
+  assert.deepEqual(room.potWon, { 0: 140, 2: 140, 4: 140, 1: 60, 3: 60, 5: 60 }); // 600: 420 / 180
+  room.destroy();
+});
+
+test('team games in a Stakes Room: the winning team still takes it all', () => {
+  const { room } = stakeRoom(100, { mode: '3v3', seat: [a, b, c, d, e, f], winnerTakeAll: true });
+  room.start(a);
+  room.winners = [1, 3, 5, 0, 2, 4];
+  room.teamOrder = [1, 0];
+  room.finish();
+  assert.deepEqual(room.potWon, { 1: 200, 3: 200, 5: 200 });
   room.destroy();
 });
 
@@ -228,8 +248,8 @@ test('Classic cash pot: surrendered players place last and their cut goes to 1st
   stakes.destroy();
 });
 
-test('team stakes: the winning team splits the profit; losing team gets nothing', () => {
-  assert.deepEqual(chipsFor(100, { mode: '2v2', seat: [a, b, c, d], winners: [0, 2, 1, 3] }), { a: 100, c: 100, b: -100, d: -100 });
+test('team stakes: Classic 70/30 between teams; a Stakes Room winning team takes it all', () => {
+  assert.deepEqual(chipsFor(100, { mode: '2v2', seat: [a, b, c, d], winners: [0, 2, 1, 3] }), { a: 40, c: 40, b: -40, d: -40 });
   assert.deepEqual(chipsFor(100, { mode: '2v2', seat: [a, b, c, d], winnerTakeAll: true, winners: [0, 2, 1, 3] }), { a: 150, c: 150, b: -150, d: -150 });
 });
 

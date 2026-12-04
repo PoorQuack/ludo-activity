@@ -2,7 +2,7 @@
 import { resolveMentions } from '../shared/mentions.js';
 import { randomInt } from 'node:crypto';
 import { MODES, boardFor, teamsOf } from '../shared/board.js';
-import { DEFAULT_EQUIPPED, EMOTE_SLUGS, ITEMS, POT_SPLIT, REWARDS, STAKES, ownsItem, potFee } from '../shared/shop.js';
+import { DEFAULT_EQUIPPED, EMOTE_SLUGS, ITEMS, REWARDS, STAKES, ownsItem, potFee, potSplit } from '../shared/shop.js';
 import { newTokens, legalMoves, applyMove, chooseBotMove, bestBotScore, progressShare, BOT_LEVELS } from './rules.js';
 import { makeReplySnapshot, toggleReaction } from '../shared/chat.js';
 import { cleanText } from './filter.js';
@@ -209,12 +209,14 @@ export class Room {
   // One line in the room list.
   summary(instanceId) {
     const taken = MODES[this.mode].seats.filter((i) => this.seats[i]).length;
+    const bots = MODES[this.mode].seats.filter((i) => this.seats[i]?.bot).length;
     return {
       id: this.id,
       name: this.name,
       mode: this.mode,
       label: MODES[this.mode].label,
-      players: taken,
+      players: taken, // seats taken, bots included (whether there's room to sit)
+      bots,
       seats: MODES[this.mode].seats.length,
       people: this.connected.size,
       phase: this.phase,
@@ -650,7 +652,8 @@ export class Room {
 
   // The game is over:
   // - Stakes Rooms (`winnerTakeAll: true`): 100% of the pot goes to 1st place (or winning team).
-  // - Classic (`winnerTakeAll: false`): split across all finishing places except last (POT_SPLIT).
+  // - Classic (`winnerTakeAll: false`): split across all finishing places except last (POT_SPLIT),
+  //   or 70/30 between the two teams in a team game (TEAM_POT_SPLIT).
   // Anyone who surrendered places last and gets nothing; bots never paid in.
   payPot() {
     const pot = this.pot;
@@ -667,7 +670,7 @@ export class Room {
     const first = places.findIndex(live);
     if (first < 0) return this.refundPot('Nobody who paid in finished: everyone got their stake back.');
     this.potWon = {};
-    const split = this.winnerTakeAll ? [100] : (POT_SPLIT[Math.min(places.length, 6)] || [100]);
+    const split = potSplit(places.length, { teams: !!this.teamOrder, winnerTakeAll: this.winnerTakeAll });
     const cuts = places.map((g, i) => (live(g) ? split[i] || 0 : 0));
     if (this.winnerTakeAll) {
       cuts.fill(0);

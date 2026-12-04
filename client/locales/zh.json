@@ -1258,5 +1258,6 @@
   "Remove from favourites": "取消收藏",
   "Removed from favourites": "已取消收藏",
   "Stickers you send show up here": "你发送的贴纸会显示在这里",
-  "Short of coins: this game will be free": "金币不足：本局为免费对局"
+  "Short of coins: this game will be free": "金币不足：本局为免费对局",
+  "{n} of {total} seats: {p} players, {b} bots": "{total} 个座位已占 {n} 个：{p} 名玩家，{b} 个机器人"
 }

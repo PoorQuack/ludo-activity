@@ -16,7 +16,7 @@ export const DAILY_COIN_CAP = 120;
 
 // Betting in rooms:
 //   Classic (`winnerTakeAll: false`): optional cash pot shared by all finishing places except last
-//     (POT_SPLIT[n]), on top of Classic placement rewards.
+//     (POT_SPLIT[n], or TEAM_POT_SPLIT for teams), on top of Classic placement rewards.
 //   Stakes Rooms (`winnerTakeAll: true`): go big or go home — only 1st place wins 100% of the pot,
 //     with no Classic placement coins, and higher leaderboard points for the extra risk.
 // A new public room starts at this stake (the host can change it), so its games count for the leaderboards
@@ -27,6 +27,12 @@ export const STAKES = [
   5500, 6000, 6500, 7000, 7500, 8000, 8500, 9000, 9500, 10000,
 ];
 export const POT_SPLIT = { 1: [100], 2: [100], 3: [70, 30], 4: [60, 30, 10], 5: [50, 25, 15, 10], 6: [45, 25, 15, 10, 5] };
+// Team games (2v2, 3v3) have only two places, so POT_SPLIT[2] would hand the winners everything:
+// in a Classic room the losing team gets 30% back between them instead
+export const TEAM_POT_SPLIT = [70, 30];
+// The % of the pot each place gets, best first. `places`: how many places paid in
+export const potSplit = (places, { teams = false, winnerTakeAll = false } = {}) =>
+  winnerTakeAll ? [100] : teams ? TEAM_POT_SPLIT : POT_SPLIT[Math.min(places, 6)] || [100];
 // The house keeps a small cut of every pot from POT_FEE_MIN coins up (5%, at most POT_FEE_MAX), so
 // coins leave the game as well as come in (daily rewards, quests and wins keep adding them).
 export const POT_FEE = 0.05;

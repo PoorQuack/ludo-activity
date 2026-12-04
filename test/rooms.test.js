@@ -202,3 +202,17 @@ test('a turn with two moves: the second move goes through even when sent before 
   assert.equal(room.tokens[seat][0], 3);
   dir.destroy();
 });
+
+test('room list: bots fill seats but are counted apart from the people playing', async () => {
+  const { Room } = await import('../server/room.js');
+  const room = new Room('bots', { delays: { bot: 60_000, timeout: 60_000 } });
+  const me = { id: 'solo', name: 'Solo' };
+  room.connect(me);
+  room.host(me);
+  room.sit(me, 0);
+  for (const s of [1, 2, 3]) room.addBot(me, s);
+  const row = room.summary();
+  assert.equal(row.players, 4); // all four seats are taken...
+  assert.equal(row.bots, 3); // ...but only one of them is a person
+  room.destroy();
+});

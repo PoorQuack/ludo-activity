@@ -12,7 +12,7 @@ import { D20 } from './d20.js';
 import { openCoinStore, preloadPrices, refreshCoinStore, gemsInMoney, paidPrice } from './coin-store.js';
 import { PASS_TIERS, XP_PER_TIER, PASS_XP, passRewards, seasonFor } from '../shared/pass.js';
 import { REACTION_EMOJIS } from '../shared/chat.js';
-import { PASS_SKU_ID, STAKES, DEFAULT_STAKE, POT_SPLIT, potFee } from '../shared/shop.js';
+import { PASS_SKU_ID, STAKES, DEFAULT_STAKE, potFee, potSplit } from '../shared/shop.js';
 import { setFrame } from './frames.js';
 import { ICONS, withIcon } from './icons.js';
 import { attachMentionPicker, holdToMention, mentionIds } from './mention-picker.js';
@@ -3319,11 +3319,12 @@ function renderMenu() {
 
     const seats = document.createElement('span');
     seats.className = 'room-seats';
-    seats.title = t('{n} of {total} seats taken', { n: r.players, total: r.seats });
+    seats.title = seatsText(r);
     seats.setAttribute('aria-label', seats.title);
     for (let i = 0; i < r.seats; i++) {
       const dot = document.createElement('i');
-      if (i < r.players) dot.className = 'on';
+      if (i < r.players - (r.bots || 0)) dot.className = 'on';
+      else if (i < r.players) dot.className = 'bot';
       seats.appendChild(dot);
     }
 
@@ -4050,13 +4051,23 @@ let gameLog = null; // { stats at the start, quests completed, badge levels reac
 const refreshFinish = () => !els.banner.classList.contains('hidden') && showFinish();
 // A free public game against other people: what the same game would have paid at the preset
 // stake, so playing for coins (the only games the leaderboards count) is one tap away next time
+// "2 players + 2 bots" in the room list: bots fill seats but aren't people playing
+function seatsText(r) {
+  const people = r.players - (r.bots || 0);
+  if (!r.bots) return t('{n} of {total} seats taken', { n: r.players, total: r.seats });
+  return t('{n} of {total} seats: {p} players, {b} bots', { n: r.players, total: r.seats, p: people, b: r.bots });
+}
+
 function freeGameNote() {
   if (state.pot || state.stake || state.noCoins || state.visibility !== 'public') return '';
-  const humans = state.winners.filter((s) => state.seats[s] && !state.seats[s].bot);
-  const mine = humans.indexOf(mySeat());
-  if (humans.length < 2 || mine < 0) return '';
+  const human = (s) => state.seats[s] && !state.seats[s].bot;
+  const humans = state.winners.filter(human);
+  // places: one per player, or one per team (with a human on it) in team games
+  const places = state.teamOrder ? state.teamOrder.map((t) => state.teams[t].filter(human)).filter((g) => g.length) : humans.map((s) => [s]);
+  const mine = places.findIndex((g) => g.includes(mySeat()));
+  if (places.length < 2 || mine < 0) return '';
   const total = DEFAULT_STAKE * humans.length;
-  const share = (POT_SPLIT[humans.length] || [])[mine] || 0;
+  const share = (potSplit(places.length, { teams: !!state.teamOrder })[mine] || 0) / places[mine].length;
   const net = Math.floor(((total - potFee(total)) * share) / 100) - DEFAULT_STAKE;
   const text = net > 0
     ? t("Free games don't count for the leaderboard. With a {stake}-coin stake you'd have won {n} coins and climbed it.", { stake: DEFAULT_STAKE, n: net.toLocaleString(currentLang()) })
@@ -6560,7 +6571,7 @@ function renderStakesSheet() {
     info.className = 'room-text';
     info.innerHTML = `<div class="room-name"><span></span><span class="room-stake"><span class="coin"></span>${r.stake.toLocaleString(currentLang())}</span></div><div class="room-meta"></div>`;
     info.querySelector('.room-name span').textContent = translateServer(r.name);
-    info.querySelector('.room-meta').textContent = `${t(r.label)} · ${t('{n} of {total} seats taken', { n: r.players, total: r.seats })}`;
+    info.querySelector('.room-meta').textContent = `${t(r.label)} · ${seatsText(r)}`;
     const canSit = r.phase === 'lobby' && r.players < r.seats;
     const join = button(canSit ? t('Join') : t('Watch'), () => {
       closeSheets();

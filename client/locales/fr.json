@@ -1258,5 +1258,6 @@
   "Remove from favourites": "Retirer des favoris",
   "Removed from favourites": "Retiré des favoris",
   "Stickers you send show up here": "Les stickers que tu envoies apparaissent ici",
-  "Short of coins: this game will be free": "Pas assez de pièces : cette partie sera gratuite"
+  "Short of coins: this game will be free": "Pas assez de pièces : cette partie sera gratuite",
+  "{n} of {total} seats: {p} players, {b} bots": "{n} places sur {total} : {p} joueurs, {b} bots"
 }
