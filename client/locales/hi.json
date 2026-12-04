@@ -1259,5 +1259,5 @@
   "Removed from favourites": "पसंदीदा से हटाया गया",
   "Stickers you send show up here": "आपके भेजे स्टिकर यहाँ दिखेंगे",
   "Short of coins: this game will be free": "सिक्के कम हैं: यह गेम मुफ़्त होगा",
-  "{n} of {total} seats: {p} players, {b} bots": "{total} में से {n} सीटें: {p} खिलाड़ी, {b} बॉट"
+  "{n} of {total} seats taken · bots: {b}": "{total} में से {n} सीटें भरी · बॉट: {b}"
 }

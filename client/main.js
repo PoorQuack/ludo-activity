@@ -4051,11 +4051,10 @@ let gameLog = null; // { stats at the start, quests completed, badge levels reac
 const refreshFinish = () => !els.banner.classList.contains('hidden') && showFinish();
 // A free public game against other people: what the same game would have paid at the preset
 // stake, so playing for coins (the only games the leaderboards count) is one tap away next time
-// "2 players + 2 bots" in the room list: bots fill seats but aren't people playing
+// "4 of 4 seats taken · bots: 3" in the room list: bots fill seats but aren't people playing
 function seatsText(r) {
-  const people = r.players - (r.bots || 0);
   if (!r.bots) return t('{n} of {total} seats taken', { n: r.players, total: r.seats });
-  return t('{n} of {total} seats: {p} players, {b} bots', { n: r.players, total: r.seats, p: people, b: r.bots });
+  return t('{n} of {total} seats taken · bots: {b}', { n: r.players, total: r.seats, b: r.bots });
 }
 
 function freeGameNote() {

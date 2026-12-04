@@ -1259,5 +1259,5 @@
   "Removed from favourites": "Favorilerden çıkarıldı",
   "Stickers you send show up here": "Gönderdiğin çıkartmalar burada görünür",
   "Short of coins: this game will be free": "Jeton yetersiz: bu oyun ücretsiz olacak",
-  "{n} of {total} seats: {p} players, {b} bots": "{total} koltuktan {n} dolu: {p} oyuncu, {b} bot"
+  "{n} of {total} seats taken · bots: {b}": "{total} koltuktan {n} dolu · bot: {b}"
 }

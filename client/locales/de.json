@@ -1259,5 +1259,5 @@
   "Removed from favourites": "Aus Favoriten entfernt",
   "Stickers you send show up here": "Gesendete Sticker erscheinen hier",
   "Short of coins: this game will be free": "Zu wenig Münzen: dieses Spiel ist kostenlos",
-  "{n} of {total} seats: {p} players, {b} bots": "{n} von {total} Plätzen: {p} Spieler, {b} Bots"
+  "{n} of {total} seats taken · bots: {b}": "{n} von {total} Plätzen belegt · Bots: {b}"
 }

@@ -1203,7 +1203,7 @@
 "{n} more gems to go",
 "{n} of {total} done today",
 "{n} of {total} seats taken",
-"{n} of {total} seats: {p} players, {b} bots",
+"{n} of {total} seats taken · bots: {b}",
 "{n} on",
 "{n} open",
 "{n} open seats",

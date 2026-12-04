@@ -1259,5 +1259,5 @@
   "Removed from favourites": "즐겨찾기에서 삭제했어요",
   "Stickers you send show up here": "보낸 스티커가 여기에 표시돼요",
   "Short of coins: this game will be free": "코인 부족: 이번 게임은 무료예요",
-  "{n} of {total} seats: {p} players, {b} bots": "{total}석 중 {n}석: 플레이어 {p}명, 봇 {b}개"
+  "{n} of {total} seats taken · bots: {b}": "{total}석 중 {n}석 사용 중 · 봇: {b}"
 }
