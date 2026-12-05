@@ -1691,7 +1691,7 @@ function renderLeaderboard() {
     ? `${t("Every game against other people also scores leaderboard points: 10 for each player you finish ahead of, plus 10 for beating them all (bots don't count). Only games count for the leaderboards. The top 3 each week win 300 / 200 / 100 coins, and each month 1000 / 600 / 300.")} <b>${t('From 1 December, the leaderboards rank Gold Coins won in public stakes rooms instead.')}</b>`
     : `${t('Ranked by Gold Coins won in public stakes rooms: what you win minus your stake. Bots, private rooms and the shop never count.')} ${t('All In games count 1.5×, for wins and for losses.')}`;
   const when = all
-    ? t('Never resets · counting since {date}', { date: escapeHtml(sinceLabel(b.since)) })
+    ? ''
     : week
       ? t('Top 3 win coins when the week ends · resets in <b>{time}</b>', { time: timeLeft(b.endsAt - (Date.now() + clockOffset)) })
       : t('Top 3 win coins when the month ends · resets in <b>{time}</b>', { time: timeLeft(b.endsAt - (Date.now() + clockOffset)) });
@@ -1711,7 +1711,7 @@ function renderLeaderboard() {
     ${empty}
     ${list}
     ${yours ? `<p class="lb-you">${yours}</p>` : ''}
-    <p class="lb-note">${when}</p>
+    ${when ? `<p class="lb-note">${when}</p>` : ''}
     <details class="lb-how-box"><summary>${t('How it works')}</summary><p class="lb-note lb-how">${how}</p></details>
     ${last}`;
   for (const av of body.querySelectorAll('[data-lb-avatar]')) {
