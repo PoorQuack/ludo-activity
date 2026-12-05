@@ -1701,7 +1701,12 @@ function renderLeaderboard() {
         .map((p) => `<li>${MEDALS[p.place - 1]} ${escapeHtml(p.name)} <span>${lastPts ? `${Number(p.points).toLocaleString(lang)} ${t('pts')}` : `${coin}${chips(p.points)}`} · ${t('prize')} +${p.coins}</span></li>`)
         .join('')}</ol></section>`
     : '';
+  // all time: how many people have played at all, next to how many are ranked
+  const count = all && b.registered
+    ? `<p class="lb-count">${t('{players} players · {ranked} ranked', { players: Number(b.registered).toLocaleString(lang), ranked: Number(b.players).toLocaleString(lang) })}</p>`
+    : '';
   body.innerHTML = `
+    ${count}
     ${podium}
     ${empty}
     ${list}

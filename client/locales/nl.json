@@ -1259,5 +1259,6 @@
   "Removed from favourites": "Verwijderd uit favorieten",
   "Stickers you send show up here": "Stickers die je stuurt verschijnen hier",
   "Short of coins: this game will be free": "Te weinig munten: dit spel wordt gratis",
-  "{n} of {total} seats taken · bots: {b}": "{n} van {total} plaatsen bezet · bots: {b}"
+  "{n} of {total} seats taken · bots: {b}": "{n} van {total} plaatsen bezet · bots: {b}",
+  "{players} players · {ranked} ranked": "{players} spelers · {ranked} in de ranglijst"
 }

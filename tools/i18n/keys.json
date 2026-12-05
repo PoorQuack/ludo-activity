@@ -1218,6 +1218,7 @@
 "{place} place",
 "{place} team",
 "{place} · +{points} for the team",
+"{players} players · {ranked} ranked",
 "{price} / month",
 "{xp} / {need} XP to tier {n}",
 "← Back",

@@ -1259,5 +1259,6 @@
   "Removed from favourites": "Прибрано з обраного",
   "Stickers you send show up here": "Тут з’являться стікери, які ви надсилаєте",
   "Short of coins: this game will be free": "Бракує монет: ця гра буде безкоштовною",
-  "{n} of {total} seats taken · bots: {b}": "Зайнято місць: {n} з {total} · ботів: {b}"
+  "{n} of {total} seats taken · bots: {b}": "Зайнято місць: {n} з {total} · ботів: {b}",
+  "{players} players · {ranked} ranked": "Гравців: {players} · у рейтингу: {ranked}"
 }

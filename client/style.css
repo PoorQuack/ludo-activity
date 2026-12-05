@@ -3456,3 +3456,6 @@ html.pip .join-prompt { display: none; }
 
 /* a seat a bot is in: filled, but dimmer than a person's */
 .room-seats i.bot { background: #59634f; box-shadow: none; }
+
+/* all-time board: "4,982 players · 2,047 ranked" above the podium */
+.lb-count { margin: 0 0 6px; text-align: center; font-size: 12.5px; opacity: .75; letter-spacing: .02em; }

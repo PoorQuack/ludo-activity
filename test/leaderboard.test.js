@@ -301,3 +301,12 @@ test('a finished board is kept in full next to the data file', () => {
   assert.equal(Object.keys(month.scores).length, 5); // everyone, not just the podium
   assert.ok(fs.existsSync(path.join(dir, 'boards', 'week-2026-W49.json')));
 });
+
+test('all time: says how many people have played at all, ranked or not', async () => {
+  const { Leaderboard } = await import('../server/leaderboard.js');
+  const { ProfileStore } = await import('../server/store.js');
+  const store = new ProfileStore(null);
+  for (const id of ['p1', 'p2', 'p3']) store.get(id);
+  const lb = new Leaderboard(null, { profiles: store });
+  assert.equal(lb.view('p1').all.registered, 3);
+});

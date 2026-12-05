@@ -288,6 +288,8 @@ export class Leaderboard {
       top: ranked.slice(0, TOP).map((e, i) => ({ rank: i + 1, id: e.userId, avatar: !String(e.userId).startsWith('guest-'), name: e.name, points: e.points, wins: e.wins, games: e.games, you: e.userId === userId })),
       me: mine >= 0 ? { rank: mine + 1, points: ranked[mine].points, wins: ranked[mine].wins, games: ranked[mine].games } : null,
       players: ranked.length,
+      // everyone who has opened the game, ranked or not: shown as "4,982 players · 2,047 ranked"
+      registered: this.profiles?.profiles?.size || 0,
     };
     return out;
   }

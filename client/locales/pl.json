@@ -1259,5 +1259,6 @@
   "Removed from favourites": "Usunięto z ulubionych",
   "Stickers you send show up here": "Wysłane naklejki pojawią się tutaj",
   "Short of coins: this game will be free": "Za mało monet: ta gra będzie darmowa",
-  "{n} of {total} seats taken · bots: {b}": "Zajęte miejsca: {n} z {total} · boty: {b}"
+  "{n} of {total} seats taken · bots: {b}": "Zajęte miejsca: {n} z {total} · boty: {b}",
+  "{players} players · {ranked} ranked": "Graczy: {players} · w rankingu: {ranked}"
 }

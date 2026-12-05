@@ -1259,5 +1259,6 @@
   "Removed from favourites": "お気に入りから削除しました",
   "Stickers you send show up here": "送ったスタンプがここに表示されます",
   "Short of coins: this game will be free": "コイン不足：このゲームは無料になります",
-  "{n} of {total} seats taken · bots: {b}": "{total}席中{n}席使用中・ボット：{b}"
+  "{n} of {total} seats taken · bots: {b}": "{total}席中{n}席使用中・ボット：{b}",
+  "{players} players · {ranked} ranked": "プレイヤー{players}人・ランク入り{ranked}人"
 }

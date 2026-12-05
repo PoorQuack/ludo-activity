@@ -1259,5 +1259,6 @@
   "Removed from favourites": "أُزيل من المفضلة",
   "Stickers you send show up here": "تظهر هنا الملصقات التي ترسلها",
   "Short of coins: this game will be free": "العملات غير كافية: ستكون هذه اللعبة مجانية",
-  "{n} of {total} seats taken · bots: {b}": "{n} من {total} مقاعد مشغولة · روبوتات: {b}"
+  "{n} of {total} seats taken · bots: {b}": "{n} من {total} مقاعد مشغولة · روبوتات: {b}",
+  "{players} players · {ranked} ranked": "{players} لاعب · {ranked} في الترتيب"
 }

@@ -1259,5 +1259,6 @@
   "Removed from favourites": "Убрано из избранного",
   "Stickers you send show up here": "Здесь появятся стикеры, которые вы отправляете",
   "Short of coins: this game will be free": "Не хватает монет: эта игра будет бесплатной",
-  "{n} of {total} seats taken · bots: {b}": "Занято мест: {n} из {total} · ботов: {b}"
+  "{n} of {total} seats taken · bots: {b}": "Занято мест: {n} из {total} · ботов: {b}",
+  "{players} players · {ranked} ranked": "Игроков: {players} · в рейтинге: {ranked}"
 }
