@@ -3712,7 +3712,6 @@ function lsChip(label, on, onClick) {
   return b;
 }
 const WIDE_LOBBY = window.matchMedia('(min-width: 900px)');
-let lobbyOpenedChat = false;
 function renderLobbySettings(phase) {
   const box = lobbySettingsEl();
   box.classList.toggle('hidden', phase !== 'lobby');
@@ -3722,18 +3721,7 @@ function renderLobbySettings(phase) {
   const side = document.querySelector('.lobby-side');
   if (phase === 'lobby' && WIDE_LOBBY.matches) {
     if (drawer.parentElement !== box) box.appendChild(drawer);
-    // the chat is always open under the seats here; it folds again when the game starts
-    if (chatMin) {
-      lobbyOpenedChat = true;
-      setChatMin(false);
-    }
-  } else {
-    if (drawer.parentElement !== side) side.prepend(drawer);
-    if (lobbyOpenedChat) {
-      lobbyOpenedChat = false;
-      if (!chatMin) setChatMin(true);
-    }
-  }
+  } else if (drawer.parentElement !== side) side.prepend(drawer);
   if (phase !== 'lobby') return;
   const heads = box.querySelectorAll('.ls-h');
   [t('Who can join'), t('Players'), t('Length'), t('Stake')].forEach((txt, k) => (heads[k].textContent = txt));

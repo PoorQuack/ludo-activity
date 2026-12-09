@@ -3652,7 +3652,7 @@ button.pm-tile:active { transform: translateY(1px); }
   #game[data-phase='lobby'] .lobby-side { display: contents; }
   #game[data-phase='lobby'] .lobby-settings { grid-area: set; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
   #game[data-phase='lobby'] #seats { grid-area: seats; }
-  #game[data-phase='lobby'] .panel .chat { grid-area: chat; min-height: 150px; }
+  #game[data-phase='lobby'] .panel .chat { grid-area: chat; }
   #game[data-phase='lobby'] #lobby-controls { grid-area: ctrl; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 12px; }
   #game[data-phase='lobby'] #lobby-controls.hidden { display: none; }
   #game[data-phase='lobby'] #lobby-controls #lone-card { grid-column: 1 / -1; }
@@ -3662,16 +3662,15 @@ button.pm-tile:active { transform: translateY(1px); }
   #game[data-phase='lobby'] .lobby-settings #drawer { padding: 0; background: none; box-shadow: none; border-top: 1px solid var(--line); padding-top: 14px; }
 }
 @media (min-width: 900px) {
-  /* the room, wide: the chat is always under the seats (no Chat button), the room's buttons stay */
-  #game[data-phase='lobby'] .chat-toggle { display: none !important; }
+  /* the room, wide: the chat waits behind the Chat button; opened, it sits under the seats and
+     the room's buttons stay in the settings column */
   #game[data-phase='lobby'] .lobby-settings #drawer { display: flex !important; }
-  #game[data-phase='lobby'] .panel .chat { display: flex !important; flex-direction: column; min-height: 0; }
-  #game[data-phase='lobby'] .panel .chat .chat-log { flex: 1 1 auto; height: auto; min-height: 60px; max-height: none; }
+  #game[data-phase='lobby']:not(.chat-min) .panel .chat .chat-log { min-height: 60px; }
 }
 @media (min-width: 900px) {
   /* six seats: three across, two rows (three rows squeezed the chat to nothing) */
   #game[data-phase='lobby'] .seats.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #game[data-phase='lobby'] .seats.six .seat { padding: 10px 12px; }
   #game[data-phase='lobby'] .seats.six .seat-sub { font-size: 11.5px; }
-  #game[data-phase='lobby'] .panel .chat { min-height: 180px; }
+  #game[data-phase='lobby']:not(.chat-min) .panel .chat { min-height: 180px; }
 }
