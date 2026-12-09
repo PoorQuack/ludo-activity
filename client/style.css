@@ -3459,3 +3459,151 @@ html.pip .join-prompt { display: none; }
 
 /* all-time board: "4,982 players · 2,047 ranked" above the podium */
 .lb-count { margin: 0 0 6px; text-align: center; font-size: 12.5px; opacity: .75; letter-spacing: .02em; }
+
+/* ============ Menu redesign (Dec 2026): one big Play, a popup of ways to play, the dock along the
+   bottom on every screen with the Ludo mark raised in the middle as Home ============ */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.legacy-hidden { display: none !important; }
+
+/* the dock: seven slots, Home in the middle */
+.hub-dock { grid-template-columns: repeat(7, 1fr); }
+.dock-home {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
+  border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; padding: 0 0 6px;
+}
+.dock-home h1 { margin: 0; font-family: var(--display); font-size: 13px; font-weight: 700; line-height: 1; }
+.dock-home-mark {
+  width: 52px; height: 52px; margin-top: -22px; border-radius: 16px;
+  display: grid; place-items: center;
+  background: var(--panel-2); box-shadow: 0 0 0 3px var(--accent), 0 8px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s var(--ease-out);
+}
+.dock-home-mark .wordmark-dots { grid-template-columns: 13px 13px; gap: 3px; }
+.dock-home-mark .wordmark-dots i { width: 13px; height: 13px; border-radius: 4px; }
+@media (hover: hover) and (pointer: fine) { .dock-home:hover .dock-home-mark { transform: translateY(-2px); } }
+.dock-home:active .dock-home-mark { transform: translateY(1px); }
+.dock-home:focus-visible { outline: none; }
+.dock-home:focus-visible .dock-home-mark { box-shadow: 0 0 0 3px var(--gold), 0 8px 16px rgba(0, 0, 0, 0.45); }
+
+/* the stage: a board-coloured panel with one big Play and the code box */
+.play-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  min-height: 300px; padding: 28px 18px; border-radius: 24px;
+  background: #1d1611; box-shadow: inset 0 0 0 1px #3a2f25;
+}
+.play-hero.hidden { display: none; }
+.play-hero-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.ph-q { position: absolute; width: 50%; height: 50%; opacity: 0.13; }
+.ph-q.q1 { top: 0; left: 0; background: var(--red); }
+.ph-q.q2 { top: 0; right: 0; background: var(--green); }
+.ph-q.q3 { bottom: 0; left: 0; background: #3f6fd1; }
+.ph-q.q4 { bottom: 0; right: 0; background: #e0a52a; }
+.ph-t { position: absolute; width: 34px; height: 34px; border-radius: 50%; box-shadow: inset 0 0 0 9px rgba(255, 255, 255, 0.55); opacity: 0.9; }
+.ph-t.t1 { top: 9%; left: 8%; background: var(--red); }
+.ph-t.t2 { top: 12%; right: 9%; background: var(--green); width: 28px; height: 28px; }
+.ph-t.t3 { bottom: 11%; left: 10%; background: #3f6fd1; width: 26px; height: 26px; }
+.ph-t.t4 { bottom: 9%; right: 8%; background: #e0a52a; width: 38px; height: 38px; }
+.play-hero-online { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.play-big {
+  display: flex; align-items: center; justify-content: center; gap: 20px;
+  width: min(440px, 100%); height: 150px; border: 0; border-radius: 26px; cursor: pointer;
+  color: var(--on-accent); font: inherit;
+  background: linear-gradient(165deg, #ea5a45, #c8392c);
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), 0 8px 0 #8f2b21, 0 22px 36px rgba(0, 0, 0, 0.4);
+  margin-bottom: 8px;
+  transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out);
+}
+.play-big b { font-family: var(--display); font-size: 68px; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+.play-big:active { transform: translateY(5px); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.28), 0 3px 0 #8f2b21, 0 10px 18px rgba(0, 0, 0, 0.35); }
+@media (hover: hover) and (pointer: fine) { .play-big:hover { filter: brightness(1.06); } }
+.play-big:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+/* a white die with five pips */
+.play-big-die { position: relative; flex: none; width: 60px; height: 60px; border-radius: 14px; background: #fff7ee; transform: rotate(-12deg); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22); }
+.play-big-die i { position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.play-big-die i:nth-child(1) { top: 10px; left: 10px; } .play-big-die i:nth-child(2) { top: 10px; right: 10px; }
+.play-big-die i:nth-child(3) { top: calc(50% - 5.5px); left: calc(50% - 5.5px); }
+.play-big-die i:nth-child(4) { bottom: 10px; left: 10px; } .play-big-die i:nth-child(5) { bottom: 10px; right: 10px; }
+.play-code { width: min(440px, 100%); }
+.play-code .code-form { display: flex; gap: 8px; padding: 6px; border-radius: 16px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.play-code .code-form input { flex: 1; min-width: 0; border: 0; background: transparent; padding: 10px 12px; }
+.play-code .code-form .btn { flex: none; width: auto; padding-inline: 20px; }
+
+/* the Play popup */
+.play-sheet { position: relative; overflow: hidden; gap: 14px; }
+.play-sheet-stripe { position: absolute; top: 0; left: 0; right: 0; height: 5px; background: var(--ludo-stripe); }
+.play-sheet .sheet-head { align-items: flex-start; }
+.play-sheet .sheet-head h2 { font-size: 26px; font-weight: 700; }
+.pm-quick {
+  display: flex; align-items: center; gap: 18px; width: 100%; min-height: 104px; padding: 18px 20px; border: 0; border-radius: 18px; cursor: pointer;
+  color: var(--on-accent); font: inherit; text-align: start;
+  background: linear-gradient(165deg, #ea5a45, #c8392c); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.25), 0 5px 0 #8f2b21; margin-bottom: 5px;
+  transition: transform 0.12s var(--ease-out);
+}
+.pm-quick .play-big-die { width: 52px; height: 52px; border-radius: 12px; }
+.pm-quick .play-big-die i { width: 9px; height: 9px; }
+.pm-quick .play-big-die i:nth-child(3) { top: calc(50% - 4.5px); left: calc(50% - 4.5px); }
+.pm-quick:active { transform: translateY(3px); }
+.pm-text { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; }
+.pm-text b { font-size: 17px; font-weight: 800; line-height: 1.15; }
+.pm-quick .pm-text b { font-family: var(--display); font-size: 24px; font-weight: 700; }
+.pm-text small { font-size: 13px; line-height: 1.35; opacity: 0.88; }
+.pm-go { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.18); flex: none; }
+.pm-go .ico { width: 20px; height: 20px; stroke-width: 2.4; }
+.pm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pm-tile {
+  --tint: #2d241c; --edge: var(--line); --ico-bg: var(--panel-2); --sub: var(--muted);
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: 84px; padding: 14px; border: 0; border-radius: 16px; cursor: pointer;
+  color: var(--text); font: inherit; text-align: start; background: var(--tint); box-shadow: inset 0 0 0 1px var(--edge);
+  transition: transform 0.15s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) { button.pm-tile:hover { transform: translateY(-2px); } }
+button.pm-tile:active { transform: translateY(1px); }
+.pm-tile small { color: var(--sub); opacity: 1; }
+.pm-ico { width: 46px; height: 46px; border-radius: 14px; flex: none; display: grid; place-items: center; background: var(--ico-bg); color: #fff7ee; }
+.pm-ico .ico { width: 24px; height: 24px; stroke-width: 2; }
+.pm-ico .coin { width: 26px; height: 26px; }
+.pm-blue { --tint: #1d2a45; --edge: #34497a; --ico-bg: #4d8dff; --sub: #b9c8e8; }
+.pm-gold { --tint: #3a2c10; --edge: #7a5d1e; --ico-bg: #f2bf3f; --sub: #e3cf9d; }
+.pm-gold b { color: #ffd36b; }
+.pm-green { --tint: #16342a; --edge: #2c6b52; --ico-bg: #2fd481; --sub: #b5e2cd; }
+.pm-green .pm-ico { color: #0f3d2a; }
+.pm-soon { --tint: #1b1510; --ico-bg: #2d241c; cursor: default; box-shadow: none; outline: 1px dashed #5a4a3a; outline-offset: -1px; color: #e8dccb; }
+.pm-soon .pm-ico { color: #a38f77; }
+.pm-badge { position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 99px; background: var(--line); color: var(--text); font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.pm-browse { align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 0; border-radius: 99px; background: var(--panel-2); color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+.pm-browse i { width: 8px; height: 8px; border-radius: 50%; background: var(--ludo-green); }
+@media (hover: hover) and (pointer: fine) { .pm-browse:hover { color: var(--text); } }
+@media (max-width: 420px) {
+  .pm-grid { grid-template-columns: 1fr; }
+  .play-big { height: 128px; }
+  .play-big b { font-size: 56px; }
+}
+#rooms-sheet .menu-sec { padding: 0; background: none; box-shadow: none; }
+
+/* wide screens: the dock moves from the left side to the bottom, like on phones */
+@media (min-width: 900px) {
+  .hub {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    grid-template-areas: 'top top' 'stage side';
+    padding: 18px 32px calc(var(--dock-h) + 40px);
+  }
+  .hub-dock {
+    grid-area: auto; position: fixed; top: auto; left: 0; right: 0; bottom: 0; align-self: auto;
+    height: calc(var(--dock-h) + 10px + var(--saib)); max-height: none; margin: 0;
+    display: flex; flex-direction: row; justify-content: center; align-items: stretch; gap: 6px;
+    padding: 0 24px var(--saib);
+    border-right: 0; border-top: 1px solid var(--line); box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.3);
+  }
+  .dock-tab { width: 104px; height: auto; margin: 8px 0; font-size: 12px; }
+  .dock-home { width: 120px; }
+  .dock-home-mark { width: 64px; height: 64px; margin-top: -30px; border-radius: 20px; }
+  .dock-home-mark .wordmark-dots { grid-template-columns: 16px 16px; gap: 4px; }
+  .dock-home-mark .wordmark-dots i { width: 16px; height: 16px; border-radius: 5px; }
+  .dock-home h1 { font-size: 15px; }
+  .play-hero { min-height: 420px; }
+  .play-big { height: 168px; }
+  .play-big b { font-size: 76px; }
+}
+/* the online count now sits on the Play panel (the guides link is the ? in the top bar) */
+#online-strip { display: none !important; }

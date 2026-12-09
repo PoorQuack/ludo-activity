@@ -49,13 +49,14 @@
       <section id="menu" class="screen hidden" data-panel="">
         <div class="hub">
           <nav class="hub-dock" aria-label="Menu" data-i18n-attr="aria-label">
-            <div class="wordmark hub-logo">
-              <span class="wordmark-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <h1>Ludo</h1>
-            </div>
             <button type="button" class="dock-tab" data-hub-tab="friends"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.3a6.5 6.5 0 0 1 3.5 5.7" /></svg><span data-i18n>Friends</span><i class="dock-dot hidden" data-dot="friends" aria-hidden="true"></i></button>
             <button type="button" class="dock-tab" data-hub-tab="ranking"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4.5a2.5 2.5 0 0 0 2.6 3.9M17 6h2.5a2.5 2.5 0 0 1-2.6 3.9" /></svg><span data-i18n>Ranking</span></button>
             <button type="button" class="dock-tab" data-hub-tab="chat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" /><path d="M7 10h10M7 13.5h6" /></svg><span data-i18n>Chat</span><i class="dock-dot hidden" data-dot="chat" aria-hidden="true"></i></button>
+            <!-- Home: the Ludo mark, raised in the middle of the dock -->
+            <button type="button" class="dock-home" data-hub-home aria-label="Home" data-i18n-attr="aria-label">
+              <span class="dock-home-mark"><span class="wordmark-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span>
+              <h1>Ludo</h1>
+            </button>
             <button type="button" class="dock-tab dock-vip" data-hub-tab="pass"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5 7.5 12 12 5l4.5 7 4-3.5-1.75 10H5.25z" /><path d="M5.5 21h13" /><circle cx="12" cy="14.25" r="1.25" /></svg><span data-i18n>Pass</span><i class="dock-dot hidden" data-dot="pass" aria-hidden="true"></i></button>
             <button type="button" class="dock-tab" data-hub-tab="quests"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h11M8 12h11M8 18h11M4 6l.8.8L6.4 5M4 12l.8.8 1.6-1.8M4 18h2" /></svg><span data-i18n>Quests</span><i class="dock-dot hidden" data-dot="quests" aria-hidden="true"></i></button>
             <button type="button" class="dock-tab dock-shop" data-hub-tab="shop" data-go="shop"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.2 11.2a1.5 1.5 0 0 1-1.5 1.3H6.7a1.5 1.5 0 0 1-1.5-1.3z" /><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3" /></svg><span data-i18n>Shop</span></button>
@@ -128,8 +129,25 @@
               <button data-i18n id="leave-btn" class="btn big">Leave room</button>
             </section>
 
-            <!-- The two main ways to play: Classic and Stakes Rooms, with Power Cards coming soon -->
-            <div id="play-card" class="hero-row">
+            <!-- One big Play (the popup has the ways to play), and a code box under it -->
+            <section id="play-hero" class="play-hero">
+              <span class="play-hero-art" aria-hidden="true"><i class="ph-q q1"></i><i class="ph-q q2"></i><i class="ph-q q3"></i><i class="ph-q q4"></i><i class="ph-t t1"></i><i class="ph-t t2"></i><i class="ph-t t3"></i><i class="ph-t t4"></i></span>
+              <p id="play-hero-online" class="play-hero-online" aria-hidden="true"></p>
+              <button id="play-big" class="play-big" type="button" aria-haspopup="dialog">
+                <span class="play-big-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <b data-i18n>Play</b>
+              </button>
+              <div class="play-code">
+                <label data-i18n for="code-input" class="sr-only">Join with a code</label>
+<form id="code-form" class="code-form">
+                  <input data-i18n-attr="placeholder" id="code-input" type="text" maxlength="4" placeholder="Got a room code? e.g. K7QX" autocomplete="off" autocapitalize="characters" spellcheck="false" />
+                  <button data-i18n class="btn" type="submit">Join</button>
+                </form>
+              </div>
+            </section>
+
+            <!-- (the old mode cards, still wired up: the Play popup presses them) -->
+            <div id="play-card" class="hero-row legacy-hidden">
               <button id="play-now" class="hero-card hero-classic" type="button">
                 <span class="hero-art" aria-hidden="true"><i class="ha-board"></i><i class="ha-pawn p1"></i><i class="ha-pawn p2"></i><i class="ha-die"></i></span>
                 <span class="hero-text"><b data-i18n>CLASSIC</b><small data-i18n>Jump into an open game</small></span>
@@ -141,13 +159,13 @@
                 <span class="hero-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" /></svg></span>
               </button>
             </div>
-            <div class="soon-card hub-soon" aria-label="Coming soon" data-i18n-attr="aria-label">
+            <div class="soon-card hub-soon legacy-hidden" aria-label="Coming soon" data-i18n-attr="aria-label">
               <div class="soon-art" aria-hidden="true"><i class="pc pc1">✦</i><i class="pc pc2">⇄</i><i class="pc pc3">🛡</i><i class="sd">✸</i></div>
               <div class="soon-text"><span class="soon-tag" data-i18n>Coming soon</span><b data-i18n>Power Cards &amp; Special Dice</b><small data-i18n>Swap places, shield a token, roll a die with its own faces. Being made now.</small></div>
             </div>
 
             <!-- Rooms: make your own, join with a code, or pick an open one -->
-            <div class="menu-panel">
+            <div class="menu-panel legacy-hidden">
               <!-- Make a room -->
               <section id="create-card" class="menu-sec">
                 <h2 data-i18n class="sec-title">Or make your own room</h2>
@@ -168,20 +186,11 @@
               <!-- Join by code -->
               <section class="menu-sec">
                 <h2 class="sec-title"><label data-i18n for="code-input">Join with a code</label></h2>
-                <form id="code-form" class="code-form">
-                  <input data-i18n-attr="placeholder" id="code-input" type="text" maxlength="4" placeholder="e.g. K7QX" autocomplete="off" autocapitalize="characters" spellcheck="false" />
-                  <button data-i18n class="btn" type="submit">Join</button>
-                </form>
+
               </section>
 
               <!-- Find a room (wide screens: moved to the side column, under Quests) -->
-              <section id="rooms-sec" class="menu-sec">
-                <div class="sec-head">
-                  <h2 data-i18n class="sec-title">Open rooms</h2>
-                  <span id="rooms-count" class="sec-count"></span>
-                </div>
-                <ul id="room-list" class="room-list"></ul>
-              </section>
+
             </div>
           </main>
 
@@ -323,6 +332,53 @@
               <div class="soon-art" aria-hidden="true"><i class="pc pc1">✦</i><i class="pc pc2">⇄</i><i class="pc pc3">🛡</i><i class="sd">✸</i></div>
               <div class="soon-text"><span class="soon-tag" data-i18n>Coming soon</span><b data-i18n>Power Cards &amp; Special Dice</b><small data-i18n>Swap places, shield a token, roll a die with its own faces. Being made now.</small></div>
             </div>
+          </div>
+        </div>
+
+        <!-- Play: the ways to play, behind the one big button -->
+        <div id="play-sheet" class="sheet-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="play-title">
+          <div class="sheet play-sheet">
+            <i class="play-sheet-stripe" aria-hidden="true"></i>
+            <div class="sheet-head"><div><h2 id="play-title" data-i18n>How do you want to play?</h2><p id="play-sheet-online" class="sheet-sub"></p></div><button type="button" class="sheet-x" data-sheet-close aria-label="Close" data-i18n-attr="aria-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+            <button type="button" class="pm-quick" data-play-opt="quick">
+              <span class="play-big-die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="pm-text"><b data-i18n>Quick match</b><small data-i18n>Classic Ludo · jump straight into an open game</small></span>
+              <span class="pm-go" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg></span>
+            </button>
+            <div class="pm-grid">
+              <button type="button" class="pm-tile pm-blue" data-play-opt="private">
+                <span class="pm-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg></span>
+                <span class="pm-text"><b data-i18n>Private room</b><small data-i18n>Play with friends, share a link</small></span>
+              </button>
+              <button type="button" class="pm-tile pm-gold" data-play-opt="allin">
+                <span class="pm-ico"><span class="coin"></span></span>
+                <span class="pm-text"><b data-i18n>All In</b><small data-i18n>Bet coins, winner takes the pot</small></span>
+              </button>
+              <button type="button" class="pm-tile pm-green" data-play-opt="teams">
+                <span class="pm-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3" /><circle cx="16" cy="8.5" r="2.6" /><path d="M2.5 19.5a6 6 0 0 1 12 0M14 19.5a4.6 4.6 0 0 1 7.5-3.5" /></svg></span>
+                <span class="pm-text"><b data-i18n>Teams &amp; quick games</b><small data-i18n>2v2, 3v3 or 2 tokens each</small></span>
+              </button>
+              <div class="pm-tile pm-soon" aria-disabled="true">
+                <span class="pm-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="10" height="14" rx="2" transform="rotate(-10 8.5 12)" /><rect x="10.5" y="5" width="10" height="14" rx="2" transform="rotate(10 15.5 12)" /></svg></span>
+                <span class="pm-text"><b data-i18n>Power Cards</b><small data-i18n>Swap, shield, special dice</small></span>
+                <span class="pm-badge" data-i18n>Soon</span>
+              </div>
+            </div>
+            <button type="button" class="pm-browse" data-play-opt="browse"><i aria-hidden="true"></i><span id="pm-browse-text" data-i18n>Browse open rooms</span></button>
+          </div>
+        </div>
+
+        <!-- The open rooms, from Play › Browse open rooms -->
+        <div id="rooms-sheet" class="sheet-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="rooms-title">
+          <div class="sheet">
+            <div class="sheet-head"><h2 id="rooms-title" data-i18n>Open rooms</h2><button type="button" class="sheet-x" data-sheet-close aria-label="Close" data-i18n-attr="aria-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
+              <section id="rooms-sec" class="menu-sec">
+                <div class="sec-head">
+                  
+                  <span id="rooms-count" class="sec-count"></span>
+                </div>
+                <ul id="room-list" class="room-list"></ul>
+              </section>
           </div>
         </div>
 

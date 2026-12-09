@@ -1596,6 +1596,8 @@ function renderOnline({ online, games } = lastOnline || {}) {
   const playing = games ? ` · ${games === 1 ? t('1 game in progress') : t('{n} games in progress', { n: games })}` : '';
   els.onlineText.innerHTML = `<span class="online-dot"></span><b>${people}</b>${playing}`;
   els.onlineStrip.classList.remove('hidden');
+  // the same line over the big Play button and in the Play popup
+  for (const id of ['play-hero-online', 'play-sheet-online']) if ($(id)) $(id).textContent = people + playing;
 }
 
 // ---------------- leaderboards ----------------
@@ -3099,6 +3101,7 @@ function isHost() {
 // ---------------- screens ----------------
 
 function showScreen(name) {
+  if (name !== 'menu') closeSheets(); // joined a room from a popup: the popup goes with the menu
   if (name !== 'game' && finishTimer) {
     clearTimeout(finishTimer);
     finishTimer = null;
@@ -3252,6 +3255,7 @@ function renderMenu() {
   els.myRoom.classList.toggle('hidden', !state);
   els.createCard.classList.toggle('hidden', !!state); // one room at a time: leave yours to make another
   $('play-card').classList.toggle('hidden', !!state);
+  $('play-hero').classList.toggle('hidden', !!state); // in a room: "Back to room" takes its place
   renderDeal();
   renderShopNudge();
 
@@ -3266,6 +3270,7 @@ function renderMenu() {
   // The room list: every open room. All In rooms are tagged (they're also in the All In sheet).
   const others = roomList.filter((r) => r.id !== state?.roomId);
   els.roomsCount.textContent = t('{n} open', { n: others.length });
+  $('pm-browse-text').textContent = t('Browse open rooms ({n})', { n: others.length });
   els.roomList.innerHTML = '';
   if (!others.length) {
     const li = document.createElement('li');
@@ -6505,6 +6510,26 @@ for (const b of document.querySelectorAll('[data-power]')) {
     const what = b.dataset.power;
     if (what === 'quick') sendLobby('create', { visibility: 'public', quick: true });
     else sendLobby('create', { visibility: 'public', mode: what });
+  });
+}
+
+// Play: one big button, and a popup with the ways to play. Each option does what the old cards did.
+$('play-big').addEventListener('click', () => {
+  openSheet('play-sheet');
+  sendLobby('list'); // fresh room count for "Browse open rooms"
+});
+for (const b of document.querySelectorAll('[data-play-opt]')) {
+  b.addEventListener('click', () => {
+    const what = b.dataset.playOpt;
+    closeSheets();
+    if (what === 'quick') sendLobby('play');
+    else if (what === 'private') sendLobby('create', { visibility: 'private' });
+    else if (what === 'allin') $('stakes-btn').click();
+    else if (what === 'teams') openSheet('power-sheet');
+    else if (what === 'browse') {
+      openSheet('rooms-sheet');
+      sendLobby('list');
+    }
   });
 }
 
