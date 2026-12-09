@@ -3579,7 +3579,7 @@ button.pm-tile:active { transform: translateY(1px); }
   .play-big { height: 128px; }
   .play-big b { font-size: 56px; }
 }
-#rooms-sheet .menu-sec { padding: 0; background: none; box-shadow: none; }
+.home-rooms .sec-head { display: flex; align-items: center; justify-content: space-between; }
 
 /* wide screens: the dock moves from the left side to the bottom, like on phones */
 @media (min-width: 900px) {

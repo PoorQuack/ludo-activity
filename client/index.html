@@ -146,6 +146,16 @@
               </div>
             </section>
 
+            <!-- The open rooms, under the Play panel -->
+              <section id="rooms-sec" class="menu-sec home-rooms">
+                <div class="sec-head">
+                  <h2 data-i18n class="sec-title">Open rooms</h2>
+                  
+                  <span id="rooms-count" class="sec-count"></span>
+                </div>
+                <ul id="room-list" class="room-list"></ul>
+              </section>
+
             <!-- (the old mode cards, still wired up: the Play popup presses them) -->
             <div id="play-card" class="hero-row legacy-hidden">
               <button id="play-now" class="hero-card hero-classic" type="button">
@@ -365,20 +375,6 @@
               </div>
             </div>
             <button type="button" class="pm-browse" data-play-opt="browse"><i aria-hidden="true"></i><span id="pm-browse-text" data-i18n>Browse open rooms</span></button>
-          </div>
-        </div>
-
-        <!-- The open rooms, from Play › Browse open rooms -->
-        <div id="rooms-sheet" class="sheet-wrap hidden" role="dialog" aria-modal="true" aria-labelledby="rooms-title">
-          <div class="sheet">
-            <div class="sheet-head"><h2 id="rooms-title" data-i18n>Open rooms</h2><button type="button" class="sheet-x" data-sheet-close aria-label="Close" data-i18n-attr="aria-label"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
-              <section id="rooms-sec" class="menu-sec">
-                <div class="sec-head">
-                  
-                  <span id="rooms-count" class="sec-count"></span>
-                </div>
-                <ul id="room-list" class="room-list"></ul>
-              </section>
           </div>
         </div>
 

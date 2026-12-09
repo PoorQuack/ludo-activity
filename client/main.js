@@ -6625,10 +6625,7 @@ for (const b of document.querySelectorAll('[data-play-opt]')) {
     else if (what === 'private') sendLobby('create', { visibility: 'private' });
     else if (what === 'allin') $('stakes-btn').click();
     else if (what === 'teams') openSheet('power-sheet');
-    else if (what === 'browse') {
-      openSheet('rooms-sheet');
-      sendLobby('list');
-    }
+    else if (what === 'browse') $('rooms-sec').scrollIntoView({ behavior: 'smooth', block: 'start' }); // the list under the Play panel
   });
 }
 
