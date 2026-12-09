@@ -422,6 +422,9 @@ function connect() {
     } else if (msg.type === 'friendInvited') toast(msg.how === 'dm' ? t("📨 Invite sent to {name}'s Discord DMs", { name: msg.name }) : t('📨 Invite sent to {name}', { name: msg.name }), 'ok', 3500);
     else if (msg.type === 'roomInvite') showRoomInvite(msg);
     else if (msg.type === 'state') onState(msg.state);
+    else if (msg.type === 'chatHistory') {
+      if (state?.roomId === msg.roomId) (mergeChat(msg.msgs), (state.chat = roomChat), (shownChatKey = ''), renderChat());
+    }
     else if (msg.type === 'left') onLeft(msg.message);
     else if (msg.type === 'error') {
       toast(translateServer(msg.message));
@@ -607,8 +610,25 @@ function onLeft(message) {
   if (message) toast(translateServer(message));
 }
 
+// The room's chat, all of it: updates carry only the newest messages, so they're merged in here
+// (by id, so reactions update) and the older ones come once from chatHistory when you arrive.
+let roomChat = [];
+function mergeChat(msgs) {
+  if (!msgs?.length) return;
+  const at = new Map(roomChat.map((m, i) => [m.id, i]));
+  let added = false;
+  for (const m of msgs) {
+    if (at.has(m.id)) roomChat[at.get(m.id)] = m;
+    else (roomChat.push(m), (added = true));
+  }
+  if (added) roomChat.sort((a, b) => a.id - b.id);
+}
+
 function onState(next) {
   const prev = state?.roomId === next.roomId ? state : null; // a different room starts from scratch
+  if (!prev) roomChat = [];
+  mergeChat(next.chat);
+  next.chat = roomChat;
   state = next;
   clockOffset = next.serverNow - Date.now();
   els.loading.classList.add('hidden');
@@ -624,6 +644,7 @@ function onState(next) {
     for (const el of els.canvas.parentElement.querySelectorAll('.board-sticker')) el.remove();
     closeChooser();
     showScreen('game');
+    send('chatHistory');
     // "Vs. Bots" from the hub: a private room that fills itself with bots and starts
     if (afterCreate === 'bots' && next.phase === 'lobby' && next.hostId === me?.id) {
       send('fillBots');
@@ -827,7 +848,7 @@ function renderChatToggle() {
   const mine = !chatMin && myGo();
   chatToggle.setAttribute('aria-pressed', String(!chatMin));
   chatToggle.classList.toggle('your-turn', mine);
-  const back = gameEl.dataset.phase === 'lobby' ? t('Room') : SHORT_PC.matches && !PHONE_GAME.matches ? t('Players') : t('Board');
+  const back = gameEl.dataset.phase === 'lobby' ? t('Room') : SHORT_PC.matches && !PHONE_GAME.matches ? (gameEl.classList.contains('three-col') ? t('Close') : t('Players')) : t('Board');
   chatToggle.querySelector('.chat-toggle-label').textContent = chatMin ? t('Chat') : mine ? t('Your turn!') : back;
   const n = chatToggle.querySelector('.chat-toggle-count');
   n.textContent = chatUnread > 9 ? '9+' : String(chatUnread);
@@ -5091,6 +5112,7 @@ function placeSeats() {
   const wide = wideGame.matches && !!state && state.phase !== 'lobby' && !els.screens.game.classList.contains('hidden');
   els.screens.game.classList.toggle('three-col', wide);
   col.classList.toggle('hidden', !wide);
+  renderChatToggle();
   let moved = false;
   if (wide && els.seats.parentNode !== col) (col.appendChild(els.seats), (moved = true));
   else if (!wide && els.seats.parentNode === col) (seatsHome.after(els.seats), (moved = true));

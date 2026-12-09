@@ -522,7 +522,9 @@ test('chat: anyone can talk, messages are cleaned, limited and rate-limited', ()
     room.lastChat.set('w', 0);
     room.say(w, `m${i}`);
   }
-  assert.equal(room.chat.length, 40);
+  assert.equal(room.chat.length, 52); // the whole chat stays until the room closes
+  assert.equal(room.snapshot().chat.length, 50); // updates carry the newest; the rest come via chatHistory
+  assert.equal(room.snapshot().chat.at(-1).text, 'm49');
   room.destroy();
 });
 

@@ -33,7 +33,8 @@ export function deciderColors(teams, arms) {
 const STUCK_TURNS = 5; // dead turns (no 6) with every token in base before the next roll is a free 6
 const EMOTE_COOLDOWN_MS = 1200;
 const CHAT_COOLDOWN_MS = 700;
-const CHAT_KEEP = 40; // messages kept (and sent) per room
+const CHAT_KEEP = 2000; // messages kept per room: the whole chat until the room closes (a safety cap)
+const CHAT_SEND = 50; // the newest ones ride along with every update; the rest are asked for once (chatHistory)
 const CHAT_MAX_LEN = 100;
 const EMOTE_TTL_MS = 3000;
 const LB_PER_BEATEN = 10; // v1 leaderboard points for each human finished ahead of (until Dec 2026)
@@ -1614,7 +1615,7 @@ export class Room {
       serverNow: now,
       spectators: this.connected.size,
       people: [...this.people].map(([id, name]) => ({ id, name })),
-      chat: this.chat,
+      chat: this.chat.slice(-CHAT_SEND),
     };
   }
 }

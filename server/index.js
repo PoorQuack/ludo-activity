@@ -1660,6 +1660,8 @@ wss.on('connection', (ws, req) => {
       }
       if (msg.type === 'action') {
         if (!ctx.room) throw new Error('Join a room first');
+        // the room's whole chat, once, when you arrive (updates only carry the newest messages)
+        if (msg.action === 'chatHistory') return send({ type: 'chatHistory', roomId: ctx.room.id, msgs: ctx.room.chat });
         if (ctx.hidden) {
           if (msg.action === 'typing') return;
           throw new Error("You're watching hidden: leave the room to play or chat");

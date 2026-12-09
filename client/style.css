@@ -3416,7 +3416,9 @@ html.pip .join-prompt { display: none; }
   #game[data-phase='playing'] .chat-toggle { display: inline-flex; min-height: 34px; padding: 0 12px; font-size: 14px; }
   #game[data-phase='playing'].chat-min .panel .chat { display: none; }
   #game[data-phase='playing']:not(.chat-min) .panel { overflow: hidden; }
-  #game[data-phase='playing']:not(.chat-min) :is(#seats, #room-info, #surrender-btn, #players-col) { display: none !important; }
+  #game[data-phase='playing']:not(.chat-min) :is(#seats, #room-info, #surrender-btn) { display: none !important; }
+  #game[data-phase='playing']:not(.chat-min):not(.three-col) #players-col { display: none !important; }
+  #game.three-col[data-phase='playing'] #seats { display: grid !important; }
   #game[data-phase='playing']:not(.chat-min) .panel .chat { flex: 1 1 auto; min-height: 0; }
   #game[data-phase='playing']:not(.chat-min) .lobby-side { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
   #game[data-phase='playing'] .panel-head { gap: 6px; }
@@ -3705,3 +3707,9 @@ button.pm-tile:active { transform: translateY(1px); }
   .hub-wallet .coins, .hub-wallet .gems { padding-inline-start: 7px; }
   .hub-wallet .coin, .hub-wallet .gem { display: none; }
 }
+
+/* three columns (players | board | panel): each keeps its own column, so hiding one never slides
+   the board into the narrow players column (6 players, short window, chat open: a tiny board) */
+#game.three-col > .players-col { grid-column: 1; grid-row: 1; }
+#game.three-col > .board-wrap { grid-column: 2; grid-row: 1; }
+#game.three-col > .panel { grid-column: 3; grid-row: 1; }
