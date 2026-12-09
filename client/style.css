@@ -3674,3 +3674,34 @@ button.pm-tile:active { transform: translateY(1px); }
   #game[data-phase='lobby'] .seats.six .seat-sub { font-size: 11.5px; }
   #game[data-phase='lobby']:not(.chat-min) .panel .chat { min-height: 180px; }
 }
+
+/* the top bar's profile picture: a big frame (all-time top 3, ranks) is shrunk to the size of the
+   other big frames, so it can't spill over the coins */
+.hub-top .avatar[data-frame] { scale: min(1, calc(1.35 / var(--s, 1))); }
+
+/* phones: the online line fits on one line, and the decorative tokens keep to the corners below it */
+@media (max-width: 560px) {
+  .play-hero { padding-top: 22px; }
+  .play-hero-online { font-size: 10.5px; letter-spacing: 0.06em; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph-t.t1, .ph-t.t2 { top: auto; bottom: 30%; }
+  .ph-t.t1 { left: 4%; } .ph-t.t2 { right: 4%; }
+  .ph-t.t3, .ph-t.t4 { bottom: 4%; }
+}
+
+/* top bar wallet on small/narrow screens: the pills keep their shape and size down to fit
+   instead of being squeezed (the + went oval and the K spilled out of the gold pill) */
+@media (max-width: 480px) {
+  .hub-wallet { container-type: inline-size; }
+  .hub-wallet .coins, .hub-wallet .gems, .hub-wallet .coin-plus { flex: none; }
+}
+@container (max-width: 210px) {
+  .hub-wallet { gap: 3px; }
+  .hub-wallet .coins, .hub-wallet .gems { font-size: 11px; gap: 4px; padding-inline: 4px 7px; }
+  .hub-wallet .gems { padding-inline-end: 3px; }
+  .hub-wallet .coin, .hub-wallet .gem { width: 15px; height: 15px; }
+  .hub-wallet .coin-plus { width: 18px; height: 18px; font-size: 14px; padding: 0 0 1px; margin-inline-start: 2px; }
+}
+@container (max-width: 170px) {
+  .hub-wallet .coins, .hub-wallet .gems { padding-inline-start: 7px; }
+  .hub-wallet .coin, .hub-wallet .gem { display: none; }
+}
