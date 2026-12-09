@@ -3607,3 +3607,64 @@ button.pm-tile:active { transform: translateY(1px); }
 }
 /* the online count now sits on the Play panel (the guides link is the ? in the top bar) */
 #online-strip { display: none !important; }
+
+/* ---- the room (before the game): one settings column, tap-to-sit seats ---- */
+.lobby-settings { order: 3; display: flex; flex-direction: column; gap: 16px; padding: 16px; border-radius: 16px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.lobby-settings.hidden { display: none; }
+.ls-sec { display: flex; flex-direction: column; gap: 8px; }
+.ls-h { margin: 0; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ls-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ls-chips.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ls-chip {
+  min-height: 42px; padding: 8px 6px; border: 0; border-radius: 11px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--text);
+  background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line);
+  transition: background 0.15s var(--ease-out), transform 0.12s var(--ease-out);
+}
+.ls-chip.on { background: var(--accent); color: var(--on-accent); box-shadow: 0 3px 0 #8f2b21; }
+.ls-chip:disabled { cursor: default; }
+.ls-chip:disabled:not(.on) { opacity: 0.55; }
+@media (hover: hover) and (pointer: fine) { .ls-chip:not(.on):not(:disabled):hover { background: #382d23; } }
+.ls-chip:not(:disabled):active { transform: translateY(1px); }
+.ls-teams { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px; border: 0; background: none; color: var(--text); font: inherit; font-size: 14px; cursor: pointer; text-align: start; }
+.ls-teams:disabled { opacity: 0.5; cursor: default; }
+.ls-teams[aria-checked='true'] .switch { background: var(--ok); }
+.ls-teams[aria-checked='true'] .switch i { transform: translateX(18px); }
+.ls-stake .stake-card { padding: 0; background: none; box-shadow: none; min-height: 0; }
+/* (the old Public/Private button in the room drawer: the chips above do its job) */
+#game[data-phase='lobby'] #room-settings { display: none; }
+
+/* an empty seat: a dashed card you tap to sit in */
+#game[data-phase='lobby'] .seat.seat-open { cursor: pointer; background: transparent; box-shadow: inset 0 0 0 2px var(--line); outline: 2px dashed color-mix(in srgb, var(--seat-color) 55%, transparent); outline-offset: -2px; transition: background 0.15s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { #game[data-phase='lobby'] .seat.seat-open:hover { background: color-mix(in srgb, var(--seat-color) 10%, transparent); } }
+#game[data-phase='lobby'] .seat.seat-open:focus-visible { outline: 3px solid var(--gold); }
+#game[data-phase='lobby'] .seat.seat-open .seat-sub { color: var(--text); opacity: 0.8; }
+
+@media (min-width: 900px) {
+  /* settings (with the room's buttons and people) on the left; seats, chat and Start on the right */
+  #game[data-phase='lobby'] .panel {
+    width: min(1240px, 100%);
+    grid-template-columns: minmax(300px, 340px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+    grid-template-areas: 'head head' 'info info' 'set seats' 'set chat' 'set ctrl';
+  }
+  #game[data-phase='lobby'] .lobby-main,
+  #game[data-phase='lobby'] .lobby-side { display: contents; }
+  #game[data-phase='lobby'] .lobby-settings { grid-area: set; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+  #game[data-phase='lobby'] #seats { grid-area: seats; }
+  #game[data-phase='lobby'] .panel .chat { grid-area: chat; min-height: 150px; }
+  #game[data-phase='lobby'] #lobby-controls { grid-area: ctrl; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 12px; }
+  #game[data-phase='lobby'] #lobby-controls.hidden { display: none; }
+  #game[data-phase='lobby'] #lobby-controls #lone-card { grid-column: 1 / -1; }
+  #game[data-phase='lobby'] #lobby-controls #lobby-hint { grid-column: 1 / -1; text-align: center; margin: 0; }
+  #game[data-phase='lobby'] #lobby-controls #fill-btn.hidden + #start-btn { grid-column: 1 / -1; }
+  #game[data-phase='lobby'] #start-btn { padding: 16px; font-size: 18px; font-family: var(--display); }
+  #game[data-phase='lobby'] .lobby-settings #drawer { padding: 0; background: none; box-shadow: none; border-top: 1px solid var(--line); padding-top: 14px; }
+}
+@media (min-width: 900px) {
+  /* the room, wide: the chat is always under the seats (no Chat button), the room's buttons stay */
+  #game[data-phase='lobby'] .chat-toggle { display: none !important; }
+  #game[data-phase='lobby'] .lobby-settings #drawer { display: flex !important; }
+  #game[data-phase='lobby'] .panel .chat { display: flex !important; flex-direction: column; min-height: 0; }
+  #game[data-phase='lobby'] .panel .chat .chat-log { flex: 1 1 auto; height: auto; min-height: 60px; max-height: none; }
+}

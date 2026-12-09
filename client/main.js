@@ -3673,6 +3673,95 @@ function renderStakes() {
   opts.append(prev, pill, next);
 }
 
+// The room's settings, in one column: who can join, players (+ teams), length, stake. Built once from
+// the page (the old mode tabs and Quick switch stay hidden, the stake picker moves in), redrawn on
+// every update. Only the host can change them; everyone else sees what was picked.
+let lobbySettings = null;
+function lobbySettingsEl() {
+  if (lobbySettings) return lobbySettings;
+  lobbySettings = document.createElement('div');
+  lobbySettings.className = 'lobby-settings';
+  lobbySettings.innerHTML = `
+    <section class="ls-sec"><h3 class="ls-h"></h3><div class="ls-chips" data-ls="vis"></div></section>
+    <section class="ls-sec"><h3 class="ls-h"></h3><div class="ls-chips three" data-ls="players"></div>
+      <button type="button" class="ls-teams" role="switch" aria-checked="false"><span class="ls-teams-text"></span><span class="switch" aria-hidden="true"><i></i></span></button></section>
+    <section class="ls-sec"><h3 class="ls-h"></h3><div class="ls-chips" data-ls="length"></div></section>
+    <section class="ls-sec ls-stake"><h3 class="ls-h"></h3></section>`;
+  lobbySettings.querySelector('.ls-stake').appendChild($('stake-picker'));
+  document.querySelector('.lobby-main').prepend(lobbySettings);
+  WIDE_LOBBY.addEventListener('change', () => state && renderLobbySettings(els.screens.game.dataset.phase));
+  els.modePicker.classList.add('legacy-hidden');
+  els.quickBtn.classList.add('legacy-hidden');
+  lobbySettings.querySelector('.ls-teams').addEventListener('click', () => {
+    if (!isHost()) return;
+    const n = MODES[state.mode]?.seats.length || 4;
+    const teams = !!MODES[state.mode]?.teams;
+    if (n === 4) send('setMode', { mode: teams ? '4p' : '2v2' });
+    else if (n === 6) send('setMode', { mode: teams ? '6p' : '3v3' });
+  });
+  return lobbySettings;
+}
+function lsChip(label, on, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = `ls-chip${on ? ' on' : ''}`;
+  b.setAttribute('aria-pressed', String(on));
+  b.textContent = label;
+  b.disabled = !isHost();
+  b.addEventListener('click', onClick);
+  return b;
+}
+const WIDE_LOBBY = window.matchMedia('(min-width: 900px)');
+let lobbyOpenedChat = false;
+function renderLobbySettings(phase) {
+  const box = lobbySettingsEl();
+  box.classList.toggle('hidden', phase !== 'lobby');
+  // Wide screens, in the room before the game: the room's buttons and people sit under the settings
+  // (the chat takes their old place under the seats). Anywhere else they go back where they were.
+  const drawer = $('drawer');
+  const side = document.querySelector('.lobby-side');
+  if (phase === 'lobby' && WIDE_LOBBY.matches) {
+    if (drawer.parentElement !== box) box.appendChild(drawer);
+    // the chat is always open under the seats here; it folds again when the game starts
+    if (chatMin) {
+      lobbyOpenedChat = true;
+      setChatMin(false);
+    }
+  } else {
+    if (drawer.parentElement !== side) side.prepend(drawer);
+    if (lobbyOpenedChat) {
+      lobbyOpenedChat = false;
+      if (!chatMin) setChatMin(true);
+    }
+  }
+  if (phase !== 'lobby') return;
+  const heads = box.querySelectorAll('.ls-h');
+  [t('Who can join'), t('Players'), t('Length'), t('Stake')].forEach((txt, k) => (heads[k].textContent = txt));
+  const m = MODES[state.mode] || MODES['4p'];
+  const n = m.seats.length;
+  const teams = !!m.teams;
+  const key = `${state.mode}|${state.visibility}|${!!state.quick}|${isHost()}|${!!state.winnerTakeAll}|${currentLang()}`;
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const vis = box.querySelector('[data-ls="vis"]');
+  vis.replaceChildren(
+    lsChip(t('Public'), state.visibility === 'public', () => state.visibility !== 'public' && send('setVisibility', { visibility: 'public' })),
+    lsChip(t('Private'), state.visibility === 'private', () => state.visibility !== 'private' && send('setVisibility', { visibility: 'private' })),
+  );
+  const players = box.querySelector('[data-ls="players"]');
+  const modeFor = (k) => (k === 2 ? '2p' : k === 4 ? (teams ? '2v2' : '4p') : teams ? '3v3' : '6p');
+  players.replaceChildren(...[2, 4, 6].map((k) => lsChip(String(k), k === n, () => k !== n && send('setMode', { mode: modeFor(k) }))));
+  const sw = box.querySelector('.ls-teams');
+  sw.setAttribute('aria-checked', String(teams));
+  sw.disabled = !isHost() || n === 2;
+  sw.querySelector('.ls-teams-text').textContent = n === 6 ? t('Play in teams (3v3)') : t('Play in teams (2v2)');
+  const len = box.querySelector('[data-ls="length"]');
+  len.replaceChildren(
+    lsChip(t('Normal · 4 tokens'), !state.quick, () => state.quick && (sfx('equip'), send('setQuick', { quick: false }))),
+    lsChip(t('Quick · 2 tokens'), !!state.quick, () => !state.quick && (sfx('equip'), send('setQuick', { quick: true }))),
+  );
+}
+
 // ☰ → room settings: only the host can change them.
 function renderRoomSettings() {
   els.roomSettings.classList.toggle('hidden', !isHost());
@@ -3778,6 +3867,7 @@ function renderPanel() {
   els.quickBtn.classList.toggle('hidden', phase !== 'lobby');
   els.quickBtn.setAttribute('aria-checked', String(!!state.quick));
   els.quickBtn.disabled = !isHost();
+  renderLobbySettings(phase);
   const modeKey = `${state.mode}|${isHost()}|${currentLang()}`;
   if (els.modePicker.dataset.key !== modeKey) {
     els.modePicker.dataset.key = modeKey;
@@ -3863,7 +3953,9 @@ function renderPanel() {
 
       const sub = document.createElement('div');
       sub.className = 'seat-sub';
-      if (!s) sub.textContent = t('Empty seat');
+      if (!s) sub.textContent = phase === 'lobby' && state.hostId
+        ? (isHost() && !state.winnerTakeAll ? t('Tap to sit here, or add a bot') : t('Tap to sit here'))
+        : t('Empty seat');
       else if (phase === 'lobby' && s.bot) {
         // The bot's difficulty: the host picks it here, everyone else just sees it
         const level = s.level || 'medium';
@@ -3906,7 +3998,14 @@ function renderPanel() {
         const actions = document.createElement('div');
         actions.className = 'seat-actions';
         if (!s) {
-          actions.appendChild(button(seat >= 0 ? t('Switch') : t('Sit'), () => send('sit', { seat: i })));
+          // the whole empty card is the "sit here" button; the host also gets "+ Bot"
+          card.classList.add('seat-open');
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', t('Sit in the {color} seat', { color: capitalize(colorName) }));
+          const sit = () => send('sit', { seat: i });
+          card.addEventListener('click', (e) => !e.target.closest('button, select') && sit());
+          card.addEventListener('keydown', (e) => (e.key === 'Enter' || e.key === ' ') && e.target === card && (e.preventDefault(), sit()));
           if (isHost() && !state.winnerTakeAll) actions.appendChild(button(t('+ Bot'), () => send('addBot', { seat: i }))); // (All In: people only)
         } else if (seat === i) {
           actions.appendChild(button(t('Leave'), () => send('stand')));
