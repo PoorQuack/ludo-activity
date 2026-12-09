@@ -1229,10 +1229,8 @@
   "Log in": "로그인",
   "Log out": "로그아웃",
   "Logged in with Discord on this browser": "이 브라우저에서 Discord로 로그인됨",
-  "Log in with Discord to chat, add friends and use the shop": "채팅, 친구 추가, 상점 이용은 Discord로 로그인하세요",
   "Copy room link": "방 링크 복사",
   "Room link copied: send it to a friend": "링크를 복사했어요: 친구에게 보내세요",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Discord로 로그인하면 채팅, 친구 추가, 상점 이용, 진행 저장을 할 수 있어요.",
   "You're playing as a guest": "게스트로 플레이 중이에요",
   "Free game": "무료 게임",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "무료 게임: 순위표에 반영되지 않아요. 순위를 올리려면 판돈을 거세요.",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "탭해서 여기에 앉기",
   "Tap to sit here, or add a bot": "탭해서 앉거나 봇 추가",
   "Teams &amp; quick games": "팀 &amp; 빠른 게임",
-  "Who can join": "참가 가능한 사람"
+  "Who can join": "참가 가능한 사람",
+  "Game": "게임",
+  "Log in with Discord to add friends and send messages": "친구 추가와 메시지 전송은 Discord로 로그인해야 해요",
+  "Log in with Discord to add friends and keep your progress on every device.": "Discord로 로그인하면 친구를 추가하고 모든 기기에서 진행 상황을 이어갈 수 있어요."
 }

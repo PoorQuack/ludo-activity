@@ -1229,10 +1229,8 @@
   "Log in": "ログイン",
   "Log out": "ログアウト",
   "Logged in with Discord on this browser": "このブラウザでDiscordにログイン中",
-  "Log in with Discord to chat, add friends and use the shop": "チャット、フレンド追加、ショップの利用にはDiscordでログインしてください",
   "Copy room link": "部屋のリンクをコピー",
   "Room link copied: send it to a friend": "リンクをコピーしました:友達に送ろう",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Discordでログインすると、チャット、フレンド追加、ショップ、進行状況の保存ができます。",
   "You're playing as a guest": "ゲストとしてプレイ中",
   "Free game": "無料ゲーム",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "無料ゲーム：ランキングに入りません。上位を目指すならステークを設定しよう。",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "タップしてここに座る",
   "Tap to sit here, or add a bot": "タップして座る、またはボットを追加",
   "Teams &amp; quick games": "チーム＆クイックゲーム",
-  "Who can join": "参加できる人"
+  "Who can join": "参加できる人",
+  "Game": "ゲーム",
+  "Log in with Discord to add friends and send messages": "フレンド追加とメッセージ送信にはDiscordでログインしてください",
+  "Log in with Discord to add friends and keep your progress on every device.": "フレンドを追加し、どの端末でも進行状況を引き継ぐにはDiscordでログインしてください。"
 }

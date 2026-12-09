@@ -1229,10 +1229,8 @@
   "Log in": "Увійти",
   "Log out": "Вийти",
   "Logged in with Discord on this browser": "Вхід через Discord у цьому браузері",
-  "Log in with Discord to chat, add friends and use the shop": "Увійди через Discord, щоб писати в чат, додавати друзів і користуватися крамницею",
   "Copy room link": "Скопіювати посилання на кімнату",
   "Room link copied: send it to a friend": "Посилання скопійовано: надішли його другові",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Увійди через Discord, щоб писати в чат, додавати друзів, користуватися крамницею й зберігати прогрес.",
   "You're playing as a guest": "Ти граєш як гість",
   "Free game": "Безкоштовна гра",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Безкоштовна гра: не йде в рейтинг. Поставте ставку, щоб піднятися.",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "Натисни, щоб сісти сюди",
   "Tap to sit here, or add a bot": "Натисни, щоб сісти, або додай бота",
   "Teams &amp; quick games": "Команди &amp; швидкі ігри",
-  "Who can join": "Хто може увійти"
+  "Who can join": "Хто може увійти",
+  "Game": "Гра",
+  "Log in with Discord to add friends and send messages": "Увійдіть через Discord, щоб додавати друзів і надсилати повідомлення",
+  "Log in with Discord to add friends and keep your progress on every device.": "Увійдіть через Discord, щоб додавати друзів і зберігати прогрес на всіх пристроях."
 }

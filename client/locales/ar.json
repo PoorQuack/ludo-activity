@@ -1229,10 +1229,8 @@
   "Log in": "تسجيل الدخول",
   "Log out": "تسجيل الخروج",
   "Logged in with Discord on this browser": "مسجّل عبر Discord في هذا المتصفح",
-  "Log in with Discord to chat, add friends and use the shop": "سجّل الدخول عبر Discord للدردشة وإضافة الأصدقاء واستخدام المتجر",
   "Copy room link": "نسخ رابط الغرفة",
   "Room link copied: send it to a friend": "تم نسخ رابط الغرفة: أرسله إلى صديق",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "سجّل الدخول عبر Discord للدردشة وإضافة الأصدقاء واستخدام المتجر والاحتفاظ بتقدّمك.",
   "You're playing as a guest": "أنت تلعب كضيف",
   "Free game": "لعبة مجانية",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "لعبة مجانية: لا تُحتسب في لوحة الصدارة. ضع رهانًا لتصعد.",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "اضغط لتجلس هنا",
   "Tap to sit here, or add a bot": "اضغط لتجلس، أو أضف بوتًا",
   "Teams &amp; quick games": "فرق &amp; ألعاب سريعة",
-  "Who can join": "من يمكنه الانضمام"
+  "Who can join": "من يمكنه الانضمام",
+  "Game": "اللعبة",
+  "Log in with Discord to add friends and send messages": "سجّل الدخول عبر Discord لإضافة أصدقاء وإرسال الرسائل",
+  "Log in with Discord to add friends and keep your progress on every device.": "سجّل الدخول عبر Discord لإضافة أصدقاء والاحتفاظ بتقدّمك على كل أجهزتك."
 }

@@ -1229,10 +1229,8 @@
   "Log in": "Se connecter",
   "Log out": "Se déconnecter",
   "Logged in with Discord on this browser": "Connecté avec Discord sur ce navigateur",
-  "Log in with Discord to chat, add friends and use the shop": "Connecte-toi avec Discord pour discuter, ajouter des amis et utiliser la boutique",
   "Copy room link": "Copier le lien du salon",
   "Room link copied: send it to a friend": "Lien copié : envoie-le à un ami",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Connecte-toi avec Discord pour discuter, ajouter des amis, utiliser la boutique et garder ta progression.",
   "You're playing as a guest": "Tu joues en invité",
   "Free game": "Partie gratuite",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Partie gratuite : ne compte pas pour le classement. Fixe une mise pour grimper.",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "Touchez pour vous asseoir ici",
   "Tap to sit here, or add a bot": "Touchez pour vous asseoir, ou ajoutez un bot",
   "Teams &amp; quick games": "Équipes &amp; parties rapides",
-  "Who can join": "Qui peut rejoindre"
+  "Who can join": "Qui peut rejoindre",
+  "Game": "Partie",
+  "Log in with Discord to add friends and send messages": "Connecte-toi avec Discord pour ajouter des amis et envoyer des messages",
+  "Log in with Discord to add friends and keep your progress on every device.": "Connecte-toi avec Discord pour ajouter des amis et garder ta progression sur tous tes appareils."
 }

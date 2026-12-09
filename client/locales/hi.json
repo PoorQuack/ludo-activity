@@ -1229,10 +1229,8 @@
   "Log in": "लॉग इन",
   "Log out": "लॉग आउट",
   "Logged in with Discord on this browser": "इस ब्राउज़र पर Discord से लॉग इन",
-  "Log in with Discord to chat, add friends and use the shop": "चैट करने, दोस्त जोड़ने और दुकान इस्तेमाल करने के लिए Discord से लॉग इन करें",
   "Copy room link": "कमरे का लिंक कॉपी करें",
   "Room link copied: send it to a friend": "लिंक कॉपी हो गया: किसी दोस्त को भेजें",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "चैट करने, दोस्त जोड़ने, दुकान इस्तेमाल करने और अपनी प्रगति बचाने के लिए Discord से लॉग इन करें।",
   "You're playing as a guest": "आप मेहमान के रूप में खेल रहे हैं",
   "Free game": "मुफ़्त गेम",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "मुफ़्त गेम: लीडरबोर्ड में नहीं गिना जाता। ऊपर चढ़ने के लिए दांव लगाएँ।",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "यहाँ बैठने के लिए टैप करें",
   "Tap to sit here, or add a bot": "बैठने के लिए टैप करें, या बॉट जोड़ें",
   "Teams &amp; quick games": "टीमें &amp; क्विक गेम",
-  "Who can join": "कौन जुड़ सकता है"
+  "Who can join": "कौन जुड़ सकता है",
+  "Game": "गेम",
+  "Log in with Discord to add friends and send messages": "दोस्त जोड़ने और संदेश भेजने के लिए Discord से लॉग इन करें",
+  "Log in with Discord to add friends and keep your progress on every device.": "दोस्त जोड़ने और हर डिवाइस पर अपनी प्रगति बनाए रखने के लिए Discord से लॉग इन करें।"
 }

@@ -1229,10 +1229,8 @@
   "Log in": "登录",
   "Log out": "退出登录",
   "Logged in with Discord on this browser": "已在此浏览器用 Discord 登录",
-  "Log in with Discord to chat, add friends and use the shop": "用 Discord 登录后即可聊天、加好友和使用商店",
   "Copy room link": "复制房间链接",
   "Room link copied: send it to a friend": "链接已复制:发给好友吧",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "用 Discord 登录即可聊天、加好友、使用商店并保存进度。",
   "You're playing as a guest": "你正在以游客身份游玩",
   "Free game": "免费对局",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "免费对局：不计入排行榜。设置筹码才能上榜。",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "点按坐到这里",
   "Tap to sit here, or add a bot": "点按坐下，或添加机器人",
   "Teams &amp; quick games": "组队 &amp; 快速游戏",
-  "Who can join": "谁可以加入"
+  "Who can join": "谁可以加入",
+  "Game": "游戏",
+  "Log in with Discord to add friends and send messages": "用 Discord 登录后即可添加好友和发送消息",
+  "Log in with Discord to add friends and keep your progress on every device.": "用 Discord 登录即可添加好友，并在所有设备上保留你的进度。"
 }

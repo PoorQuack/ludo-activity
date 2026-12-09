@@ -1,0 +1,24 @@
+# Every push to main goes live: GitHub logs into the VM and runs scripts/deploy.sh (backup, build,
+# tests, swap; rolls back on failure). Needs the repo secret VM_SSH_KEY (a key just for deploys).
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Deploy on the VM
+        env:
+          KEY: ${{ secrets.VM_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy && chmod 600 ~/.ssh/deploy
+          ssh-keyscan -T 15 143.47.231.180 >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/deploy -o ConnectTimeout=20 -o ServerAliveInterval=30 ubuntu@143.47.231.180 \
+            'cd /home/ubuntu/ludo-activity && bash scripts/deploy.sh'

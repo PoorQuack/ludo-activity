@@ -848,7 +848,7 @@ function renderChatToggle() {
   const mine = !chatMin && myGo();
   chatToggle.setAttribute('aria-pressed', String(!chatMin));
   chatToggle.classList.toggle('your-turn', mine);
-  const back = gameEl.dataset.phase === 'lobby' ? t('Room') : SHORT_PC.matches && !PHONE_GAME.matches ? (gameEl.classList.contains('three-col') ? t('Close') : t('Players')) : t('Board');
+  const back = gameEl.dataset.phase === 'lobby' ? t('Room') : SHORT_PC.matches && !PHONE_GAME.matches ? t('Game') : t('Board');
   chatToggle.querySelector('.chat-toggle-label').textContent = chatMin ? t('Chat') : mine ? t('Your turn!') : back;
   const n = chatToggle.querySelector('.chat-toggle-count');
   n.textContent = chatUnread > 9 ? '9+' : String(chatUnread);
@@ -3551,7 +3551,7 @@ let shopNudgeKey = '';
 function renderShopNudge() {
   const card = $('shop-nudge');
   const day = today();
-  const pick = profile && !freeShop && !profile.free && !webGuest() ? forYourCoins(profile, day, 1) : { items: [] };
+  const pick = profile && !freeShop && !profile.free ? forYourCoins(profile, day, 1) : { items: [] };
   const can = pick.affordable && pick.items.length > 0;
   const opened = store_.get(NUDGE_SEEN) === day;
   const show = can && !opened && store_.get(NUDGE_OFF) !== day && !state;

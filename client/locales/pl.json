@@ -1229,10 +1229,8 @@
   "Log in": "Zaloguj się",
   "Log out": "Wyloguj się",
   "Logged in with Discord on this browser": "Zalogowano przez Discord w tej przeglądarce",
-  "Log in with Discord to chat, add friends and use the shop": "Zaloguj się przez Discord, by czatować, dodawać znajomych i korzystać ze sklepu",
   "Copy room link": "Kopiuj link do pokoju",
   "Room link copied: send it to a friend": "Link skopiowany: wyślij go znajomemu",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Zaloguj się przez Discord, by czatować, dodawać znajomych, korzystać ze sklepu i zachować postępy.",
   "You're playing as a guest": "Grasz jako gość",
   "Free game": "Darmowa gra",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Darmowa gra: nie liczy się do rankingu. Ustaw stawkę, by się wspiąć.",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "Dotknij, aby tu usiąść",
   "Tap to sit here, or add a bot": "Dotknij, aby usiąść, lub dodaj bota",
   "Teams &amp; quick games": "Drużyny &amp; szybkie gry",
-  "Who can join": "Kto może dołączyć"
+  "Who can join": "Kto może dołączyć",
+  "Game": "Gra",
+  "Log in with Discord to add friends and send messages": "Zaloguj się przez Discorda, aby dodawać znajomych i wysyłać wiadomości",
+  "Log in with Discord to add friends and keep your progress on every device.": "Zaloguj się przez Discorda, aby dodawać znajomych i zachować postępy na każdym urządzeniu."
 }

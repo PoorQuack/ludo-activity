@@ -1229,10 +1229,8 @@
   "Log in": "Inloggen",
   "Log out": "Uitloggen",
   "Logged in with Discord on this browser": "Ingelogd met Discord in deze browser",
-  "Log in with Discord to chat, add friends and use the shop": "Log in met Discord om te chatten, vrienden toe te voegen en de winkel te gebruiken",
   "Copy room link": "Kamerlink kopiëren",
   "Room link copied: send it to a friend": "Link gekopieerd: stuur hem naar een vriend",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Log in met Discord om te chatten, vrienden toe te voegen, de winkel te gebruiken en je voortgang te bewaren.",
   "You're playing as a guest": "Je speelt als gast",
   "Free game": "Gratis spel",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Gratis spel: telt niet mee voor het klassement. Zet een inzet om te stijgen.",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "Tik om hier te gaan zitten",
   "Tap to sit here, or add a bot": "Tik om te gaan zitten, of voeg een bot toe",
   "Teams &amp; quick games": "Teams &amp; snelle spellen",
-  "Who can join": "Wie mag meedoen"
+  "Who can join": "Wie mag meedoen",
+  "Game": "Spel",
+  "Log in with Discord to add friends and send messages": "Log in met Discord om vrienden toe te voegen en berichten te sturen",
+  "Log in with Discord to add friends and keep your progress on every device.": "Log in met Discord om vrienden toe te voegen en je voortgang op elk apparaat te bewaren."
 }

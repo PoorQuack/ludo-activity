@@ -50,10 +50,10 @@ const CLIENT_ID = process.env.DISCORD_CLIENT_ID || '';
 const CLIENT_SECRET = process.env.DISCORD_CLIENT_SECRET || '';
 // Guests = playing in a normal browser tab without Discord (handy for testing).
 const ALLOW_GUESTS = (process.env.ALLOW_GUESTS ?? 'true') === 'true';
-// The website's guests play (bots, public rooms, codes) but don't chat, add friends or shop until
-// they log in with Discord. Off for local testing.
+// The website's guests play, chat and shop like everyone; adding friends and DMs wait until they
+// log in with Discord. Off for local testing.
 const GUEST_LIMITS = process.env.GUEST_LIMITS === 'true';
-const GUEST_ONLY = 'Log in with Discord to chat, add friends and use the shop';
+const GUEST_ONLY = 'Log in with Discord to add friends and send messages';
 const guestCheck = (user) => {
   if (GUEST_LIMITS && String(user?.id || '').startsWith('guest-')) throw new Error(GUEST_ONLY);
 };
@@ -664,7 +664,6 @@ function handleLobbyChat(ws, msg) {
   };
   if (msg.op === 'say') {
     if (!lobbyListeners.has(ws)) throw new Error('Open the chat first');
-    guestCheck(ctx.user);
     dev.checkChat(ctx.user.id);
     const m = lobbyChat.say(ctx.user, id, msg.text, { replyId: msg.replyId, mentions: msg.mentions, nameOf: (uid) => social.names.get(uid) });
     if (m) {
@@ -1667,7 +1666,6 @@ wss.on('connection', (ws, req) => {
           throw new Error("You're watching hidden: leave the room to play or chat");
         }
         if (msg.action === 'chat') {
-          guestCheck(ctx.user);
           dev.checkChat(ctx.user.id);
           return ctx.room.handle(ctx.user, { ...msg, lang: ctx.chatLang || '' });
         }
@@ -1676,7 +1674,6 @@ wss.on('connection', (ws, req) => {
       if (msg.type === 'track') return funnel.hit(ctx.user.id, ['shopOpen', 'itemView', 'nudgeSeen', 'nudgeTap'].includes(msg.ev) ? msg.ev : '');
       if (msg.type === 'shop') {
         if (msg.op === 'buy' || msg.op === 'buySet') {
-          guestCheck(ctx.user);
           try {
             if (msg.op === 'buy') store.buy(ctx.user.id, msg.item);
             else store.buySet(ctx.user.id, msg.item);

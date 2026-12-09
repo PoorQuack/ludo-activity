@@ -1229,10 +1229,8 @@
   "Log in": "Giriş yap",
   "Log out": "Çıkış yap",
   "Logged in with Discord on this browser": "Bu tarayıcıda Discord ile giriş yapıldı",
-  "Log in with Discord to chat, add friends and use the shop": "Sohbet etmek, arkadaş eklemek ve mağazayı kullanmak için Discord ile giriş yap",
   "Copy room link": "Oda bağlantısını kopyala",
   "Room link copied: send it to a friend": "Bağlantı kopyalandı: bir arkadaşına gönder",
-  "Log in with Discord to chat, add friends, use the shop and keep your progress.": "Sohbet etmek, arkadaş eklemek, mağazayı kullanmak ve ilerlemeni saklamak için Discord ile giriş yap.",
   "You're playing as a guest": "Misafir olarak oynuyorsun",
   "Free game": "Ücretsiz oyun",
   "Free game: doesn't count for the leaderboard. Set a stake to climb it.": "Ücretsiz oyun: sıralamaya sayılmaz. Yükselmek için bahis koy.",
@@ -1281,5 +1279,8 @@
   "Tap to sit here": "Buraya oturmak için dokun",
   "Tap to sit here, or add a bot": "Oturmak için dokun ya da bot ekle",
   "Teams &amp; quick games": "Takımlar &amp; hızlı oyunlar",
-  "Who can join": "Kim katılabilir"
+  "Who can join": "Kim katılabilir",
+  "Game": "Oyun",
+  "Log in with Discord to add friends and send messages": "Arkadaş eklemek ve mesaj göndermek için Discord ile giriş yap",
+  "Log in with Discord to add friends and keep your progress on every device.": "Arkadaş eklemek ve ilerlemeni her cihazda korumak için Discord ile giriş yap."
 }
