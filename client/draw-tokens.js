@@ -536,8 +536,10 @@ export function paintPawn(ctx, r, hex, style, sign) {
     // six colours, like the other picture tokens (6-player games need orange and purple too)
     const col = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(sign) ? sign : 'red';
     // first time this bundle shows: start loading its effects too, so they're ready when needed
-    bundleTokenPic(style.bundle, 'vfx_aura');
-    const glow = bundleTokenPic(style.bundle, 'token_glow');
+    const fancy = /^(epic|legendary)\//.test(style.bundle);
+    if (fancy) bundleTokenPic(style.bundle, 'vfx_aura');
+    // effects are for Epic and Legendary only: Common and Rare tokens get no glow behind them
+    const glow = fancy ? bundleTokenPic(style.bundle, 'token_glow') : null;
     const img = bundleTokenPic(style.bundle, `token_${col}`);
     if (img) {
       const h = r * 2.75 * bundleScale(style.bundle, img);
@@ -751,7 +753,8 @@ export const bundleTokenScale = (skin) => (bundleOf(skin) ? bundleScale(bundleOf
 // A glowing ring under a token you can move, turning slowly (flattened onto the board)
 export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
   const dir = bundleOf(skin);
-  const img = dir && bundleTokenPic(dir, 'vfx_aura');
+  if (!/^(epic|legendary)\//.test(dir || '')) return; // Common and Rare: the plain highlight only
+  const img = bundleTokenPic(dir, 'vfx_aura');
   if (!img) return;
   const size = r * 3.1 * (1 + 0.05 * Math.sin(t / 300));
   ctx.save();
