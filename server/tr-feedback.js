@@ -3,6 +3,10 @@
 // APPROVE_AT different players have suggested the same thing, or backed it with a 👍; approved
 // ones also become worked examples for NVIDIA's Riva (server/translate.js), so the fallback learns
 // how players here really talk. The most 👎'd translations can be listed (scripts/tr-report.mjs).
+//
+// Everything is kept per language the message was written in (`from`), and only used for messages in
+// that language: the same words can mean different things in two languages ("gaza" is hype in
+// Turkish, not in Albanian), so a Turkish player's fix must not change an Albanian player's message.
 import fs from 'node:fs';
 import path from 'node:path';
 import { cleanText } from './filter.js';
@@ -20,25 +24,45 @@ export class TranslationFeedback {
   constructor(file, { now = Date.now } = {}) {
     this.file = file;
     this.now = now;
-    this.records = new Map(); // `${to}|${text}` -> record
+    this.records = new Map(); // `${to}|${from}|${text}` -> record
+    this.byText = new Map(); // `${to}|${text}` -> keys of its records, one per language written in
     this.windows = new Map(); // userId -> { start, count }
     this.saveTimer = null;
     if (file) this.load();
   }
 
-  key(to, text) {
+  key(to, text, from = '') {
+    return `${to}|${from}|${norm(text)}`;
+  }
+
+  textKey(to, text) {
     return `${to}|${norm(text)}`;
   }
 
+  add(r) {
+    const k = this.key(r.to, r.text, r.from || '');
+    this.records.set(k, r);
+    const tk = this.textKey(r.to, r.text);
+    if (!this.byText.has(tk)) this.byText.set(tk, new Set());
+    this.byText.get(tk).add(k);
+    if (this.records.size > KEEP) this.drop(this.records.keys().next().value);
+  }
+
+  drop(k) {
+    const r = this.records.get(k);
+    if (!r) return;
+    this.records.delete(k);
+    const tk = this.textKey(r.to, r.text);
+    this.byText.get(tk)?.delete(k);
+    if (!this.byText.get(tk)?.size) this.byText.delete(tk);
+  }
+
   record(to, text, { from = '', shown = '' } = {}) {
-    const k = this.key(to, text);
-    let r = this.records.get(k);
+    let r = this.records.get(this.key(to, text, from));
     if (!r) {
       r = { to, text: norm(text), from, shown: norm(shown), up: [], down: [], suggestions: [], approved: null, at: this.now() };
-      this.records.set(k, r);
-      if (this.records.size > KEEP) this.records.delete(this.records.keys().next().value);
+      this.add(r);
     }
-    if (from) r.from = from;
     if (shown && !r.approved) r.shown = norm(shown);
     return r;
   }
@@ -96,10 +120,17 @@ export class TranslationFeedback {
     }
   }
 
-  /** The players' translation of `text` into `to`, once approved, or null. */
-  approvedFor(to, text) {
-    const r = this.records.get(this.key(to, text));
-    return r?.approved ? { text: r.approved, from: r.from } : null;
+  /** The players' translation of `text` into `to`, once approved, or null. `from`: what it's written
+   *  in, or a guess (the writer's chat language). A fix in that language counts; so does one whose
+   *  language nobody knew, when it's the only one. With no `from`, only a fix every language agrees
+   *  on. `exact`: only a fix in `from` itself (once the language has been detected). */
+  approvedFor(to, text, from = '', { exact = false } = {}) {
+    const mine = this.records.get(this.key(to, text, from));
+    if (mine?.approved) return { text: mine.approved, from: mine.from };
+    if (exact && from) return null;
+    const all = [...(this.byText.get(this.textKey(to, text)) || [])].map((k) => this.records.get(k)).filter((r) => r?.approved);
+    if (from) return all.length === 1 && !all[0].from ? { text: all[0].approved, from: '' } : null;
+    return all.length && new Set(all.map((r) => r.approved)).size === 1 ? { text: all[0].approved, from: all[0].from } : null;
   }
 
   /** Approved translations from `from` into `to`, newest first: worked examples for Riva. */
@@ -130,7 +161,8 @@ export class TranslationFeedback {
       if (!fs.existsSync(f)) continue;
       try {
         const doc = JSON.parse(fs.readFileSync(f, 'utf8'));
-        for (const r of doc.records || []) if (r?.to && r?.text) this.records.set(this.key(r.to, r.text), r);
+        // older files were kept by message alone: each record already says what it was written in
+        for (const r of doc.records || []) if (r?.to && r?.text) this.add({ ...r, from: r.from || '' });
         return;
       } catch (err) {
         console.error(`Translation feedback file ${f} is unreadable (${err.message})`);

@@ -125,8 +125,10 @@ export class Translator {
     const words = parts.map((p, i) => (i % 2 === 0 ? p : null));
     const sendable = words.filter((p) => p && p.trim());
     if (!sendable.length) return { text, from: to };
-    // the players' own translation, once enough of them agreed on it, beats any machine
-    const players = this.feedback?.approvedFor(to, text);
+    // the players' own translation, once enough of them agreed on it, beats any machine. Only one
+    // made in the language it's written in: first going by the writer's chat language, then (below)
+    // by the language it's detected as
+    const players = this.feedback?.approvedFor(to, text, hint);
     if (players) return { text: players.text, from: players.from || hint || '', approved: true };
     const ctxTag = String(text).trim().length <= 28 && context.length ? String(context.at(-1)?.text || '').slice(0, 60) : '';
     const key = `${ctxTag}|${hint}|${to}|${text}`;
@@ -179,6 +181,8 @@ export class Translator {
     // a blind writer-language hint fallback should NOT lock DeepL/Azure (let them auto-detect),
     // and is only passed to Riva (which always needs a source pair).
     const lang = got ? normalizeDetected(got.from) : source;
+    const theirs = lang && lang !== hint && this.feedback?.approvedFor(to, text, lang, { exact: true });
+    if (theirs) return { text: theirs.text, from: lang, approved: true };
     const lockLang = got || det.confident ? lang : null;
     // Indonesian chat slang, rewritten into the Indonesian translators know
     const plain = lang === 'id' ? pieces.map(plainIndonesian) : pieces;

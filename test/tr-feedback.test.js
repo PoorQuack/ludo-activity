@@ -26,13 +26,43 @@ test(`a better translation takes over once ${APPROVE_AT} players agree on it`, (
 test('one voice per player: suggesting again replaces their old suggestion; votes flip', () => {
   const fb = new TranslationFeedback(null);
   for (const s of ['one', 'two', 'three']) fb.suggest('a', { ...msg, suggestion: s });
-  const r = fb.records.get(fb.key('en', msg.text));
+  const r = fb.records.get(fb.key('en', msg.text, 'es'));
   assert.deepEqual(r.suggestions.map((x) => [x.text, x.by]), [['three', ['a']]]);
   fb.vote('b', { ...msg, up: true });
   fb.vote('b', { ...msg, up: false });
   assert.deepEqual([r.up, r.down.includes('b')], [[], true]);
   assert.throws(() => fb.suggest('a', { ...msg, suggestion: '   ' }), /Write the better translation/);
   assert.throws(() => fb.suggest('a', { ...msg, suggestion: msg.text }), /same as the message/);
+});
+
+test('a fix only counts for messages in the language it was made in', async () => {
+  const fb = new TranslationFeedback(null);
+  // Turkish players teach that "gaza" means hype
+  const tr = { to: 'en', text: 'gaza', from: 'tr', shown: 'Gaza' };
+  for (const u of ['a', 'b', 'c']) fb.suggest(u, { ...tr, suggestion: 'hype' });
+  assert.deepEqual(fb.approvedFor('en', 'gaza', 'tr'), { text: 'hype', from: 'tr' });
+  // an Albanian (or anyone else's) "gaza" doesn't get it
+  assert.equal(fb.approvedFor('en', 'gaza', 'sq'), null);
+  // nor do Albanian examples for the model
+  assert.deepEqual(fb.examples('sq', 'en'), []);
+  // a vote on the Albanian message is its own record: the Turkish one keeps its language
+  fb.vote('d', { to: 'en', text: 'gaza', from: 'sq', shown: 'Gaza', up: false });
+  assert.equal(fb.records.get(fb.key('en', 'gaza', 'tr')).from, 'tr');
+  // the translator: a writer whose chat language is Albanian doesn't get the Turkish fix
+  const seen = [];
+  const t = new Translator({ feedback: fb, fetch: async (url) => (seen.push(url), { ok: false, status: 500 }) });
+  assert.deepEqual(await t.translate('z', 'gaza', 'en', 'tr'), { text: 'hype', from: 'tr', approved: true });
+  await assert.rejects(t.translate('z2', 'gaza', 'en', 'sq'));
+  assert.ok(seen.length > 0); // it went to the machines instead
+});
+
+test('old feedback files (kept by message alone) load with their language', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'trfb-')), 'f.json');
+  const old = { to: 'en', text: 'hadi gaza', from: 'tr', shown: 'come on', up: [], down: [], suggestions: [], approved: 'come on, hype', at: 1 };
+  fs.writeFileSync(file, JSON.stringify({ version: 1, records: [old] }));
+  const fb = new TranslationFeedback(file);
+  assert.deepEqual(fb.approvedFor('en', 'hadi gaza', 'tr'), { text: 'come on, hype', from: 'tr' });
+  assert.equal(fb.approvedFor('en', 'hadi gaza', 'sq'), null);
 });
 
 test('feedback is capped per player, kept on disk, and the worst are listed', () => {
