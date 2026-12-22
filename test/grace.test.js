@@ -63,6 +63,50 @@ test('a connected player who lets the clock run out still gets a timeout', async
   assert.equal(room.timeouts[room.seatOf('ann')], 1);
 });
 
+// ---------- a player who left is played for 3 turns, then removed ----------
+
+// Ann has left (no grace), Bob is still here and rolls his own turns: nobody can move with 3s.
+// Each round, Ann's turn is played for her, then Bob rolls his; it ends once Ann's next turn
+// has been counted (or the game is over).
+async function bobPlaysOn(room, turns) {
+  const ann = room.seatOf('ann');
+  const until = async (ok) => {
+    for (let i = 0; i < 100 && !ok(); i++) await wait(5);
+  };
+  for (let i = 0; i < turns && room.phase === 'playing'; i++) {
+    await until(() => room.phase !== 'playing' || (room.turn === room.seatOf('bob') && !room.rolled));
+    if (room.phase !== 'playing') break;
+    const before = room.awayTurns[ann];
+    room.handle(bob, { action: 'roll' });
+    await until(() => room.phase !== 'playing' || room.awayTurns[ann] > before);
+  }
+}
+
+test('a player who left is removed on their 3rd turn away', async () => {
+  const room = annsTurn({ disconnectGrace: 0, noMove: 0 });
+  const seat = room.seatOf('ann');
+  room.disconnect(ann);
+  await bobPlaysOn(room, 1);
+  assert.equal(room.awayTurns[seat], 2); // her turns so far, played for her
+  assert.equal(room.phase, 'playing');
+  await bobPlaysOn(room, 2);
+  assert.equal(room.seats[seat].surrendered, true); // the third took her out
+  assert.equal(room.phase, 'finished'); // only Bob was left
+  assert.match(room.log.join('\n'), /Ann left the game and was removed after 3 turns away/);
+  assert.equal(room.timeouts[seat], 0); // that's not the same as timing out
+});
+
+test('coming back resets the count of turns away', async () => {
+  const room = annsTurn({ disconnectGrace: 0, noMove: 0 });
+  const seat = room.seatOf('ann');
+  room.disconnect(ann);
+  await bobPlaysOn(room, 1);
+  assert.equal(room.awayTurns[seat], 2);
+  room.connect(ann);
+  assert.equal(room.awayTurns[seat], 0);
+  assert.equal(room.snapshot().maxAwayTurns, 3);
+});
+
 // ---------- everyone leaves: the game pauses, then ends with no coins ----------
 
 test('when every player has left, the game pauses: nothing is played and the clock stops', async () => {

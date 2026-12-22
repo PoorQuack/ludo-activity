@@ -24,7 +24,7 @@ Multiplayer Ludo that runs inside Discord as an Activity.
 - Capturing a token or getting a token home gives you **another turn**, on top of any 6s. Capturing with a 6 gets you both: the extra roll for the 6, then another turn for the capture.
 - Landing on an opponent's token sends it back to base; if several colours share the square, every lone token there goes back. The ★ squares, the coloured start squares and any square where a player has **two or more of their own tokens** (a pair) are **safe**: nobody can be captured there, though anyone can still pass over or land on them.
 - You need the **exact roll** to reach home.
-- You have **30 seconds** per turn. After that, the game moves for you. Run out of time **3 turns in a row** and you're removed from the game (as if you surrendered). If a player disconnects, a bot plays for them until they come back.
+- You have **30 seconds** per turn. After that, the game moves for you. Run out of time **3 turns in a row** and you're removed from the game (as if you surrendered). If a player disconnects, the game waits a few seconds, then plays their turns for them; if they are still away when their **3rd** turn comes round, they are removed (as if they surrendered). Coming back in time resets the count.
 
 ---
 

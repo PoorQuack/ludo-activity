@@ -19,6 +19,7 @@ const DISCONNECT_GRACE_MS = 12_000;
 // Every player still racing has left: the game pauses this long, then ends with no coins.
 const PAUSE_MS = 60_000;
 const MAX_TIMEOUTS = 3; // turns in a row a player can let run out before they're surrendered
+const MAX_AWAY_TURNS = 3; // a player who left is played for this many turns, then they're out (on the last one)
 const MAX_SIXES = 3; // this many throws with a 6 in a row loses the turn
 // 6-arm boards (6 players, 3 vs 3) roll two dice per throw: one dice made those games drag.
 const diceFor = (arms) => (arms === 6 ? 2 : 1);
@@ -49,7 +50,7 @@ const PLACES = ['1st', '2nd', '3rd', '4th', '5th', '6th'];
 const SAVED_FIELDS = [
   'id', 'code', 'visibility', 'quick', 'tally', 'instanceId', 'mode', 'seats', 'hostId', 'phase',
   'tokens', 'turn', 'dice', 'diceValues', 'sixThrows', 'rolled', 'rolls', 'options', 'movable', 'extraTurns', 'skipped',
-  'lastRoll', 'winners', 'teamOrder', 'forfeited', 'feud', 'streak', 'revenges', 'hits', 'wasLast', 'captures', 'timeouts', 'stuck', 'turnTimedOut',
+  'lastRoll', 'winners', 'teamOrder', 'forfeited', 'feud', 'streak', 'revenges', 'hits', 'wasLast', 'captures', 'timeouts', 'awayTurns', 'stuck', 'turnTimedOut', 'turnCountedAway',
   'rewards', 'endedEarly', 'rewardCapped', 'rewardPartial', 'lastMove', 'seq', 'log',
   'emoteSeq', 'chat', 'chatSeq', 'noCoins', 'noPoints', 'decider', 'actor', 'racePoints', 'rigged',
   'stake', 'stakeAuto', 'winnerTakeAll', 'pot', 'potWon',
@@ -132,6 +133,8 @@ export class Room {
     this.forfeited = []; // seats that surrendered, in order
     this.captures = [];
     this.timeouts = []; // seat -> turns in a row that ran out
+    this.awayTurns = []; // seat -> turns that came round while they were offline (reset when they come back)
+    this.turnCountedAway = false;
     this.stuck = []; // seat -> turns in a row with every token in base and no 6
     this.turnTimedOut = false;
     this.rewards = null; // seat -> coins, once a game is over
@@ -169,6 +172,7 @@ export class Room {
       this.seats[seat].connected = true;
       this.seats[seat].name = user.name;
       delete this.seats[seat].disconnectedAt;
+      if (this.awayTurns) this.awayTurns[seat] = 0; // back in time: start counting again
     }
     this.changed();
   }
@@ -416,6 +420,7 @@ export class Room {
     for (const i of active) delete this.seats[i].surrendered;
     this.captures = Array(this.board.arms).fill(0);
     this.timeouts = Array(this.board.arms).fill(0);
+    this.awayTurns = Array(this.board.arms).fill(0);
     this.stuck = Array(this.board.arms).fill(0);
     this.rewards = null;
     this.endedEarly = false;
@@ -1313,6 +1318,7 @@ export class Room {
     this.extraTurns = 0;
     this.skipped = false;
     this.turnTimedOut = false;
+    this.turnCountedAway = false;
     this.turnDeadline = Date.now() + this.delays.timeout;
   }
 
@@ -1335,6 +1341,18 @@ export class Room {
     const delay = auto ? botDelay : away ? Math.min(graceLeft, untilDeadline) : untilDeadline;
     this.timer = setTimeout(() => {
       this.timer = null;
+      // A player who left: their turns are played for them, but only MAX_AWAY_TURNS of them. The
+      // turn that reaches it takes them out instead, as if they'd surrendered (counted once a turn,
+      // so a 6 or a capture doesn't count twice).
+      if (auto && away && !this.turnCountedAway) {
+        this.turnCountedAway = true;
+        const s = this.actorSeat();
+        this.awayTurns[s] = (this.awayTurns[s] || 0) + 1;
+        if (this.awayTurns[s] >= MAX_AWAY_TURNS) {
+          this.forfeit(s, `🔌 ${this.seats[s].name} left the game and was removed after ${MAX_AWAY_TURNS} turns away.`);
+          return;
+        }
+      }
       // A connected player let the clock run out: count it once per turn, and
       // take them out of the game after too many turns in a row. (Not someone who
       // dropped out: their grace ran out, so they're simply played for.)
@@ -1447,6 +1465,7 @@ export class Room {
     for (const k of SAVED_FIELDS) if (data[k] !== undefined) room[k] = data[k];
     room.banned = new Set(data.banned || []);
     room.board = boardFor(room.mode);
+    room.awayTurns ??= Array(room.board.arms).fill(0); // saved before offline turns were counted
     // Saved before two-dice boards: one dice per throw, so the kept 6s are the throws so far.
     room.diceValues ??= room.dice ? [room.dice] : [];
     room.sixThrows ??= room.rolled ? 0 : (room.rolls || []).length;
@@ -1599,6 +1618,8 @@ export class Room {
       rewardCapped: this.rewardCapped,
       rewardPartial: this.rewardPartial,
       timeouts: this.timeouts,
+      awayTurns: this.awayTurns,
+      maxAwayTurns: MAX_AWAY_TURNS,
       maxTimeouts: MAX_TIMEOUTS,
       lastMove: this.lastMove,
       seq: this.seq,

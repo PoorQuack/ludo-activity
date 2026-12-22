@@ -3988,7 +3988,9 @@ function renderPanel() {
         const place = state.winners.indexOf(i);
         const missed = state.timeouts?.[i] || 0;
         // Just dropped out: the server waits a few seconds for them before playing for them
-        const away = s.disconnectedAt && state.serverNow - s.disconnectedAt < state.disconnectGrace ? ` · ${t('reconnecting…')}` : ` · ${t('offline (auto)')}`;
+        // after that, how many of the turns they get played for before they're out
+        const gone = state.awayTurns?.[i] || 0;
+        const away = s.disconnectedAt && state.serverNow - s.disconnectedAt < state.disconnectGrace ? ` · ${t('reconnecting…')}` : ` · ${t('offline (auto)')}${gone ? ` 🔌 ${gone}/${state.maxAwayTurns}` : ''}`;
         const teamPlace = state.teamOrder ? state.teamOrder.indexOf(team) : -1;
         sub.textContent =
           teamPlace === 0
