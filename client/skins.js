@@ -723,7 +723,10 @@ export const DICE_STYLES = {
   },
   // The Starter Pack's die: cut jade, the colour of Die Gems
   'dice-jade': { face: '#1f9e8c', edge: '#0b5c51', pip: '#f4fffb', pipDark: '#b9d8d1', art: 'gem', facets: ['#7af2df', '#2fc4ad', '#138a79', '#0a5a4f'], pips: 'pearl', prop: 'flash' },
-  'dice-ruby': { face: '#b3122a', edge: '#6b0614', pip: '#fff4f4', pipDark: '#c9b8bb', art: 'gem', facets: ['#ff6b7f', '#d42a42', '#8c0a1f', '#5e0413'], pips: 'pearl', prop: 'flash' },
+  'dice-ruby': {
+    bundle: 'rare/ruby', face: '#cf1b38', edge: '#6b0614', pip: '#fff4f4', pipDark: '#c9b8bb', art: 'gem', facets: ['#ff6b7f', '#d42a42', '#8c0a1f', '#5e0413'], pips: 'pearl',
+    soft: true, line: '#4a0012', lit: '#ff9dab', shade: '#8d0c24', dim: '#b98a92',
+  },
   // Glows in the colour of whoever is rolling (green in shop previews), and pulses.
   'dice-neon': { face: '#0b0c14', edge: '#2ef29a', pip: '#2ef29a', outline: '#2ef29a', playerColor: true, pulse: true, art: 'grid', pips: 'glow', prop: 'neon' },
   // The crown jewels: ruby pips, a crown on top, gems in the corners, rays of light behind

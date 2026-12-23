@@ -4,6 +4,12 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: painted Ruby dice (`claude/project-thread-85b9ke`)
+
+- `dice-ruby` is painted (`bundles/rare/ruby`): a cut gem with a ring of facets round a flat table, white dots. First Rare
+  dice. Its corner flash is gone, but the `flash` prop stays in the code because Jade and Emerald still use it.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
 ## 23 Dec 2026, Claude: painted Wood and Midnight dice (`claude/project-thread-85b9ke`)
 
 - `dice-wood` is painted (`bundles/common/wood`), a plain varnished cube like the Classic. Its sprout is gone: Common dice
