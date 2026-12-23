@@ -458,6 +458,7 @@ export function pawnSprite(ctx, r, hex, skin, sign) {
     canvas.width = Math.ceil(SPRITE_L * 2 * px);
     canvas.height = Math.ceil((SPRITE_T + SPRITE_B) * px);
     const g = canvas.getContext('2d');
+    g.imageSmoothingQuality = 'high'; // (pictures shrink a lot here, once)
     g.setTransform(canvas.width / (SPRITE_L * 2 * r), 0, 0, canvas.height / ((SPRITE_T + SPRITE_B) * r), SPRITE_L * r * (canvas.width / (SPRITE_L * 2 * r)), SPRITE_T * r * (canvas.height / ((SPRITE_T + SPRITE_B) * r)));
     paintPawn(g, r, hex, PAWN_STYLES[skin] || PAWN_STYLES['token-classic'], sign);
     sp = { canvas };
@@ -565,6 +566,7 @@ function drawTokenFrame(ctx, x, y, r, style, sign, t) {
   if (!still || !strip) return false;
   const { w, h, top } = bundleBox(style.bundle, still, r);
   const fw = strip.naturalWidth / style.frames;
+  ctx.imageSmoothingQuality = 'high'; // drawn much smaller than it is: the quick way leaves jagged edges
   ctx.drawImage(strip, tokenFrame(style.frames, x, y, t, style.frameMs) * fw, 0, fw, strip.naturalHeight, -w / 2, top, w, h);
   return true;
 }
