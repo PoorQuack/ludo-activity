@@ -4,6 +4,13 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: a shining gold name for Battle Pass holders (`claude/project-thread-85b9ke`)
+
+- `.gold-name` in `client/style.css` (`goldName()` in `client/main.js`): a metal gradient in the letters, a glint every few
+  seconds and two small sparkles. Deep gold in the beige chats, bright gold on dark panels. Used in both chats, the inbox and
+  the profile card. Only the last few chat messages move; still with "reduce motion" on.
+- Client only, no restart. Checked in a desktop browser with a sample page, not in Discord.
+
 ## 23 Dec 2026, Claude: all 33 boards painted, each with its own shield (`claude/project-thread-85b9ke`)
 
 - Every board theme has `art.kit`: a folder in `client/public/bundles/boards/<kit>/` with the painted yards and squares (one per
