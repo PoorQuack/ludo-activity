@@ -477,13 +477,13 @@ export const PAWN_STYLES = {
 
   // Whole new shapes instead of the pawn (with a bundle too: the drawn shape stands in until the
   // picture has loaded; plain: the picture is all there is, no glow or aura files)
-  'token-checker': { shape: 'checker' },
+  'token-checker': { bundle: 'epic/checker', shape: 'checker', plain: true },
   'token-ghost': { bundle: 'epic/ghost', shape: 'ghost', plain: true },
   'token-slime': { bundle: 'epic/slime', shape: 'slime', plain: true },
   'token-duck': { bundle: 'epic/rubber_duck', shape: 'duck', plain: true },
   'token-cat': { bundle: 'epic/cat', shape: 'cat', plain: true },
-  'token-robot': { shape: 'robot' },
-  'token-penguin': { shape: 'penguin' },
+  'token-robot': { bundle: 'epic/robot', shape: 'robot', plain: true },
+  'token-penguin': { bundle: 'epic/penguin', shape: 'penguin', plain: true },
   'token-sakura': { bundle: 'epic/sakura' }, // kokeshi dolls in kimono (was the drawn blossom pawn: shape 'sakura')
   'token-dino': { shape: 'dino' },
   // Cosmetic bundle tokens: /bundles/<tier>/<dir>/token_<col>.webp + token_glow.webp
@@ -493,7 +493,7 @@ export const PAWN_STYLES = {
   'token-pharaohs-oasis': { bundle: 'rare/pharaohs_oasis' },
   'token-mystic-alchemy': { bundle: 'epic/mystic_alchemy' },
   'token-christmas-holiday': { bundle: 'epic/christmas_holiday' },
-  'token-turtle-lotus': { bundle: 'epic/turtle_lotus' },
+  'token-turtle-lotus': { bundle: 'epic/turtle_lotus', plain: true },
   'token-pirates-cove': { bundle: 'epic/pirates_cove' },
   'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', frames: 8 },
   'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', frames: 16, frameMs: 170 },
@@ -801,7 +801,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84 };
+const TOKEN_SIZE = { 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/turtle_lotus': 0.82 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
@@ -841,6 +841,7 @@ function bundleScale(dir, img = null) {
 // Bundles whose token pictures were replaced under the same name: a new address, so nobody keeps
 // seeing the old ones from a cache (Discord loads them through its own proxy). Raise it each time.
 const TOKEN_ART = {
+  'epic/turtle_lotus': 2,
   'common/woodland_grove': 2,
   'common/street_playground': 2,
   'rare/space_odyssey': 2,

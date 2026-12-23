@@ -4,11 +4,14 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
-## 23 Dec 2026, Claude: Epic redo, first four tokens (`claude/project-thread-85b9ke`)
+## 23 Dec 2026, Claude: Epic redo, first eight tokens (`claude/project-thread-85b9ke`)
 - `token-cat`, `token-duck`, `token-ghost` and `token-slime` are painted pictures now, in all 6
   colours (`bundles/epic/cat|rubber_duck|ghost|slime`). `plain: true` in `PAWN_STYLES`: these have
   no glow or aura files. The drawn shapes show until the pictures load.
-- Still to redo: Checker, Robot, Penguin, Turtle, Mystic Alchemy, Christmas, Pirate's Cove; then
+- `token-checker`, `token-robot`, `token-penguin` (`bundles/epic/checker|robot|penguin`) and
+  `token-turtle-lotus` likewise. The turtle's splash and square glow are gone, so its
+  `token_glow.webp` and `vfx_aura.webp` are no longer used.
+- Still to redo: Mystic Alchemy, Christmas, Pirate's Cove; then
   the Epic dice, boards and frames.
 
 ## 23 Dec 2026, Claude: four Common and Rare tokens redrawn (`claude/project-thread-85b9ke`)
