@@ -766,10 +766,11 @@ export const DICE_STYLES = {
     bundle: 'epic/galaxy', face: '#4a2a94', edge: '#5b3fb0', pip: '#ffffff', pips: 'glow',
     soft: true, line: '#0a0420', lit: '#dcb8ff', shade: '#2a1466', dim: '#9a90b8',
   },
-  // Navy and gold, tinted with the roller's colour and showing their zodiac sign; each face's
-  // pips are stars joined into a constellation
+  // Painted: navy and gold with the roller's own zodiac animal in the night sky and on the frame
+  // (ram, Taurus bull, lion, crab, scorpion, archer): a folder for each colour
   'dice-constellation': {
-    bundle: 'legendary/constellation', face: '#b98d48', edge: '#141743', pip: '#fff0c4', live: 'glint',
+    bundle: 'legendary/constellation_dice_red', colours: ['red', 'green', 'yellow', 'blue', 'purple', 'orange'], playerColor: true, ownEdge: true,
+    face: '#b98d48', edge: '#141743', pip: '#fff0c4', live: 'glint',
     soft: true, line: '#0a0c28', lit: '#f8dca0', shade: '#2a2c5a', dim: '#9498b8',
   },
   'dice-cat': {

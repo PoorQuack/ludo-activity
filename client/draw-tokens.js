@@ -60,58 +60,7 @@ export function drawToken(ctx, x, y, r, hex, skin, { lift = 0, squash = 1, sign 
 
 // The Legendary tokens' effects: a few cheap shapes drawn over (and behind) the token's cached
 // picture each frame. Drawn from (0, 0) at the token's foot, y up is negative.
-// a small four-pointed star, centred on (x, y)
-function star4(ctx, x, y, s) {
-  ctx.beginPath();
-  ctx.moveTo(x, y - s);
-  ctx.quadraticCurveTo(x, y, x + s, y);
-  ctx.quadraticCurveTo(x, y, x, y + s);
-  ctx.quadraticCurveTo(x, y, x - s, y);
-  ctx.quadraticCurveTo(x, y, x, y - s);
-  ctx.fill();
-}
-
 export const TOKEN_FX = {
-  // Constellation: a gold ring circles the glass pawn, its back half behind the pawn and its
-  // front half in front, gently tipping and bobbing; a light runs round it, and stars twinkle
-  // round the pawn's head. (Pictures: ring_back / ring_front, made flat; split at the middle.)
-  starRing(ctx, r, hex, t, part) {
-    const dir = 'legendary/constellation';
-    const img = bundleTokenPic(dir, part === 'back' ? 'ring_back' : 'ring_front');
-    const w = r * 3.2;
-    const h = w * 0.36; // the flat ring picture squashed: seen from a little above
-    // round the foot of the glass, just above the gold base (the constellation inside stays clear)
-    const cy = -r * 0.82 + Math.sin(t * 1.3) * r * 0.06;
-    const tip = 0.1 * Math.sin(t * 0.75);
-    ctx.save();
-    ctx.translate(0, cy);
-    ctx.rotate(tip);
-    if (img) ctx.drawImage(img, -w / 2, -h / 2, w, h);
-    // a light running round the ring: behind the pawn on the far side, in front on the near side
-    const a = t * 1.7;
-    const near = Math.sin(a) > 0;
-    if (near === (part === 'front')) {
-      const gx = Math.cos(a) * w * 0.43;
-      const gy = Math.sin(a) * h * 0.36;
-      const g = r * (0.55 + 0.15 * Math.sin(t * 9));
-      ctx.globalAlpha = near ? 0.95 : 0.55;
-      ctx.drawImage(glowSprite('star-glint', [[0, 'rgba(255, 250, 225, 1)'], [0.25, 'rgba(255, 226, 140, 0.7)'], [1, 'rgba(255, 210, 120, 0)']]), gx - g, gy - g, g * 2, g * 2);
-      ctx.globalAlpha = 1;
-    }
-    ctx.restore();
-    if (part !== 'front') return;
-    // twinkling stars round the head, one after another
-    ctx.fillStyle = '#fff6d6';
-    const spots = [[0.78, -2.75, 0.2], [-0.72, -2.35, 0.15], [0.62, -1.95, 0.12], [-0.5, -3.05, 0.13]];
-    spots.forEach(([sx, sy, size], i) => {
-      const k = Math.max(0, Math.sin(t * 1.9 - i * 1.6)) ** 5;
-      if (k < 0.04) return;
-      ctx.globalAlpha = k;
-      star4(ctx, sx * r, sy * r, size * r * (0.6 + 0.4 * k));
-    });
-    ctx.globalAlpha = 1;
-  },
-
   // Royal: the crown and the gold catch the light, one glint after another
   glitter(ctx, r, hex, t, part) {
     if (part === 'back') {
@@ -315,8 +264,9 @@ export const PAWN_STYLES = {
   'token-rocket': { bundle: 'legendary/rocket', shape: 'rocket', frames: 46, cols: 12, order: rocketOrder(), frameMs: 85, plain: true, fly: true }, // engine idling, then a short hop
   'token-ufo': { bundle: 'legendary/ufo', shape: 'ufo', frames: 48, cols: 12, frameMs: 85, plain: true, fly: true }, // hovers over its podium: lamps run round the rim, the beam shines down, the pilot blinks
   'token-dragon': { bundle: 'legendary/dragon', shape: 'dragon', frames: 53, cols: 11, order: dragonOrder(), frameMs: 95, plain: true }, // sits, beats its wings once, breathes fire once
-  // Glass pawns full of stars on gold bases (pictures), with a gold ring orbiting them (starRing)
-  'token-constellation': { bundle: 'legendary/constellation', fx: 'starRing' },
+  // Each colour's zodiac animal in starry glass (ram, Taurus bull, lion, crab, scorpion, archer): its tail or
+  // claws sway, a light runs along its constellation, then the gold glints
+  'token-constellation': { bundle: 'legendary/constellation', frames: 32, cols: 8, frameMs: 90, plain: true },
 };
 
 // Where the colour-blind shape sits on each token shape: height above the base (in r), a
@@ -629,6 +579,7 @@ const TOKEN_ART = {
   'rare/space_odyssey': 2,
   'rare/pharaohs_oasis': 2,
   'legendary/celestial_olympus': 2,
+  'legendary/constellation': 2,
   'legendary/steampunk_workshop': 2,
 };
 const pictureArt = {}; // the pictures, loaded once

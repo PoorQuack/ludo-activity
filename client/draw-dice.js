@@ -48,8 +48,10 @@ export function diceStyle(styleId, color, sign) {
   // Constellation-style dice take the roller's colour for their nebula and show their sign
   if (st.signed) return color ? { ...st, tint: color, sign: sign || 'red' } : { ...st, sign: sign || 'red' };
   if (!st.playerColor || !color) return st;
-  // painted in every player's colour (Neon): a folder for each
-  const own = st.colours?.includes(sign) ? { bundle: `${st.bundle.slice(0, st.bundle.lastIndexOf('_'))}_${sign}`, line: mix(color, '#000000', 0.85), lit: color } : null;
+  // painted in every player's colour (Neon, Constellation): a folder for each
+  const own = st.colours?.includes(sign) ? { bundle: `${st.bundle.slice(0, st.bundle.lastIndexOf('_'))}_${sign}` } : null;
+  if (own && st.ownEdge) return { ...st, ...own }; // its frame is the same for everyone (Constellation)
+  if (own) Object.assign(own, { line: mix(color, '#000000', 0.85), lit: color });
   return { ...st, edge: color, pip: color, outline: color, ...own };
 }
 
@@ -88,7 +90,7 @@ function picBox(img) {
 const DIE_FIX = {
   'rare/pharaohs_oasis': 3, 'common/woodland_grove': 2, 'common/street_playground': 2, 'rare/space_odyssey': 2, 'epic/sakura': 2,
   'epic/mystic_alchemy': 2, 'epic/christmas_holiday': 2, 'epic/turtle_lotus': 2, 'epic/pirates_cove': 2,
-  'legendary/constellation': 2, 'legendary/celestial_olympus': 2, 'legendary/steampunk_workshop': 2,
+  'legendary/celestial_olympus': 2, 'legendary/steampunk_workshop': 2,
 };
 function bundleDieImg(dir, file) {
   const key = `${dir}/${file}`;
