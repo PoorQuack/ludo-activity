@@ -1018,7 +1018,7 @@ function renderChat() {
       const who = document.createElement('button');
       who.type = 'button';
       who.className = 'who who-btn';
-      who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}<span class="who-name">${escapeHtml((seat >= 0 ? sym(board.colors[seat]) : '') + m.name)}</span>${devTag(m.userId)}`;
+      who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}<span class="who-name${m.vip ? ' gold-name' : ''}">${escapeHtml((seat >= 0 ? sym(board.colors[seat]) : '') + m.name)}</span>${devTag(m.userId)}`;
       who.addEventListener('click', () => inspectPlayer(m.userId, m.name));
       // their picture (in their frame) beside the name and bubble
       const av = document.createElement('button');
@@ -5161,6 +5161,11 @@ function ordinal(n) {
   return n <= 6 ? t(en) : t('#{n}', { n }); // other languages: their own "1st" … "6th", then #7
 }
 
+// A player's name; a Battle Pass holder's in shining gold (style.css .gold-name)
+function goldName(u) {
+  return u.vip ? `<span class="gold-name">${escapeHtml(u.name)}</span>` : escapeHtml(u.name);
+}
+
 function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
@@ -5840,7 +5845,7 @@ function renderPlayerCardModal(u) {
       <div class="pcard-head">
         <span class="avatar pcard-av"></span>
         <div class="pcard-meta">
-          <div class="pcard-name-row"><b class="pcard-name${u.vip ? ' vip' : ''}">${u.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(u.name)}</b>${devTag(u.id)}<span class="level-badge">${escapeHtml(t('Lv. {n}', { n: u.level || 1 }))}</span></div>
+          <div class="pcard-name-row"><b class="pcard-name${u.vip ? ' vip' : ''}">${u.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${goldName(u)}</b>${devTag(u.id)}<span class="level-badge">${escapeHtml(t('Lv. {n}', { n: u.level || 1 }))}</span></div>
           <small class="pcard-title">${escapeHtml(titleText)}</small>
           ${pinHtml}
         </div>
@@ -6004,7 +6009,7 @@ function renderLobbyChat() {
       meta.className = 'dm-row-meta';
       const b = document.createElement('b');
       if (r.vip) b.className = 'vip';
-      b.innerHTML = `${r.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(r.name)}`;
+      b.innerHTML = `${r.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${goldName(r)}`;
       const small = document.createElement('small');
       small.dir = 'auto';
       small.textContent = r.last ? r.last.text : t('Tap to say hi');
@@ -6044,8 +6049,7 @@ function renderLobbyChat() {
     fillAvatar(av, { id: f.id, name: f.name, avatar: f.avatar });
     setFrame(av, f.frame);
     const label = document.createElement('span');
-    label.innerHTML = `${f.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(f.name)}`;
-    if (f.vip) label.style.color = 'var(--gold)';
+    label.innerHTML = `${f.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${goldName(f)}`;
     whoBtn.append(av, label);
     dmBar.append(back, whoBtn);
   }
@@ -6119,7 +6123,7 @@ function renderLobbyChat() {
     const who = document.createElement('button');
     who.type = 'button';
     who.className = `who who-btn${m.vip ? ' vip' : ''}`;
-    who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}<span class="who-name">${escapeHtml(m.name || '')}</span>${devTag(m.userId)}`;
+    who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}<span class="who-name${m.vip ? ' gold-name' : ''}">${escapeHtml(m.name || '')}</span>${devTag(m.userId)}`;
     who.addEventListener('click', () => inspectPlayer(m.userId, m.name));
     col2.appendChild(who);
     const bubble = document.createElement('div');
