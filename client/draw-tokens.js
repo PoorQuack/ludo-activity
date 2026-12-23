@@ -47,8 +47,11 @@ export function drawToken(ctx, x, y, r, hex, skin, { lift = 0, squash = 1, sign 
   if (fx) fx(ctx, r, hex, time, 'back');
   ctx.save();
   ctx.scale(1 / squash, squash);
-  const sp = pawnSprite(ctx, r, hex, skin, sign);
-  if (sp) ctx.drawImage(sp.canvas, -SPRITE_L * r, -SPRITE_T * r, SPRITE_L * 2 * r, (SPRITE_T + SPRITE_B) * r);
+  const moving = t !== null && style.frames ? drawTokenFrame(ctx, x, y, r, style, sign, t) : false;
+  const sp = moving ? null : pawnSprite(ctx, r, hex, skin, sign);
+  if (moving) {
+    // its frame of the animation is already drawn
+  } else if (sp) ctx.drawImage(sp.canvas, -SPRITE_L * r, -SPRITE_T * r, SPRITE_L * 2 * r, (SPRITE_T + SPRITE_B) * r);
   else paintPawn(ctx, r, hex, style, sign);
   ctx.restore();
   if (fx) fx(ctx, r, hex, time, 'front');
@@ -490,7 +493,7 @@ export const PAWN_STYLES = {
   'token-christmas-holiday': { bundle: 'epic/christmas_holiday' },
   'token-turtle-lotus': { bundle: 'epic/turtle_lotus' },
   'token-pirates-cove': { bundle: 'epic/pirates_cove' },
-  'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', fx: 'glitter' },
+  'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', fx: 'glitter', frames: 8 },
   'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', fx: 'glitter' },
   // Battle Pass Season 1: painted pictures, one per colour
   'token-samurai': { shape: 'samurai' },
@@ -530,6 +533,34 @@ export const TOKEN_MARKS = {
 export const GOLD = '#f6cf57';
 export const GOLD_DARK = '#9a6f00';
 
+// Where a bundle token's picture goes, from (0, 0) at the token's foot. It stands on its square:
+// the bottom of the picture's stand sits just below the centre, like the classic pawn's base disc
+// (pictures have an empty strip under the art: measured).
+function bundleBox(dir, img, r) {
+  const h = r * 2.75 * bundleScale(dir, img);
+  return { h, w: (h * img.naturalWidth) / img.naturalHeight, top: r * 0.3 - h * (bundleFeet.get(dir) ?? 0.96) };
+}
+
+// Tokens with `frames`: their moving parts are painted, one frame after another, side by side in
+// token_<colour>_anim.webp (each frame laid out exactly like the still token_<colour>.webp).
+// Draws the frame for time `t` (ms); false until both pictures have loaded (the still one shows).
+const FRAME_MS = 110;
+export const tokenFrame = (frames, x, y, t) => {
+  // tokens standing side by side don't burn in step
+  const n = Math.floor((t + (x + y) * 3) / FRAME_MS) % frames;
+  return n < 0 ? n + frames : n;
+};
+function drawTokenFrame(ctx, x, y, r, style, sign, t) {
+  const col = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(sign) ? sign : 'red';
+  const still = bundleTokenPic(style.bundle, `token_${col}`);
+  const strip = bundleTokenPic(style.bundle, `token_${col}_anim`);
+  if (!still || !strip) return false;
+  const { w, h, top } = bundleBox(style.bundle, still, r);
+  const fw = strip.naturalWidth / style.frames;
+  ctx.drawImage(strip, tokenFrame(style.frames, x, y, t) * fw, 0, fw, strip.naturalHeight, -w / 2, top, w, h);
+  return true;
+}
+
 // A pawn drawn upwards from (0, 0): base disc, tapered body, collar and round head.
 export function paintPawn(ctx, r, hex, style, sign) {
   if (style.bundle) {
@@ -539,14 +570,11 @@ export function paintPawn(ctx, r, hex, style, sign) {
     const fancy = /^(epic|legendary)\//.test(style.bundle);
     if (fancy) bundleTokenPic(style.bundle, 'vfx_aura');
     // effects are for Epic and Legendary only: Common and Rare tokens get no glow behind them
-    const glow = fancy ? bundleTokenPic(style.bundle, 'token_glow') : null;
+    // (nor do animated ones: their fire is painted into the picture)
+    const glow = fancy && !style.frames ? bundleTokenPic(style.bundle, 'token_glow') : null;
     const img = bundleTokenPic(style.bundle, `token_${col}`);
     if (img) {
-      const h = r * 2.75 * bundleScale(style.bundle, img);
-      const w = (h * img.naturalWidth) / img.naturalHeight;
-      // stands on its square: the bottom of the picture's stand sits just below the centre, like
-      // the classic pawn's base disc (pictures have an empty strip under the art: measured)
-      const top = r * 0.3 - h * (bundleFeet.get(style.bundle) ?? 0.96);
+      const { w, h, top } = bundleBox(style.bundle, img, r);
       if (glow) {
         ctx.save();
         ctx.globalAlpha *= 0.65;
