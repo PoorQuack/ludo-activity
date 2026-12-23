@@ -5,9 +5,9 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
 ## 23 Dec 2026, Claude: clockwork on the Steampunk Workshop token (`claude/project-thread-85b9ke`)
-- `token-steampunk-workshop`: 16 painted frames (170 ms each) in all 6 colours: the key and gear turn, the pipes
-  puff steam, the eyes and furnace glow. The still picture (Low graphics) has no steam. Gemini
-  painted the red robot; the gear was redrawn by script so it turns exactly one tooth a loop.
+- `token-steampunk-workshop`: 16 painted frames (170 ms each) in all 6 colours: the
+  key and gear turn, the eyes and furnace glow. No steam (the owner's choice). Gemini painted the
+  red robot; the gear was redrawn by script so it turns exactly one tooth a loop.
 - The star sparkle is off for this token, as on Celestial Olympus.
 
 ## 23 Dec 2026, Claude: moving fire on the Celestial Olympus token (`claude/project-thread-85b9ke`)
