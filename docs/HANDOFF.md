@@ -4,6 +4,15 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: rarity follows looks (`claude/project-thread-85b9ke`)
+- The owner's rule: Common is the basic model with a small change, Rare is changed more but still
+  the basic model, Epic is a different shape and theme, Legendary has animation and effects.
+- New Common tokens: `token-wood`, `token-two-tone`, `token-dotted` (100c), `token-marble` (120c).
+- Woodland Grove, Street Playground, Space Odyssey and Pharaoh's Oasis (token, dice, board) are
+  Epic now: 190 / 190 / 210 gems. Their pictures stay in `bundles/common|rare/`. Owners keep them.
+- Wood and Midnight dice (120c) and boards (150c) are Common now.
+- Half-done: `token-samurai` is Legendary but doesn't move yet.
+
 ## 23 Dec 2026, Claude: Epic redo, twelve tokens (`claude/project-thread-85b9ke`)
 - `token-cat`, `token-duck`, `token-ghost` and `token-slime` are painted pictures now, in all 6
   colours (`bundles/epic/cat|rubber_duck|ghost|slime`). `plain: true` in `PAWN_STYLES`: these have
