@@ -132,92 +132,6 @@ export const TOKEN_FX = {
     });
     ctx.globalAlpha = 1;
   },
-  // Rocket: its engine burns with supersonic shock diamonds, billowing exhaust clouds, and sparkling embers
-  thrust(ctx, r, hex, t, part) {
-    if (part === 'back') {
-      // 1. Volumetric billowing smoke clouds rolling away from launch
-      for (let i = 0; i < 5; i++) {
-        const p = (t * 0.85 + i * 0.2) % 1;
-        const drift = Math.sin(i * 11 + t * 0.7) * r * 0.45 * p;
-        ctx.globalAlpha = (1 - p) * 0.38;
-        const sg = ctx.createRadialGradient(drift, -r * 0.2 + p * r * 0.2, 0, drift, -r * 0.2 + p * r * 0.2, r * (0.2 + p * 0.42));
-        sg.addColorStop(0, '#f0edf7');
-        sg.addColorStop(0.5, '#d3cce3');
-        sg.addColorStop(1, 'rgba(180, 175, 200, 0)');
-        ctx.fillStyle = sg;
-        circle(ctx, drift, -r * 0.2 + p * r * 0.2, r * (0.2 + p * 0.42));
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      // 2. Heavy engine thermal glow stamped beneath the rocket
-      const th = r * (1.1 + 0.15 * Math.sin(t * 19));
-      ctx.drawImage(glowSprite('rocket-nozzle-heat', [[0, 'rgba(255, 140, 30, 0.7)'], [0.4, 'rgba(255, 50, 0, 0.25)'], [1, 'rgba(255, 0, 0, 0)']]), -th, -r * 0.4 - th * 0.4, th * 2, th * 1.6);
-
-      // 3. Blazing supersonic rocket exhaust plume
-      const flLen = r * (0.8 + 0.25 * Math.sin(t * 29) + 0.12 * Math.sin(t * 43));
-      const sway = Math.sin(t * 19) * r * 0.05;
-
-      // Outer plasma flame envelope
-      const fg = ctx.createLinearGradient(0, -r * 0.35, 0, -r * 0.35 + flLen);
-      fg.addColorStop(0, '#ffffff');
-      fg.addColorStop(0.2, '#fff176');
-      fg.addColorStop(0.5, '#ff9100');
-      fg.addColorStop(0.85, '#ff3d00');
-      fg.addColorStop(1, 'rgba(220, 20, 60, 0)');
-      ctx.fillStyle = fg;
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.28, -r * 0.35);
-      ctx.quadraticCurveTo(-r * 0.35, -r * 0.35 + flLen * 0.5, sway, -r * 0.35 + flLen);
-      ctx.quadraticCurveTo(r * 0.35, -r * 0.35 + flLen * 0.5, r * 0.28, -r * 0.35);
-      ctx.closePath();
-      ctx.fill();
-
-      // Inner white-hot supersonic core
-      const cg = ctx.createLinearGradient(0, -r * 0.35, 0, -r * 0.35 + flLen * 0.65);
-      cg.addColorStop(0, '#ffffff');
-      cg.addColorStop(0.6, '#fff9c4');
-      cg.addColorStop(1, 'rgba(255, 235, 59, 0)');
-      ctx.fillStyle = cg;
-      ctx.beginPath();
-      ctx.moveTo(-r * 0.15, -r * 0.35);
-      ctx.quadraticCurveTo(-r * 0.18, -r * 0.35 + flLen * 0.35, sway * 0.5, -r * 0.35 + flLen * 0.65);
-      ctx.quadraticCurveTo(r * 0.18, -r * 0.35 + flLen * 0.35, r * 0.15, -r * 0.35);
-      ctx.closePath();
-      ctx.fill();
-
-      // Supersonic shock diamond nodes
-      for (const [dy, dw, dh] of [[0.28, 0.11, 0.16], [0.55, 0.08, 0.12]]) {
-        const ny = -r * 0.35 + flLen * dy;
-        ctx.beginPath();
-        ctx.moveTo(sway * dy, ny - r * dh * 0.5);
-        ctx.lineTo(sway * dy + r * dw * 0.5, ny);
-        ctx.lineTo(sway * dy, ny + r * dh * 0.5);
-        ctx.lineTo(sway * dy - r * dw * 0.5, ny);
-        ctx.closePath();
-        ctx.fillStyle = '#ffffff';
-        ctx.fill();
-      }
-
-      // 4. High-velocity fiery sparks and launch embers
-      for (let i = 0; i < 6; i++) {
-        const sp = (t * 2.4 + i * 0.28) % 1;
-        const sx = (i - 2.5) * r * 0.14 * (1 + sp * 1.5) + Math.sin(i * 9 + t * 7) * r * 0.06;
-        const sy = -r * 0.32 + sp * flLen * 1.45;
-        const sa = (1 - sp) * 0.95;
-        ctx.globalAlpha = sa;
-        sparkle(ctx, sx, sy, r * 0.11 * (1 - sp * 0.4), i % 2 ? '#fff9c4' : '#ff7043');
-      }
-      ctx.globalAlpha = 1;
-      return;
-    }
-    // part === 'front': Nose probe beacon pulse & cockpit viewport glint
-    const beacon = 0.5 + 0.5 * Math.sin(t * 8);
-    circle(ctx, 0, -r * 2.42, r * (0.05 + 0.03 * beacon));
-    ctx.fillStyle = `rgba(92, 242, 255, ${0.6 + 0.4 * beacon})`;
-    ctx.fill();
-    sparkle(ctx, -r * 0.07, -r * 1.32, r * 0.065 * (0.5 + 0.5 * Math.sin(t * 3.5)), '#ffffff');
-  },
   // UFO: pulsating cascading tractor beam with descending energy wave rings, ascending particles, and rim beacon lights
   saucer(ctx, r, hex, t, part) {
     r *= 1.25;
@@ -432,6 +346,12 @@ function samuraiOrder() {
   return [...guard, ...guard, ...swing, 16, 15, 14, 13, 12];
 }
 
+// The Rocket: stands with its engine idling (frames 0-7), then lifts off, hovers and lands (8-45)
+function rocketOrder() {
+  const idle = Array.from({ length: 32 }, (_, i) => i % 8);
+  return [...idle, ...Array.from({ length: 38 }, (_, i) => 8 + i)];
+}
+
 // The Dragon: sits (frames 0-7), beats its wings (8-24), sits again, then opens its mouth, breathes
 // fire and closes it (25-52)
 function dragonOrder() {
@@ -484,7 +404,7 @@ export const PAWN_STYLES = {
   // own of going back to base when captured (TOKEN_SIGNATURES in skins.js)
   'token-crown': { bundle: 'legendary/royal', shape: 'king', frames: 20, plain: true }, // a crown floating over its cushion
   'token-samurai': { bundle: 'legendary/samurai', frames: 38, cols: 13, order: samuraiOrder(), frameMs: 70, plain: true }, // on guard, then a sweep of the sword
-  'token-rocket': { shape: 'rocket', fx: 'thrust' },
+  'token-rocket': { bundle: 'legendary/rocket', shape: 'rocket', frames: 46, cols: 12, order: rocketOrder(), frameMs: 85, plain: true }, // engine idling, then a short hop
   'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
   'token-dragon': { bundle: 'legendary/dragon', shape: 'dragon', frames: 53, cols: 11, order: dragonOrder(), frameMs: 95, plain: true }, // sits, beats its wings once, breathes fire once
   // Glass pawns full of stars on gold bases (pictures), with a gold ring orbiting them (starRing)
@@ -1648,181 +1568,6 @@ export const TOKEN_SHAPES = {
     ctx.lineCap = 'butt';
   },
 
-  // An aerospace rocket with metallic cylindrical fuselage, heat-shield fins, titanium nozzle and illuminated command cockpit.
-  rocket(ctx, r, hex) {
-    outline(ctx, r, hex);
-
-    // 1. Swept aerodynamic delta fins (with heat-shield bevel & navigation beacon lights)
-    for (const sx of [-1, 1]) {
-      // Fin base
-      path(ctx, [
-        [sx * r * 0.36, -r * 1.05],
-        [sx * r * 0.94, -r * 0.32],
-        [sx * r * 0.88, -r * 0.12],
-        [sx * r * 0.34, -r * 0.44],
-      ]);
-      const finGrad = ctx.createLinearGradient(sx * r * 0.36, -r * 1.05, sx * r * 0.94, -r * 0.12);
-      finGrad.addColorStop(0, mix(hex, '#ffffff', 0.25));
-      finGrad.addColorStop(0.5, mix(hex, '#000000', 0.2));
-      finGrad.addColorStop(1, mix(hex, '#000000', 0.65));
-      ctx.fillStyle = finGrad;
-      ctx.fill();
-      ctx.strokeStyle = mix(hex, '#000000', 0.55);
-      ctx.stroke();
-
-      // Fin leading edge highlight
-      ctx.beginPath();
-      ctx.moveTo(sx * r * 0.36, -r * 1.05);
-      ctx.lineTo(sx * r * 0.94, -r * 0.32);
-      ctx.lineWidth = Math.max(1, r * 0.04);
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-      ctx.stroke();
-
-      // Wingtip navigation beacon lights (red on left/port, cyan/green on right/starboard)
-      circle(ctx, sx * r * 0.91, -r * 0.28, r * 0.05);
-      ctx.fillStyle = sx < 0 ? '#ff3b30' : '#34c759';
-      ctx.fill();
-    }
-    outline(ctx, r, hex);
-
-    // 2. Heavy-duty titanium engine bell (exhaust nozzle)
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.24, -r * 0.42);
-    ctx.lineTo(-r * 0.36, -r * 0.2);
-    ctx.quadraticCurveTo(0, -r * 0.14, r * 0.36, -r * 0.2);
-    ctx.lineTo(r * 0.24, -r * 0.42);
-    ctx.closePath();
-    const bellGrad = ctx.createLinearGradient(-r * 0.36, 0, r * 0.36, 0);
-    bellGrad.addColorStop(0, '#2c3240');
-    bellGrad.addColorStop(0.3, '#737f96');
-    bellGrad.addColorStop(0.7, '#3d4454');
-    bellGrad.addColorStop(1, '#1b1f28');
-    ctx.fillStyle = bellGrad;
-    ctx.fill();
-    ctx.strokeStyle = '#15171e';
-    ctx.stroke();
-
-    // Ribbed cooling rings on nozzle
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 0.28, r * 0.3, r * 0.07, 0, 0, TAU);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.lineWidth = Math.max(0.8, r * 0.035);
-    ctx.stroke();
-
-    // Superheated glowing nozzle throat interior
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 0.2, r * 0.34, r * 0.09, 0, 0, TAU);
-    const throatGrad = ctx.createRadialGradient(0, -r * 0.2, 0, 0, -r * 0.2, r * 0.34);
-    throatGrad.addColorStop(0, '#fff9c4');
-    throatGrad.addColorStop(0.4, '#ff9100');
-    throatGrad.addColorStop(0.85, '#d50000');
-    throatGrad.addColorStop(1, '#2c1010');
-    ctx.fillStyle = throatGrad;
-    ctx.fill();
-
-    // 3. Sleek aerodynamic rocket fuselage
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.44, -r * 0.4);
-    ctx.bezierCurveTo(-r * 0.54, -r * 1.3, -r * 0.32, -r * 1.95, 0, -r * 2.36);
-    ctx.bezierCurveTo(r * 0.32, -r * 1.95, r * 0.54, -r * 1.3, r * 0.44, -r * 0.4);
-    ctx.closePath();
-    ctx.fillStyle = cylinder(ctx, r * 0.48, hex);
-    ctx.fill();
-    ctx.save();
-    ctx.clip();
-
-    // Multi-panel structural seams and crisp racing stripes
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.fillRect(-r * 0.07, -r * 2.4, r * 0.14, r * 2.1);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-    ctx.fillRect(-r * 0.16, -r * 2.4, r * 0.05, r * 2.1);
-    ctx.fillRect(r * 0.11, -r * 2.4, r * 0.05, r * 2.1);
-
-    // Nosecone heat cap
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 2.05, r * 0.3, r * 0.1, 0, 0, TAU);
-    ctx.fillRect(-r * 0.3, -r * 2.4, r * 0.6, r * 0.35);
-
-    // Micro-rivets along horizontal panel seam
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-    for (const rx of [-0.35, -0.22, 0.22, 0.35]) {
-      circle(ctx, rx * r, -r * 0.72, r * 0.022);
-      ctx.fill();
-    }
-    ctx.restore();
-    outline(ctx, r, hex);
-    ctx.stroke();
-
-    // Horizontal fuselage panel seam lines
-    ctx.lineWidth = Math.max(0.8, r * 0.03);
-    ctx.strokeStyle = mix(hex, '#000000', 0.45);
-    for (const py of [-0.72, -1.68]) {
-      ctx.beginPath();
-      ctx.ellipse(0, py * r, r * 0.42 * (py === -0.72 ? 1 : 0.7), r * 0.08, 0, 0, TAU);
-      ctx.stroke();
-    }
-
-    // 4. Reinforced command cockpit porthole (double titanium rim with 6 micro-rivets)
-    const portY = -r * 1.25;
-    const portR = r * 0.24;
-
-    // Outer titanium bezel
-    circle(ctx, 0, portY, portR);
-    const bezelGrad = ctx.createLinearGradient(-portR, portY - portR, portR, portY + portR);
-    bezelGrad.addColorStop(0, '#f0f4f8');
-    bezelGrad.addColorStop(0.5, '#9aa6b8');
-    bezelGrad.addColorStop(1, '#535c6e');
-    ctx.fillStyle = bezelGrad;
-    ctx.fill();
-    ctx.lineWidth = Math.max(0.8, r * 0.035);
-    ctx.strokeStyle = '#2d3340';
-    ctx.stroke();
-
-    // Micro-rivets around bezel
-    for (let i = 0; i < 6; i++) {
-      const ba = (i * TAU) / 6;
-      circle(ctx, Math.cos(ba) * portR * 0.85, portY + Math.sin(ba) * portR * 0.85, r * 0.022);
-      ctx.fillStyle = '#2d3340';
-      ctx.fill();
-    }
-
-    // Deep-space glass viewport with glowing cockpit HUD telemetry
-    circle(ctx, 0, portY, portR * 0.68);
-    const glassGrad = ctx.createRadialGradient(-portR * 0.2, portY - portR * 0.2, 0, 0, portY, portR * 0.68);
-    glassGrad.addColorStop(0, '#102a54');
-    glassGrad.addColorStop(0.65, '#071226');
-    glassGrad.addColorStop(1, '#020610');
-    ctx.fillStyle = glassGrad;
-    ctx.fill();
-
-    // Illuminated cockpit HUD (miniature cyan radar arc & amber telemetry blip)
-    ctx.beginPath();
-    ctx.arc(0, portY, portR * 0.45, -0.6 * Math.PI, 0.2 * Math.PI);
-    ctx.lineWidth = Math.max(0.6, r * 0.025);
-    ctx.strokeStyle = 'rgba(92, 242, 255, 0.85)';
-    ctx.stroke();
-    circle(ctx, portR * 0.22, portY + portR * 0.15, r * 0.025);
-    ctx.fillStyle = '#ffb300';
-    ctx.fill();
-
-    // High-gloss spherical glass catchlight arc
-    ctx.beginPath();
-    ctx.ellipse(-portR * 0.25, portY - portR * 0.25, portR * 0.28, portR * 0.14, -Math.PI / 4, 0, TAU);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-    ctx.fill();
-
-    // 5. Nosecone sensor probe needle
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 2.36);
-    ctx.lineTo(0, -r * 2.48);
-    ctx.lineWidth = Math.max(1, r * 0.045);
-    ctx.strokeStyle = '#e0e6ed';
-    ctx.stroke();
-    circle(ctx, 0, -r * 2.48, r * 0.038);
-    ctx.fillStyle = '#5cf2ff';
-    ctx.fill();
-  },
 
   // A cat sitting up, tail curled round, in your colour.
   cat(ctx, r, hex) {

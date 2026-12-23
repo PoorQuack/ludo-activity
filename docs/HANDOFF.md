@@ -4,6 +4,13 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: animated Rocket token (`claude/project-thread-85b9ke`)
+
+- `token-rocket` is a picture token (`bundles/legendary/rocket`, 46 frames in rows of 12): the engine idles, then the
+  rocket hops off its podium, hovers and lands, about 6 s in all (`rocketOrder`). One Gemini still, split into rocket and
+  podium by script; the flame and the movement are painted by script (no video). No smoke or sparkles, on purpose.
+- The old drawn rocket and its `thrust` effect are gone. Script: the project's `ludo-rocket/build.py`. Next: UFO.
+
 ## 23 Dec 2026, Claude: animated Dragon token (`claude/project-thread-85b9ke`)
 
 - `token-dragon` is a picture token now (`bundles/legendary/dragon`, 53 frames in rows of 11), cut from a Gemini video
@@ -12,7 +19,7 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
   horns, belly and claws instead of gold, on purpose (a purple dragon with gold horns looks like Spyro): keep that.
 - The old drawing, its aura and embers, and `tokens/dragon-*.webp` are gone. A picture token whose `shape` has no
   drawing falls back to the plain pawn until its picture loads (`test/draw-tokens.test.js` checks every token).
-- Script and source video: the project's `ludo-dragon/` folder. Next: Rocket, then UFO.
+- Script and source video: the project's `ludo-dragon/` folder.
 
 ## 23 Dec 2026, Claude: painted dice, Cat, Rubber Duck, Slime (`claude/project-thread-85b9ke`)
 
