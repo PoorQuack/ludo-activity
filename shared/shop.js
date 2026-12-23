@@ -405,7 +405,7 @@ export const SHOP_ITEMS = [
   // Battle Pass exclusives (`pass`: the season they come from, shared/pass.js). Never sold: earned
   // on the pass's track only, so `price` is 0 and only whoever earned one owns it.
   { id: 'token-samurai', type: 'token', name: 'Samurai', rarity: 'legendary', price: 0, pass: 1, perk: 'An armoured samurai helmet in your colour, on a steel pedestal. Battle Pass Season 1 only.' },
-  { id: 'token-football', type: 'token', name: 'Football', rarity: 'epic', price: 0, pass: 1, desc: 'Gloves, boots, a whistle, the flag and the cup: each colour its own piece of the match. Battle Pass Season 1 only.' },
+  { id: 'token-football', type: 'token', name: 'Football', rarity: 'epic', price: 0, pass: 1, desc: 'A star striker in mid-kick, wearing your colour. Battle Pass Season 1 only.' },
   { id: 'board-dojo', type: 'board', name: 'Cyber Dojo', rarity: 'legendary', price: 0, pass: 1, perk: 'Woven carbon and glowing circuit tiles. Battle Pass Season 1 only.' },
   { id: 'board-pitch', type: 'board', name: 'Pitch', rarity: 'epic', price: 0, pass: 1, desc: 'A striped football pitch with chalk lines. Battle Pass Season 1 only.' },
   {
