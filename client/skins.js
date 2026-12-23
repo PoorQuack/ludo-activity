@@ -722,7 +722,10 @@ export const DICE_STYLES = {
     soft: true, line: '#552b10', lit: '#f3cf9c', shade: '#a5622f',
   },
   // The Starter Pack's die: cut jade, the colour of Die Gems
-  'dice-jade': { face: '#1f9e8c', edge: '#0b5c51', pip: '#f4fffb', pipDark: '#b9d8d1', art: 'gem', facets: ['#7af2df', '#2fc4ad', '#138a79', '#0a5a4f'], pips: 'pearl', prop: 'flash' },
+  'dice-jade': {
+    bundle: 'epic/jade', face: '#58b89c', edge: '#0b5c51', pip: '#fcfffa',
+    soft: true, line: '#06352f', lit: '#c8f4e0', shade: '#1f7466', dim: '#98b4ac',
+  },
   'dice-ruby': {
     bundle: 'rare/ruby', face: '#cf1b38', edge: '#6b0614', pip: '#fff4f4', pipDark: '#c9b8bb', art: 'gem', facets: ['#ff6b7f', '#d42a42', '#8c0a1f', '#5e0413'], pips: 'pearl',
     soft: true, line: '#4a0012', lit: '#ff9dab', shade: '#8d0c24', dim: '#b98a92',
@@ -744,7 +747,10 @@ export const DICE_STYLES = {
     soft: true, line: '#03281a', lit: '#a8f5d0', shade: '#0a4a2e', dim: '#8aa89a',
   },
   // The four corners of a Ludo board, in the Classic board's colours
-  'dice-ludo': { face: '#ffffff', edge: '#cfc8b8', pip: '#ffffff', art: 'ludo', quads: ['#d24d47', '#2f9467', '#e2a92a', '#3a68c8'], pips: 'outlined', prop: 'pawn' },
+  'dice-ludo': {
+    bundle: 'epic/ludo', face: '#b98a4a', edge: '#cfc8b8', pip: '#542e14',
+    soft: true, line: '#4a2a12', lit: '#f2dcae', shade: '#7a5228',
+  },
   'dice-lava': {
     bundle: 'epic/lava', face: '#8c2a10', edge: '#ff6a2a', pip: '#ffe25c', pips: 'magma',
     soft: true, line: '#120504', lit: '#ff9a4a', shade: '#3a1008', dim: '#b08a7a',
@@ -827,7 +833,10 @@ export const DICE_STYLES = {
     bundle: 'rare/pharaohs_oasis', face: '#cf9a34', edge: '#b8862d', pip: '#ffd652',
     soft: true, line: '#3a2208', lit: '#ffe9a0', shade: '#7e5414', dim: '#9ab0a8',
   },
-  'dice-mystic-alchemy': { bundle: 'epic/mystic_alchemy', face: '#513c6e', edge: '#261a38', pip: '#CE93D8', outline: '#CE93D8' },
+  'dice-mystic-alchemy': {
+    bundle: 'epic/mystic_alchemy', face: '#94703c', edge: '#261a38', pip: '#eed6ff',
+    soft: true, line: '#160a2a', lit: '#e6c890', shade: '#4e3820', dim: '#a094b4',
+  },
   'dice-christmas-holiday': { bundle: 'epic/christmas_holiday', face: '#c22938', edge: '#6b131c', pip: '#FFCA28' },
   'dice-turtle-lotus': {
     bundle: 'epic/turtle_lotus', face: '#7d8a3e', edge: '#174739', pip: '#fafffa',
