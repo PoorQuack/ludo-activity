@@ -4105,6 +4105,7 @@ function renderPanel() {
       els.turnText.textContent = sym(board.colors[state.turn]) + text + side + extra;
     }
     els.turnText.dir = 'auto';
+    els.turnText.classList.toggle('long', els.turnText.textContent.length > 38); // (smaller, to fit the room kept for it)
     els.turnText.style.color = col(board.colors[state.turn]);
   }
   const racing =

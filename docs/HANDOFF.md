@@ -10,6 +10,8 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
   sash streaming), then a sweep of the sword cut out of a Gemini video. Colours by script. New shop text in all
   languages. `client/public/tokens/samurai-*.webp` are unused now.
 - The shop's Featured and Starter Pack pictures are drawn at the size they're shown (were blurry).
+- The turn line in the panel (`#turn-text`) keeps a fixed height during a game, so the chat beside
+  it no longer shrinks and grows every turn. Admin/Dev badges are smaller and never wrap.
 
 ## 23 Dec 2026, Claude: tokens that level up, Football first (`claude/project-thread-85b9ke`)
 - `shared/token-levels.js`: a token can have levels, each a new look after a number of games
