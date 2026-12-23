@@ -113,7 +113,7 @@ export const SHOP_ITEMS = [
   { id: 'dice-comet', type: 'dice', name: 'Comet', rarity: 'legendary', price: 400, priceCurrency: 'gems', perk: 'A lump of burning rock, a tail of fire streaming behind it.' },
   { id: 'dice-alien', type: 'dice', name: 'Alien', rarity: 'legendary', price: 400, priceCurrency: 'gems', perk: 'Eyes on stalks that look about and blink, rings of light beneath it.' },
   { id: 'dice-dragon', type: 'dice', name: 'Dragon', rarity: 'legendary', price: 500, priceCurrency: 'gems', perk: 'Horns, beating wings, and sparks on every roll.' },
-  { id: 'dice-constellation', type: 'dice', name: 'Constellation', rarity: 'legendary', price: 400, priceCurrency: 'gems', perk: 'A ring of stars circles it, and sparks fly when it rolls.' },
+  { id: 'dice-constellation', type: 'dice', name: 'Constellation', rarity: 'legendary', price: 400, priceCurrency: 'gems', perk: 'Shows the zodiac animal of your colour, from Aries the ram to Taurus the bull.' },
   { id: 'dice-woodland-grove', type: 'dice', name: 'Woodland Grove', rarity: 'epic', price: 190, priceCurrency: 'gems' },
   { id: 'dice-street-playground', type: 'dice', name: 'Street Playground', rarity: 'epic', price: 190, priceCurrency: 'gems' },
   { id: 'dice-space-odyssey', type: 'dice', name: 'Space Odyssey', rarity: 'epic', price: 190, priceCurrency: 'gems' },
