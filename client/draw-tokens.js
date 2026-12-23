@@ -47,7 +47,7 @@ export function drawToken(ctx, x, y, r, hex, skin, { lift = 0, squash = 1, sign 
   if (fx) fx(ctx, r, hex, time, 'back');
   ctx.save();
   ctx.scale(1 / squash, squash);
-  const moving = t !== null && style.frames ? drawTokenFrame(ctx, x, y, r, style, sign, t) : false;
+  const moving = (style.fly && drawTokenFlying(ctx, r, style, sign, lift)) || (t !== null && style.frames ? drawTokenFrame(ctx, x, y, r, style, sign, t) : false);
   const sp = moving ? null : pawnSprite(ctx, r, hex, skin, sign);
   if (moving) {
     // its frame of the animation is already drawn
@@ -131,98 +131,6 @@ export const TOKEN_FX = {
       sparkle(ctx, sx * r, sy * r, r * 0.3 * size * (0.6 + 0.4 * a), '#fffbe6');
     });
     ctx.globalAlpha = 1;
-  },
-  // UFO: pulsating cascading tractor beam with descending energy wave rings, ascending particles, and rim beacon lights
-  saucer(ctx, r, hex, t, part) {
-    r *= 1.25;
-    if (part === 'back') {
-      // 1. Ambient anti-gravity forcefield aura behind craft
-      const auraPulse = 0.5 + 0.5 * Math.sin(t * 3.5);
-      const aurR = r * (1.3 + 0.15 * auraPulse);
-      ctx.drawImage(glowSprite('ufo-field', [[0, 'rgba(92, 242, 255, 0.45)'], [0.45, 'rgba(126, 217, 87, 0.18)'], [1, 'rgba(0, 0, 0, 0)']]), -aurR, -r * 1.15 - aurR * 0.45, aurR * 2, aurR * 1.35);
-
-      // 2. Conical tractor beam extending to the ground
-      const a = 0.32 + 0.14 * Math.sin(t * 4);
-      const bg = ctx.createLinearGradient(0, -r * 0.8, 0, r * 0.3);
-      bg.addColorStop(0, `rgba(160, 255, 235, ${a + 0.35})`);
-      bg.addColorStop(0.4, `rgba(92, 242, 255, ${a * 0.8})`);
-      bg.addColorStop(0.85, `rgba(126, 217, 87, ${a * 0.45})`);
-      bg.addColorStop(1, 'rgba(126, 217, 87, 0)');
-      ctx.fillStyle = bg;
-      path(ctx, [[-r * 0.34, -r * 0.8], [r * 0.34, -r * 0.8], [r * 0.95, r * 0.3], [-r * 0.95, r * 0.3]]);
-      ctx.fill();
-
-      // 3. Descending energy wave rings cascading down the beam
-      for (let i = 0; i < 3; i++) {
-        const ringP = (t * 0.75 + i / 3) % 1;
-        const ry = -r * 0.8 + ringP * r * 1.1;
-        const rw = r * (0.34 + ringP * 0.61);
-        const rh = rw * 0.28;
-        ctx.beginPath();
-        ctx.ellipse(0, ry, rw, rh, 0, 0, TAU);
-        ctx.lineWidth = Math.max(1, r * 0.05 * (1 - ringP * 0.3));
-        ctx.strokeStyle = `rgba(200, 255, 245, ${(1 - ringP) * 0.75})`;
-        ctx.stroke();
-      }
-
-      // 4. Ground impact energy contact ring
-      ctx.beginPath();
-      ctx.ellipse(0, r * 0.28, r * 0.92, r * 0.26, 0, 0, TAU);
-      ctx.fillStyle = `rgba(92, 242, 255, ${0.18 + 0.12 * Math.sin(t * 5)})`;
-      ctx.fill();
-      ctx.lineWidth = Math.max(1, r * 0.04);
-      ctx.strokeStyle = `rgba(160, 255, 240, ${0.4 + 0.3 * Math.sin(t * 5)})`;
-      ctx.stroke();
-
-      // 5. Floating anti-gravity particles rising into the saucer
-      for (let i = 0; i < 4; i++) {
-        const p = (t * 0.9 + i * 0.25) % 1;
-        const px = Math.sin(i * 13 + t * 2) * r * 0.35 * (1 - p * 0.4);
-        const py = r * 0.28 - p * r * 1.08;
-        ctx.globalAlpha = Math.sin(p * Math.PI) * 0.85;
-        circle(ctx, px, py, r * (0.035 + 0.02 * (1 - p)));
-        ctx.fillStyle = i % 2 ? '#5cf2ff' : '#a8ff78';
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-      return;
-    }
-
-    // part === 'front': Rotating perimeter hyper-drive beacon lights & cockpit glass sheen
-    const numLights = 7;
-    const sweep = (t * 3.8) % numLights;
-    for (let i = 0; i < numLights; i++) {
-      const angle = Math.PI * (0.08 + 0.84 * (i / (numLights - 1)));
-      const lx = -Math.cos(angle) * r * 0.95;
-      const ly = -r * 0.86 + Math.sin(angle) * r * 0.26;
-
-      // Distance from the sweeping light wave
-      let dist = Math.abs(i - sweep);
-      if (dist > numLights / 2) dist = numLights - dist;
-      const intensity = Math.max(0, 1 - dist / 1.5) ** 2;
-
-      // Outer glow bloom
-      if (intensity > 0.1) {
-        ctx.globalAlpha = intensity * 0.65;
-        circle(ctx, lx, ly, r * (0.12 + 0.08 * intensity));
-        ctx.fillStyle = i % 2 ? '#5cf2ff' : '#fff7a8';
-        ctx.fill();
-      }
-
-      // Core light bulb
-      ctx.globalAlpha = 0.4 + 0.6 * intensity;
-      circle(ctx, lx, ly, r * (0.065 + 0.02 * intensity));
-      ctx.fillStyle = intensity > 0.5 ? '#ffffff' : (i % 2 ? '#5cf2ff' : '#ffe082');
-      ctx.fill();
-      ctx.globalAlpha = 1;
-    }
-
-    // Cockpit dome glass glint sweep
-    const glintX = Math.sin(t * 1.6) * r * 0.25;
-    ctx.beginPath();
-    ctx.ellipse(glintX, -r * 1.35, r * 0.15, r * 0.07, -0.4, 0, TAU);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
-    ctx.fill();
   },
   // Dragon: warm draconic magma aura, floating embers, glowing reptilian eye glints, and smoldering jaw whisps
   // Constellation: multi-spectral 4-star celestial orbit with stardust particle trails and a cosmic nebula aura
@@ -404,8 +312,8 @@ export const PAWN_STYLES = {
   // own of going back to base when captured (TOKEN_SIGNATURES in skins.js)
   'token-crown': { bundle: 'legendary/royal', shape: 'king', frames: 20, plain: true }, // a crown floating over its cushion
   'token-samurai': { bundle: 'legendary/samurai', frames: 38, cols: 13, order: samuraiOrder(), frameMs: 70, plain: true }, // on guard, then a sweep of the sword
-  'token-rocket': { bundle: 'legendary/rocket', shape: 'rocket', frames: 46, cols: 12, order: rocketOrder(), frameMs: 85, plain: true }, // engine idling, then a short hop
-  'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
+  'token-rocket': { bundle: 'legendary/rocket', shape: 'rocket', frames: 46, cols: 12, order: rocketOrder(), frameMs: 85, plain: true, fly: true }, // engine idling, then a short hop
+  'token-ufo': { bundle: 'legendary/ufo', shape: 'ufo', frames: 48, cols: 12, frameMs: 85, plain: true, fly: true }, // hovers over its podium: lamps run round the rim, the beam shines down, the pilot blinks
   'token-dragon': { bundle: 'legendary/dragon', shape: 'dragon', frames: 53, cols: 11, order: dragonOrder(), frameMs: 95, plain: true }, // sits, beats its wings once, breathes fire once
   // Glass pawns full of stars on gold bases (pictures), with a gold ring orbiting them (starRing)
   'token-constellation': { bundle: 'legendary/constellation', fx: 'starRing' },
@@ -440,6 +348,18 @@ export const GOLD_DARK = '#9a6f00';
 function bundleBox(dir, img, r) {
   const h = r * 2.75 * bundleScale(dir, img);
   return { h, w: (h * img.naturalWidth) / img.naturalHeight, top: r * 0.3 - h * (bundleFeet.get(dir) ?? 0.96) };
+}
+
+// Tokens with `fly` leave their podium behind when they really take off (blasting off, abducting a
+// piece), higher than any hop from square to square: token_<colour>_fly.webp, laid out like the still.
+function drawTokenFlying(ctx, r, style, sign, lift) {
+  const col = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(sign) ? sign : 'red';
+  const pic = bundleTokenPic(style.bundle, `token_${col}_fly`); // asked for from the start, so it is there in time
+  const still = bundleTokenPic(style.bundle, `token_${col}`);
+  if (!pic || !still || lift < r * 1.6) return false;
+  const { w, h, top } = bundleBox(style.bundle, still, r);
+  ctx.drawImage(pic, -w / 2, top, w, h);
+  return true;
 }
 
 // Tokens with `frames`: their moving parts are painted, one frame after another, side by side in
@@ -659,7 +579,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/football_2': 0.95, 'epic/football_3': 0.98, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82, 'legendary/samurai': 1.08, 'legendary/dragon': 1.05 };
+const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/football_2': 0.95, 'epic/football_3': 0.98, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82, 'legendary/samurai': 1.08, 'legendary/dragon': 1.05, 'legendary/ufo': 0.98 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
@@ -1038,159 +958,6 @@ export const TOKEN_SHAPES = {
     ctx.stroke();
     circle(ctx, 0, -r * 2.04, r * 0.15);
     ctx.fill();
-    ctx.stroke();
-  },
-  // A sleek alien mothership with dual-beveled saucer hull, glowing neon energy conduit, crystal canopy and charismatic alien pilot.
-  ufo(ctx, r, hex) {
-    r *= 1.25;
-    outline(ctx, r, hex);
-    const cy = -r * 0.95;
-
-    // 1. Underside anti-gravity propulsion dish
-    ctx.beginPath();
-    ctx.ellipse(0, cy + r * 0.22, r * 0.46, r * 0.16, 0, 0, TAU);
-    const dishGrad = ctx.createLinearGradient(0, cy + r * 0.1, 0, cy + r * 0.35);
-    dishGrad.addColorStop(0, '#2d3748');
-    dishGrad.addColorStop(0.6, '#1a202c');
-    dishGrad.addColorStop(1, '#0d1117');
-    ctx.fillStyle = dishGrad;
-    ctx.fill();
-    ctx.strokeStyle = '#10141d';
-    ctx.stroke();
-
-    // Central pulsing anti-grav emitter aperture
-    ctx.beginPath();
-    ctx.ellipse(0, cy + r * 0.24, r * 0.28, r * 0.09, 0, 0, TAU);
-    const apGrad = ctx.createRadialGradient(0, cy + r * 0.24, 0, 0, cy + r * 0.24, r * 0.28);
-    apGrad.addColorStop(0, '#ffffff');
-    apGrad.addColorStop(0.35, '#5cf2ff');
-    apGrad.addColorStop(0.85, '#0099b8');
-    apGrad.addColorStop(1, '#1a202c');
-    ctx.fillStyle = apGrad;
-    ctx.fill();
-
-    // 2. Cockpit bubble canopy with multi-layer aerospace glass and alien commander
-    ctx.beginPath();
-    ctx.ellipse(0, cy - r * 0.32, r * 0.54, r * 0.58, 0, Math.PI, TAU);
-    ctx.closePath();
-    const glass = ctx.createLinearGradient(-r * 0.5, cy - r * 0.9, r * 0.5, cy);
-    glass.addColorStop(0, 'rgba(240, 253, 255, 0.96)');
-    glass.addColorStop(0.4, 'rgba(180, 235, 255, 0.85)');
-    glass.addColorStop(1, 'rgba(92, 210, 245, 0.65)');
-    ctx.fillStyle = glass;
-    ctx.fill();
-
-    // Clipped cockpit interior (alien pilot and holographic dashboard)
-    ctx.save();
-    ctx.clip();
-
-    // Alien Pilot Body
-    ctx.beginPath();
-    ctx.ellipse(0, cy - r * 0.2, r * 0.28, r * 0.24, 0, 0, TAU);
-    ctx.fillStyle = '#223042';
-    ctx.fill();
-
-    // Alien Pilot Head (pear-shaped with cranial antenna)
-    ctx.beginPath();
-    ctx.ellipse(0, cy - r * 0.45, r * 0.26, r * 0.3, 0, 0, TAU);
-    const alienSkin = ctx.createRadialGradient(-r * 0.08, cy - r * 0.5, 0, 0, cy - r * 0.45, r * 0.28);
-    alienSkin.addColorStop(0, '#a8ff78');
-    alienSkin.addColorStop(0.65, '#62d645');
-    alienSkin.addColorStop(1, '#3ca822');
-    ctx.fillStyle = alienSkin;
-    ctx.fill();
-
-    // Cute alien antenna with glowing cyan bead
-    ctx.beginPath();
-    ctx.moveTo(0, cy - r * 0.72);
-    ctx.lineTo(0, cy - r * 0.84);
-    ctx.lineWidth = Math.max(1, r * 0.035);
-    ctx.strokeStyle = '#62d645';
-    ctx.stroke();
-    circle(ctx, 0, cy - r * 0.84, r * 0.045);
-    ctx.fillStyle = '#5cf2ff';
-    ctx.fill();
-
-    // Mesmerizing bioluminescent almond eyes with starfield iris
-    for (const sx of [-1, 1]) {
-      ctx.beginPath();
-      ctx.ellipse(sx * r * 0.11, cy - r * 0.46, r * 0.085, r * 0.12, sx * 0.35, 0, TAU);
-      const eyeGrad = ctx.createRadialGradient(sx * r * 0.09, cy - r * 0.48, 0, sx * r * 0.11, cy - r * 0.46, r * 0.12);
-      eyeGrad.addColorStop(0, '#5cf2ff');
-      eyeGrad.addColorStop(0.4, '#1b0a36');
-      eyeGrad.addColorStop(1, '#070512');
-      ctx.fillStyle = eyeGrad;
-      ctx.fill();
-
-      // Sharp white starlight glint
-      circle(ctx, sx * r * 0.1 - sx * r * 0.02, cy - r * 0.5, r * 0.028);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-    }
-
-    // Holographic instrument dashboard in front of alien
-    ctx.beginPath();
-    ctx.ellipse(0, cy - r * 0.22, r * 0.38, r * 0.12, 0, 0, TAU);
-    ctx.fillStyle = '#141b26';
-    ctx.fill();
-    ctx.lineWidth = Math.max(0.8, r * 0.025);
-    ctx.strokeStyle = 'rgba(92, 242, 255, 0.75)';
-    ctx.stroke();
-
-    // Glowing telemetry blips on console
-    for (const [bx, col] of [[-0.2, '#5cf2ff'], [-0.08, '#a8ff78'], [0.08, '#ffcc00'], [0.2, '#5cf2ff']]) {
-      circle(ctx, bx * r, cy - r * 0.23, r * 0.022);
-      ctx.fillStyle = col;
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // Canopy glass outer rim & specular gloss highlights
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
-    ctx.lineWidth = Math.max(1, r * 0.04);
-    ctx.stroke();
-
-    // Dual-specular gloss highlight arcs on glass
-    ctx.beginPath();
-    ctx.ellipse(-r * 0.22, cy - r * 0.55, r * 0.24, r * 0.12, -Math.PI / 4, 0, TAU);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
-    ctx.fill();
-
-    // 3. Double-beveled saucer chassis disc
-    // Lower shadowed rim
-    ctx.beginPath();
-    ctx.ellipse(0, cy + r * 0.08, r * 1.05, r * 0.35, 0, 0, TAU);
-    ctx.fillStyle = mix(hex, '#000000', 0.55);
-    ctx.fill();
-
-    // Main saucer disc
-    ctx.beginPath();
-    ctx.ellipse(0, cy, r * 1.06, r * 0.38, 0, 0, TAU);
-    const sg = ctx.createLinearGradient(0, cy - r * 0.38, 0, cy + r * 0.38);
-    sg.addColorStop(0, mix(hex, '#ffffff', 0.55));
-    sg.addColorStop(0.25, mix(hex, '#ffffff', 0.2));
-    sg.addColorStop(0.65, hex);
-    sg.addColorStop(1, mix(hex, '#000000', 0.45));
-    ctx.fillStyle = sg;
-    ctx.fill();
-    ctx.strokeStyle = mix(hex, '#000000', 0.5);
-    ctx.lineWidth = Math.max(1, r * 0.045);
-    ctx.stroke();
-
-    // Inlaid glowing neon energy conduit trench along rim
-    ctx.beginPath();
-    ctx.ellipse(0, cy - r * 0.04, r * 0.96, r * 0.31, 0, 0, TAU);
-    ctx.lineWidth = Math.max(1, r * 0.04);
-    ctx.strokeStyle = 'rgba(92, 242, 255, 0.85)';
-    ctx.stroke();
-
-    // Chrome base ring around cockpit canopy
-    ctx.beginPath();
-    ctx.ellipse(0, cy - r * 0.25, r * 0.58, r * 0.18, 0, 0, TAU);
-    ctx.fillStyle = '#7a889b';
-    ctx.fill();
-    ctx.lineWidth = Math.max(0.8, r * 0.035);
-    ctx.strokeStyle = '#3a4454';
     ctx.stroke();
   },
   // The Royal token: a king in a robe of the player's colour: gold-banded base, an ermine collar,

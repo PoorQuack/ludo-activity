@@ -4,12 +4,20 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: animated UFO token (`claude/project-thread-85b9ke`)
+
+- `token-ufo` is a picture token (`bundles/legendary/ufo`, 48 frames in rows of 12, a 4 s loop): Arsonild's saucer over the
+  Rocket's podium. The hover, the lamps running round the rim, the beam and the blink are painted by script.
+- `fly: true` (UFO and Rocket): above 1.6 r of lift, `token_<colour>_fly.webp` is drawn, without the podium, so the stone
+  doesn't fly along when the UFO abducts a piece or the Rocket blasts off. Hops between squares stay below that.
+- The old drawn UFO and its `saucer` effect are gone. Script: the project's `ludo-ufo/build.py`.
+
 ## 23 Dec 2026, Claude: animated Rocket token (`claude/project-thread-85b9ke`)
 
 - `token-rocket` is a picture token (`bundles/legendary/rocket`, 46 frames in rows of 12): the engine idles, then the
   rocket hops off its podium, hovers and lands, about 6 s in all (`rocketOrder`). One Gemini still, split into rocket and
   podium by script; the flame and the movement are painted by script (no video). No smoke or sparkles, on purpose.
-- The old drawn rocket and its `thrust` effect are gone. Script: the project's `ludo-rocket/build.py`. Next: UFO.
+- The old drawn rocket and its `thrust` effect are gone. Script: the project's `ludo-rocket/build.py`.
 
 ## 23 Dec 2026, Claude: animated Dragon token (`claude/project-thread-85b9ke`)
 
