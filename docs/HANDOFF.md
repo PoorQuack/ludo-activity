@@ -4,6 +4,11 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: Bot Neko plays with slime (`claude/project-thread-85b9ke`)
+
+- `BOT_LOOKS` in `server/room.js`: Bot Neko has `token-slime` and `dice-slime`. The board stays each player's own choice.
+- Server change: one restart.
+
 ## 23 Dec 2026, Claude: a shining gold name for Battle Pass holders (`claude/project-thread-85b9ke`)
 
 - `.gold-name` in `client/style.css` (`goldName()` in `client/main.js`): a metal gradient in the letters, a glint every few
