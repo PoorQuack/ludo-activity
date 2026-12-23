@@ -4,11 +4,13 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
-## 23 Dec 2026, Claude: Sakura and Football tokens redrawn (`claude/project-thread-85b9ke`)
+## 23 Dec 2026, Claude: Sakura, Football and Dino tokens redrawn (`claude/project-thread-85b9ke`)
 - `token-sakura` (one doll, on the dark stone podium) and `token-football` (a striker in mid-kick
   for every colour, `bundles/epic/football`; was a different object per colour). New shop text for
   Football in all languages. `client/public/tokens/football-*.webp` are no longer used.
-- Half-done: `token-dino` keeps its old pictures until every colour's dinosaur is redrawn.
+- `token-dino` (`bundles/epic/dino`) is a different dinosaur for each colour: triceratops, T. rex,
+  long-neck, stegosaurus, ankylosaurus, pterodactyl (red, green, yellow, blue, orange, purple).
+  All six pictures share one frame, so the podiums line up. `tokens/dino-*.webp` are unused now.
 
 ## 23 Dec 2026, Claude: new Royal token (`claude/project-thread-85b9ke`)
 - `token-crown` is a crown floating over a velvet cushion (`bundles/legendary/royal`), 20 frames of

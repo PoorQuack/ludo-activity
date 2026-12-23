@@ -489,7 +489,7 @@ export const PAWN_STYLES = {
   'token-robot': { bundle: 'epic/robot', shape: 'robot', plain: true },
   'token-penguin': { bundle: 'epic/penguin', shape: 'penguin', plain: true },
   'token-sakura': { bundle: 'epic/sakura', plain: true }, // a kokeshi doll in a kimono (was the drawn blossom pawn: shape 'sakura')
-  'token-dino': { shape: 'dino' },
+  'token-dino': { bundle: 'epic/dino', shape: 'dino', plain: true }, // a different dinosaur for each colour
   // Cosmetic bundle tokens: /bundles/<tier>/<dir>/token_<col>.webp + token_glow.webp
   'token-woodland-grove': { bundle: 'common/woodland_grove' },
   'token-street-playground': { bundle: 'common/street_playground' },
@@ -729,23 +729,6 @@ export function eye(ctx, x, y, w, h, look = 0) {
   ctx.fill();
 }
 
-// The Dino tokens are painted pictures, one dinosaur per colour, each on its own pedestal:
-// a triceratops for red (orange too), a T. rex for green (purple too), a long-neck for yellow
-// and a stegosaurus with crystal plates for blue. They load once; until they have, the token
-// is drawn (dinoDrawn), and when one arrives the cached token pictures are thrown away.
-const dinoArt = {};
-function dinoPicture(name) {
-  const file = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(name) ? name : 'green';
-  let img = dinoArt[file];
-  if (!img) {
-    if (typeof Image === 'undefined') return null;
-    img = dinoArt[file] = new Image();
-    img.onload = () => pawnSprites.clear();
-    img.src = `/tokens/dino-${file}.webp`;
-  }
-  return img.complete && img.naturalWidth ? img : null;
-}
-
 // The Legendary Dragon tokens: majestic 3D miniature figurines of elder dragons perched on obsidian pedestals
 const dragonArt = {};
 function dragonPicture(name) {
@@ -804,7 +787,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/turtle_lotus': 0.82 };
+const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
@@ -917,16 +900,9 @@ export const TOKEN_SHAPES = {
     if (!img) return paintPawn(ctx, r, hex, {}, sign);
     drawPicture(ctx, r, img, 2.5);
   },
-  dino(ctx, r, hex, sign) {
-    const img = dinoPicture(sign);
-    if (!img) return TOKEN_SHAPES.dinoDrawn(ctx, r, hex);
-    const h = r * 2.8;
-    const w = (h * img.naturalWidth) / img.naturalHeight;
-    ctx.drawImage(img, -w / 2, -h + r * 0.28, w, h);
-  },
   // (stand-in while the picture loads) A little dinosaur sitting up in the player's colour: a
   // pale belly, a big friendly eye, tiny arms, and crystal points down its back and tail
-  dinoDrawn(ctx, r, hex) {
+  dino(ctx, r, hex) {
     outline(ctx, r, hex);
     const dark = mix(hex, '#000000', 0.4);
     const crystal = (x, y, h, w, rot) => {
