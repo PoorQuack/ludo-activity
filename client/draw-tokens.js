@@ -475,12 +475,13 @@ export const PAWN_STYLES = {
   'token-neon': { neon: true },
   'token-candy': { bundle: 'rare/candy', stripes: true },
 
-  // Whole new shapes instead of the pawn
+  // Whole new shapes instead of the pawn (with a bundle too: the drawn shape stands in until the
+  // picture has loaded; plain: the picture is all there is, no glow or aura files)
   'token-checker': { shape: 'checker' },
-  'token-ghost': { shape: 'ghost' },
-  'token-slime': { shape: 'slime' },
-  'token-duck': { shape: 'duck' },
-  'token-cat': { shape: 'cat' },
+  'token-ghost': { bundle: 'epic/ghost', shape: 'ghost', plain: true },
+  'token-slime': { bundle: 'epic/slime', shape: 'slime', plain: true },
+  'token-duck': { bundle: 'epic/rubber_duck', shape: 'duck', plain: true },
+  'token-cat': { bundle: 'epic/cat', shape: 'cat', plain: true },
   'token-robot': { shape: 'robot' },
   'token-penguin': { shape: 'penguin' },
   'token-sakura': { bundle: 'epic/sakura' }, // kokeshi dolls in kimono (was the drawn blossom pawn: shape 'sakura')
@@ -517,7 +518,7 @@ export const TOKEN_MARKS = {
   ghost: { y: 0.6, x: 0, size: 1 },
   slime: { y: 0.36, x: 0, size: 0.85 },
   rocket: { y: 0.78, x: 0, size: 0.85 },
-  duck: { y: 0.5, x: 0.12, size: 0.95 },
+  duck: { y: 0.75, x: 0.12, size: 0.95 },
   cat: { y: 0.55, x: 0, size: 0.9 },
   zodiac: { y: 0.62, x: -0.15, size: 0.75 },
   king: { y: 0.72, x: 0, size: 0.8 },
@@ -569,7 +570,7 @@ export function paintPawn(ctx, r, hex, style, sign) {
     // six colours, like the other picture tokens (6-player games need orange and purple too)
     const col = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(sign) ? sign : 'red';
     // first time this bundle shows: start loading its effects too, so they're ready when needed
-    const fancy = /^(epic|legendary)\//.test(style.bundle);
+    const fancy = !style.plain && /^(epic|legendary)\//.test(style.bundle);
     if (fancy) bundleTokenPic(style.bundle, 'vfx_aura');
     // effects are for Epic and Legendary only: Common and Rare tokens get no glow behind them
     // (nor do animated ones: their light is painted into the picture)
@@ -783,7 +784,7 @@ export const bundleTokenScale = (skin) => (bundleOf(skin) ? bundleScale(bundleOf
 // A glowing ring under a token you can move, turning slowly (flattened onto the board)
 export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
   const dir = bundleOf(skin);
-  if (!/^(epic|legendary)\//.test(dir || '')) return; // Common and Rare: the plain highlight only
+  if (PAWN_STYLES[skin]?.plain || !/^(epic|legendary)\//.test(dir || '')) return; // Common and Rare: the plain highlight only
   const img = bundleTokenPic(dir, 'vfx_aura');
   if (!img) return;
   const size = r * 3.1 * (1 + 0.05 * Math.sin(t / 300));
@@ -800,7 +801,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/street_playground': 0.82 };
+const TOKEN_SIZE = { 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
