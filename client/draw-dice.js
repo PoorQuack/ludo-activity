@@ -83,7 +83,11 @@ function picBox(img) {
 
 // A set whose face pictures were fixed after release: a new URL, so nobody keeps the old ones cached
 // (Pharaoh's Oasis had its 4 and 5 faces the wrong way round)
-const DIE_FIX = { 'rare/pharaohs_oasis': 2 };
+const DIE_FIX = {
+  'rare/pharaohs_oasis': 3, 'common/woodland_grove': 2, 'common/street_playground': 2, 'rare/space_odyssey': 2, 'epic/sakura': 2,
+  'epic/mystic_alchemy': 2, 'epic/christmas_holiday': 2, 'epic/turtle_lotus': 2, 'epic/pirates_cove': 2,
+  'legendary/constellation': 2, 'legendary/celestial_olympus': 2, 'legendary/steampunk_workshop': 2,
+};
 function bundleDieImg(dir, file) {
   const key = `${dir}/${file}`;
   let img = dicePics[key];

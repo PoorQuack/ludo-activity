@@ -764,7 +764,10 @@ export const DICE_STYLES = {
     parts: [{ side: 'left', from: 10, to: 32, z: 30 }, { side: 'right', from: -22, to: 38 }, { side: 'top', from: -43.5, to: -13.5, z: 26 }, { side: 'top', from: 13.5, to: 43.5, z: 26 }],
   },
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
-  'dice-sakura': { bundle: 'epic/sakura', face: '#ffe3ec', shine: '#fff6f9', edge: '#c98a78', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
+  'dice-sakura': {
+    bundle: 'epic/sakura', face: '#8a5540', edge: '#c98a78', pip: '#ce2668',
+    soft: true, line: '#3a1220', lit: '#e0a988', shade: '#4e2a22', dim: '#d8b0b4',
+  },
   'dice-bubble': {
     bundle: 'rare/bubble', face: '#b9d8f8', edge: '#2a86b0', pip: '#2254be', pipDark: '#102c80', art: 'water', pips: 'pearl',
     soft: true, line: '#2f6fa8', lit: '#ffe3f6', shade: '#8fc8e8',
@@ -808,8 +811,14 @@ export const DICE_STYLES = {
   // Legendary: horns, beating wings, smoke from its nostrils, and sparks when it rolls
   'dice-dragon': { face: '#2f7d4a', edge: '#17442a', pip: '#ffd23f', outline: '#ffb02e', wing: '#c2412d', art: 'scales', pips: 'magma', prop: 'dragon', sparks: ['#ffb02e', '#ff5a1a'] },
   // Carbon bundle dice (6 sculpted webp faces + glow backdrop)
-  'dice-woodland-grove': { bundle: 'common/woodland_grove', face: '#8d9288', edge: '#465239', pip: '#4a3518' },
-  'dice-street-playground': { bundle: 'common/street_playground', face: '#8f9396', edge: '#4d5259', pip: '#f0f4f8' },
+  'dice-woodland-grove': {
+    bundle: 'common/woodland_grove', face: '#6d5a34', edge: '#465239', pip: '#fff8de',
+    soft: true, line: '#1e120a', lit: '#c8a878', shade: '#3a2814', dim: '#8a9080',
+  },
+  'dice-street-playground': {
+    bundle: 'common/street_playground', face: '#e8a33c', edge: '#4d5259', pip: '#fffffc',
+    soft: true, line: '#181b22', lit: '#ffe08a', shade: '#7a4a9c', dim: '#9a98a0',
+  },
   'dice-space-odyssey': { bundle: 'rare/space_odyssey', face: '#14264d', edge: '#0a1429', pip: '#00E5FF', outline: '#00E5FF' },
   'dice-pharaohs-oasis': { bundle: 'rare/pharaohs_oasis', face: '#38b0a8', edge: '#b8862d', pip: '#FFD54F' },
   'dice-mystic-alchemy': { bundle: 'epic/mystic_alchemy', face: '#513c6e', edge: '#261a38', pip: '#CE93D8', outline: '#CE93D8' },
