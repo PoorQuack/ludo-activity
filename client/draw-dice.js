@@ -94,6 +94,8 @@ function bundleDieImg(dir, file) {
       if (typeof window !== 'undefined') window.dispatchEvent(new Event('ludo-textures'));
     };
     img.src = `/bundles/${key}.webp${DIE_FIX[dir] ? `?v=${DIE_FIX[dir]}` : ''}`;
+    // all six sides together: the first roll used to show plain sides until each picture had arrived
+    if (/^die_[1-6]$/.test(file)) for (let v = 1; v <= 6; v++) bundleDieImg(dir, `die_${v}`);
   }
   return img.complete && img.naturalWidth ? img : null;
 }
@@ -851,8 +853,9 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
   // a disc, so fill that and stroke it thick and round. The faces then sit on it and meet at the
   // edges, so the rounded edges and corners between them show the body, not a dark gap.
   // Its props (ears, flames, a crown…) are tucked away while it tumbles and pop out as it lands
+  // (a painted dice's ears are fixed to the cube instead: they turn with it, see spinProps)
   const prop = DICE_PROPS[st.prop];
-  const out = prop ? Math.max(0, 1 - tilt * 2.2) : 0;
+  const out = prop && !st.ownProps ? Math.max(0, 1 - tilt * 2.2) : 0;
   const pop = out > 0 ? easeOutBack(out) : 0;
   const propAt = (part) => {
     ctx.save();
@@ -862,6 +865,8 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
     ctx.restore();
   };
   if (pop > 0) propAt('back');
+  const turned = st.ownProps ? mul(tiltBy(tilt), spin) : null; // the cube as it will land: ears up
+  if (turned) spinProps(ctx, st, turned, h, false);
   const k = 0.05; // tight seam backfill that never balloons past the 3D faces
   const corners = [];
   for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push(apply(R, [x, y, z]).map((c) => c * h * (1 - k)));
@@ -894,29 +899,69 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
     paintFace(ctx, st, value || st.bundle ? f.value : null, { light, pips: n[2] > 0.28, glow, px: h / 50, t, solid: true });
     ctx.restore();
   }
+  if (turned) spinProps(ctx, st, turned, h, true);
   if (pop > 0) propAt('front');
   ctx.restore();
   if (st.sparks && tilt > 0) diceSparks(ctx, cx, cy, size, st.sparks, t, tilt * alpha);
 }
 
 
-// A painted dice's own ears, tail… (die_props in its folder): a picture behind the dice, growing out
-// from its middle. `at`: where the whole picture sits, in face units (x, y, width, height).
-function propPicture(ctx, st, k, at) {
+// A painted dice's own ears, tail… (die_props in its folder): one picture behind the dice. `propsAt`
+// in DICE_STYLES: where the whole picture sits, in face units (x, y, width, height).
+function propPicture(ctx, st) {
   const img = bundleDieImg(st.bundle, 'die_props');
-  if (!img) return;
-  ctx.save();
-  ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
-  ctx.drawImage(img, ...at);
-  ctx.restore();
+  if (img) ctx.drawImage(img, ...st.propsAt);
 }
 
-// ---------- dice props ----------
-// What makes each dice more than a painted cube: things that stick out of it and move (art.prop
-// in DICE_STYLES). Drawn in the face's own frame (-50..50, y down), in two halves: 'back' before
-// the dice (ears, wings, rays behind it) and 'front' after it (whiskers, drips, a crown on top).
-// t: seconds. k: 0..1 as they pop out when a tumbling dice lands (1 at rest).
-export const INK = '#2a1838';
+// The same picture on the tumbling cube, cut into its parts (`parts` in DICE_STYLES: each ear, the
+// tail…). A part is fixed to the middle of its side of the cube and points out of it (`out`), but
+// always shows you its full width (`across`), so an ear looks solid from every angle instead of
+// thinning to a line. Drawn over the cube when its side is turned towards you, behind it (`front`
+// false) when turned away. `R`: how the cube is turned; at rest this is exactly propPicture, so
+// nothing jumps as it lands.
+const PROP_OUT = {
+  top: { out: [0, -1, 0], across: [1, 0, 0] },
+  left: { out: [-1, 0, 0], across: [0, 1, 0] },
+  right: { out: [1, 0, 0], across: [0, 1, 0] },
+};
+function spinProps(ctx, st, R, h, front) {
+  const img = bundleDieImg(st.bundle, 'die_props');
+  if (!img) return;
+  const [X, Y, W, H] = st.propsAt;
+  const sx = img.naturalWidth / W;
+  const sy = img.naturalHeight / H;
+  const k = h / 50;
+  for (const { side, from, to } of st.parts) {
+    const { out, across } = PROP_OUT[side];
+    const o = apply(R, out);
+    if (o[2] > 0.001 !== front) continue;
+    const a = apply(R, across);
+    const mid = (from + to) / 2;
+    // where it's fixed: the middle of that side, `mid` along it
+    const px = (o[0] * 50 + a[0] * mid) * k;
+    const py = (o[1] * 50 + a[1] * mid) * k;
+    const len = Math.hypot(o[0], o[1]);
+    const dir = len > 0.001 ? [o[0] / len, o[1] / len] : [out[0], out[1]];
+    const reach = Math.max(len, 0.3); // pointing straight at you it still shows a little
+    let w = [-dir[1], dir[0]];
+    if (w[0] * a[0] + w[1] * a[1] < 0) w = [-w[0], -w[1]];
+    const tuck = front ? 0 : 3; // behind the cube, its foot reaches in under the edge
+    ctx.save();
+    if (side === 'top') {
+      ctx.transform(w[0] * k, w[1] * k, -dir[0] * reach * k, -dir[1] * reach * k, px, py);
+      const b = -50 + tuck - Y; // the picture's height above the cube
+      ctx.drawImage(img, (from - X) * sx, 0, (to - from) * sx, b * sy, from - mid, -b + tuck, to - from, b);
+    } else {
+      const s = side === 'left' ? -1 : 1;
+      ctx.transform(dir[0] * s * reach * k, dir[1] * s * reach * k, w[0] * k, w[1] * k, px, py);
+      const l = s < 0 ? X : 50 - tuck;
+      const b = s < 0 ? -50 + tuck - X : X + W - l;
+      ctx.drawImage(img, (l - X) * sx, (from - Y) * sy, b * sx, (to - from) * sy, l - 50 * s, from - mid, b, to - from);
+    }
+    ctx.restore();
+  }
+}
+
 export const DICE_PROPS = {
   // A blossoming twig over the top corner, and petals drifting down past the dice (sakura)
   sakura(ctx, st, t, part, k) {
@@ -1127,8 +1172,8 @@ export const DICE_PROPS = {
     }
   },
   // Cat: ears that twitch, whiskers, and a tail that swishes
-  cat(ctx, st, t, part, k) {
-    if (part === 'back') propPicture(ctx, st, k, [-81.1, -88.5, 168.7, 160.1]);
+  cat(ctx, st, t, part) {
+    if (part === 'back') propPicture(ctx, st);
   },
   // Candy: a sweet in its wrapper, twisted at both ends
   candy(ctx, st, t, part, k) {

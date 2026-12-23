@@ -8,7 +8,8 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 - `dice-cat` is painted (`bundles/epic/cat/die_*.webp`): one empty front view by Gemini, cut up by script; the
   paw print dots of all six sides are added by script. `die_props` holds what sticks out (ears, tail,
-  whiskers), drawn behind the dice by `propPicture`; `ownProps` shows it on the waiting "?" dice too.
+  whiskers), drawn behind the dice by `propPicture`; `ownProps` shows it on the
+  waiting "?" dice too and turns it with the rolling cube (`spinProps`).
   The other dice drawn in code are to follow one at a time.
 
 ## 23 Dec 2026, Claude: new Samurai token (`claude/project-thread-85b9ke`)
