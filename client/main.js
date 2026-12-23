@@ -3915,6 +3915,7 @@ function renderPanel() {
       const card = document.createElement('div');
       card.className = 'seat';
       card.style.setProperty('--seat-color', col(colorName));
+      card.style.setProperty('--turn-order', i); // where the cards stand in one line, they follow the turns
       if (phase === 'playing' && (state.actor ?? state.turn) === i) card.classList.add('turn');
       if (s && !s.bot && me && s.userId === me.id) card.classList.add('me');
       if (s && !s.connected) card.classList.add('offline');
