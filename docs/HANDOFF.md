@@ -9,6 +9,8 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
   `token-space-odyssey` and `token-pharaohs-oasis`: the painted swirls, sparkles and glow are gone
   and the player's colour covers more of each piece. Gemini painted the red ones; the rest are
   recoloured by script. The bottle cap is drawn a little smaller (`TOKEN_SIZE`).
+- `token-star`, `token-gem` and `token-candy` are pictures now too (`bundles/rare/star|gem|candy`):
+  still pawns, with a big star, crystal or lollipop on top. The drawn ones show until they load.
 - Replaces the branch `claude/street-playground-clean`, which was never merged.
 
 ## 23 Dec 2026, Claude: clockwork on the Steampunk Workshop token (`claude/project-thread-85b9ke`)

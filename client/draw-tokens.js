@@ -469,10 +469,11 @@ export function pawnSprite(ctx, r, hex, skin, sign) {
 // What each token skin changes about the pawn.
 export const PAWN_STYLES = {
   'token-classic': {},
-  'token-star': { star: true },
-  'token-gem': { gem: true },
+  // (star, gem and stripes: the drawn pawns that stand in until their pictures have loaded)
+  'token-star': { bundle: 'rare/star', star: true },
+  'token-gem': { bundle: 'rare/gem', gem: true },
   'token-neon': { neon: true },
-  'token-candy': { stripes: true },
+  'token-candy': { bundle: 'rare/candy', stripes: true },
 
   // Whole new shapes instead of the pawn
   'token-checker': { shape: 'checker' },
@@ -585,7 +586,7 @@ export function paintPawn(ctx, r, hex, style, sign) {
       ctx.drawImage(img, -w / 2, top, w, h);
       return;
     }
-    return paintPawn(ctx, r, hex, {}, sign);
+    return paintPawn(ctx, r, hex, { ...style, bundle: null }, sign);
   }
   if (style.shape) return TOKEN_SHAPES[style.shape](ctx, r, hex, sign);
   const body = style.neon ? '#141724' : hex;
