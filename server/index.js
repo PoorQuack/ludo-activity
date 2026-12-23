@@ -595,7 +595,7 @@ const userSockets = new Map();
 const dev = new DevBook(DEV_FILE);
 // How players use the shop (shown on the Developer page)
 const funnel = new Funnel(FUNNEL_FILE);
-const store = new ProfileStore(DATA_FILE, { onChange: sendProfile, onBadge: (id, reached) => sendTo(id, { type: 'badges', reached }), freeShop: FREE_SHOP, freeFor: (id) => ADMIN_IDS.has(id) && dev.isFree(id) });
+const store = new ProfileStore(DATA_FILE, { onChange: sendProfile, onBadge: (id, reached) => sendTo(id, { type: 'badges', reached }), onTokenLevel: (id, up) => sendTo(id, { type: 'tokenLevel', ...up }), freeShop: FREE_SHOP, freeFor: (id) => ADMIN_IDS.has(id) && dev.isFree(id) });
 // Coin packs and coffees bought with real money through Discord (SHOP_SKUS in .env)
 const purchases = new Purchases({
   appId: CLIENT_ID,
@@ -1685,6 +1685,7 @@ wss.on('connection', (ws, req) => {
           }
         }
         else if (msg.op === 'equip') store.equip(ctx.user.id, msg.item);
+        else if (msg.op === 'look') store.setLook(ctx.user.id, String(msg.item || ''), Number(msg.level)); // a token that levels up
         // badges: the title under your name, and the badges pinned beside it
         else if (msg.op === 'title') store.setTitle(ctx.user.id, typeof msg.badge === 'string' ? msg.badge : '');
         else if (msg.op === 'pins') store.setPins(ctx.user.id, msg.pins);

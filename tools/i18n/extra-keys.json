@@ -1,6 +1,8 @@
 {
   "_why": "Text the extractor can't find on its own: names looked up at run time, and server messages with names in them.",
   "keys": [
+    "Striker",
+    "Captain",
     "Red",
     "Green",
     "Yellow",

@@ -1282,5 +1282,12 @@
   "Who can join": "参加できる人",
   "Game": "ゲーム",
   "Log in with Discord to add friends and send messages": "フレンド追加とメッセージ送信にはDiscordでログインしてください",
-  "Log in with Discord to add friends and keep your progress on every device.": "フレンドを追加し、どの端末でも進行状況を引き継ぐにはDiscordでログインしてください。"
+  "Log in with Discord to add friends and keep your progress on every device.": "フレンドを追加し、どの端末でも進行状況を引き継ぐにはDiscordでログインしてください。",
+  "Striker": "ストライカー",
+  "Captain": "キャプテン",
+  "Finish games against people with it on to unlock the next look.": "これを装備して人との対戦を最後までプレイすると、次の見た目が解放されます。",
+  "{item} levelled up: {level} unlocked!": "{item}がレベルアップ：{level}を解放！",
+  "Dotted": "水玉",
+  "Two-Tone": "ツートン",
+  "Marble": "大理石"
 }

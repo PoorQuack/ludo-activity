@@ -4,6 +4,7 @@
 import { openDemo } from './demo.js';
 import { BOARDS } from '../shared/board.js';
 import { ownsItem, rarityOf, setRarity, ITEMS, setPrice, SET_DISCOUNT, priceOf, currencyOf, inShop } from '../shared/shop.js';
+import { TOKEN_LEVELS, tokenLevel, wornLevel, lookOf } from '../shared/token-levels.js';
 import { passItemInfo } from '../shared/pass.js';
 import { moneyIcon } from './shop-ui.js';
 export { rarityOf };
@@ -66,6 +67,7 @@ function build() {
         <h2 class="item-title"></h2>
         <p class="item-desc"></p>
         <p class="item-note"></p>
+        <div class="item-levels hidden"></div>
         <div class="item-buy">
           <div class="item-price"></div>
           <div class="item-progress"><span><i></i></span><small></small></div>
@@ -113,7 +115,55 @@ function sceneRow(boardId) {
 }
 
 // What the player has on now: the demo dresses the rest of the scene in it
-const wearing = (profile) => ({ token: profile?.equipped?.token, dice: profile?.equipped?.dice, board: profile?.equipped?.board, taunt: profile?.equipped?.taunt });
+const wearing = (profile) => ({ token: lookOf(profile, profile?.equipped?.token), dice: profile?.equipped?.dice, board: profile?.equipped?.board, taunt: profile?.equipped?.taunt });
+
+// A token that levels up: its looks side by side. Tap one to see it big; one you have
+// unlocked goes on straight away.
+function levelRow(item, ctx) {
+  const box = el.querySelector('.item-levels');
+  const levels = item && TOKEN_LEVELS[item.id];
+  box.classList.toggle('hidden', !levels);
+  box.innerHTML = '';
+  if (!levels) return;
+  const { profile } = ctx;
+  const owned = ownsItem(profile, item.id);
+  const unlocked = owned ? tokenLevel(profile, item.id) : 0;
+  const games = profile?.uses?.[item.id] || 0;
+  const theme = profile?.equipped?.board || 'board-classic';
+  const row = document.createElement('div');
+  row.className = 'item-levels-row';
+  levels.forEach((level, i) => {
+    const locked = i >= unlocked;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `item-level${locked ? ' locked' : ''}`;
+    b.setAttribute('aria-pressed', String(open.look === level.look));
+    const canvas = document.createElement('canvas');
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = 72 * dpr;
+    canvas.height = 76 * dpr;
+    const c = canvas.getContext('2d');
+    c.scale(dpr, dpr);
+    drawToken(c, 36, 65, 23, playerColor(theme, 'red'), level.look, { sign: 'red' });
+    const name = document.createElement('b');
+    name.textContent = t(level.name);
+    const small = document.createElement('small');
+    small.textContent = !locked ? '✓' : level.games ? `🔒 ${Math.min(owned ? games : 0, level.games)}/${level.games}` : '🔒';
+    b.append(canvas, name, small);
+    b.addEventListener('click', () => {
+      open.look = level.look;
+      if (!locked && wornLevel(profile, item.id) !== i + 1) ctx.onLook(item, i + 1);
+      renderInfo();
+    });
+    row.appendChild(b);
+  });
+  box.appendChild(row);
+  if (unlocked < levels.length) {
+    const how = document.createElement('p');
+    how.textContent = t('Finish games against people with it on to unlock the next look.');
+    box.appendChild(how);
+  }
+}
 function tryButton(items) {
   const btn = el.querySelector('.item-try');
   btn.classList.toggle('hidden', !items);
@@ -124,7 +174,7 @@ function tryButton(items) {
 
 export function openItemView(item, ctx) {
   if (!el) build();
-  open = { item, ctx };
+  open = { item, ctx, look: item.type === 'token' ? lookOf(ctx.profile, item.id) : item.id };
   roll = null;
   buildStage(item, ctx.profile);
   renderInfo();
@@ -140,6 +190,8 @@ export function closeItemView() {
   anim = null;
   open = null;
 }
+// (token pictures arrive a moment after the row is first drawn)
+if (typeof window !== 'undefined') window.addEventListener('ludo-textures', () => open?.item && TOKEN_LEVELS[open.item.id] && levelRow(open.item, open.ctx));
 
 // The shop changed (bought, equipped, language): show the new state if it's open.
 export function refreshItemView(ctx) {
@@ -173,7 +225,8 @@ function renderInfo() {
   action.querySelector('span').textContent = t('Roll the dice');
   action.onclick = startRoll;
   // "Try it": the whole of what it does, on a board (the rest of the look is what you have on)
-  tryButton(['token', 'dice', 'board', 'taunt'].includes(type) ? { ...wearing(profile), [type]: item.id } : null);
+  tryButton(['token', 'dice', 'board', 'taunt'].includes(type) ? { ...wearing(profile), [type]: open.look } : null);
+  levelRow(item, ctx);
 
   const owned = ownsItem(profile, item.id);
   const equipped = profile?.equipped?.[item.type] === item.id;
@@ -266,6 +319,7 @@ function renderInfo() {
 
 // A set: what's in it, what it would cost apart, and the set discount off that.
 function renderSetInfo() {
+  levelRow(null);
   sceneRow(open.item.items.find((id) => id.startsWith('board-')));
   const { item: set, ctx } = open;
   const { profile, freeShop } = ctx;
@@ -387,7 +441,7 @@ function buildStage(item, profile) {
     c.clearRect(0, 0, w, h);
     if (pieces) drawSet(c, w, h, pieces, theme, now);
     else if (item.type === 'dice') drawOneDice(c, w, h, item.id, now);
-    else if (item.type === 'token') drawTokenRow(c, w, h, item.id, theme, now);
+    else if (item.type === 'token') drawTokenRow(c, w, h, open?.look || item.id, theme, now);
     else if (item.type === 'taunt') drawTauntPreview(c, item.id, w, h, now, { name: t('Blue') });
     else if (item.type === 'board') {
       const size = Math.min(w, h) - 16;

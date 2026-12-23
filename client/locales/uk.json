@@ -1282,5 +1282,12 @@
   "Who can join": "Хто може увійти",
   "Game": "Гра",
   "Log in with Discord to add friends and send messages": "Увійдіть через Discord, щоб додавати друзів і надсилати повідомлення",
-  "Log in with Discord to add friends and keep your progress on every device.": "Увійдіть через Discord, щоб додавати друзів і зберігати прогрес на всіх пристроях."
+  "Log in with Discord to add friends and keep your progress on every device.": "Увійдіть через Discord, щоб додавати друзів і зберігати прогрес на всіх пристроях.",
+  "Striker": "Нападник",
+  "Captain": "Капітан",
+  "Finish games against people with it on to unlock the next look.": "Дограйте партії проти людей із цією фішкою, щоб відкрити наступний вигляд.",
+  "{item} levelled up: {level} unlocked!": "{item}: новий рівень! Відкрито: {level}!",
+  "Dotted": "У горошок",
+  "Two-Tone": "Двоколірна",
+  "Marble": "Мармур"
 }

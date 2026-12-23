@@ -1826,6 +1826,15 @@ img[src*="/emotes/aliaa/"] { image-rendering: pixelated; }
 .item-scene-seg button { white-space: nowrap; font-size: 13px; padding: 8px 4px; }
 .item-try { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; padding: 8px 16px; font-weight: 700; }
 .item-try .ico { width: 17px; height: 17px; }
+/* A token that levels up: its looks side by side, the ones still locked dimmed */
+.item-levels-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.item-level { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px 8px; border: 2px solid transparent; border-radius: 12px; background: var(--panel-2); color: var(--text); font: inherit; cursor: pointer; }
+.item-level[aria-pressed='true'] { border-color: var(--gold); }
+.item-level canvas { width: 72px; height: 76px; }
+.item-level.locked canvas { opacity: 0.7; }
+.item-level b { font-size: 13px; overflow-wrap: anywhere; }
+.item-level small { font-size: 12px; font-weight: 700; color: var(--muted); }
+.item-levels p { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 /* "Try it": the item's whole act on a real board (demo.js) */
 .demo-view { z-index: 75; }
 .demo-card { position: relative; padding: 18px 18px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: none; width: auto; }

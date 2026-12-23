@@ -1282,5 +1282,12 @@
   "Who can join": "참가 가능한 사람",
   "Game": "게임",
   "Log in with Discord to add friends and send messages": "친구 추가와 메시지 전송은 Discord로 로그인해야 해요",
-  "Log in with Discord to add friends and keep your progress on every device.": "Discord로 로그인하면 친구를 추가하고 모든 기기에서 진행 상황을 이어갈 수 있어요."
+  "Log in with Discord to add friends and keep your progress on every device.": "Discord로 로그인하면 친구를 추가하고 모든 기기에서 진행 상황을 이어갈 수 있어요.",
+  "Striker": "스트라이커",
+  "Captain": "주장",
+  "Finish games against people with it on to unlock the next look.": "이 말을 장착하고 사람들과의 게임을 끝까지 플레이하면 다음 모습이 열려요.",
+  "{item} levelled up: {level} unlocked!": "{item} 레벨 업: {level} 잠금 해제!",
+  "Dotted": "물방울",
+  "Two-Tone": "투톤",
+  "Marble": "대리석"
 }

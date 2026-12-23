@@ -1282,5 +1282,12 @@
   "Who can join": "कौन जुड़ सकता है",
   "Game": "गेम",
   "Log in with Discord to add friends and send messages": "दोस्त जोड़ने और संदेश भेजने के लिए Discord से लॉग इन करें",
-  "Log in with Discord to add friends and keep your progress on every device.": "दोस्त जोड़ने और हर डिवाइस पर अपनी प्रगति बनाए रखने के लिए Discord से लॉग इन करें।"
+  "Log in with Discord to add friends and keep your progress on every device.": "दोस्त जोड़ने और हर डिवाइस पर अपनी प्रगति बनाए रखने के लिए Discord से लॉग इन करें।",
+  "Striker": "स्ट्राइकर",
+  "Captain": "कप्तान",
+  "Finish games against people with it on to unlock the next look.": "अगला लुक अनलॉक करने के लिए इसे लगाकर असली लोगों के साथ गेम पूरे करें।",
+  "{item} levelled up: {level} unlocked!": "{item} का लेवल बढ़ा: {level} अनलॉक हुआ!",
+  "Dotted": "बिंदीदार",
+  "Two-Tone": "दो-रंगा",
+  "Marble": "संगमरमर"
 }

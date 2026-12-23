@@ -1282,5 +1282,12 @@
   "Who can join": "谁可以加入",
   "Game": "游戏",
   "Log in with Discord to add friends and send messages": "用 Discord 登录后即可添加好友和发送消息",
-  "Log in with Discord to add friends and keep your progress on every device.": "用 Discord 登录即可添加好友，并在所有设备上保留你的进度。"
+  "Log in with Discord to add friends and keep your progress on every device.": "用 Discord 登录即可添加好友，并在所有设备上保留你的进度。",
+  "Striker": "前锋",
+  "Captain": "队长",
+  "Finish games against people with it on to unlock the next look.": "装备它与真人玩完对局，即可解锁下一个外观。",
+  "{item} levelled up: {level} unlocked!": "{item}升级了：已解锁{level}！",
+  "Dotted": "波点",
+  "Two-Tone": "双色",
+  "Marble": "大理石"
 }

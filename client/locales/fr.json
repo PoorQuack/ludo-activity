@@ -1282,5 +1282,12 @@
   "Who can join": "Qui peut rejoindre",
   "Game": "Partie",
   "Log in with Discord to add friends and send messages": "Connecte-toi avec Discord pour ajouter des amis et envoyer des messages",
-  "Log in with Discord to add friends and keep your progress on every device.": "Connecte-toi avec Discord pour ajouter des amis et garder ta progression sur tous tes appareils."
+  "Log in with Discord to add friends and keep your progress on every device.": "Connecte-toi avec Discord pour ajouter des amis et garder ta progression sur tous tes appareils.",
+  "Striker": "Attaquant",
+  "Captain": "Capitaine",
+  "Finish games against people with it on to unlock the next look.": "Termine des parties contre de vrais joueurs en le portant pour débloquer l’apparence suivante.",
+  "{item} levelled up: {level} unlocked!": "{item} passe au niveau supérieur : {level} débloqué !",
+  "Dotted": "À pois",
+  "Two-Tone": "Bicolore",
+  "Marble": "Marbre"
 }

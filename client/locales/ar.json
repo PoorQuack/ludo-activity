@@ -1282,5 +1282,12 @@
   "Who can join": "من يمكنه الانضمام",
   "Game": "اللعبة",
   "Log in with Discord to add friends and send messages": "سجّل الدخول عبر Discord لإضافة أصدقاء وإرسال الرسائل",
-  "Log in with Discord to add friends and keep your progress on every device.": "سجّل الدخول عبر Discord لإضافة أصدقاء والاحتفاظ بتقدّمك على كل أجهزتك."
+  "Log in with Discord to add friends and keep your progress on every device.": "سجّل الدخول عبر Discord لإضافة أصدقاء والاحتفاظ بتقدّمك على كل أجهزتك.",
+  "Striker": "المهاجم",
+  "Captain": "القائد",
+  "Finish games against people with it on to unlock the next look.": "أكمل مباريات ضد لاعبين حقيقيين وهي مُجهّزة لفتح المظهر التالي.",
+  "{item} levelled up: {level} unlocked!": "ارتفع مستوى {item}: تم فتح {level}!",
+  "Dotted": "منقّط",
+  "Two-Tone": "ثنائي اللون",
+  "Marble": "رخام"
 }

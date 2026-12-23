@@ -1282,5 +1282,12 @@
   "Who can join": "Kim katılabilir",
   "Game": "Oyun",
   "Log in with Discord to add friends and send messages": "Arkadaş eklemek ve mesaj göndermek için Discord ile giriş yap",
-  "Log in with Discord to add friends and keep your progress on every device.": "Arkadaş eklemek ve ilerlemeni her cihazda korumak için Discord ile giriş yap."
+  "Log in with Discord to add friends and keep your progress on every device.": "Arkadaş eklemek ve ilerlemeni her cihazda korumak için Discord ile giriş yap.",
+  "Striker": "Forvet",
+  "Captain": "Kaptan",
+  "Finish games against people with it on to unlock the next look.": "Sonraki görünümü açmak için bu piyonla gerçek kişilere karşı oyunları bitir.",
+  "{item} levelled up: {level} unlocked!": "{item} seviye atladı: {level} açıldı!",
+  "Dotted": "Puantiyeli",
+  "Two-Tone": "İki renkli",
+  "Marble": "Mermer"
 }

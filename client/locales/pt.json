@@ -1282,5 +1282,12 @@
   "Who can join": "Quem pode entrar",
   "Game": "Jogo",
   "Log in with Discord to add friends and send messages": "Entra com o Discord para adicionar amigos e enviar mensagens",
-  "Log in with Discord to add friends and keep your progress on every device.": "Entra com o Discord para adicionar amigos e manter o teu progresso em todos os dispositivos."
+  "Log in with Discord to add friends and keep your progress on every device.": "Entra com o Discord para adicionar amigos e manter o teu progresso em todos os dispositivos.",
+  "Striker": "Atacante",
+  "Captain": "Capitão",
+  "Finish games against people with it on to unlock the next look.": "Termine partidas contra pessoas usando este peão para desbloquear o próximo visual.",
+  "{item} levelled up: {level} unlocked!": "{item} subiu de nível: {level} desbloqueado!",
+  "Dotted": "Bolinhas",
+  "Two-Tone": "Bicolor",
+  "Marble": "Mármore"
 }

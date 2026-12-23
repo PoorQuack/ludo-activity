@@ -5,6 +5,7 @@ import path from 'node:path';
 import { randomInt } from 'node:crypto';
 import { BADGES, BADGES_BY_ID, BADGE_STATS, LEVELS, MAX_PINS, badgeValue, levelFor } from '../shared/badges.js';
 import { PASS_TIERS, PASS_XP, passRewards, seasonMonth, seasonEnd, tierFor, XP_PER_TIER } from '../shared/pass.js';
+import { TOKEN_LEVELS, tokenLevel } from '../shared/token-levels.js';
 import { FIRST_PACK_BONUS, ITEMS, STARTING_COINS, DEFAULT_EQUIPPED, DAILY_COIN_CAP, ownsItem, SETS_BY_ID, setsNow, setPrice, RETIRED, priceOf, currencyOf, inShop } from '../shared/shop.js';
 
 const SAVE_DELAY_MS = 1000;
@@ -35,10 +36,11 @@ const MIGRATIONS = [
 export const JOIN_REWARD = 100; // coins for joining our Discord server
 
 export class ProfileStore {
-  constructor(file, { onChange, onBadge, freeShop = false, freeFor = () => false, now = Date.now } = {}) {
+  constructor(file, { onChange, onBadge, onTokenLevel, freeShop = false, freeFor = () => false, now = Date.now } = {}) {
     this.file = file;
     this.onChange = onChange || (() => {});
     this.onBadge = onBadge || (() => {}); // (id, [{ badge, level, coins }]) when badge levels are reached
+    this.onTokenLevel = onTokenLevel || (() => {}); // (id, { item, level }) when a token levels up (shared/token-levels.js)
     this.freeShop = freeShop; // testing: everything costs 0
     this.freeFor = freeFor; // the owner's own free-shop switch (server/dev.js)
     this.now = now;
@@ -549,7 +551,7 @@ export class ProfileStore {
   }
 
   // Record every finished non-rigged game (both against people and against bots) for player profile totals.
-  recordGame(id, { won = false, vsBotsOnly = false, captures = 0, sixes = 0 } = {}) {
+  recordGame(id, { won = false, vsBotsOnly = false, captures = 0, sixes = 0, quit = false } = {}) {
     if (!id || String(id).startsWith('guest-')) return;
     const p = this.peek(id);
     if (!p) return;
@@ -560,7 +562,31 @@ export class ProfileStore {
       if (won) p.played.botWins += 1;
       p.played.botCaptures += Math.max(0, Number(captures) || 0);
       p.played.botSixes += Math.max(0, Number(sixes) || 0);
-    }
+    } else if (!quit) this.usedToken(id, p.equipped.token);
+    this.changed(id);
+  }
+
+  // A game against people played to the end with this token on: some tokens level up with use
+  usedToken(id, token) {
+    if (!TOKEN_LEVELS[token]) return;
+    const p = this.get(id);
+    const before = tokenLevel(p, token);
+    p.uses[token] = (p.uses[token] || 0) + 1;
+    const level = tokenLevel(p, token);
+    if (level === before) return;
+    delete p.looks[token]; // the new look goes on by itself
+    this.changed(id);
+    this.onTokenLevel(id, { item: token, level });
+  }
+
+  // Wear an earlier level of a token (or go back to the newest)
+  setLook(id, token, level) {
+    const p = this.get(id);
+    if (!TOKEN_LEVELS[token] || !ownsItem(p, token)) throw new Error("You don't own that yet");
+    const max = tokenLevel(p, token);
+    if (!Number.isInteger(level) || level < 1 || level > max) throw new Error("You don't own that yet");
+    if (level === max) delete p.looks[token];
+    else p.looks[token] = level;
     this.changed(id);
   }
 
@@ -714,6 +740,14 @@ function normalize(p) {
   // Real-money gem packs bought so far (the first one is doubled), and the once-only Starter Pack
   const packs = Number.isInteger(p.packs) && p.packs > 0 ? p.packs : 0;
   const starter = p.starter === true;
+  // Tokens that level up: games played with each one on, and an earlier look picked over the newest
+  const uses = {};
+  const looks = {};
+  for (const token of Object.keys(TOKEN_LEVELS)) {
+    if (Number.isInteger(p.uses?.[token]) && p.uses[token] > 0) uses[token] = p.uses[token];
+    const look = p.looks?.[token];
+    if (Number.isInteger(look) && look >= 1 && look < tokenLevel({ uses }, token)) looks[token] = look;
+  }
   const nonNeg = (v) => (Number.isInteger(v) && v >= 0 ? v : 0);
   const played = {
     games: nonNeg(p.played?.games),
@@ -723,7 +757,7 @@ function normalize(p) {
     botCaptures: nonNeg(p.played?.botCaptures),
     botSixes: nonNeg(p.played?.botSixes),
   };
-  const profile = { coins: Number.isFinite(p.coins) ? p.coins : STARTING_COINS, gems, earned, owned, equipped: { ...DEFAULT_EQUIPPED }, invite, daily, streak, ref, bought, stats, played, badges, title, pins, pass, passUntil, packs, starter, ...(p.joinPaid ? { joinPaid: true } : {}) };
+  const profile = { coins: Number.isFinite(p.coins) ? p.coins : STARTING_COINS, gems, earned, owned, equipped: { ...DEFAULT_EQUIPPED }, invite, daily, streak, ref, bought, stats, played, badges, title, pins, pass, passUntil, packs, starter, uses, looks, ...(p.joinPaid ? { joinPaid: true } : {}) };
   for (const [type, id] of Object.entries(p.equipped || {})) {
     if (ITEMS[id]?.type === type && ownsItem(profile, id)) profile.equipped[type] = id;
   }
