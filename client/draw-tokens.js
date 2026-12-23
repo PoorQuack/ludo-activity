@@ -494,7 +494,7 @@ export const PAWN_STYLES = {
   'token-turtle-lotus': { bundle: 'epic/turtle_lotus' },
   'token-pirates-cove': { bundle: 'epic/pirates_cove' },
   'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', frames: 8 },
-  'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', fx: 'glitter' },
+  'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', frames: 8 },
   // Battle Pass Season 1: painted pictures, one per colour
   'token-samurai': { shape: 'samurai' },
   'token-football': { shape: 'football' },
@@ -570,7 +570,7 @@ export function paintPawn(ctx, r, hex, style, sign) {
     const fancy = /^(epic|legendary)\//.test(style.bundle);
     if (fancy) bundleTokenPic(style.bundle, 'vfx_aura');
     // effects are for Epic and Legendary only: Common and Rare tokens get no glow behind them
-    // (nor do animated ones: their fire is painted into the picture)
+    // (nor do animated ones: their light is painted into the picture)
     const glow = fancy && !style.frames ? bundleTokenPic(style.bundle, 'token_glow') : null;
     const img = bundleTokenPic(style.bundle, `token_${col}`);
     if (img) {
@@ -835,7 +835,7 @@ function bundleScale(dir, img = null) {
 
 // Bundles whose token pictures were replaced under the same name: a new address, so nobody keeps
 // seeing the old ones from a cache (Discord loads them through its own proxy). Raise it each time.
-const TOKEN_ART = { 'legendary/celestial_olympus': 2 };
+const TOKEN_ART = { 'legendary/celestial_olympus': 2, 'legendary/steampunk_workshop': 2 };
 function bundleTokenPic(dir, file) {
   const key = `bundle/${dir}/${file}`;
   let img = pictureArt[key];
