@@ -3,6 +3,7 @@ import { resolveMentions } from '../shared/mentions.js';
 import { randomInt } from 'node:crypto';
 import { MODES, boardFor, teamsOf } from '../shared/board.js';
 import { DEFAULT_EQUIPPED, EMOTE_SLUGS, ITEMS, REWARDS, STAKES, ownsItem, potFee, potSplit } from '../shared/shop.js';
+import { lookOf } from '../shared/token-levels.js';
 import { newTokens, legalMoves, applyMove, chooseBotMove, bestBotScore, progressShare, BOT_LEVELS } from './rules.js';
 import { makeReplySnapshot, toggleReaction } from '../shared/chat.js';
 import { cleanText } from './filter.js';
@@ -1168,6 +1169,7 @@ export class Room {
         this.profiles.recordGame(this.seats[s].userId, {
           won,
           vsBotsOnly,
+          quit: this.forfeited.includes(s),
           captures: this.captures[s] || 0,
           sixes: this.tally[s]?.six || 0,
         });
@@ -1544,7 +1546,8 @@ export class Room {
   }
 
   equipped(userId) {
-    return this.profiles?.peek(userId)?.equipped || DEFAULT_EQUIPPED;
+    const p = this.profiles?.peek(userId);
+    return p?.equipped ? { ...p.equipped, token: lookOf(p, p.equipped.token) } : DEFAULT_EQUIPPED; // (a token that levels up: the look they wear)
   }
 
   requirePhase(phase) {

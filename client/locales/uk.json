@@ -362,7 +362,7 @@
   "Gilded scarab jewels perched atop desert pedestals.": "Позолочені скарабеї з коштовностями на пустельних п’єдесталах.",
   "Gladiator": "Гладіатор",
   "Global": "Загальний",
-  "Gloves, boots, a whistle, the flag and the cup: each colour its own piece of the match. Battle Pass Season 1 only.": "Рукавиці, бутси, свисток, прапорець і кубок: у кожного кольору своя частина матчу. Лише Бойова перепустка, сезон 1.",
+  "A star striker in mid-kick, wearing your colour. Battle Pass Season 1 only.": "Зірковий нападник у момент удару, у формі твого кольору. Лише Бойова перепустка, сезон 1.",
   "Glowing potion flasks set on rune-carved pedestals.": "Сяючі колби з зіллям на рунних постаментах.",
   "Goes straight to the developer.": "Одразу надходить розробнику.",
   "Gold": "Золото",
@@ -1282,5 +1282,12 @@
   "Who can join": "Хто може увійти",
   "Game": "Гра",
   "Log in with Discord to add friends and send messages": "Увійдіть через Discord, щоб додавати друзів і надсилати повідомлення",
-  "Log in with Discord to add friends and keep your progress on every device.": "Увійдіть через Discord, щоб додавати друзів і зберігати прогрес на всіх пристроях."
+  "Log in with Discord to add friends and keep your progress on every device.": "Увійдіть через Discord, щоб додавати друзів і зберігати прогрес на всіх пристроях.",
+  "Striker": "Нападник",
+  "Captain": "Капітан",
+  "Finish games against people with it on to unlock the next look.": "Дограйте партії проти людей із цією фішкою, щоб відкрити наступний вигляд.",
+  "{item} levelled up: {level} unlocked!": "{item}: новий рівень! Відкрито: {level}!",
+  "Dotted": "У горошок",
+  "Two-Tone": "Двоколірна",
+  "Marble": "Мармур"
 }

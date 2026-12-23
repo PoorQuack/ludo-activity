@@ -362,7 +362,7 @@
   "Gilded scarab jewels perched atop desert pedestals.": "Escaravelhos dourados com joias no topo de pedestais.",
   "Gladiator": "Gladiador",
   "Global": "Global",
-  "Gloves, boots, a whistle, the flag and the cup: each colour its own piece of the match. Battle Pass Season 1 only.": "Luvas, chuteiras, apito, bandeira e taça: cada cor uma peça da partida. Só no Passe de Batalha Temporada 1.",
+  "A star striker in mid-kick, wearing your colour. Battle Pass Season 1 only.": "Um craque no meio do remate, com a sua cor. Só no Passe de Batalha Temporada 1.",
   "Glowing potion flasks set on rune-carved pedestals.": "Frascos de poção brilhantes sobre bases rúnicas.",
   "Goes straight to the developer.": "Vai direto para o desenvolvedor.",
   "Gold": "Ouro",
@@ -1282,5 +1282,12 @@
   "Who can join": "Quem pode entrar",
   "Game": "Jogo",
   "Log in with Discord to add friends and send messages": "Entra com o Discord para adicionar amigos e enviar mensagens",
-  "Log in with Discord to add friends and keep your progress on every device.": "Entra com o Discord para adicionar amigos e manter o teu progresso em todos os dispositivos."
+  "Log in with Discord to add friends and keep your progress on every device.": "Entra com o Discord para adicionar amigos e manter o teu progresso em todos os dispositivos.",
+  "Striker": "Atacante",
+  "Captain": "Capitão",
+  "Finish games against people with it on to unlock the next look.": "Termine partidas contra pessoas usando este peão para desbloquear o próximo visual.",
+  "{item} levelled up: {level} unlocked!": "{item} subiu de nível: {level} desbloqueado!",
+  "Dotted": "Bolinhas",
+  "Two-Tone": "Bicolor",
+  "Marble": "Mármore"
 }

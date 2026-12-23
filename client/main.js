@@ -7,6 +7,7 @@ import { TAUNT_FX } from './taunts.js';
 import { setSceneLighting, setSceneMode, sceneSwitch } from './scene.js';
 import { renderProfile, lookHtml, medalHtml } from './profile.js';
 import { playerLevel, BADGES, BADGES_BY_ID, LEVELS, levelFor } from '../shared/badges.js';
+import { TOKEN_LEVELS, lookOf } from '../shared/token-levels.js';
 import { openItemView, refreshItemView, closeItemView } from './item-view.js';
 import { D20 } from './d20.js';
 import { openCoinStore, preloadPrices, refreshCoinStore, gemsInMoney, paidPrice } from './coin-store.js';
@@ -323,6 +324,13 @@ function connect() {
         if (!b) continue;
         const lv = t(['Bronze', 'Silver', 'Gold'][r.level - 1]);
         toast(`${b.icon} ${t('Badge: {badge} ({level})! +{n} coins', { badge: t(b.name), level: lv, n: r.coins })}${r.level === 3 ? ` · ${t('New title unlocked')}` : ''}`, 'ok', 6000);
+      }
+    }
+    else if (msg.type === 'tokenLevel') {
+      const level = TOKEN_LEVELS[msg.item]?.[msg.level - 1];
+      if (level) {
+        sfx('home');
+        toast(`⬆️ ${t('{item} levelled up: {level} unlocked!', { item: t(ITEMS[msg.item].name), level: t(level.name) })}`, 'ok', 6000);
       }
     }
     else if (msg.type === 'rooms') {
@@ -3189,6 +3197,10 @@ function shopContext() {
       sendShop('equip', item.id);
       sfx('equip');
     },
+    onLook: (item, level) => {
+      sendShop('look', item.id, null, { level });
+      sfx('equip');
+    },
     onGetGems: (need = 0) => openGemStore(need),
     avatar: me?.avatar || null,
     canClaim: (item) => !!passClaimTarget(item),
@@ -3392,7 +3404,7 @@ let menuWait = 0; // between moves: a timer, not a frame loop
 
 const menuLook = () => ({
   board: myTheme() || 'board-classic',
-  token: profile?.equipped?.token || 'token-classic',
+  token: lookOf(profile, profile?.equipped?.token || 'token-classic'),
   dice: profile?.equipped?.dice || 'dice-classic',
 });
 
@@ -3428,7 +3440,7 @@ function captionMenuBoard(look) {
   const name = (id) => escapeHtml(t(ITEMS[id]?.name || ''));
   menuBoardCaption.innerHTML = `<span>${t('{board} board · {token} tokens · {dice} dice', {
     board: `<b>${name(look.board)}</b>`,
-    token: `<b>${name(look.token)}</b>`,
+    token: `<b>${name(profile?.equipped?.token || 'token-classic')}</b>`, // (its name, whatever its level)
     dice: `<b>${name(look.dice)}</b>`,
   })}</span><span class="hero-change">${t('Change in the Shop')} →</span>`;
 }

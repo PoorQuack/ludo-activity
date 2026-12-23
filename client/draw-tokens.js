@@ -488,8 +488,8 @@ export const PAWN_STYLES = {
   'token-cat': { bundle: 'epic/cat', shape: 'cat', plain: true },
   'token-robot': { bundle: 'epic/robot', shape: 'robot', plain: true },
   'token-penguin': { bundle: 'epic/penguin', shape: 'penguin', plain: true },
-  'token-sakura': { bundle: 'epic/sakura' }, // kokeshi dolls in kimono (was the drawn blossom pawn: shape 'sakura')
-  'token-dino': { shape: 'dino' },
+  'token-sakura': { bundle: 'epic/sakura', plain: true }, // a kokeshi doll in a kimono (was the drawn blossom pawn: shape 'sakura')
+  'token-dino': { bundle: 'epic/dino', shape: 'dino', plain: true }, // a different dinosaur for each colour
   // Cosmetic bundle tokens: /bundles/<tier>/<dir>/token_<col>.webp + token_glow.webp
   'token-woodland-grove': { bundle: 'common/woodland_grove' },
   'token-street-playground': { bundle: 'common/street_playground' },
@@ -503,10 +503,12 @@ export const PAWN_STYLES = {
   'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', frames: 16, frameMs: 170 },
   // Battle Pass Season 1: painted pictures, one per colour
   'token-samurai': { shape: 'samurai' },
-  'token-football': { shape: 'football' },
+  'token-football': { bundle: 'epic/football', plain: true }, // a striker in mid-kick
+  'token-football-2': { bundle: 'epic/football_2', plain: true }, // …and its later looks (shared/token-levels.js):
+  'token-football-3': { bundle: 'epic/football_3', plain: true }, // the captain, and the champion with the cup
   // Legendary: a figure of their own, with an effect that moves (TOKEN_FX), and a way of their
   // own of going back to base when captured (TOKEN_SIGNATURES in skins.js)
-  'token-crown': { shape: 'king', fx: 'glitter' },
+  'token-crown': { bundle: 'legendary/royal', shape: 'king', frames: 20, plain: true }, // a crown floating over its cushion
   'token-rocket': { shape: 'rocket', fx: 'thrust' },
   'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
   'token-dragon': { shape: 'dragon', fx: 'wings' },
@@ -531,7 +533,6 @@ export const TOKEN_MARKS = {
   sakura: { y: 0.5, x: 0, size: 0.62 },
   dino: { y: 0.95, x: 0, size: 0.6 },
   samurai: { y: 0.35, x: 0, size: 0.6 },
-  football: { y: 0.3, x: 0, size: 0.6 },
   ufo: { y: 0.95, x: 0, size: 0.6 },
   dragon: { y: 0.6, x: 0, size: 0.7 },
 };
@@ -730,23 +731,6 @@ export function eye(ctx, x, y, w, h, look = 0) {
   ctx.fill();
 }
 
-// The Dino tokens are painted pictures, one dinosaur per colour, each on its own pedestal:
-// a triceratops for red (orange too), a T. rex for green (purple too), a long-neck for yellow
-// and a stegosaurus with crystal plates for blue. They load once; until they have, the token
-// is drawn (dinoDrawn), and when one arrives the cached token pictures are thrown away.
-const dinoArt = {};
-function dinoPicture(name) {
-  const file = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(name) ? name : 'green';
-  let img = dinoArt[file];
-  if (!img) {
-    if (typeof Image === 'undefined') return null;
-    img = dinoArt[file] = new Image();
-    img.onload = () => pawnSprites.clear();
-    img.src = `/tokens/dino-${file}.webp`;
-  }
-  return img.complete && img.naturalWidth ? img : null;
-}
-
 // The Legendary Dragon tokens: majestic 3D miniature figurines of elder dragons perched on obsidian pedestals
 const dragonArt = {};
 function dragonPicture(name) {
@@ -805,7 +789,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/turtle_lotus': 0.82 };
+const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/football_2': 0.95, 'epic/football_3': 0.98, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
@@ -845,6 +829,7 @@ function bundleScale(dir, img = null) {
 // Bundles whose token pictures were replaced under the same name: a new address, so nobody keeps
 // seeing the old ones from a cache (Discord loads them through its own proxy). Raise it each time.
 const TOKEN_ART = {
+  'epic/sakura': 2,
   'epic/turtle_lotus': 2,
   'epic/mystic_alchemy': 2,
   'epic/christmas_holiday': 2,
@@ -917,21 +902,9 @@ export const TOKEN_SHAPES = {
     if (!img) return paintPawn(ctx, r, hex, {}, sign);
     drawPicture(ctx, r, img, 2.5);
   },
-  football(ctx, r, hex, sign) {
-    const img = tokenPicture('football', sign);
-    if (!img) return paintPawn(ctx, r, hex, {}, sign);
-    drawPicture(ctx, r, img, 2.7);
-  },
-  dino(ctx, r, hex, sign) {
-    const img = dinoPicture(sign);
-    if (!img) return TOKEN_SHAPES.dinoDrawn(ctx, r, hex);
-    const h = r * 2.8;
-    const w = (h * img.naturalWidth) / img.naturalHeight;
-    ctx.drawImage(img, -w / 2, -h + r * 0.28, w, h);
-  },
   // (stand-in while the picture loads) A little dinosaur sitting up in the player's colour: a
   // pale belly, a big friendly eye, tiny arms, and crystal points down its back and tail
-  dinoDrawn(ctx, r, hex) {
+  dino(ctx, r, hex) {
     outline(ctx, r, hex);
     const dark = mix(hex, '#000000', 0.4);
     const crystal = (x, y, h, w, rot) => {

@@ -4,6 +4,27 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: tokens that level up, Football first (`claude/project-thread-85b9ke`)
+- `shared/token-levels.js`: a token can have levels, each a new look after a number of games
+  against people finished with it on. `token-football`: Striker, Captain (15), Champion (40).
+- A look (`token-football-2`, `-3`) is only a drawing in `PAWN_STYLES`, never an item: profiles
+  keep the item id in `equipped`, games in `uses` and an earlier look they picked in `looks`. The
+  room sends everyone the look. To add a level to another token: its pictures, a `PAWN_STYLES`
+  line, a line in `TOKEN_LEVELS`, and the level's name in `tools/i18n/extra-keys.json`.
+
+## 23 Dec 2026, Claude: Sakura, Football and Dino tokens redrawn (`claude/project-thread-85b9ke`)
+- `token-sakura` (one doll, on the dark stone podium) and `token-football` (a striker in mid-kick
+  for every colour, `bundles/epic/football`; was a different object per colour). New shop text for
+  Football in all languages. `client/public/tokens/football-*.webp` are no longer used.
+- `token-dino` (`bundles/epic/dino`) is a different dinosaur for each colour: triceratops, T. rex,
+  long-neck, stegosaurus, ankylosaurus, pterodactyl (red, green, yellow, blue, orange, purple).
+  All six pictures share one frame, so the podiums line up. `tokens/dino-*.webp` are unused now.
+
+## 23 Dec 2026, Claude: new Royal token (`claude/project-thread-85b9ke`)
+- `token-crown` is a crown floating over a velvet cushion (`bundles/legendary/royal`), 20 frames of
+  110 ms: the crown bobs, a glint crosses it and the tassels swing. Gemini painted one still red
+  picture; the movement and the other colours are made by script. The gold glitter is off.
+
 ## 23 Dec 2026, Claude: rarity follows looks (`claude/project-thread-85b9ke`)
 - The owner's rule: Common is the basic model with a small change, Rare is changed more but still
   the basic model, Epic is a different shape and theme, Legendary has animation and effects.

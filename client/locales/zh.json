@@ -362,7 +362,7 @@
   "Gilded scarab jewels perched atop desert pedestals.": "沙漠底座上的镀金圣甲虫宝石。",
   "Gladiator": "角斗士",
   "Global": "全球",
-  "Gloves, boots, a whistle, the flag and the cup: each colour its own piece of the match. Battle Pass Season 1 only.": "手套、球鞋、哨子、角旗和奖杯：每种颜色是比赛的一部分。仅限战斗通行证第1赛季。",
+  "A star striker in mid-kick, wearing your colour. Battle Pass Season 1 only.": "身穿你的颜色、正在射门的明星前锋。仅限战斗通行证第1赛季。",
   "Glowing potion flasks set on rune-carved pedestals.": "符文底座上闪耀的魔药瓶。",
   "Goes straight to the developer.": "直接发送给开发者。",
   "Gold": "金",
@@ -1282,5 +1282,12 @@
   "Who can join": "谁可以加入",
   "Game": "游戏",
   "Log in with Discord to add friends and send messages": "用 Discord 登录后即可添加好友和发送消息",
-  "Log in with Discord to add friends and keep your progress on every device.": "用 Discord 登录即可添加好友，并在所有设备上保留你的进度。"
+  "Log in with Discord to add friends and keep your progress on every device.": "用 Discord 登录即可添加好友，并在所有设备上保留你的进度。",
+  "Striker": "前锋",
+  "Captain": "队长",
+  "Finish games against people with it on to unlock the next look.": "装备它与真人玩完对局，即可解锁下一个外观。",
+  "{item} levelled up: {level} unlocked!": "{item}升级了：已解锁{level}！",
+  "Dotted": "波点",
+  "Two-Tone": "双色",
+  "Marble": "大理石"
 }

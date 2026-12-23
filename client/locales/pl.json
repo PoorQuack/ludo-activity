@@ -362,7 +362,7 @@
   "Gilded scarab jewels perched atop desert pedestals.": "Złocone skarabeusze z klejnotami na pustynnych cokołach.",
   "Gladiator": "Gladiator",
   "Global": "Globalny",
-  "Gloves, boots, a whistle, the flag and the cup: each colour its own piece of the match. Battle Pass Season 1 only.": "Rękawice, korki, gwizdek, chorągiewka i puchar: każdy kolor to inna część meczu. Tylko Przepustka Bojowa, sezon 1.",
+  "A star striker in mid-kick, wearing your colour. Battle Pass Season 1 only.": "Gwiazda ataku w trakcie strzału, w twoim kolorze. Tylko Przepustka Bojowa, sezon 1.",
   "Glowing potion flasks set on rune-carved pedestals.": "Świecące fiolki eliksirów na runicznych podstawkach.",
   "Goes straight to the developer.": "Trafia prosto do twórcy.",
   "Gold": "Złoto",
@@ -1282,5 +1282,12 @@
   "Who can join": "Kto może dołączyć",
   "Game": "Gra",
   "Log in with Discord to add friends and send messages": "Zaloguj się przez Discorda, aby dodawać znajomych i wysyłać wiadomości",
-  "Log in with Discord to add friends and keep your progress on every device.": "Zaloguj się przez Discorda, aby dodawać znajomych i zachować postępy na każdym urządzeniu."
+  "Log in with Discord to add friends and keep your progress on every device.": "Zaloguj się przez Discorda, aby dodawać znajomych i zachować postępy na każdym urządzeniu.",
+  "Striker": "Napastnik",
+  "Captain": "Kapitan",
+  "Finish games against people with it on to unlock the next look.": "Kończ gry z ludźmi z tym pionkiem, aby odblokować następny wygląd.",
+  "{item} levelled up: {level} unlocked!": "{item} awansuje: odblokowano {level}!",
+  "Dotted": "W kropki",
+  "Two-Tone": "Dwukolorowy",
+  "Marble": "Marmur"
 }
