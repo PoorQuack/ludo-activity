@@ -83,3 +83,16 @@ test('Impossible gets a little luck with the dice, the others none', () => {
   assert.ok(lucky > fair + 0.025, `impossible 6s: ${lucky} vs ${fair}`);
   assert.ok(lucky < 0.3, 'only a slight edge');
 });
+
+test('Bot Neko always plays with the slime token and dice', () => {
+  const room = new Room('t', { delays: { bot: 60_000, timeout: 60_000 } });
+  const host = { id: 'h', name: 'H' };
+  room.connect(host);
+  room.host(host);
+  room.sit(host, 1);
+  room.addBot(host, 0);
+  const seat = room.snapshot().seats[0];
+  assert.equal(seat.name, 'Bot Neko');
+  assert.equal(seat.skins.token, 'token-slime');
+  assert.equal(seat.skins.dice, 'dice-slime');
+});
