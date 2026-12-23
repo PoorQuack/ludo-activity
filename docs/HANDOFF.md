@@ -4,6 +4,12 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: painted Classic dice (`claude/project-thread-85b9ke`)
+
+- `dice-classic` (everyone's default) is painted: `bundles/common/classic`, made like the Cat, without parts (`die_props`
+  isn't there and isn't asked for). It rolls as the soft cube. Sides seen almost edge-on fade out for all painted dice.
+- Arsonild's plan: dice from Common upwards (Classic, Wood, Midnight, then the five Rare). Common dice are plain cubes.
+
 ## 23 Dec 2026, Claude: animated UFO token (`claude/project-thread-85b9ke`)
 
 - `token-ufo` is a picture token (`bundles/legendary/ufo`, 48 frames in rows of 12, a 4 s loop): Arsonild's saucer over the

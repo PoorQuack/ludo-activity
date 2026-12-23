@@ -709,7 +709,10 @@ export function playerColor(themeId, name) {
 // sparks: the Legendary dice's effect, sparkles in these colours (a few at rest, a swirl when rolled).
 // prop: what sticks out of it and moves (DICE_PROPS in renderer.js): ears, flames, a crown…
 export const DICE_STYLES = {
-  'dice-classic': { face: '#f2eee4', shine: '#ffffff', edge: '#c8c0af', pip: '#242429', pips: 'inset' },
+  'dice-classic': {
+    bundle: 'common/classic', face: '#f2eee4', shine: '#ffffff', edge: '#c8c0af', pip: '#242429', pips: 'inset',
+    soft: true, line: '#7b6350', lit: '#ffffff', shade: '#cdbba6', // painted (its rolling cube: drawSoftCube)
+  },
   'dice-midnight': { face: '#151a3d', edge: '#3b4580', pip: '#ffe9a8', art: 'night', pips: 'glow', prop: 'moon' },
   'dice-wood': { face: '#c8935a', edge: '#7f5226', pip: '#3d2208', art: 'grain', pips: 'inset', prop: 'sprout' },
   // The Starter Pack's die: cut jade, the colour of Die Gems

@@ -886,7 +886,7 @@ function drawSoftCube(ctx, cx, cy, size, value, st, { spin, tilt, alpha, glow })
     const light = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
     ctx.save();
     ctx.transform((u[0] * h) / 50, (u[1] * h) / 50, (v[0] * h) / 50, (v[1] * h) / 50, n[0] * h, n[1] * h);
-    ctx.globalAlpha *= Math.min(1, n[2] * 5); // a side turning away melts into the round edge
+    ctx.globalAlpha *= Math.max(0, Math.min(1, (n[2] - 0.12) * 6)); // a side turning away melts into the round edge
     ctx.drawImage(img, -48, -48, 96, 96);
     // turned from the light: a warm shade of its own colour
     const dim = 0.5 * (1 - Math.min(1, light / 0.72));
@@ -1017,6 +1017,7 @@ const PROP_OUT = {
   bottom: { out: [0, 1, 0], across: [1, 0, 0] },
 };
 function spinProps(ctx, st, R, h, front) {
+  if (!st.parts) return;
   const img = bundleDieImg(st.bundle, 'die_props');
   if (!img) return;
   const [X, Y, W, H] = st.propsAt;
