@@ -735,7 +735,10 @@ export const DICE_STYLES = {
     bundle: 'rare/ice', face: '#7cc0ea', edge: '#4f96c4', pip: '#123e70', pipDark: '#0b2d4a', art: 'frost', pips: 'pearl',
     soft: true, line: '#1f5a88', lit: '#e6f8ff', shade: '#4a90c4',
   },
-  'dice-candy': { face: '#ffffff', edge: '#e4577f', pip: '#ff4f7b', pipColors: ['#ff5ca8', '#3fd8a4', '#ffd23f', '#5aa8ff', '#b07bff', '#ff8a3d'], art: 'peppermint', pips: 'candy', prop: 'candy' },
+  'dice-candy': {
+    bundle: 'rare/candy', face: '#f2809f', edge: '#e4577f', pip: '#c2185b', pipColors: ['#ff5ca8', '#3fd8a4', '#ffd23f', '#5aa8ff', '#b07bff', '#ff8a3d'], art: 'peppermint', pips: 'candy',
+    soft: true, line: '#5c0c30', lit: '#ffdce6', shade: '#b32650', dim: '#c97a92',
+  },
   'dice-emerald': { face: '#0f7a4c', edge: '#064a2c', pip: '#ffd86a', pipDark: '#9a6b00', art: 'stepcut', facets: ['#6ff0b0', '#1fae6e', '#08502f'], pips: 'pearl', prop: 'flash' },
   // The four corners of a Ludo board, in the Classic board's colours
   'dice-ludo': { face: '#ffffff', edge: '#cfc8b8', pip: '#ffffff', art: 'ludo', quads: ['#d24d47', '#2f9467', '#e2a92a', '#3a68c8'], pips: 'outlined', prop: 'pawn' },
