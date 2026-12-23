@@ -62,10 +62,11 @@ test('animated tokens have a strip of whole frames for every colour, shaped like
   };
   const animated = Object.values(PAWN_STYLES).filter((s) => s.frames);
   assert.ok(animated.length > 0);
-  for (const { bundle, frames } of animated) {
+  for (const { bundle, frames, cols = frames, order = [] } of animated) {
+    assert.ok(order.every((n) => Number.isInteger(n) && n >= 0 && n < frames), `${bundle}: only frames it has`);
     for (const col of ['red', 'green', 'yellow', 'blue', 'orange', 'purple']) {
       const [w, h] = size(`${bundle}/token_${col}`);
-      assert.deepEqual(size(`${bundle}/token_${col}_anim`), [w * frames, h], `${bundle} ${col}`);
+      assert.deepEqual(size(`${bundle}/token_${col}_anim`), [w * cols, h * Math.ceil(frames / cols)], `${bundle} ${col}`);
     }
     for (const t of [0, 109, 110, 5000.5, -300]) {
       const n = tokenFrame(frames, 12.5, 40, t);

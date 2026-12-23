@@ -467,6 +467,15 @@ export function pawnSprite(ctx, r, hex, skin, sign) {
   return sp;
 }
 
+// The Samurai stands on guard for 5 seconds (frames 0-11, slowly, twice), then swings his sword
+// (12-37), holding the low guard a moment (33), and lifts it back up (the first few in reverse).
+function samuraiOrder() {
+  const guard = Array.from({ length: 36 }, (_, i) => Math.floor(i / 3));
+  const swing = Array.from({ length: 26 }, (_, i) => 12 + i);
+  swing.splice(21, 0, 33, 33, 33, 33);
+  return [...guard, ...guard, ...swing, 16, 15, 14, 13, 12];
+}
+
 // What each token skin changes about the pawn.
 export const PAWN_STYLES = {
   'token-classic': {},
@@ -509,7 +518,7 @@ export const PAWN_STYLES = {
   // Legendary: a figure of their own, with an effect that moves (TOKEN_FX), and a way of their
   // own of going back to base when captured (TOKEN_SIGNATURES in skins.js)
   'token-crown': { bundle: 'legendary/royal', shape: 'king', frames: 20, plain: true }, // a crown floating over its cushion
-  'token-samurai': { bundle: 'legendary/samurai', frames: 20, plain: true }, // light runs up the sword, the sash streams
+  'token-samurai': { bundle: 'legendary/samurai', frames: 38, cols: 13, order: samuraiOrder(), frameMs: 70, plain: true }, // on guard, then a sweep of the sword
   'token-rocket': { shape: 'rocket', fx: 'thrust' },
   'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
   'token-dragon': { shape: 'dragon', fx: 'wings' },
@@ -551,6 +560,8 @@ function bundleBox(dir, img, r) {
 // Tokens with `frames`: their moving parts are painted, one frame after another, side by side in
 // token_<colour>_anim.webp (each frame laid out exactly like the still token_<colour>.webp).
 // Draws the frame for time `t` (ms); false until both pictures have loaded (the still one shows).
+// `cols`: a long one is wrapped into rows of this many frames. `order`: the frames to show, one after
+// another, when it isn't simply all of them in turn (some shown longer, or more than once).
 // `frameMs`: how long each frame shows, for a calmer token than the usual.
 const FRAME_MS = 110;
 export const tokenFrame = (frames, x, y, t, ms = FRAME_MS) => {
@@ -564,9 +575,13 @@ function drawTokenFrame(ctx, x, y, r, style, sign, t) {
   const strip = bundleTokenPic(style.bundle, `token_${col}_anim`);
   if (!still || !strip) return false;
   const { w, h, top } = bundleBox(style.bundle, still, r);
-  const fw = strip.naturalWidth / style.frames;
+  const cols = style.cols || style.frames;
+  const fw = strip.naturalWidth / cols;
+  const fh = strip.naturalHeight / Math.ceil(style.frames / cols);
+  const at = tokenFrame(style.order?.length || style.frames, x, y, t, style.frameMs);
+  const n = style.order ? style.order[at] : at;
   ctx.imageSmoothingQuality = 'high'; // drawn much smaller than it is: the quick way leaves jagged edges
-  ctx.drawImage(strip, tokenFrame(style.frames, x, y, t, style.frameMs) * fw, 0, fw, strip.naturalHeight, -w / 2, top, w, h);
+  ctx.drawImage(strip, (n % cols) * fw, Math.floor(n / cols) * fh, fw, fh, -w / 2, top, w, h);
   return true;
 }
 

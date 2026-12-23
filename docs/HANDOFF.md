@@ -5,9 +5,9 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
 ## 23 Dec 2026, Claude: new Samurai token (`claude/project-thread-85b9ke`)
-- `token-samurai` is a warrior with a katana (`bundles/legendary/samurai`), 20 frames of 110 ms:
-  light runs up the blade and flashes at the tip, the sash streams, the eyes brighten, the chest
-  rises. One red still from Gemini; movement and colours by script. New shop text in all
+- `token-samurai` is a warrior with a katana (`bundles/legendary/samurai`), 38 frames in
+  rows of 13 (`cols`), shown in the order `order` gives: 5 seconds on guard (light on the blade,
+  sash streaming), then a sweep of the sword cut out of a Gemini video. Colours by script. New shop text in all
   languages. `client/public/tokens/samurai-*.webp` are unused now.
 - The shop's Featured and Starter Pack pictures are drawn at the size they're shown (were blurry).
 
