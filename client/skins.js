@@ -8,8 +8,11 @@ export const BOARD_THEMES = {
   // art.shield: what wraps a token standing on a safe square (renderer.js SHIELDS)
   'board-classic': {
     // Safe squares stand out: a warm gold tile, a darker ring and a big outlined star
-    art: { mark: 'star', markSize: 0.34, markEdge: '#ffffff', safeRing: '#d39a1e',
-      shield: { kind: 'orbit', motif: 'star', colors: ['#ffd54a', '#ffb52e'], glow: 'rgba(255, 220, 120, 0.5)' } },
+    art: {
+      kit: 'classic', // painted: yards, floor, tiles, middle and shield (bundles/boards/classic)
+      shield: { kind: 'picture', src: '/bundles/boards/classic/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 220, 120, 0.45)' },
+      mark: 'star', markSize: 0.34,
+    },
     bg: '#e9e2d3', // shows between the squares
     cell: '#fbf8f1',
     safe: '#fbdc85',
@@ -17,20 +20,24 @@ export const BOARD_THEMES = {
     baseInner: '#fbf8f1',
     players: { red: '#d24d47', green: '#2f9467', yellow: '#e2a92a', blue: '#3a68c8', purple: '#7e57bd', orange: '#dd7433' },
   },
+  // Every board is painted: art.kit names its folder in bundles/boards (yards, floor, squares, middle,
+  // shield; see drawKitYard in draw-board.js). The textures below draw the yards while those pictures
+  // load, and in colour-blind mode.
+  //
   // The textured themes all work the same way (see art in renderer.js): a surface texture under
   // the board shows through the grout and through each base's "window", a second copy of it
   // is blended over that (art.under), and the squares and bases get their own textures (art.tex).
   //
-  // ONE moving effect per board, and each board has its own: either the surface itself moves
-  // (art.under with a speed: Neon's grid, Ocean's water, Lava's flow) or something floats over
-  // it (art.fx: mist, dust, sprinkles, fireflies, snow, paw prints, blown sand, petals, falling
+  // ONE moving effect per board: something that floats over it (art.fx: mist, dust, sprinkles, fireflies, snow, paw prints, blown sand, petals, falling
   // pixels, a golden sheen, the stars).
-  // Never both. Stars are the Constellation board's alone.
+  // Stars are the Constellation board's alone.
   'board-midnight': {
     // Moonlight on dark slate: charcoal squares with a silver edge, crescent moons on the safe
     // squares and a moonlit patch in every yard. Its one effect: mist drifting across the board.
     // (No stars here: the night sky belongs to the Constellation board.)
     art: {
+      kit: 'midnight', // painted: yards, floor, tiles, middle and shield (bundles/boards/midnight)
+      shield: { kind: 'picture', src: '/bundles/boards/midnight/shield.webp', R: 170, cut: 143, glow: 'rgba(150, 190, 255, 0.45)' },
       base: 'moonlit', frame: ['#2b3048', '#c3cbe6', 0.3], panel: 'moonlit',
       tex: {
         base: { src: '/textures/midnight-slate.jpg', size: 5, blend: 'soft-light', alpha: 0.4 },
@@ -38,7 +45,6 @@ export const BOARD_THEMES = {
       },
       tile: 'slate', mark: 'moon', markSize: 0.3,
       fx: 'mist', fxCount: 6,
-      shield: { kind: 'orbit', motif: 'moon', colors: ['#e8ecff', '#b9c4f0'], glow: 'rgba(190, 200, 255, 0.4)', n: 4, size: 0.3 },
     },
     bg: '#0d0f18',
     cell: '#454a60',
@@ -48,17 +54,17 @@ export const BOARD_THEMES = {
     players: { red: '#e2645f', green: '#43bd86', yellow: '#e8bd4c', blue: '#5c8be8', purple: '#a283ea', orange: '#ea8f4f' },
   },
   'board-dojo': {
-    // Battle Pass Season 1: woven carbon under circuit-lit tiles, the weave drifting slowly beneath
+    // Battle Pass Season 1: a cyber samurai's dojo in carbon and steel. Its one effect: a band of
+    // cyan light gliding across.
     art: {
+      kit: 'dojo', // painted: yards, floor, tiles, middle and shield (bundles/boards/dojo)
+      shield: { kind: 'picture', src: '/bundles/boards/dojo/shield.webp', R: 170, cut: 143, glow: 'rgba(90, 220, 255, 0.5)' },
       base: 'outline', frame: ['#22e3ff', '#b84dff', 0.16], panel: 'window',
       tex: {
-        surface: { src: '/textures/samurai-surface.jpg', size: 6 },
         tile: { src: '/textures/samurai-tile.jpg', size: 2, blend: 'screen', alpha: 0.85 },
       },
-      under: { src: '/textures/samurai-surface.jpg', size: 6, alpha: 0.55, blend: 'screen', speed: 0.25, single: true },
-      tile: 'neon', mark: 'star',
-      pins: 'ring', decor: 'neon', hub: 'rings',
-      shield: 'force',
+      tile: 'neon', mark: 'star', fx: 'sheen', fxRgb: '90, 220, 255',
+      pins: 'ring', decor: 'neon',
     },
     bg: '#0a0c14',
     cell: '#1d2233',
@@ -70,14 +76,14 @@ export const BOARD_THEMES = {
   'board-pitch': {
     // Battle Pass Season 1: a striped pitch with chalk-white squares
     art: {
+      kit: 'pitch', // painted: yards, floor, tiles, middle and shield (bundles/boards/pitch)
+      shield: { kind: 'picture', src: '/bundles/boards/pitch/shield.webp', R: 170, cut: 143, glow: 'rgba(230, 255, 230, 0.45)' },
       base: 'solid', frame: ['#ffffff', '#e8f5e0', 0.3],
       tex: {
-        surface: { src: '/textures/football-surface.jpg', size: 7 },
         base: { src: '/textures/football-surface.jpg', size: 5, blend: 'multiply', alpha: 0.35 },
       },
       tile: 'gloss', mark: 'star',
-      pins: 'recess', hub: 'rings',
-      shield: { kind: 'orbit', motif: 'leaf', colors: ['#ffffff', '#d7f0c8', '#a6dd8c'], glow: 'rgba(255, 255, 255, 0.4)' },
+      pins: 'recess',
     },
     bg: '#2f7d2a',
     cell: '#f7fbf3',
@@ -89,16 +95,16 @@ export const BOARD_THEMES = {
   'board-wood': {
     // A walnut board with pale maple squares, inlaid bases
     art: {
+      kit: 'wood', // painted: yards, floor, tiles, middle and shield (bundles/boards/wood)
+      shield: { kind: 'picture', src: '/bundles/boards/wood/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 190, 110, 0.45)' },
       base: 'inlay', frame: ['#3a200c', '#8a5a2c', 0.4],
       tex: {
-        surface: { src: '/textures/wood-walnut.jpg', size: 9 },
         base: { src: '/textures/wood-maple.jpg', size: 6, blend: 'multiply', alpha: 0.5 },
         tile: { src: '/textures/wood-maple.jpg', size: 4, blend: 'multiply', alpha: 0.9 },
         panel: { src: '/textures/wood-maple.jpg', size: 5 },
       },
       tile: 'gloss', mark: 'star', fx: 'dust', fxCount: 18,
-      pins: 'recess', decor: 'wood', hub: 'inlay',
-      shield: { kind: 'orbit', motif: 'leaf', colors: ['#d9822b', '#b5541c', '#e8b23a'], glow: 'rgba(255, 190, 110, 0.45)' },
+      pins: 'recess', decor: 'wood',
     },
     bg: '#4a2a12',
     cell: '#fff6e6',
@@ -108,17 +114,12 @@ export const BOARD_THEMES = {
     players: { red: '#a8432f', green: '#4b7a3a', yellow: '#c48c22', blue: '#395c84', purple: '#6c4a7c', orange: '#b5622a' },
   },
   'board-candy': {
-    // Pastel candy swirling through the windows, frosted bases with sprinkles
+    // Painted (art.kit: yards, tiles, middle and shield in bundles/boards/candy): icing and
+    // candy cane yards on marbled fondant, caramel hearts for the safe squares
     art: {
-      base: 'solid', frame: ['#ff8fb8', '#ffffff', 0.32], panel: 'window',
-      tex: {
-        surface: { src: '/textures/candy-swirl.jpg', size: 9 },
-        base: { src: '/textures/candy-icing.jpg', size: 5, blend: 'soft-light', alpha: 0.7 },
-      },
-      under: { src: '/textures/candy-swirl.jpg', size: 9, alpha: 0.6, blend: 'overlay', speed: 0 },
-      tile: 'gloss', mark: 'heart', fx: 'sprinkles', fxCount: 22,
-      pins: 'cookie', decor: 'candy', hub: 'swirl',
-      shield: 'candy',
+      kit: 'candy', frame: ['#ff8fb8', '#ffffff', 0.32],
+      tile: 'gloss', mark: 'heart', fx: 'sprinkles', fxCount: 22, decor: 'candy',
+      shield: { kind: 'picture', src: '/bundles/boards/candy/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 140, 190, 0.45)' },
     },
     bg: '#ebaac6',
     cell: '#fff8fb',
@@ -128,17 +129,16 @@ export const BOARD_THEMES = {
     players: { red: '#ee7486', green: '#4fbf95', yellow: '#f2bf57', blue: '#6c98ee', purple: '#b087ec', orange: '#f3965f' },
   },
   'board-neon': {
-    // A glowing grid scrolls under the board and through the windows
+    // Neon tubes on black glass. Its one effect: a band of light sweeping down
     art: {
+      kit: 'neon', // painted: yards, floor, tiles, middle and shield (bundles/boards/neon)
+      shield: { kind: 'picture', src: '/bundles/boards/neon/shield.webp', R: 170, cut: 143, glow: 'rgba(90, 230, 255, 0.45)' },
       base: 'outline', frame: ['#ff2fd1', '#2ef2ff', 0.14], panel: 'window',
       tex: {
-        surface: { src: '/textures/neon-grid.jpg', size: 4 },
         tile: { src: '/textures/neon-tarmac.jpg', size: 3, blend: 'multiply', alpha: 1 },
       },
-      under: { src: '/textures/neon-grid.jpg', size: 4, alpha: 0.7, blend: 'screen', speed: 0.5, single: true },
-      tile: 'neon', mark: 'star',
-      pins: 'ring', decor: 'neon', hub: 'rings',
-      shield: 'force',
+      tile: 'neon', mark: 'star', fx: 'scan',
+      pins: 'ring', decor: 'neon',
     },
     bg: '#07070d',
     cell: '#24263a',
@@ -149,18 +149,17 @@ export const BOARD_THEMES = {
   },
   // bg2 (optional): the board glows from this colour in the middle out to bg at the edges
   'board-ocean': {
-    // Each base is a lagoon (a window onto moving water); sandy tiles; water-textured bases
+    // Each base is a lagoon in a coral reef; sandy tiles. Its one effect: bubbles rising
     art: {
+      kit: 'ocean', // painted: yards, floor, tiles, middle and shield (bundles/boards/ocean)
+      shield: { kind: 'picture', src: '/bundles/boards/ocean/shield.webp', R: 170, cut: 143, glow: 'rgba(120, 230, 240, 0.45)' },
       base: 'solid', frame: ['#e9d3a1', '#fff2cf', 0.36], panel: 'window',
       tex: {
-        surface: { src: '/textures/ocean-water.jpg', size: 7 },
         base: { src: '/textures/ocean-water.jpg', size: 5, blend: 'soft-light', alpha: 0.32 },
         tile: { src: '/textures/ocean-sand.jpg', size: 3.2, blend: 'multiply', alpha: 0.55 },
       },
-      under: { src: '/textures/ocean-water.jpg', size: 7, alpha: 0.55, blend: 'overlay', speed: 0.22 },
       mark: 'starfish', markSize: 0.32,
-      pins: 'islet', decor: 'ocean', hub: 'compass',
-      shield: 'bubble',
+      fx: 'bubbles', fxCount: 14, pins: 'islet', decor: 'ocean',
     },
     bg: '#0d4a6b',
     bg2: '#1f8db5',
@@ -173,16 +172,15 @@ export const BOARD_THEMES = {
   'board-forest': {
     // A mossy clearing in each base, stepping-stone squares, sunlight drifting through the leaves
     art: {
+      kit: 'forest', // painted: yards, floor, tiles, middle and shield (bundles/boards/forest)
+      shield: { kind: 'picture', src: '/bundles/boards/forest/shield.webp', R: 170, cut: 143, glow: 'rgba(190, 240, 130, 0.45)' },
       base: 'solid', frame: ['#3b2a16', '#8a6a3a', 0.38], panel: 'window',
       tex: {
-        surface: { src: '/textures/forest-moss.jpg', size: 6 },
         base: { src: '/textures/forest-moss.jpg', size: 5, blend: 'soft-light', alpha: 0.5 },
         tile: { src: '/textures/forest-stone.jpg', size: 3.4, blend: 'multiply', alpha: 0.85 },
       },
-      under: { src: '/textures/forest-light.jpg', size: 9, alpha: 0.5, blend: 'screen', speed: 0 },
       tile: 'moss', mark: 'leaf', fx: 'fireflies', fxCount: 16,
-      pins: 'stump', decor: 'forest', hub: 'stump',
-      shield: { kind: 'orbit', motif: 'leaf', colors: ['#5fbf3a', '#3d9a30', '#9ad84a'], glow: 'rgba(200, 255, 140, 0.4)', n: 6 },
+      pins: 'stump', decor: 'forest',
     },
     bg: '#263f23',
     cell: '#f4f2e6',
@@ -194,16 +192,15 @@ export const BOARD_THEMES = {
   'board-ice': {
     // Looking down into deep cracked ice; snowy squares; snow falling
     art: {
+      kit: 'ice', // painted: yards, floor, tiles, middle and shield (bundles/boards/ice)
+      shield: { kind: 'picture', src: '/bundles/boards/ice/shield.webp', R: 170, cut: 143, glow: 'rgba(150, 220, 255, 0.45)' },
       base: 'frosted', frame: ['#ffffff', '#9fd4f0', 0.32], panel: 'window',
       tex: {
-        surface: { src: '/textures/ice-deep.jpg', size: 7 },
         base: { src: '/textures/ice-snow.jpg', size: 5, blend: 'soft-light', alpha: 0.6 },
         tile: { src: '/textures/ice-snow.jpg', size: 3.2, blend: 'multiply', alpha: 0.8 },
       },
-      under: { src: '/textures/ice-deep.jpg', size: 10, alpha: 0.45, blend: 'soft-light', speed: 0 },
       tile: 'frost', mark: 'snowflake', fx: 'snow', fxCount: 40,
-      pins: 'crystal', decor: 'ice', hub: 'flake',
-      shield: 'frost',
+      pins: 'crystal', decor: 'ice',
     },
     bg: '#78badf',
     cell: '#f2faff',
@@ -213,18 +210,17 @@ export const BOARD_THEMES = {
     players: { red: '#e2566a', green: '#25a585', yellow: '#e3ad1f', blue: '#3a74d8', purple: '#8a6be0', orange: '#ec8a46' },
   },
   'board-lava': {
-    // Molten lava glowing between basalt squares and filling each base
+    // Molten lava glowing between basalt squares. Its one effect: a few embers rising
     art: {
+      kit: 'lava', // painted: yards, floor, tiles, middle and shield (bundles/boards/lava)
+      shield: { kind: 'picture', src: '/bundles/boards/lava/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 130, 40, 0.45)' },
       base: 'rock', frame: ['#2a120a', '#ff7a2a', 0.3], panel: 'window',
       tex: {
-        surface: { src: '/textures/lava-molten.jpg', size: 6 },
         base: { src: '/textures/lava-basalt.jpg', size: 4, blend: 'overlay', alpha: 0.8 },
         tile: { src: '/textures/lava-basalt.jpg', size: 3, blend: 'multiply', alpha: 1 },
       },
-      under: { src: '/textures/lava-molten.jpg', size: 6, alpha: 0.6, blend: 'screen', speed: 0.12 },
-      tile: 'stone', mark: 'flame', markSize: 0.3,
-      pins: 'slab', decor: 'lava', hub: 'crater',
-      shield: 'fire',
+      tile: 'stone', mark: 'flame', markSize: 0.3, fx: 'embers', fxCount: 14,
+      pins: 'slab', decor: 'lava',
     },
     bg: '#2a0c05',
     cell: '#6a5d58',
@@ -237,6 +233,8 @@ export const BOARD_THEMES = {
   // cushion for the pins, a paw print, a ball of yarn and claw scratches in the corners
   'board-cat': {
     art: {
+      kit: 'cat', // painted: yards, floor, tiles, middle and shield (bundles/boards/cat)
+      shield: { kind: 'picture', src: '/bundles/boards/cat/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 190, 170, 0.45)' },
       base: 'cushion', baseLight: 0.14, stitch: '#3a2010', frame: ['#b9784a', '#f3c79c', 0.3],
       panel: 'fluffy', pins: 'dents', decor: 'cat', center: 'stitched',
       tex: {
@@ -244,8 +242,6 @@ export const BOARD_THEMES = {
         panel: { src: '/textures/cat-linen.jpg', size: 3 },
       },
       tile: 'knit', mark: 'paw', fx: 'paws', fxColor: '#8a5a3c', fxCount: 18,
-      hub: 'paw',
-      shield: { kind: 'orbit', motif: 'paw', colors: ['#ffffff', '#ffd3e0'], glow: 'rgba(255, 190, 140, 0.55)', n: 4, size: 0.36 },
     },
     bg: '#b98a5e',
     cell: '#f2e6d4',
@@ -258,15 +254,15 @@ export const BOARD_THEMES = {
     // Sandstone squares on blown sand; a water hole for every pin; cactus in the corners.
     // Its one effect: sand streaking past on the wind.
     art: {
+      kit: 'desert', // painted: yards, floor, tiles, middle and shield (bundles/boards/desert)
+      shield: { kind: 'picture', src: '/bundles/boards/desert/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 215, 120, 0.45)' },
       base: 'solid', frame: ['#8a5a2a', '#f6dc9a', 0.3], panel: 'window',
       tex: {
-        surface: { src: '/textures/ocean-sand.jpg', size: 6 },
         base: { src: '/textures/ocean-sand.jpg', size: 5, blend: 'soft-light', alpha: 0.55 },
         tile: { src: '/textures/ocean-sand.jpg', size: 3, blend: 'multiply', alpha: 0.45 },
       },
       tile: 'sandstone', mark: 'star', fx: 'sand', fxCount: 26,
-      pins: 'oasis', decor: 'desert', hub: 'sun',
-      shield: { kind: 'orbit', motif: 'star', colors: ['#ffd76a', '#f29a2e'], glow: 'rgba(255, 215, 120, 0.45)' },
+      pins: 'oasis', decor: 'desert',
     },
     bg: '#c79a55',
     cell: '#f7e6bd',
@@ -279,6 +275,8 @@ export const BOARD_THEMES = {
     // Pale wood under cherry blossom: a flower for every pin, twigs in bloom in the corners.
     // Its one effect: petals drifting down.
     art: {
+      kit: 'sakura', // painted: yards, floor, tiles, middle and shield (bundles/boards/sakura)
+      shield: { kind: 'picture', src: '/bundles/boards/sakura/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 140, 185, 0.45)' },
       base: 'solid', frame: ['#f29ab8', '#ffffff', 0.32],
       tex: {
         base: { src: '/textures/candy-icing.jpg', size: 5, blend: 'soft-light', alpha: 0.5 },
@@ -288,9 +286,8 @@ export const BOARD_THEMES = {
       // Golden-hour lighting (scene.js): trees, dappled shade, light shafts, bloom. With it off
       // (Settings) the board is the plain one, with the `fx` petals.
       scene: 'golden',
-      pins: 'blossom', decor: 'sakura', hub: 'blossom',
+      pins: 'blossom', decor: 'sakura',
       // a pink glass globe with petals on the glass (painted; draw-board.js picture shields)
-      shield: { kind: 'picture', src: '/bundles/epic/sakura/shield.webp', R: 139.5, cut: 117.5, glow: 'rgba(255, 140, 185, 0.45)' },
     },
     bg: '#e5a4ba',
     cell: '#fff6f8',
@@ -303,10 +300,11 @@ export const BOARD_THEMES = {
     // An old arcade screen: pixel-bevelled squares, pixel pads, an invader in every corner.
     // Its one effect: pixels falling, a row at a time.
     art: {
+      kit: 'arcade', // painted: yards, floor, tiles, middle and shield (bundles/boards/arcade)
+      shield: { kind: 'picture', src: '/bundles/boards/arcade/shield.webp', R: 170, cut: 143, glow: 'rgba(80, 230, 255, 0.45)' },
       base: 'solid', frame: ['#0c0c1c', '#2ef2ff', 0.2],
       tile: 'pixel', mark: 'star', fx: 'blocks', fxCount: 18,
-      pins: 'pad', decor: 'arcade', hub: 'heart',
-      shield: { kind: 'orbit', motif: 'star', colors: ['#2ef2ff', '#ff2fd1'], glow: 'rgba(46, 242, 255, 0.4)' },
+      pins: 'pad', decor: 'arcade',
     },
     bg: '#0c0c1c',
     cell: '#34346a',
@@ -319,14 +317,15 @@ export const BOARD_THEMES = {
     // A graveyard at night: worn slate, headstones in the corners, a ghost in the middle.
     // Its one effect: will-o'-the-wisps rising.
     art: {
+      kit: 'haunted', // painted: yards, floor, tiles, middle and shield (bundles/boards/haunted)
+      shield: { kind: 'picture', src: '/bundles/boards/haunted/shield.webp', R: 170, cut: 143, glow: 'rgba(120, 240, 160, 0.45)' },
       base: 'moonlit', frame: ['#2a2140', '#b9b0ff', 0.3], panel: 'moonlit',
       tex: {
         base: { src: '/textures/midnight-slate.jpg', size: 5, blend: 'soft-light', alpha: 0.5 },
         tile: { src: '/textures/forest-stone.jpg', size: 3.2, blend: 'multiply', alpha: 0.85 },
       },
       tile: 'slate', mark: 'moon', markSize: 0.3, fx: 'wisps', fxCount: 12,
-      pins: 'slab', decor: 'grave', hub: 'ghost',
-      shield: { kind: 'orbit', motif: 'moon', colors: ['#d9ffe6', '#b9b0ff'], glow: 'rgba(170, 255, 210, 0.4)', n: 4, size: 0.3 },
+      pins: 'slab', decor: 'grave',
     },
     bg: '#15101f',
     cell: '#6f6a86',
@@ -339,15 +338,15 @@ export const BOARD_THEMES = {
     // Mossy stones in green water: a lily pad for every pin, a pool of goo in the middle.
     // Its one effect: bubbles rising.
     art: {
+      kit: 'swamp', // painted: yards, floor, tiles, middle and shield (bundles/boards/swamp)
+      shield: { kind: 'picture', src: '/bundles/boards/swamp/shield.webp', R: 170, cut: 143, glow: 'rgba(130, 240, 140, 0.45)' },
       base: 'solid', frame: ['#2f5a2a', '#b8f26a', 0.3], panel: 'window',
       tex: {
-        surface: { src: '/textures/forest-moss.jpg', size: 6 },
         base: { src: '/textures/forest-moss.jpg', size: 5, blend: 'soft-light', alpha: 0.6 },
         tile: { src: '/textures/forest-stone.jpg', size: 3.4, blend: 'multiply', alpha: 0.9 },
       },
       tile: 'moss', mark: 'leaf', fx: 'bubbles', fxCount: 20,
-      pins: 'lily', decor: 'forest', hub: 'goo',
-      shield: { kind: 'orbit', motif: 'leaf', colors: ['#b8f26a', '#5fbf3a'], glow: 'rgba(160, 240, 110, 0.4)' },
+      pins: 'lily', decor: 'forest',
     },
     bg: '#1f3a1c',
     cell: '#c9d8a8',
@@ -360,14 +359,15 @@ export const BOARD_THEMES = {
     // A factory floor: steel plates, a cog for every pin, circuit traces in the corners.
     // Its one effect: a scanner sweeping down the board.
     art: {
+      kit: 'factory', // painted: yards, floor, tiles, middle and shield (bundles/boards/factory)
+      shield: { kind: 'picture', src: '/bundles/boards/factory/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 200, 80, 0.45)' },
       base: 'solid', frame: ['#2a3140', '#ffd23f', 0.24],
       tex: {
         base: { src: '/textures/neon-tarmac.jpg', size: 5, blend: 'soft-light', alpha: 0.5 },
         tile: { src: '/textures/neon-tarmac.jpg', size: 3, blend: 'multiply', alpha: 0.5 },
       },
       tile: 'pixel', mark: 'star', fx: 'scan',
-      pins: 'gear', decor: 'neon', hub: 'cog',
-      shield: { kind: 'orbit', motif: 'star', colors: ['#5cf2ff', '#ffd23f'], glow: 'rgba(92, 242, 255, 0.4)' },
+      pins: 'gear', decor: 'neon',
     },
     bg: '#1b2233',
     cell: '#aab4c6',
@@ -380,10 +380,11 @@ export const BOARD_THEMES = {
     // Deep space: dark plates, landing rings for the pins, a ringed planet in the middle and
     // little ones in the corners. Its one effect: asteroids tumbling past.
     art: {
+      kit: 'space', // painted: yards, floor, tiles, middle and shield (bundles/boards/space)
+      shield: { kind: 'picture', src: '/bundles/boards/space/shield.webp', R: 170, cut: 143, glow: 'rgba(170, 110, 255, 0.5)' },
       base: 'celestial', frame: ['#1b2040', '#8fb6ff', 0.26],
       tile: 'slate', mark: 'star', fx: 'asteroids', fxCount: 12,
-      pins: 'ring', decor: 'planet', hub: 'planet',
-      shield: { kind: 'orbit', motif: 'star', colors: ['#8fb6ff', '#ffffff'], glow: 'rgba(143, 182, 255, 0.4)' },
+      pins: 'ring', decor: 'planet',
     },
     bg: '#070914',
     cell: '#2b3358',
@@ -396,15 +397,15 @@ export const BOARD_THEMES = {
     // A dragon's lair: basalt over molten rock, the pins on gold medallions, heaps of coins in
     // the corners. Its one effect: embers rising.
     art: {
+      kit: 'lair', // painted: yards, floor, tiles, middle and shield (bundles/boards/lair)
+      shield: { kind: 'picture', src: '/bundles/boards/lair/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 160, 50, 0.5)' },
       base: 'rock', frame: ['#2a120a', '#ffd23f', 0.3], panel: 'window',
       tex: {
-        surface: { src: '/textures/lava-molten.jpg', size: 7 },
         base: { src: '/textures/lava-basalt.jpg', size: 4, blend: 'overlay', alpha: 0.8 },
         tile: { src: '/textures/lava-basalt.jpg', size: 3, blend: 'multiply', alpha: 1 },
       },
       tile: 'stone', mark: 'flame', markSize: 0.3, fx: 'embers', fxCount: 22,
-      pins: 'medal', decor: 'hoard', hub: 'crater',
-      shield: 'fire',
+      pins: 'medal', decor: 'hoard',
     },
     bg: '#1a0a06',
     cell: '#7a6a5a',
@@ -416,17 +417,17 @@ export const BOARD_THEMES = {
   'board-royal': {
     // Purple velvet and white marble, gold everywhere
     art: {
+      kit: 'royal', // painted: yards, floor, tiles, middle and shield (bundles/boards/royal)
+      shield: { kind: 'picture', src: '/bundles/boards/royal/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 215, 110, 0.5)' },
       base: 'frame', frame: ['#b8860b', '#ffe9a0', 0.32],
       tex: {
-        surface: { src: '/textures/royal-velvet.jpg', size: 6 },
         base: { src: '/textures/royal-velvet.jpg', size: 5, blend: 'soft-light', alpha: 0.6 },
         tile: { src: '/textures/royal-marble.jpg', size: 4, blend: 'multiply', alpha: 1 },
         panel: { src: '/textures/royal-velvet.jpg', size: 5 },
       },
-      pattern: 'damask', patternColor: 'rgba(255, 228, 150, 0.22)', patternSize: 0.2, patternSpin: 0,
-      tile: 'gilded', mark: 'crown', emblem: 'crown', emblemAlpha: 0.3, emblemColor: '#e9c35a', fx: 'sheen',
-      pins: 'medal', decor: 'royal', hub: 'seal',
-      shield: { kind: 'orbit', motif: 'sparkle', colors: ['#ffe08a', '#fff6d0'], glow: 'rgba(255, 215, 110, 0.5)', n: 6, crown: true },
+      patternColor: 'rgba(255, 228, 150, 0.22)', patternSize: 0.2, patternSpin: 0,
+      tile: 'gilded', mark: 'crown', emblemAlpha: 0.3, emblemColor: '#e9c35a', fx: 'sheen',
+      pins: 'medal', decor: 'royal',
     },
     bg: '#25114a',
     cell: '#ffffff',
@@ -442,15 +443,15 @@ export const BOARD_THEMES = {
     // YARD_GEMS), a marquise sits at every corner of the frame, rough stones spill over the
     // board's corners, and a diamond shines in the middle. Its one effect: glints of light.
     art: {
+      kit: 'crystal', // painted: yards, floor, tiles, middle and shield (bundles/boards/crystal)
+      shield: { kind: 'picture', src: '/bundles/boards/crystal/shield.webp', R: 170, cut: 143, glow: 'rgba(190, 140, 255, 0.45)' },
       base: 'jewel', panel: 'jewel', center: 'jewel', frame: ['#7a5418', '#ffe39a', 0.3],
       tex: {
-        surface: { src: '/textures/crystal-marble.jpg', size: 9 },
         base: { src: '/textures/crystal-gold.png', size: 6, blend: 'source-over', alpha: 0.85 },
         panel: { src: '/textures/crystal-gold.png', size: 4.5, blend: 'source-over', alpha: 0.6 },
       },
       tile: 'facet', mark: 'sparkle', markSize: 0.3, fx: 'sparkle', fxColor: '#fff6dc', fxCount: 22,
-      pins: 'cut', decor: 'jewel', hub: 'brilliant',
-      shield: { kind: 'orbit', motif: 'sparkle', colors: ['#fff6dc', '#f3d27a'], glow: 'rgba(255, 226, 150, 0.45)', n: 6 },
+      pins: 'crystal', decor: 'jewel',
     },
     bg: '#2a2a31',
     bg2: '#3c3c46',
@@ -465,12 +466,11 @@ export const BOARD_THEMES = {
   // constellation (Aries, Taurus, Cancer, Leo…), whose brightest stars are where the tokens wait.
   'board-constellation': {
     art: {
+      kit: 'constellation', // painted: yards, floor, tiles, middle and shield (bundles/boards/constellation)
+      shield: { kind: 'picture', src: '/bundles/boards/constellation/shield.webp', R: 170, cut: 143, glow: 'rgba(130, 190, 255, 0.5)' },
       base: 'celestial', frame: ['#8a6a24', '#f3d98a', 0.22], panel: 'window', windowRim: '#e2bf6a', pins: 'constellation',
-      tex: { surface: { src: '/textures/constellation-sky.jpg', size: 9 } },
-      under: { src: '/textures/constellation-sky.jpg', size: 12, alpha: 0.5, blend: 'screen', speed: 0 },
       tile: 'celestial', mark: 'sparkle', markSize: 0.3, fx: 'cosmos', fxColor: '#fff3c4', fxCount: 26,
       decor: 'cosmos',
-      shield: 'constellation',
     },
     bg: '#070a26',
     cell: 'rgba(12, 16, 56, 0.62)',
@@ -482,13 +482,13 @@ export const BOARD_THEMES = {
   // 10 Carbon cosmetic bundle boards
   'board-woodland-grove': {
     art: {
+      kit: 'woodland-grove', // painted: yards, floor, tiles, middle and shield (bundles/boards/woodland-grove)
+      shield: { kind: 'picture', src: '/bundles/boards/woodland-grove/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 225, 120, 0.45)' },
       base: 'solid', frame: ['#3b2a16', '#8BC34A', 0.35], panel: 'window',
-      tex: { surface: { src: '/bundles/common/woodland_grove/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/common/woodland_grove/tile_path.webp',
       bundle: 'common/woodland_grove',
       tileSafe: '/bundles/common/woodland_grove/tile_safe.webp',
       tile: 'gloss', mark: 'leaf', pins: 'stump',
-      shield: { kind: 'orbit', motif: 'leaf', colors: ['#8BC34A', '#cde88a'], glow: 'rgba(139, 195, 74, 0.45)', n: 5 },
     },
     bg: '#2c3d1e',
     cell: '#c9a679',
@@ -499,13 +499,13 @@ export const BOARD_THEMES = {
   },
   'board-street-playground': {
     art: {
-      base: 'outline', frame: ['#2a3038', '#90CAF9', 0.3], panel: 'window',
-      tex: { surface: { src: '/bundles/common/street_playground/board_bg.jpg', size: 6 } },
+      kit: 'street-playground', // painted: yards, floor, tiles, middle and shield (bundles/boards/street-playground)
+      shield: { kind: 'picture', src: '/bundles/boards/street-playground/shield.webp', R: 170, cut: 143, glow: 'rgba(90, 230, 255, 0.45)' },
+      base: 'solid', frame: ['#2a3038', '#90CAF9', 0.3], panel: 'window',
       tilePath: '/bundles/common/street_playground/tile_path.webp',
       bundle: 'common/street_playground',
       tileSafe: '/bundles/common/street_playground/tile_safe.webp',
-      tile: 'gloss', mark: 'star', pins: 'ring',
-      shield: { kind: 'orbit', motif: 'star', colors: ['#90CAF9', '#ffffff'], glow: 'rgba(144, 202, 249, 0.45)', n: 4 },
+      tile: 'gloss', mark: 'star', pins: 'recess',
     },
     bg: '#262b33',
     cell: '#4a525e',
@@ -516,13 +516,13 @@ export const BOARD_THEMES = {
   },
   'board-space-odyssey': {
     art: {
+      kit: 'space-odyssey', // painted: yards, floor, tiles, middle and shield (bundles/boards/space-odyssey)
+      shield: { kind: 'picture', src: '/bundles/boards/space-odyssey/shield.webp', R: 170, cut: 143, glow: 'rgba(130, 210, 255, 0.45)' },
       base: 'outline', frame: ['#1c2838', '#00E5FF', 0.25], panel: 'window',
-      tex: { surface: { src: '/bundles/rare/space_odyssey/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/rare/space_odyssey/tile_path.webp',
       bundle: 'rare/space_odyssey',
       tileSafe: '/bundles/rare/space_odyssey/tile_safe.webp',
-      tile: 'neon', mark: 'star', pins: 'ring',
-      shield: 'force',
+      tile: 'neon', mark: 'star', pins: 'recess',
     },
     bg: '#1c212b',
     cell: '#5c6678',
@@ -533,13 +533,13 @@ export const BOARD_THEMES = {
   },
   'board-pharaohs-oasis': {
     art: {
+      kit: 'pharaohs-oasis', // painted: yards, floor, tiles, middle and shield (bundles/boards/pharaohs-oasis)
+      shield: { kind: 'picture', src: '/bundles/boards/pharaohs-oasis/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 210, 100, 0.45)' },
       base: 'inlay', frame: ['#7a531a', '#FFD54F', 0.36], panel: 'window',
-      tex: { surface: { src: '/bundles/rare/pharaohs_oasis/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/rare/pharaohs_oasis/tile_path.webp',
       bundle: 'rare/pharaohs_oasis',
       tileSafe: '/bundles/rare/pharaohs_oasis/tile_safe.webp',
       tile: 'sandstone', mark: 'star', pins: 'gold',
-      shield: { kind: 'orbit', motif: 'star', colors: ['#FFD54F', '#ffb300'], glow: 'rgba(255, 213, 79, 0.5)', n: 5 },
     },
     bg: '#a87d3a',
     cell: '#e6c88e',
@@ -550,13 +550,13 @@ export const BOARD_THEMES = {
   },
   'board-mystic-alchemy': {
     art: {
+      kit: 'mystic-alchemy', // painted: yards, floor, tiles, middle and shield (bundles/boards/mystic-alchemy)
+      shield: { kind: 'picture', src: '/bundles/boards/mystic-alchemy/shield.webp', R: 170, cut: 143, glow: 'rgba(120, 240, 170, 0.45)' },
       base: 'outline', frame: ['#2a2038', '#CE93D8', 0.25], panel: 'window',
-      tex: { surface: { src: '/bundles/epic/mystic_alchemy/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/epic/mystic_alchemy/tile_path.webp',
       bundle: 'epic/mystic_alchemy',
       tileSafe: '/bundles/epic/mystic_alchemy/tile_safe.webp',
-      tile: 'slate', mark: 'sparkle', pins: 'ring',
-      shield: { kind: 'orbit', motif: 'sparkle', colors: ['#CE93D8', '#f3d1ff'], glow: 'rgba(206, 147, 216, 0.5)', n: 5 },
+      tile: 'slate', mark: 'sparkle', pins: 'gold',
     },
     bg: '#1c1828',
     cell: '#39334d',
@@ -567,13 +567,13 @@ export const BOARD_THEMES = {
   },
   'board-christmas-holiday': {
     art: {
+      kit: 'christmas-holiday', // painted: yards, floor, tiles, middle and shield (bundles/boards/christmas-holiday)
+      shield: { kind: 'picture', src: '/bundles/boards/christmas-holiday/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 220, 130, 0.45)' },
       base: 'solid', frame: ['#154a29', '#FFCA28', 0.34], panel: 'window',
-      tex: { surface: { src: '/bundles/epic/christmas_holiday/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/epic/christmas_holiday/tile_path.webp',
       bundle: 'epic/christmas_holiday',
       tileSafe: '/bundles/epic/christmas_holiday/tile_safe.webp',
       tile: 'frost', mark: 'snowflake', fx: 'snow', fxCount: 24, pins: 'cookie',
-      shield: 'frost',
     },
     bg: '#134224',
     cell: '#f5f2eb',
@@ -584,13 +584,13 @@ export const BOARD_THEMES = {
   },
   'board-turtle-lotus': {
     art: {
+      kit: 'turtle-lotus', // painted: yards, floor, tiles, middle and shield (bundles/boards/turtle-lotus)
+      shield: { kind: 'picture', src: '/bundles/boards/turtle-lotus/shield.webp', R: 170, cut: 143, glow: 'rgba(140, 240, 190, 0.45)' },
       base: 'solid', frame: ['#165e54', '#7de0d2', 0.34], panel: 'window',
-      tex: { surface: { src: '/bundles/epic/turtle_lotus/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/epic/turtle_lotus/tile_path.webp',
       bundle: 'epic/turtle_lotus',
       tileSafe: '/bundles/epic/turtle_lotus/tile_safe.webp',
       tile: 'gloss', mark: 'leaf', pins: 'lily',
-      shield: 'bubble',
     },
     bg: '#125046',
     cell: '#5eb59a',
@@ -601,13 +601,13 @@ export const BOARD_THEMES = {
   },
   'board-pirates-cove': {
     art: {
+      kit: 'pirates-cove', // painted: yards, floor, tiles, middle and shield (bundles/boards/pirates-cove)
+      shield: { kind: 'picture', src: '/bundles/boards/pirates-cove/shield.webp', R: 170, cut: 143, glow: 'rgba(110, 235, 225, 0.45)' },
       base: 'inlay', frame: ['#4a2c16', '#FFB300', 0.35], panel: 'window',
-      tex: { surface: { src: '/bundles/epic/pirates_cove/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/epic/pirates_cove/tile_path.webp',
       bundle: 'epic/pirates_cove',
       tileSafe: '/bundles/epic/pirates_cove/tile_safe.webp',
       tile: 'gloss', mark: 'starfish', pins: 'islet',
-      shield: { kind: 'orbit', motif: 'starfish', colors: ['#FFB300', '#ffe082'], glow: 'rgba(255, 179, 0, 0.45)', n: 4 },
     },
     bg: '#593b22',
     cell: '#8f623d',
@@ -618,13 +618,13 @@ export const BOARD_THEMES = {
   },
   'board-celestial-olympus': {
     art: {
+      kit: 'celestial-olympus', // painted: yards, floor, tiles, middle and shield (bundles/boards/celestial-olympus)
+      shield: { kind: 'picture', src: '/bundles/boards/celestial-olympus/shield.webp', R: 170, cut: 143, glow: 'rgba(255, 224, 130, 0.55)' },
       base: 'inlay', frame: ['#b88a28', '#fff5d0', 0.3], panel: 'window',
-      tex: { surface: { src: '/bundles/legendary/celestial_olympus/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/legendary/celestial_olympus/tile_path.webp',
       bundle: 'legendary/celestial_olympus',
       tileSafe: '/bundles/legendary/celestial_olympus/tile_safe.webp',
       tile: 'gilded', mark: 'sparkle', fx: 'sparkle', fxColor: '#ffe082', fxCount: 18, pins: 'gold',
-      shield: { kind: 'orbit', motif: 'sparkle', colors: ['#FFE082', '#ffffff'], glow: 'rgba(255, 224, 130, 0.55)', n: 6 },
     },
     bg: '#e8e0cf',
     cell: '#f9f6ee',
@@ -635,13 +635,13 @@ export const BOARD_THEMES = {
   },
   'board-steampunk-workshop': {
     art: {
+      kit: 'steampunk-workshop', // painted: yards, floor, tiles, middle and shield (bundles/boards/steampunk-workshop)
+      shield: { kind: 'picture', src: '/bundles/boards/steampunk-workshop/shield.webp', R: 170, cut: 143, glow: 'rgba(90, 230, 220, 0.5)' },
       base: 'inlay', frame: ['#3b2416', '#FF8A65', 0.28], panel: 'window',
-      tex: { surface: { src: '/bundles/legendary/steampunk_workshop/board_bg.jpg', size: 6 } },
       tilePath: '/bundles/legendary/steampunk_workshop/tile_path.webp',
       bundle: 'legendary/steampunk_workshop',
       tileSafe: '/bundles/legendary/steampunk_workshop/tile_safe.webp',
-      tile: 'stone', mark: 'flame', fx: 'embers', fxCount: 16, pins: 'ring',
-      shield: 'fire',
+      tile: 'stone', mark: 'flame', fx: 'embers', fxCount: 16, pins: 'gold',
     },
     bg: '#2b241f',
     cell: '#8c6949',
@@ -713,25 +713,65 @@ export const DICE_STYLES = {
     bundle: 'common/classic', face: '#f2eee4', shine: '#ffffff', edge: '#c8c0af', pip: '#242429', pips: 'inset',
     soft: true, line: '#7b6350', lit: '#ffffff', shade: '#cdbba6', // painted (its rolling cube: drawSoftCube)
   },
-  'dice-midnight': { face: '#151a3d', edge: '#3b4580', pip: '#ffe9a8', art: 'night', pips: 'glow', prop: 'moon' },
-  'dice-wood': { face: '#c8935a', edge: '#7f5226', pip: '#3d2208', art: 'grain', pips: 'inset', prop: 'sprout' },
+  'dice-midnight': {
+    bundle: 'common/midnight', face: '#232c78', edge: '#3b4580', pip: '#ffe28c', art: 'night', pips: 'glow',
+    soft: true, line: '#0d1130', lit: '#8fa3dc', shade: '#1a2058', dim: '#8b8fae',
+  },
+  'dice-wood': {
+    bundle: 'common/wood', face: '#cf9558', edge: '#7f5226', pip: '#3e1f0a', art: 'grain', pips: 'inset',
+    soft: true, line: '#552b10', lit: '#f3cf9c', shade: '#a5622f',
+  },
   // The Starter Pack's die: cut jade, the colour of Die Gems
-  'dice-jade': { face: '#1f9e8c', edge: '#0b5c51', pip: '#f4fffb', pipDark: '#b9d8d1', art: 'gem', facets: ['#7af2df', '#2fc4ad', '#138a79', '#0a5a4f'], pips: 'pearl', prop: 'flash' },
-  'dice-ruby': { face: '#b3122a', edge: '#6b0614', pip: '#fff4f4', pipDark: '#c9b8bb', art: 'gem', facets: ['#ff6b7f', '#d42a42', '#8c0a1f', '#5e0413'], pips: 'pearl', prop: 'flash' },
+  'dice-jade': {
+    bundle: 'epic/jade', face: '#58b89c', edge: '#0b5c51', pip: '#fcfffa',
+    soft: true, line: '#06352f', lit: '#c8f4e0', shade: '#1f7466', dim: '#98b4ac',
+  },
+  'dice-ruby': {
+    bundle: 'rare/ruby', face: '#cf1b38', edge: '#6b0614', pip: '#fff4f4', pipDark: '#c9b8bb', art: 'gem', facets: ['#ff6b7f', '#d42a42', '#8c0a1f', '#5e0413'], pips: 'pearl',
+    soft: true, line: '#4a0012', lit: '#ff9dab', shade: '#8d0c24', dim: '#b98a92',
+  },
   // Glows in the colour of whoever is rolling (green in shop previews), and pulses.
-  'dice-neon': { face: '#0b0c14', edge: '#2ef29a', pip: '#2ef29a', outline: '#2ef29a', playerColor: true, pulse: true, art: 'grid', pips: 'glow', prop: 'neon' },
+  'dice-neon': {
+    bundle: 'epic/neon_dice_green', colours: ['red', 'green', 'yellow', 'blue', 'purple', 'orange'], playerColor: true,
+    face: '#23262f', edge: '#2ef29a', pip: '#61ffbd', outline: '#2ef29a', pips: 'glow',
+    soft: true, line: '#05060c', lit: '#2ef29a', shade: '#0b0c14', dim: '#8a90a0',
+  },
   // The crown jewels: ruby pips, a crown on top, gems in the corners, rays of light behind
-  'dice-gold': { face: '#e2b44a', edge: '#8c6512', pip: '#e0284a', pipDark: '#7a0d22', art: 'metal', pips: 'pearl', prop: 'gold', sparks: ['#fff6cf', '#ffd766'] },
-  'dice-ice': { face: '#bfe6fb', edge: '#4f96c4', pip: '#1d669c', pipDark: '#0b2d4a', art: 'frost', pips: 'pearl', prop: 'ice' },
-  'dice-candy': { face: '#ffffff', edge: '#e4577f', pip: '#ff4f7b', pipColors: ['#ff5ca8', '#3fd8a4', '#ffd23f', '#5aa8ff', '#b07bff', '#ff8a3d'], art: 'peppermint', pips: 'candy', prop: 'candy' },
-  'dice-emerald': { face: '#0f7a4c', edge: '#064a2c', pip: '#ffd86a', pipDark: '#9a6b00', art: 'stepcut', facets: ['#6ff0b0', '#1fae6e', '#08502f'], pips: 'pearl', prop: 'flash' },
+  'dice-gold': {
+    bundle: 'legendary/gold', face: '#d8a640', edge: '#8c6512', pip: '#c4143a', live: 'glint',
+    soft: true, line: '#4a2c06', lit: '#fff0b0', shade: '#8c5e18',
+  },
+  'dice-ice': {
+    bundle: 'rare/ice', face: '#7cc0ea', edge: '#4f96c4', pip: '#123e70', pipDark: '#0b2d4a', art: 'frost', pips: 'pearl',
+    soft: true, line: '#1f5a88', lit: '#e6f8ff', shade: '#4a90c4',
+  },
+  'dice-candy': {
+    bundle: 'rare/candy', face: '#f2809f', edge: '#e4577f', pip: '#c2185b', pipColors: ['#ff5ca8', '#3fd8a4', '#ffd23f', '#5aa8ff', '#b07bff', '#ff8a3d'], art: 'peppermint', pips: 'candy',
+    soft: true, line: '#5c0c30', lit: '#ffdce6', shade: '#b32650', dim: '#c97a92',
+  },
+  'dice-emerald': {
+    bundle: 'rare/emerald', face: '#14804f', edge: '#064a2c', pip: '#ffd86a', pipDark: '#9a6b00', art: 'stepcut', facets: ['#6ff0b0', '#1fae6e', '#08502f'], pips: 'pearl',
+    soft: true, line: '#03281a', lit: '#a8f5d0', shade: '#0a4a2e', dim: '#8aa89a',
+  },
   // The four corners of a Ludo board, in the Classic board's colours
-  'dice-ludo': { face: '#ffffff', edge: '#cfc8b8', pip: '#ffffff', art: 'ludo', quads: ['#d24d47', '#2f9467', '#e2a92a', '#3a68c8'], pips: 'outlined', prop: 'pawn' },
-  'dice-lava': { face: '#1c0d0a', edge: '#ff6a2a', pip: '#ffb02e', outline: '#ff6a2a', pulse: true, art: 'magma', pips: 'magma', prop: 'lava' },
-  'dice-galaxy': { face: '#0d0726', edge: '#5b3fb0', pip: '#ffffff', outline: '#8a5cff', art: 'nebula', pips: 'glow', prop: 'galaxy' },
+  'dice-ludo': {
+    bundle: 'epic/ludo', face: '#b98a4a', edge: '#cfc8b8', pip: '#542e14',
+    soft: true, line: '#4a2a12', lit: '#f2dcae', shade: '#7a5228',
+  },
+  'dice-lava': {
+    bundle: 'epic/lava', face: '#8c2a10', edge: '#ff6a2a', pip: '#ffe25c', pips: 'magma',
+    soft: true, line: '#120504', lit: '#ff9a4a', shade: '#3a1008', dim: '#b08a7a',
+  },
+  'dice-galaxy': {
+    bundle: 'epic/galaxy', face: '#4a2a94', edge: '#5b3fb0', pip: '#ffffff', pips: 'glow',
+    soft: true, line: '#0a0420', lit: '#dcb8ff', shade: '#2a1466', dim: '#9a90b8',
+  },
   // Navy and gold, tinted with the roller's colour and showing their zodiac sign; each face's
   // pips are stars joined into a constellation
-  'dice-constellation': { bundle: 'legendary/constellation', face: '#232a63', edge: '#141743', pip: '#fff1c2', outline: '#d9b25a', prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
+  'dice-constellation': {
+    bundle: 'legendary/constellation', face: '#b98d48', edge: '#141743', pip: '#fff0c4', live: 'glint',
+    soft: true, line: '#0a0c28', lit: '#f8dca0', shade: '#2a2c5a', dim: '#9498b8',
+  },
   'dice-cat': {
     bundle: 'epic/cat', face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', prop: 'painted',
     soft: true, line: '#84401a', lit: '#ffdca6', shade: '#c4662b', // its rolling cube (drawSoftCube)
@@ -740,8 +780,14 @@ export const DICE_STYLES = {
     parts: [{ side: 'left', from: 10, to: 32, z: 30 }, { side: 'right', from: -22, to: 38 }, { side: 'top', from: -43.5, to: -13.5, z: 26 }, { side: 'top', from: 13.5, to: 43.5, z: 26 }],
   },
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
-  'dice-sakura': { bundle: 'epic/sakura', face: '#ffe3ec', shine: '#fff6f9', edge: '#c98a78', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
-  'dice-bubble': { face: '#58c8e8', edge: '#2a86b0', pip: '#ffffff', pipDark: '#a8dff0', art: 'water', pips: 'pearl', prop: 'bubbles' },
+  'dice-sakura': {
+    bundle: 'epic/sakura', face: '#8a5540', edge: '#c98a78', pip: '#ce2668',
+    soft: true, line: '#3a1220', lit: '#e0a988', shade: '#4e2a22', dim: '#d8b0b4',
+  },
+  'dice-bubble': {
+    bundle: 'rare/bubble', face: '#b9d8f8', edge: '#2a86b0', pip: '#2254be', pipDark: '#102c80', art: 'water', pips: 'pearl',
+    soft: true, line: '#2f6fa8', lit: '#ffe3f6', shade: '#8fc8e8',
+  },
   'dice-slime': {
     bundle: 'epic/slime', face: '#74d63f', edge: '#2f8a26', pip: '#0e3e12', prop: 'painted',
     soft: true, line: '#1a6614', lit: '#d9ffa8', shade: '#3a9a34',
@@ -751,8 +797,14 @@ export const DICE_STYLES = {
       { side: 'bottom', from: -42.5, to: -10, z: 36, hide: 0.68 }, { side: 'bottom', from: -4.5, to: 25, z: 36, hide: 0.68 }, { side: 'bottom', from: 28.5, to: 43, z: 36, hide: 0.68 },
     ],
   },
-  'dice-robot': { face: '#9aa6ba', edge: '#4a5466', pip: '#5cf2ff', art: 'steel', pips: 'glow', prop: 'robot' },
-  'dice-ghost': { face: '#e7e2ff', shine: '#ffffff', edge: '#8b7ad6', pip: '#7a62e0', art: 'spirit', pips: 'glow', prop: 'ghost' },
+  'dice-robot': {
+    bundle: 'epic/robot', face: '#aeb9c8', edge: '#4a5466', pip: '#6cf4ff',
+    soft: true, line: '#1a2233', lit: '#ffffff', shade: '#6a7a92', dim: '#8a96a8',
+  },
+  'dice-ghost': {
+    bundle: 'epic/ghost', face: '#cfc3f0', edge: '#8b7ad6', pip: '#5c3ebe',
+    soft: true, line: '#1f0f3f', lit: '#ffffff', shade: '#9a8cd8',
+  },
   'dice-duck': {
     bundle: 'epic/rubber_duck', face: '#ffd23f', edge: '#d99a1a', pip: '#8a4208', prop: 'painted',
     soft: true, line: '#924f04', lit: '#fff3b0', shade: '#e08a1e',
@@ -764,24 +816,66 @@ export const DICE_STYLES = {
       { side: 'top', from: -15, to: 14, z: 36, over: 5 }, { side: 'right', from: -20.5, to: 9, z: 36, over: 11, least: 0.6 },
     ],
   },
-  'dice-snowball': { face: '#eef7fd', shine: '#ffffff', edge: '#a9cfe6', pip: '#2b3350', art: 'frost', prop: 'bobble' },
+  'dice-snowball': {
+    bundle: 'epic/snowball', face: '#c8403c', edge: '#a9cfe6', pip: '#26283a',
+    soft: true, line: '#3f0c16', lit: '#ff9a8c', shade: '#7f1f26', dim: '#a9bdd6',
+  },
   // Legendary: a lump of burning rock trailing fire
-  'dice-comet': { face: '#1c0d0a', edge: '#ff8a2a', pip: '#ffe14d', outline: '#ff8a2a', pulse: true, art: 'magma', pips: 'magma', prop: 'comet', sparks: ['#ffe14d', '#ff8a2a'] },
+  'dice-comet': {
+    bundle: 'legendary/comet', face: '#7a5a50', edge: '#ff8a2a', pip: '#ffe25a', live: 'glow',
+    soft: true, line: '#0c0510', lit: '#ffb060', shade: '#2e2230', dim: '#9a90a4',
+  },
   // Legendary: eyes on stalks that look about and blink, rings of light under it
-  'dice-alien': { face: '#5fd86a', shine: '#d6ffb8', edge: '#2a8a3a', pip: '#0c2a12', pipDark: '#000000', pips: 'pearl', prop: 'alien', sparks: ['#aaffe6', '#5cf2ff'] },
+  'dice-alien': {
+    bundle: 'legendary/alien', face: '#6fb84e', edge: '#2a8a3a', pip: '#beff60', live: 'glow',
+    soft: true, line: '#06201a', lit: '#d8f8b0', shade: '#2f6a4a', dim: '#8fa8a4',
+  },
   // Legendary: horns, beating wings, smoke from its nostrils, and sparks when it rolls
-  'dice-dragon': { face: '#2f7d4a', edge: '#17442a', pip: '#ffd23f', outline: '#ffb02e', wing: '#c2412d', art: 'scales', pips: 'magma', prop: 'dragon', sparks: ['#ffb02e', '#ff5a1a'] },
+  'dice-dragon': {
+    bundle: 'legendary/dragon_dice', face: '#4c8a44', edge: '#17442a', pip: '#ffd440', live: 'glow',
+    soft: true, line: '#0c2014', lit: '#b8d880', shade: '#1f4a2a', dim: '#a09890',
+  },
   // Carbon bundle dice (6 sculpted webp faces + glow backdrop)
-  'dice-woodland-grove': { bundle: 'common/woodland_grove', face: '#8d9288', edge: '#465239', pip: '#4a3518' },
-  'dice-street-playground': { bundle: 'common/street_playground', face: '#8f9396', edge: '#4d5259', pip: '#f0f4f8' },
-  'dice-space-odyssey': { bundle: 'rare/space_odyssey', face: '#14264d', edge: '#0a1429', pip: '#00E5FF', outline: '#00E5FF' },
-  'dice-pharaohs-oasis': { bundle: 'rare/pharaohs_oasis', face: '#38b0a8', edge: '#b8862d', pip: '#FFD54F' },
-  'dice-mystic-alchemy': { bundle: 'epic/mystic_alchemy', face: '#513c6e', edge: '#261a38', pip: '#CE93D8', outline: '#CE93D8' },
-  'dice-christmas-holiday': { bundle: 'epic/christmas_holiday', face: '#c22938', edge: '#6b131c', pip: '#FFCA28' },
-  'dice-turtle-lotus': { bundle: 'epic/turtle_lotus', face: '#2f826a', edge: '#174739', pip: '#9df0df' },
-  'dice-pirates-cove': { bundle: 'epic/pirates_cove', face: '#6b472b', edge: '#332012', pip: '#FFB300' },
-  'dice-celestial-olympus': { bundle: 'legendary/celestial_olympus', face: '#ebbc4a', edge: '#966b14', pip: '#ffffff', outline: '#FFE082', sparks: ['#FFE082', '#ffffff'] },
-  'dice-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', face: '#b56e3a', edge: '#4a2a14', pip: '#FF8A65', outline: '#FF8A65', sparks: ['#FF8A65', '#ffd08a'] },
+  'dice-woodland-grove': {
+    bundle: 'common/woodland_grove', face: '#6d5a34', edge: '#465239', pip: '#fff8de',
+    soft: true, line: '#1e120a', lit: '#c8a878', shade: '#3a2814', dim: '#8a9080',
+  },
+  'dice-street-playground': {
+    bundle: 'common/street_playground', face: '#e8a33c', edge: '#4d5259', pip: '#fffffc',
+    soft: true, line: '#181b22', lit: '#ffe08a', shade: '#7a4a9c', dim: '#9a98a0',
+  },
+  'dice-space-odyssey': {
+    bundle: 'rare/space_odyssey', face: '#dfe4ee', edge: '#0a1429', pip: '#ffffff',
+    soft: true, line: '#0a1126', lit: '#ffffff', shade: '#8c98b0', dim: '#8f9cb8',
+  },
+  'dice-pharaohs-oasis': {
+    bundle: 'rare/pharaohs_oasis', face: '#cf9a34', edge: '#b8862d', pip: '#ffd652',
+    soft: true, line: '#3a2208', lit: '#ffe9a0', shade: '#7e5414', dim: '#9ab0a8',
+  },
+  'dice-mystic-alchemy': {
+    bundle: 'epic/mystic_alchemy', face: '#94703c', edge: '#261a38', pip: '#eed6ff',
+    soft: true, line: '#160a2a', lit: '#e6c890', shade: '#4e3820', dim: '#a094b4',
+  },
+  'dice-christmas-holiday': {
+    bundle: 'epic/christmas_holiday', face: '#3f6e3a', edge: '#6b131c', pip: '#ffd454',
+    soft: true, line: '#22100c', lit: '#c8d890', shade: '#1e3e24', dim: '#a89890',
+  },
+  'dice-turtle-lotus': {
+    bundle: 'epic/turtle_lotus', face: '#7d8a3e', edge: '#174739', pip: '#fafffa',
+    soft: true, line: '#0c2a22', lit: '#d8dc90', shade: '#3c5a30', dim: '#8fa8a0',
+  },
+  'dice-pirates-cove': {
+    bundle: 'epic/pirates_cove', face: '#7a5030', edge: '#332012', pip: '#ffce46',
+    soft: true, line: '#1e1008', lit: '#e0b070', shade: '#3e2412', dim: '#a09080',
+  },
+  'dice-celestial-olympus': {
+    bundle: 'legendary/celestial_olympus', face: '#e8dcc4', edge: '#966b14', pip: '#2242a0', live: 'glint',
+    soft: true, line: '#5a3a0e', lit: '#ffffff', shade: '#b39a6c',
+  },
+  'dice-steampunk-workshop': {
+    bundle: 'legendary/steampunk_workshop', face: '#a8703a', edge: '#4a2a14', pip: '#ffbe54', live: 'glow',
+    soft: true, line: '#1c0e06', lit: '#f0c080', shade: '#4a2a14', dim: '#a09488',
+  },
 };
 
 // How a token behaves, beyond how it looks. Used by the game and by the shop's "Try it" demo.

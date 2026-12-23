@@ -30,6 +30,14 @@ test('every board has a safe-square shield and its textures exist', async () => 
   }
 });
 
+test('every painted board has all its pictures', () => {
+  for (const [id, { art = {}, players }] of Object.entries(BOARD_THEMES)) {
+    if (!art.kit) continue;
+    const names = ['floor', 'tile', 'safe', 'hub', 'shield', ...Object.keys(players).flatMap((c) => [`yard_${c}`, `tile_${c}`])];
+    for (const name of names) assert.ok(fs.existsSync(new URL(`../client/public/bundles/boards/${art.kit}/${name}.webp`, import.meta.url)), `${id}: ${name} missing`);
+  }
+});
+
 test('the Nervous cat comes free with the Hamster pack, and the pack has no cat in it', async () => {
   const { ownsItem, ITEMS } = await import('../shared/shop.js');
   assert.equal(ownsItem({ owned: ['emote-pack-hamster'] }, 'emote-nervouscat'), true);

@@ -4,6 +4,59 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: all 33 boards painted, each with its own shield (`claude/project-thread-85b9ke`)
+
+- Every board theme has `art.kit`: a folder in `client/public/bundles/boards/<kit>/` with the painted yards and squares (one per
+  player colour), floor, safe square, medallion for the middle, and `shield` (a glass globe with a rim made for that board).
+- `client/draw-board.js` (`kitPic`, `drawKitYard`, `drawTile`) and `client/renderer.js` draw them. Until a picture has loaded,
+  and in colour-blind mode, the yards and coloured squares are drawn in code as before.
+- On the 6 player board only the middle of the yard is used, cut to a circle, because the yards there are triangles.
+- Replacing a picture under the same name: browsers may keep the old one, so use a new folder name (`kit`).
+- Each board keeps its one moving effect (snow, petals, embers...). Neon, Ocean, Lava and Dojo had a drifting floor, which the
+  painting replaces; they now have a light sweep, bubbles, embers and a cyan sheen (`fxRgb`).
+- Client only, no restart. Checked by eye in a desktop browser on 4 and 6 player boards, not in Discord.
+
+## 23 Dec 2026, Claude: every other dice painted, Epic and Legendary (`claude/project-thread-85b9ke`)
+
+- All remaining Epic and Legendary dice are painted squares with script-made dots, and roll as the round `soft` cube. Their old
+  props (crown, wings, eyes on stalks, flames, bobble hat) are gone.
+- `dice-neon` has a folder per player colour (`bundles/epic/neon_dice_<colour>`, `colours` in DICE_STYLES).
+- Legendary dice have `live: 'glow' | 'glint'`: `die_live.webp` holds the bright parts of the frame, and `livingLight` in
+  `client/draw-dice.js` passes a calm wave of light over them. It replaces the sparkles (`sparks`).
+- `DIE_FIX` versions raised for every folder whose dice art changed under the same file name.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
+## 23 Dec 2026, Claude: painted Emerald and Bubble dice, richer Ruby (`claude/project-thread-85b9ke`)
+
+- `dice-emerald` (`bundles/rare/emerald`): straight step cuts, gold dots. `dice-bubble` (`bundles/rare/bubble`): soap film
+  rim, deep blue dots (they were white). `dice-ruby`: facets all the way into the middle. All five Rare dice are painted now.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
+## 23 Dec 2026, Claude: painted Candy dice (`claude/project-thread-85b9ke`)
+
+- `dice-candy` is painted (`bundles/rare/candy`): a candy cane frame round a peppermint swirl, glossy dots in six candy
+  colours. The wrapper ends at its sides are gone: a Rare dice keeps the plain cube shape.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
+## 23 Dec 2026, Claude: painted Ice dice (`claude/project-thread-85b9ke`)
+
+- `dice-ice` is painted (`bundles/rare/ice`): a block of ice with a ring of frost crystals, crystal planes and cracks inside (all painted),
+  dark blue dots. The icicles under it are gone: a Rare dice keeps the plain cube shape.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
+## 23 Dec 2026, Claude: painted Ruby dice (`claude/project-thread-85b9ke`)
+
+- `dice-ruby` is painted (`bundles/rare/ruby`): a cut gem with a ring of facets round a flat table, white dots. First Rare
+  dice. Its corner flash is gone, but the `flash` prop stays in the code because Jade and Emerald still use it.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
+## 23 Dec 2026, Claude: painted Wood and Midnight dice (`claude/project-thread-85b9ke`)
+
+- `dice-wood` is painted (`bundles/common/wood`), a plain varnished cube like the Classic. Its sprout is gone: Common dice
+  have nothing sticking out.
+- `dice-midnight` too (`bundles/common/midnight`), without its moon. `dim` in DICE_STYLES: the shadow colour on its
+  rolling sides, lighter than `shade`, so bright dots on a dark dice stay clear. All three Common dice are done; Rare next.
+
 ## 23 Dec 2026, Claude: painted Classic dice (`claude/project-thread-85b9ke`)
 
 - `dice-classic` (everyone's default) is painted: `bundles/common/classic`, made like the Cat, without parts (`die_props`

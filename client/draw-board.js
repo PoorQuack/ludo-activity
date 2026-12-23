@@ -21,6 +21,17 @@ export function drawTile(ctx, sq, fill, style, theme, role = 'cell', turn = 0, c
   ctx.save();
   ctx.translate(sq.x, sq.y);
   ctx.rotate(sq.angle);
+  // A painted board (art.kit): its own path tile and safe tile, and one per player colour
+  const kit = theme?.art?.kit;
+  if (kit && (colorName || role === 'cell' || role === 'safe')) {
+    const img = texture(kitPic(kit, colorName ? `tile_${colorName}` : role === 'safe' ? 'safe' : 'tile'));
+    if (img) {
+      ctx.rotate(-sq.angle * (Math.abs(Math.sin(2 * sq.angle)) < 0.01 ? 1 : 0)); // square boards: always lit from the top left
+      ctx.drawImage(img, -0.475, -0.475, 0.95, 0.95);
+      ctx.restore();
+      return;
+    }
+  }
   // Cosmetic bundle boards: painted safe zones, a glow under them, and a start square per colour
   const bundle = theme?.art?.bundle;
   if (bundle && (role === 'safe' || (role === 'start' && colorName))) {
@@ -68,6 +79,32 @@ export function drawTile(ctx, sq, fill, style, theme, role = 'cell', turn = 0, c
     ctx.stroke();
   }
   ctx.restore();
+}
+
+// A picture of a painted board: bundles/boards/<kit>/<name>.webp (made by ludo-board-tools)
+export const kitPic = (kit, name) => `/bundles/boards/${kit}/${name}.webp`;
+
+// The painted yard of a player: the whole block on the square board; on the hexagon board
+// (`round`) only the panel in its middle, cut to a circle. False until its picture is here.
+export function drawKitYard(ctx, kit, colorName, x, y, half, round = false, rim = '#ffffff') {
+  const img = texture(kitPic(kit, `yard_${colorName}`));
+  if (!img) return false;
+  if (!round) {
+    ctx.drawImage(img, x - half, y - half, half * 2, half * 2);
+    return true;
+  }
+  const N = img.naturalWidth;
+  ctx.save();
+  circle(ctx, x, y, half);
+  ctx.clip();
+  ctx.drawImage(img, N * 0.27, N * 0.27, N * 0.46, N * 0.46, x - half, y - half, half * 2, half * 2);
+  ctx.restore();
+  // a rim, so the panel looks set into the wedge
+  ctx.lineWidth = 0.12;
+  ctx.strokeStyle = rim;
+  circle(ctx, x, y, half);
+  ctx.stroke();
+  return true;
 }
 
 export let tileK = 1; // pixels per board unit while the board is drawn (for glows)
@@ -670,6 +707,7 @@ export function texPattern(ctx, spec, seed = null) {
   const p = ctx.createPattern(img, 'repeat');
   const sc = spec.size / img.width;
   const m = new DOMMatrix();
+  if (spec.centred) m.translateSelf(-spec.size / 2, -spec.size / 2); // one picture, laid right in the middle
   if (seed !== null) {
     m.rotateSelf(Math.floor(rnd(seed * 91.7 + 3) * 4) * 90);
     if (rnd(seed * 57.3 + 9) < 0.5) m.scaleSelf(-1, 1);

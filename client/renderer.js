@@ -1,6 +1,6 @@
 // Draws the board, tokens, dice and effects on a <canvas>.
 // Board positions come in board units (one square = 1, centre = 0,0); see shared/board.js.
-import { DECOR, HUBS, SPOTS, TOKEN_STARS, baseDecor, drawConstellation, drawShield, drawSpots, cutSpots, drawTile, gemYard, innerPanel, motif, paintBase, routeTurn, setDrawingFor, setTileK, texPattern, texture } from './draw-board.js';
+import { DECOR, HUBS, SPOTS, TOKEN_STARS, baseDecor, drawConstellation, drawShield, drawSpots, cutSpots, drawTile, drawKitYard, kitPic, gemYard, innerPanel, motif, paintBase, routeTurn, setDrawingFor, setTileK, texPattern, texture } from './draw-board.js';
 import { drawDice, drawDiceCube } from './draw-dice.js';
 import { PAWN_STYLES, TOKEN_MARKS, bundleOf, drawBundleAura, drawToken, glowSprite } from './draw-tokens.js';
 import { IDENTITY, TAU, TEAM_COLORS, catDecor, circle, drawDents, drawPinSpots, drawShape, easeInOut, easeOutBack, easeOutCubic, emoteImg, hexA, inkOn, mix, mul, path, rnd, rotX, rotY, roundRect, sparkle, teamBadge } from './draw-util.js';
@@ -229,7 +229,8 @@ export class BoardRenderer {
       bg.stroke();
     }
     bg.fill();
-    const surface = texPattern(bg, art.tex?.surface);
+    // (a painted board's floor is one picture as big as the board)
+    const surface = texPattern(bg, art.kit ? { src: kitPic(art.kit, 'floor'), size: this.span, centred: true } : art.tex?.surface);
     if (surface) {
       bg.fillStyle = surface;
       bg.fill();
@@ -239,10 +240,16 @@ export class BoardRenderer {
     setTileK(k); // tiles that glow need to know how big a board unit is in pixels
 
     // Bases: a solid block of the player's colour with a plain panel inside
+    // A painted board's pictures come in the six normal colours, so colour-blind mode, whose
+    // colours differ, keeps the drawn yards and squares
+    const kit = art.kit && !cb ? art.kit : null;
+    const kitColor = (seat) => (kit ? this.board.colors[seat] : null);
+    const spots = (b, r, seat) => (SPOTS[art.pins] ? drawSpots(ctx, art.pins, b, board.baseSpread, r, color(seat)) : drawPinSpots(ctx, b, board.baseSpread, r, color(seat)));
     board.bases.forEach((b, seat) => {
       ctx.fillStyle = color(seat);
       if (b.square) {
         const outer = b.size - 0.1;
+        if (kit && drawKitYard(ctx, kit, kitColor(seat), b.x, b.y, outer)) return spots(b, 0.62, seat);
         roundRect(ctx, b.x - outer, b.y - outer, outer * 2, outer * 2, 0.5);
         paintBase(ctx, art, theme, b.x - outer, b.y - outer, outer * 2, outer * 2, color(seat), k);
         const inner = b.size * 0.7;
@@ -268,6 +275,7 @@ export class BoardRenderer {
         for (const p of pts) ctx.lineTo(b.x + (p.x - b.x) * 0.975, b.y + (p.y - b.y) * 0.975);
         ctx.closePath();
         paintBase(ctx, art, theme, b.x - 7, b.y - 7, 14, 14, color(seat), k);
+        if (kit && drawKitYard(ctx, kit, kitColor(seat), b.x, b.y, b.size, true, art.frame?.[1])) return spots(b, 0.42, seat);
         circle(ctx, b.x, b.y, b.size);
         innerPanel(ctx, theme, b.x, b.y, b.size, color(seat), false);
         if (art.yardGem) gemYard(ctx, b.x, b.y, b.size * 0.72, color(seat), this.board.colors[seat]); // (smaller: a round yard)
@@ -285,14 +293,14 @@ export class BoardRenderer {
     board.track.forEach((sq, i) => {
       const startSeat = board.startIndex.indexOf(i);
       const safe = board.safe.has(i);
-      drawTile(ctx, sq, startSeat >= 0 ? color(startSeat) : safe ? theme.safe : theme.cell, art.tile, theme, startSeat >= 0 ? 'start' : safe ? 'safe' : 'cell', routeTurn(sq, false), startSeat >= 0 ? this.board.colors[startSeat] : null);
+      drawTile(ctx, sq, startSeat >= 0 ? color(startSeat) : safe ? theme.safe : theme.cell, art.tile, theme, startSeat >= 0 ? 'start' : safe ? 'safe' : 'cell', routeTurn(sq, false), startSeat >= 0 ? (art.kit ? kitColor(startSeat) : this.board.colors[startSeat]) : null);
       // (in colour-blind mode the start square shows its player's shape instead of the star)
       if (startSeat >= 0 && cb) {
         const ink = inkOn(color(startSeat));
         drawShape(ctx, this.seatShape(startSeat), sq.x, sq.y, 0.27, ink.fill, ink.edge, 0.05);
       }
-      else if (startSeat >= 0 && !art.bundle) motif(ctx, art.mark || 'star', sq.x, sq.y, 0.27, 'rgba(255,255,255,0.92)'); // (bundle start squares carry their own crest)
-      else if (safe && !art.tileSafe) {
+      else if (startSeat >= 0 && (!art.bundle || art.kit)) motif(ctx, art.mark || 'star', sq.x, sq.y, 0.27, 'rgba(255,255,255,0.92)'); // (bundle start squares carry their own crest)
+      else if (safe && !art.tileSafe && !art.kit) {
         // Safe squares: optionally a ring round the tile and an outlined mark, so they stand out
         if (art.safeRing) {
           ctx.save();
@@ -318,7 +326,7 @@ export class BoardRenderer {
     // Home columns
     board.homeColumns.forEach((col, seat) => {
       for (const sq of col) {
-        drawTile(ctx, sq, color(seat), art.tile, theme, 'home', routeTurn(sq, true));
+        drawTile(ctx, sq, color(seat), art.tile, theme, 'home', routeTurn(sq, true), kitColor(seat));
         if (cb) drawShape(ctx, this.seatShape(seat), sq.x, sq.y, 0.17, inkOn(color(seat)).fill, null);
       }
     });
@@ -432,14 +440,18 @@ export class BoardRenderer {
         ctx.lineTo(Math.cos(a) * 1.5, Math.sin(a) * 1.5);
       }
       ctx.closePath();
-      ctx.fillStyle = '#2a2030';
+      ctx.fillStyle = (art.kit && texPattern(ctx, { src: kitPic(art.kit, 'floor'), size: 4, centred: true })) || '#2a2030';
       ctx.fill();
       ctx.lineWidth = 0.1;
       ctx.strokeStyle = theme.bg;
       ctx.stroke();
     }
     // The theme's emblem in the very middle, where the dice lands
-    if (HUBS[art.hub]) {
+    const medal = art.kit && texture(kitPic(art.kit, 'hub'));
+    if (medal) {
+      const m = n === 4 ? board.hub * (cb ? 0.4 : 0.68) : 1.2; // (colour-blind mode: room for each wedge's shape)
+      ctx.drawImage(medal, -m, -m, m * 2, m * 2);
+    } else if (HUBS[art.hub]) {
       ctx.save();
       HUBS[art.hub](ctx, n === 4 ? board.hub * 0.56 : 1.12, theme);
       ctx.restore();
@@ -933,14 +945,15 @@ export class BoardRenderer {
       return;
     }
     if (kind === 'sheen') {
-      // Royal: a band of golden light gliding corner to corner across the marble, then a pause
+      // Royal, Dojo: a band of light (gold, or art.fxRgb) gliding corner to corner, then a pause
+      const rgb = art.fxRgb || '255, 226, 140';
       const ph = (t % 7) / 3.2;
       if (ph < 1) {
         const d = (-1.25 + ph * 2.5) * this.span;
         const g = ctx.createLinearGradient(d - 1.6, d - 1.6, d + 1.6, d + 1.6);
-        g.addColorStop(0, 'rgba(255, 226, 140, 0)');
-        g.addColorStop(0.5, `rgba(255, 236, 170, ${(0.3 * Math.sin(ph * Math.PI)).toFixed(3)})`);
-        g.addColorStop(1, 'rgba(255, 226, 140, 0)');
+        g.addColorStop(0, `rgba(${rgb}, 0)`);
+        g.addColorStop(0.5, `rgba(${rgb}, ${(0.3 * Math.sin(ph * Math.PI)).toFixed(3)})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.globalCompositeOperation = 'lighter';
         ctx.fillStyle = g;
         ctx.fillRect(-half, -half, this.span, this.span);

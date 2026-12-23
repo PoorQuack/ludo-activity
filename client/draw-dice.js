@@ -48,7 +48,9 @@ export function diceStyle(styleId, color, sign) {
   // Constellation-style dice take the roller's colour for their nebula and show their sign
   if (st.signed) return color ? { ...st, tint: color, sign: sign || 'red' } : { ...st, sign: sign || 'red' };
   if (!st.playerColor || !color) return st;
-  return { ...st, edge: color, pip: color, outline: color };
+  // painted in every player's colour (Neon): a folder for each
+  const own = st.colours?.includes(sign) ? { bundle: `${st.bundle.slice(0, st.bundle.lastIndexOf('_'))}_${sign}`, line: mix(color, '#000000', 0.85), lit: color } : null;
+  return { ...st, edge: color, pip: color, outline: color, ...own };
 }
 
 const dicePics = {};
@@ -83,7 +85,11 @@ function picBox(img) {
 
 // A set whose face pictures were fixed after release: a new URL, so nobody keeps the old ones cached
 // (Pharaoh's Oasis had its 4 and 5 faces the wrong way round)
-const DIE_FIX = { 'rare/pharaohs_oasis': 2 };
+const DIE_FIX = {
+  'rare/pharaohs_oasis': 3, 'common/woodland_grove': 2, 'common/street_playground': 2, 'rare/space_odyssey': 2, 'epic/sakura': 2,
+  'epic/mystic_alchemy': 2, 'epic/christmas_holiday': 2, 'epic/turtle_lotus': 2, 'epic/pirates_cove': 2,
+  'legendary/constellation': 2, 'legendary/celestial_olympus': 2, 'legendary/steampunk_workshop': 2,
+};
 function bundleDieImg(dir, file) {
   const key = `${dir}/${file}`;
   let img = dicePics[key];
@@ -781,6 +787,7 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('?', 0, 3);
+    if (st.live && fx) livingLight(ctx, st, t / 1000);
     if (st.ownProps && fx) DICE_PROPS[st.prop](ctx, st, t / 1000, 'front', 1);
     ctx.restore();
     if (st.sparks && fx) diceSparks(ctx, cx, cy, size, st.sparks, t, 0);
@@ -795,9 +802,39 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
     ctx.fill();
   }
   paintFace(ctx, st, value, { glow, px: k, t });
+  if (st.live && fx) livingLight(ctx, st, t / 1000);
   if (prop) prop(ctx, st, t / 1000, 'front', 1);
   ctx.restore();
   if (st.sparks && fx) diceSparks(ctx, cx, cy, size, st.sparks, t, 0); // (fx false: a still picture)
+}
+
+// A painted Legendary dice is never quite still: the bright parts of its frame (die_live in its
+// folder) light up as a calm wave of light passes over them. `live`: 'glow' (fire, lamps: they also
+// breathe a little all the time) or 'glint' (metal: only the passing light).
+let liveCanvas = null;
+function livingLight(ctx, st, s) {
+  const img = bundleDieImg(st.bundle, 'die_live');
+  if (!img) return;
+  const wave = (s / 3.2) % 1; // one pass every 3.2 seconds
+  const rest = st.live === 'glow' ? 0.22 + 0.16 * Math.sin(s * 2.1) : 0;
+  const N = 200;
+  liveCanvas ||= Object.assign(document.createElement('canvas'), { width: N, height: N });
+  const c = liveCanvas.getContext('2d');
+  c.globalCompositeOperation = 'copy';
+  c.drawImage(img, 0, 0, N, N);
+  c.globalCompositeOperation = 'destination-in';
+  const at = -0.3 + wave * 1.6; // from the top left corner to the bottom right one, and out
+  const g = c.createLinearGradient(0, 0, N, N);
+  for (let i = 0; i <= 12; i++) {
+    const near = Math.max(0, 1 - Math.abs(i / 12 - at) / 0.26);
+    g.addColorStop(i / 12, `rgba(0,0,0,${Math.min(1, rest + 0.75 * near * near).toFixed(3)})`);
+  }
+  c.fillStyle = g;
+  c.fillRect(0, 0, N, N);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.drawImage(liveCanvas, -50, -50, 100, 100);
+  ctx.restore();
 }
 
 // The Legendary dice's sparkles: now and then one glints at a corner while the dice rests
@@ -893,7 +930,7 @@ function drawSoftCube(ctx, cx, cy, size, value, st, { spin, tilt, alpha, glow })
     if (dim > 0.01) {
       ctx.globalAlpha *= dim;
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = st.shade;
+      ctx.fillStyle = st.dim || st.shade; // (`dim`: dark dice with bright dots, which would go muddy)
       roundRect(ctx, -44, -44, 88, 88, 14);
       ctx.fill();
     }
@@ -1443,57 +1480,6 @@ export const DICE_PROPS = {
       if (Math.sin(a) > 0 === back) continue;
       ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 3 + i * 2);
       sparkle(ctx, Math.cos(a) * 78, Math.sin(a) * 26, i % 2 ? 7 : 10, i % 2 ? '#bcd0ff' : '#fff1c2');
-    }
-    ctx.restore();
-  },
-  // Midnight: the moon peeping over one corner
-  moon(ctx, st, t, part, k) {
-    if (part !== 'back') return;
-    ctx.save();
-    ctx.translate(34, -40 - 8 * k);
-    const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
-    g.addColorStop(0, 'rgba(255, 240, 190, 0.5)');
-    g.addColorStop(1, 'rgba(255, 240, 190, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(-34, -34, 68, 68);
-    circle(ctx, 0, 0, 17);
-    ctx.fillStyle = '#fff3c4';
-    ctx.fill();
-    ctx.fillStyle = 'rgba(200, 180, 120, 0.5)';
-    circle(ctx, -5, -4, 4);
-    ctx.fill();
-    circle(ctx, 6, 3, 2.5);
-    ctx.fill();
-    ctx.restore();
-  },
-  // Wood: a sprig still growing out of the top
-  sprout(ctx, st, t, part, k) {
-    if (part !== 'back') return;
-    ctx.save();
-    ctx.translate(-14, -46);
-    ctx.rotate(Math.sin(t * 1.6) * 0.07);
-    ctx.scale(k, k);
-    ctx.lineCap = 'round';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = '#6b4a1f';
-    ctx.beginPath();
-    ctx.moveTo(0, 6);
-    ctx.quadraticCurveTo(-2, -12, 6, -24);
-    ctx.stroke();
-    for (const [x, y, r, rot] of [[6, -24, 13, -0.5], [-3, -12, 10, -2.4]]) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(r, -r * 0.7, r * 1.6, 0);
-      ctx.quadraticCurveTo(r, r * 0.7, 0, 0);
-      ctx.fillStyle = '#6cbf4a';
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#3e7f28';
-      ctx.stroke();
-      ctx.restore();
     }
     ctx.restore();
   },
