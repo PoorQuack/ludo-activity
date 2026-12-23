@@ -4,6 +4,13 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: four Common and Rare tokens redrawn (`claude/project-thread-85b9ke`)
+- New still art in all 6 colours for `token-woodland-grove`, `token-street-playground`,
+  `token-space-odyssey` and `token-pharaohs-oasis`: the painted swirls, sparkles and glow are gone
+  and the player's colour covers more of each piece. Gemini painted the red ones; the rest are
+  recoloured by script. The bottle cap is drawn a little smaller (`TOKEN_SIZE`).
+- Replaces the branch `claude/street-playground-clean`, which was never merged.
+
 ## 23 Dec 2026, Claude: clockwork on the Steampunk Workshop token (`claude/project-thread-85b9ke`)
 - `token-steampunk-workshop`: 16 painted frames (170 ms each) in all 6 colours: the
   key and gear turn, the eyes and furnace glow. No steam (the owner's choice). Gemini painted the

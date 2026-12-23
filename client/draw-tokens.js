@@ -798,6 +798,8 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // Bundle token pictures share one frame (156×220) but fill it differently (a turtle, a bottle
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
+// …except solid, squat ones, which would crowd their neighbours at that width
+const TOKEN_SIZE = { 'common/street_playground': 0.82 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
@@ -825,7 +827,7 @@ function bundleScale(dir, img = null) {
     // the classic pawn reads), and at most 3.3 r wide (1.3 squares) for flat ones like a turtle
     const tall = (bottom - top + 1) / c.height;
     const wide = ((right - left + 1) / c.width) * (c.width / c.height);
-    if (tall > 0 && wide > 0) k = Math.max(1, Math.min(2, 3.35 / (2.75 * tall), 3.3 / (2.75 * wide)));
+    if (tall > 0 && wide > 0) k = Math.max(1, Math.min(2, 3.35 / (2.75 * tall), 3.3 / (2.75 * wide))) * (TOKEN_SIZE[dir] || 1);
     if (bottom > top) bundleFeet.set(dir, (bottom + 1) / c.height); // where the art ends
   } catch {
     k = 1;
@@ -836,7 +838,14 @@ function bundleScale(dir, img = null) {
 
 // Bundles whose token pictures were replaced under the same name: a new address, so nobody keeps
 // seeing the old ones from a cache (Discord loads them through its own proxy). Raise it each time.
-const TOKEN_ART = { 'legendary/celestial_olympus': 2, 'legendary/steampunk_workshop': 2 };
+const TOKEN_ART = {
+  'common/woodland_grove': 2,
+  'common/street_playground': 2,
+  'rare/space_odyssey': 2,
+  'rare/pharaohs_oasis': 2,
+  'legendary/celestial_olympus': 2,
+  'legendary/steampunk_workshop': 2,
+};
 function bundleTokenPic(dir, file) {
   const key = `bundle/${dir}/${file}`;
   let img = pictureArt[key];
