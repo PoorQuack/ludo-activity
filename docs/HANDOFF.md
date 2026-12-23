@@ -4,6 +4,15 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: new Samurai token (`claude/project-thread-85b9ke`)
+- `token-samurai` is a warrior with a katana (`bundles/legendary/samurai`), 38 frames in
+  rows of 13 (`cols`), shown in the order `order` gives: 5 seconds on guard (light on the blade,
+  sash streaming), then a sweep of the sword cut out of a Gemini video. Colours by script. New shop text in all
+  languages. `client/public/tokens/samurai-*.webp` are unused now.
+- The shop's Featured and Starter Pack pictures are drawn at the size they're shown (were blurry).
+- The turn line in the panel (`#turn-text`) keeps a fixed height during a game, so the chat beside
+  it no longer shrinks and grows every turn. Admin/Dev badges are smaller and never wrap.
+
 ## 23 Dec 2026, Claude: tokens that level up, Football first (`claude/project-thread-85b9ke`)
 - `shared/token-levels.js`: a token can have levels, each a new look after a number of games
   against people finished with it on. `token-football`: Striker, Captain (15), Champion (40).
@@ -32,7 +41,6 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 - Woodland Grove, Street Playground, Space Odyssey and Pharaoh's Oasis (token, dice, board) are
   Epic now: 190 / 190 / 210 gems. Their pictures stay in `bundles/common|rare/`. Owners keep them.
 - Wood and Midnight dice (120c) and boards (150c) are Common now.
-- Half-done: `token-samurai` is Legendary but doesn't move yet.
 
 ## 23 Dec 2026, Claude: Epic redo, twelve tokens (`claude/project-thread-85b9ke`)
 - `token-cat`, `token-duck`, `token-ghost` and `token-slime` are painted pictures now, in all 6

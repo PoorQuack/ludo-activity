@@ -1018,7 +1018,7 @@ function renderChat() {
       const who = document.createElement('button');
       who.type = 'button';
       who.className = 'who who-btn';
-      who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml((seat >= 0 ? sym(board.colors[seat]) : '') + m.name)}${devTag(m.userId)}`;
+      who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}<span class="who-name">${escapeHtml((seat >= 0 ? sym(board.colors[seat]) : '') + m.name)}</span>${devTag(m.userId)}`;
       who.addEventListener('click', () => inspectPlayer(m.userId, m.name));
       // their picture (in their frame) beside the name and bubble
       const av = document.createElement('button');
@@ -4105,6 +4105,7 @@ function renderPanel() {
       els.turnText.textContent = sym(board.colors[state.turn]) + text + side + extra;
     }
     els.turnText.dir = 'auto';
+    els.turnText.classList.toggle('long', els.turnText.textContent.length > 38); // (smaller, to fit the room kept for it)
     els.turnText.style.color = col(board.colors[state.turn]);
   }
   const racing =
@@ -6117,7 +6118,7 @@ function renderLobbyChat() {
     const who = document.createElement('button');
     who.type = 'button';
     who.className = `who who-btn${m.vip ? ' vip' : ''}`;
-    who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}${escapeHtml(m.name || '')}${devTag(m.userId)}`;
+    who.innerHTML = `${m.vip ? '<span class="p-ico p-crown" aria-hidden="true"></span>' : ''}<span class="who-name">${escapeHtml(m.name || '')}</span>${devTag(m.userId)}`;
     who.addEventListener('click', () => inspectPlayer(m.userId, m.name));
     col2.appendChild(who);
     const bubble = document.createElement('div');

@@ -336,7 +336,9 @@ window.addEventListener('ludo-textures', () => {
 
 // Tokens are shown in the colours of your equipped board, so you see how they'll really look.
 export { preview as itemPreview };
-function preview(item, theme) {
+// `zoom`: how many times bigger than a card's picture it is shown (the Featured art is about twice),
+// so it's drawn with enough pixels to stay sharp.
+function preview(item, theme, zoom = 1) {
   if (item.type === 'frame') {
     const d = document.createElement('div');
     d.className = 'preview frame-preview';
@@ -376,9 +378,9 @@ function preview(item, theme) {
   }
   const canvas = document.createElement('canvas');
   canvas.className = 'preview';
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
+  const dpr = (window.devicePixelRatio || 1) * zoom;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
 
@@ -401,7 +403,7 @@ function preview(item, theme) {
     const off = document.createElement('canvas');
     const r = new BoardRenderer(off);
     r.setBoard(BOARDS[4], item.id);
-    r.resize(size);
+    r.resize(size * zoom);
     const draw = (c, now) => {
       r.draw({ tokens: IN_BASE, active: [0, 1, 2, 3], skins: [], turn: null }, now);
       c.drawImage(off, (W - size) / 2, 4, size, size);
@@ -464,7 +466,7 @@ function renderFront(grid, opts) {
     clickable(hero, t(star.name), () => onView?.(star));
     const art = document.createElement('div');
     art.className = 'front-hero-art';
-    art.appendChild(preview(star, star.type === 'board' ? star.id : theme));
+    art.appendChild(preview(star, star.type === 'board' ? star.id : theme, 2));
     hero.appendChild(art);
     const info = document.createElement('div');
     info.className = 'front-hero-info';
@@ -493,7 +495,7 @@ function renderFront(grid, opts) {
     clickable(card, t(STARTER.name), () => opts.onGetGems?.());
     const art = document.createElement('div');
     art.className = 'front-starter-art';
-    art.appendChild(preview(dice, theme));
+    art.appendChild(preview(dice, theme, 2));
     card.appendChild(art);
     const info = document.createElement('div');
     info.className = 'front-starter-info';

@@ -458,12 +458,22 @@ export function pawnSprite(ctx, r, hex, skin, sign) {
     canvas.width = Math.ceil(SPRITE_L * 2 * px);
     canvas.height = Math.ceil((SPRITE_T + SPRITE_B) * px);
     const g = canvas.getContext('2d');
+    g.imageSmoothingQuality = 'high'; // (pictures shrink a lot here, once)
     g.setTransform(canvas.width / (SPRITE_L * 2 * r), 0, 0, canvas.height / ((SPRITE_T + SPRITE_B) * r), SPRITE_L * r * (canvas.width / (SPRITE_L * 2 * r)), SPRITE_T * r * (canvas.height / ((SPRITE_T + SPRITE_B) * r)));
     paintPawn(g, r, hex, PAWN_STYLES[skin] || PAWN_STYLES['token-classic'], sign);
     sp = { canvas };
     pawnSprites.set(key, sp);
   }
   return sp;
+}
+
+// The Samurai stands on guard for 5 seconds (frames 0-11, slowly, twice), then swings his sword
+// (12-37), holding the low guard a moment (33), and lifts it back up (the first few in reverse).
+function samuraiOrder() {
+  const guard = Array.from({ length: 36 }, (_, i) => Math.floor(i / 3));
+  const swing = Array.from({ length: 26 }, (_, i) => 12 + i);
+  swing.splice(21, 0, 33, 33, 33, 33);
+  return [...guard, ...guard, ...swing, 16, 15, 14, 13, 12];
 }
 
 // What each token skin changes about the pawn.
@@ -502,13 +512,13 @@ export const PAWN_STYLES = {
   'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', frames: 8 },
   'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', frames: 16, frameMs: 170 },
   // Battle Pass Season 1: painted pictures, one per colour
-  'token-samurai': { shape: 'samurai' },
   'token-football': { bundle: 'epic/football', plain: true }, // a striker in mid-kick
   'token-football-2': { bundle: 'epic/football_2', plain: true }, // …and its later looks (shared/token-levels.js):
   'token-football-3': { bundle: 'epic/football_3', plain: true }, // the captain, and the champion with the cup
   // Legendary: a figure of their own, with an effect that moves (TOKEN_FX), and a way of their
   // own of going back to base when captured (TOKEN_SIGNATURES in skins.js)
   'token-crown': { bundle: 'legendary/royal', shape: 'king', frames: 20, plain: true }, // a crown floating over its cushion
+  'token-samurai': { bundle: 'legendary/samurai', frames: 38, cols: 13, order: samuraiOrder(), frameMs: 70, plain: true }, // on guard, then a sweep of the sword
   'token-rocket': { shape: 'rocket', fx: 'thrust' },
   'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
   'token-dragon': { shape: 'dragon', fx: 'wings' },
@@ -532,7 +542,6 @@ export const TOKEN_MARKS = {
   penguin: { y: 0.6, x: 0, size: 0.7 },
   sakura: { y: 0.5, x: 0, size: 0.62 },
   dino: { y: 0.95, x: 0, size: 0.6 },
-  samurai: { y: 0.35, x: 0, size: 0.6 },
   ufo: { y: 0.95, x: 0, size: 0.6 },
   dragon: { y: 0.6, x: 0, size: 0.7 },
 };
@@ -551,6 +560,8 @@ function bundleBox(dir, img, r) {
 // Tokens with `frames`: their moving parts are painted, one frame after another, side by side in
 // token_<colour>_anim.webp (each frame laid out exactly like the still token_<colour>.webp).
 // Draws the frame for time `t` (ms); false until both pictures have loaded (the still one shows).
+// `cols`: a long one is wrapped into rows of this many frames. `order`: the frames to show, one after
+// another, when it isn't simply all of them in turn (some shown longer, or more than once).
 // `frameMs`: how long each frame shows, for a calmer token than the usual.
 const FRAME_MS = 110;
 export const tokenFrame = (frames, x, y, t, ms = FRAME_MS) => {
@@ -564,8 +575,13 @@ function drawTokenFrame(ctx, x, y, r, style, sign, t) {
   const strip = bundleTokenPic(style.bundle, `token_${col}_anim`);
   if (!still || !strip) return false;
   const { w, h, top } = bundleBox(style.bundle, still, r);
-  const fw = strip.naturalWidth / style.frames;
-  ctx.drawImage(strip, tokenFrame(style.frames, x, y, t, style.frameMs) * fw, 0, fw, strip.naturalHeight, -w / 2, top, w, h);
+  const cols = style.cols || style.frames;
+  const fw = strip.naturalWidth / cols;
+  const fh = strip.naturalHeight / Math.ceil(style.frames / cols);
+  const at = tokenFrame(style.order?.length || style.frames, x, y, t, style.frameMs);
+  const n = style.order ? style.order[at] : at;
+  ctx.imageSmoothingQuality = 'high'; // drawn much smaller than it is: the quick way leaves jagged edges
+  ctx.drawImage(strip, (n % cols) * fw, Math.floor(n / cols) * fh, fw, fh, -w / 2, top, w, h);
   return true;
 }
 
@@ -745,23 +761,6 @@ function dragonPicture(name) {
   return img.complete && img.naturalWidth ? img : null;
 }
 
-// Battle Pass tokens: one painted picture per colour (/tokens/<name>-<colour>.webp), loaded once
-const pictureArt = {};
-function tokenPicture(name, sign) {
-  const file = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(sign) ? sign : 'red';
-  const key = `${name}-${file}`;
-  let img = pictureArt[key];
-  if (!img) {
-    if (typeof Image === 'undefined') return null;
-    img = pictureArt[key] = new Image();
-    img.onload = () => {
-      pawnSprites.clear();
-      if (typeof window !== 'undefined') window.dispatchEvent(new Event('ludo-textures'));
-    };
-    img.src = `/tokens/${key}.webp`;
-  }
-  return img.complete && img.naturalWidth ? img : null;
-}
 // ---- Cosmetic bundles: their own shield, aura and capture burst (pictures in /bundles/<dir>/) ----
 // The bundle folder of a token skin, or null
 export const bundleOf = (skin) => PAWN_STYLES[skin]?.bundle || null;
@@ -789,7 +788,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/football_2': 0.95, 'epic/football_3': 0.98, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82 };
+const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/football_2': 0.95, 'epic/football_3': 0.98, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82, 'legendary/samurai': 1.08 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
@@ -841,6 +840,7 @@ const TOKEN_ART = {
   'legendary/celestial_olympus': 2,
   'legendary/steampunk_workshop': 2,
 };
+const pictureArt = {}; // the pictures, loaded once
 function bundleTokenPic(dir, file) {
   const key = `bundle/${dir}/${file}`;
   let img = pictureArt[key];
@@ -854,11 +854,6 @@ function bundleTokenPic(dir, file) {
     img.src = `/bundles/${dir}/${file}.webp${TOKEN_ART[dir] ? `?v=${TOKEN_ART[dir]}` : ''}`;
   }
   return img.complete && img.naturalWidth ? img : null;
-}
-function drawPicture(ctx, r, img, height) {
-  const h = r * height;
-  const w = (h * img.naturalWidth) / img.naturalHeight;
-  ctx.drawImage(img, -w / 2, -h + r * 0.28, w, h);
 }
 
 // Astronomical constellation star coordinates and asterism connector lines for each zodiac sign
@@ -897,11 +892,6 @@ export const ZODIAC_STARS = {
 
 export const TOKEN_SHAPES = {
   // (while a picture loads, the plain pawn stands in)
-  samurai(ctx, r, hex, sign) {
-    const img = tokenPicture('samurai', sign);
-    if (!img) return paintPawn(ctx, r, hex, {}, sign);
-    drawPicture(ctx, r, img, 2.5);
-  },
   // (stand-in while the picture loads) A little dinosaur sitting up in the player's colour: a
   // pale belly, a big friendly eye, tiny arms, and crystal points down its back and tail
   dino(ctx, r, hex) {
