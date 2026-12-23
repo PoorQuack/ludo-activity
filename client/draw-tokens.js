@@ -311,50 +311,6 @@ export const TOKEN_FX = {
     ctx.fill();
   },
   // Dragon: warm draconic magma aura, floating embers, glowing reptilian eye glints, and smoldering jaw whisps
-  wings(ctx, r, hex, t, part) {
-    if (part === 'back') {
-      // 1. Warm draconic magma aura breathing behind the beast
-      const auraP = 0.5 + 0.5 * Math.sin(t * 3);
-      const aurR = r * (1.6 + 0.2 * auraP);
-      ctx.drawImage(glowSprite('dragon-aura', [[0, 'rgba(255, 90, 20, 0.45)'], [0.45, 'rgba(255, 160, 30, 0.18)'], [1, 'rgba(0,0,0,0)']]), -aurR, -r * 1.3 - aurR * 0.5, aurR * 2, aurR * 1.5);
-
-      // 2. Floating fiery embers rising around the dragon
-      for (let i = 0; i < 5; i++) {
-        const p = (t * 0.8 + i * 0.2) % 1;
-        const px = Math.sin(i * 17 + t * 2) * r * 0.9;
-        const py = -r * 0.2 - p * r * 2.3;
-        ctx.globalAlpha = Math.sin(p * Math.PI) * 0.85;
-        sparkle(ctx, px, py, r * (0.08 + 0.04 * (1 - p)), i % 2 ? '#ffb300' : '#ff5722');
-      }
-      ctx.globalAlpha = 1;
-      return;
-    }
-
-    // part === 'front': Eye glint and rising draconic smoke & spark whisps
-    const eyeX = r * 0.22;
-    const eyeY = -r * 1.95;
-    const glint = Math.max(0, Math.sin(t * 4)) ** 4;
-    if (glint > 0.1) {
-      ctx.globalAlpha = glint * 0.9;
-      circle(ctx, eyeX, eyeY, r * 0.045);
-      ctx.fillStyle = '#fff9c4';
-      ctx.fill();
-      sparkle(ctx, eyeX, eyeY, r * 0.09, '#ffd54f');
-      ctx.globalAlpha = 1;
-    }
-
-    // Gentle smoke and ember whisps from jaws
-    const mouthX = r * 0.32;
-    const mouthY = -r * 1.78;
-    for (let i = 0; i < 2; i++) {
-      const sp = (t * 1.2 + i * 0.5) % 1;
-      ctx.globalAlpha = (1 - sp) * 0.6;
-      circle(ctx, mouthX + sp * r * 0.25, mouthY - sp * r * 0.35 + Math.sin(i * 5 + t * 4) * r * 0.04, r * 0.03 * (1 + sp));
-      ctx.fillStyle = i % 2 ? '#ff9800' : '#d1c4e9';
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  },
   // Constellation: multi-spectral 4-star celestial orbit with stardust particle trails and a cosmic nebula aura
   orbit(ctx, r, hex, t, part) {
     if (part === 'back') {
@@ -476,6 +432,15 @@ function samuraiOrder() {
   return [...guard, ...guard, ...swing, 16, 15, 14, 13, 12];
 }
 
+// The Dragon: sits (frames 0-7), beats its wings (8-24), sits again, then opens its mouth, breathes
+// fire and closes it (25-52)
+function dragonOrder() {
+  const run = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const slow = (list) => list.flatMap((f) => [f, f]);
+  const sit = run(0, 7);
+  return [...slow(sit), ...run(8, 24), ...slow(sit), ...slow([...sit].reverse()), ...run(25, 52)];
+}
+
 // What each token skin changes about the pawn.
 export const PAWN_STYLES = {
   'token-classic': {},
@@ -521,7 +486,7 @@ export const PAWN_STYLES = {
   'token-samurai': { bundle: 'legendary/samurai', frames: 38, cols: 13, order: samuraiOrder(), frameMs: 70, plain: true }, // on guard, then a sweep of the sword
   'token-rocket': { shape: 'rocket', fx: 'thrust' },
   'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
-  'token-dragon': { shape: 'dragon', fx: 'wings' },
+  'token-dragon': { bundle: 'legendary/dragon', shape: 'dragon', frames: 53, cols: 11, order: dragonOrder(), frameMs: 95, plain: true }, // sits, beats its wings once, breathes fire once
   // Glass pawns full of stars on gold bases (pictures), with a gold ring orbiting them (starRing)
   'token-constellation': { bundle: 'legendary/constellation', fx: 'starRing' },
 };
@@ -610,7 +575,7 @@ export function paintPawn(ctx, r, hex, style, sign) {
     }
     return paintPawn(ctx, r, hex, { ...style, bundle: null }, sign);
   }
-  if (style.shape) return TOKEN_SHAPES[style.shape](ctx, r, hex, sign);
+  if (TOKEN_SHAPES[style.shape]) return TOKEN_SHAPES[style.shape](ctx, r, hex, sign); // (a picture token with no drawing of its own: the plain pawn until it loads)
   const body = style.neon ? '#141724' : hex;
   const edge = style.neon ? mix(hex, '#ffffff', 0.25) : mix(hex, '#000000', 0.38);
   const trim = style.neon ? mix(hex, '#090b12', 0.68) : mix(body, '#ffffff', 0.22);
@@ -747,20 +712,6 @@ export function eye(ctx, x, y, w, h, look = 0) {
   ctx.fill();
 }
 
-// The Legendary Dragon tokens: majestic 3D miniature figurines of elder dragons perched on obsidian pedestals
-const dragonArt = {};
-function dragonPicture(name) {
-  const file = ['red', 'green', 'yellow', 'blue', 'orange', 'purple'].includes(name) ? name : 'red';
-  let img = dragonArt[file];
-  if (!img) {
-    if (typeof Image === 'undefined') return null;
-    img = dragonArt[file] = new Image();
-    img.onload = () => pawnSprites.clear();
-    img.src = `/tokens/dragon-${file}.webp`;
-  }
-  return img.complete && img.naturalWidth ? img : null;
-}
-
 // ---- Cosmetic bundles: their own shield, aura and capture burst (pictures in /bundles/<dir>/) ----
 // The bundle folder of a token skin, or null
 export const bundleOf = (skin) => PAWN_STYLES[skin]?.bundle || null;
@@ -788,7 +739,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/football_2': 0.95, 'epic/football_3': 0.98, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82, 'legendary/samurai': 1.08 };
+const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/sakura': 0.95, 'epic/football': 0.95, 'epic/football_2': 0.95, 'epic/football_3': 0.98, 'epic/dino': 0.9, 'epic/turtle_lotus': 0.82, 'legendary/samurai': 1.08, 'legendary/dragon': 1.05 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
@@ -1321,329 +1272,6 @@ export const TOKEN_SHAPES = {
     ctx.lineWidth = Math.max(0.8, r * 0.035);
     ctx.strokeStyle = '#3a4454';
     ctx.stroke();
-  },
-  dragon(ctx, r, hex, sign) {
-    const img = dragonPicture(sign);
-    if (!img) return TOKEN_SHAPES.dragonDrawn(ctx, r, hex);
-    const h = r * 2.85;
-    const w = (h * img.naturalWidth) / img.naturalHeight;
-    ctx.drawImage(img, -w / 2, -h + r * 0.28, w, h);
-  },
-  // Fallback procedural dragon: an elder dragon perched majestically upon an obsidian & gold pedestal
-  dragonDrawn(ctx, r, hex) {
-    outline(ctx, r, hex);
-    const dark = mix(hex, '#000000', 0.48);
-    const gold = '#ffd23f';
-    const goldDark = '#8e6200';
-
-    // 1. Multi-tiered volcanic obsidian & gold plinth
-    // Lower gold rim
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 0.04, r * 0.94, r * 0.33, 0, 0, Math.PI);
-    ctx.lineTo(-r * 0.94, -r * 0.14);
-    ctx.ellipse(0, -r * 0.14, r * 0.94, r * 0.33, 0, Math.PI, TAU);
-    ctx.closePath();
-    ctx.fillStyle = cylinder(ctx, r * 0.94, gold);
-    ctx.fill();
-    ctx.strokeStyle = goldDark;
-    ctx.lineWidth = Math.max(1, r * 0.04);
-    ctx.stroke();
-
-    // Obsidian drum body
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 0.14, r * 0.9, r * 0.31, 0, 0, Math.PI);
-    ctx.lineTo(-r * 0.9, -r * 0.28);
-    ctx.ellipse(0, -r * 0.28, r * 0.9, r * 0.31, 0, Math.PI, TAU);
-    ctx.closePath();
-    ctx.fillStyle = cylinder(ctx, r * 0.9, '#1a141a');
-    ctx.fill();
-    ctx.strokeStyle = '#382218';
-    ctx.lineWidth = Math.max(0.8, r * 0.035);
-    ctx.stroke();
-
-    // Gold dragon runes around drum
-    for (const rx of [-0.62, -0.31, 0, 0.31, 0.62]) {
-      sparkle(ctx, rx * r, -r * 0.21 + Math.abs(rx) * r * 0.05, r * 0.045, gold);
-    }
-
-    // Polished obsidian pedestal top with golden perimeter inlay
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 0.28, r * 0.9, r * 0.31, 0, 0, TAU);
-    const topG = ctx.createRadialGradient(-r * 0.15, -r * 0.32, 0, 0, -r * 0.28, r * 0.9);
-    topG.addColorStop(0, '#2e1c22');
-    topG.addColorStop(0.6, '#180e14');
-    topG.addColorStop(1, '#0c070a');
-    ctx.fillStyle = topG;
-    ctx.fill();
-    ctx.strokeStyle = gold;
-    ctx.lineWidth = Math.max(1, r * 0.045);
-    ctx.stroke();
-
-    // 2. Thick muscular dragon tail coiling around the pedestal
-    ctx.beginPath();
-    ctx.moveTo(r * 0.15, -r * 0.4);
-    ctx.bezierCurveTo(r * 0.75, -r * 0.35, r * 1.05, -r * 0.12, r * 0.78, -r * 0.04);
-    ctx.bezierCurveTo(r * 0.6, 0, r * 0.7, -r * 0.32, r * 0.88, -r * 0.65);
-    ctx.lineWidth = r * 0.26;
-    ctx.lineCap = 'round';
-    ctx.strokeStyle = dark;
-    ctx.stroke();
-    ctx.lineWidth = r * 0.17;
-    ctx.strokeStyle = hex;
-    ctx.stroke();
-
-    // Gold spinal spines on tail
-    for (const [tx, ty, rot] of [[0.62, -0.26, 0.3], [0.88, -0.15, -0.2], [0.76, -0.45, -0.5]]) {
-      ctx.save();
-      ctx.translate(tx * r, ty * r);
-      ctx.rotate(rot);
-      path(ctx, [[0, -r * 0.09], [r * 0.08, 0], [-r * 0.04, r * 0.07]]);
-      ctx.fillStyle = gold;
-      ctx.fill();
-      ctx.restore();
-    }
-
-    // Barbed golden dragon spade blade at tail tip
-    ctx.save();
-    ctx.translate(r * 0.88, -r * 0.72);
-    ctx.rotate(0.2);
-    path(ctx, [[0, -r * 0.26], [r * 0.13, -r * 0.04], [r * 0.11, r * 0.12], [0, r * 0.05], [-r * 0.11, r * 0.12], [-r * 0.13, -r * 0.04]]);
-    const spadeGrad = ctx.createLinearGradient(0, -r * 0.26, 0, r * 0.12);
-    spadeGrad.addColorStop(0, '#fff4b8');
-    spadeGrad.addColorStop(0.5, gold);
-    spadeGrad.addColorStop(1, goldDark);
-    ctx.fillStyle = spadeGrad;
-    ctx.fill();
-    ctx.strokeStyle = '#5a3d00';
-    ctx.lineWidth = Math.max(0.8, r * 0.035);
-    ctx.stroke();
-    ctx.restore();
-
-    // 3. Heavy draconic talons gripping the pedestal rim
-    for (const side of [-1, 1]) {
-      const footX = side * r * 0.38;
-      const footY = -r * 0.26;
-      // Golden scale knuckle
-      circle(ctx, footX, footY, r * 0.12);
-      ctx.fillStyle = cylinder(ctx, r * 0.12, mix(hex, gold, 0.35));
-      ctx.fill();
-      ctx.strokeStyle = dark;
-      ctx.lineWidth = Math.max(0.7, r * 0.03);
-      ctx.stroke();
-
-      // Three razor-sharp ivory claws grasping over the rim
-      for (const cx of [-0.075, 0, 0.075]) {
-        path(ctx, [
-          [footX + cx * r, footY + r * 0.02],
-          [footX + (cx + side * 0.04) * r, footY + r * 0.16],
-          [footX + (cx - side * 0.03) * r, footY + r * 0.06],
-        ]);
-        ctx.fillStyle = '#fffde8';
-        ctx.fill();
-        ctx.strokeStyle = '#3a2d18';
-        ctx.lineWidth = Math.max(0.6, r * 0.025);
-        ctx.stroke();
-      }
-    }
-
-    // 4. Symmetrical, muscular dragon body
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.44, -r * 0.28);
-    // Haunches to cinched waist
-    ctx.bezierCurveTo(-r * 0.52, -r * 0.48, -r * 0.32, -r * 0.72, -r * 0.34, -r * 0.95);
-    // Waist to broad shoulders
-    ctx.bezierCurveTo(-r * 0.46, -r * 1.05, -r * 0.48, -r * 1.15, -r * 0.32, -r * 1.25);
-    // Neck to chin
-    ctx.bezierCurveTo(-r * 0.24, -r * 1.35, -r * 0.18, -r * 1.45, 0, -r * 1.45);
-    // Right side (symmetrical)
-    ctx.bezierCurveTo(r * 0.18, -r * 1.45, r * 0.24, -r * 1.35, r * 0.32, -r * 1.25);
-    ctx.bezierCurveTo(r * 0.48, -r * 1.15, r * 0.46, -r * 1.05, r * 0.34, -r * 0.95);
-    ctx.bezierCurveTo(r * 0.32, -r * 0.72, r * 0.52, -r * 0.48, r * 0.44, -r * 0.28);
-    ctx.closePath();
-    ctx.fillStyle = cylinder(ctx, r * 0.48, hex);
-    ctx.fill();
-    ctx.strokeStyle = dark;
-    ctx.lineWidth = Math.max(1, r * 0.045);
-    ctx.stroke();
-
-    // Golden shoulder crest pauldrons
-    for (const sx of [-1, 1]) {
-      path(ctx, [
-        [sx * r * 0.32, -r * 1.25],
-        [sx * r * 0.52, -r * 1.15],
-        [sx * r * 0.48, -r * 1.02],
-        [sx * r * 0.28, -r * 1.08],
-      ]);
-      ctx.fillStyle = gold;
-      ctx.fill();
-      ctx.strokeStyle = goldDark;
-      ctx.lineWidth = Math.max(0.7, r * 0.03);
-      ctx.stroke();
-    }
-
-    // 5. Armored ventral chest plates (5 overlapping golden chevron scales)
-    for (let i = 0; i < 5; i++) {
-      const py = -r * (1.18 - i * 0.18);
-      const pw = r * (0.13 + (i < 3 ? i * 0.05 : (4 - i) * 0.04 + 0.08));
-      const ph = r * 0.16;
-      ctx.beginPath();
-      ctx.moveTo(-pw, py);
-      ctx.quadraticCurveTo(0, py + ph * 0.85, pw, py);
-      ctx.lineTo(pw * 0.8, py + ph * 0.45);
-      ctx.quadraticCurveTo(0, py + ph * 1.25, -pw * 0.8, py + ph * 0.45);
-      ctx.closePath();
-      const bg = ctx.createLinearGradient(0, py, 0, py + ph);
-      bg.addColorStop(0, '#fff8d6');
-      bg.addColorStop(0.55, gold);
-      bg.addColorStop(1, goldDark);
-      ctx.fillStyle = bg;
-      ctx.fill();
-      ctx.strokeStyle = '#624300';
-      ctx.lineWidth = Math.max(0.8, r * 0.032);
-      ctx.stroke();
-    }
-
-    // 6. Dorsal spine crest along back and neck
-    for (let i = 0; i < 3; i++) {
-      const sy = -r * (1.32 + i * 0.16);
-      path(ctx, [[0, sy - r * 0.12], [r * 0.07, sy], [-r * 0.07, sy]]);
-      ctx.fillStyle = gold;
-      ctx.fill();
-      ctx.strokeStyle = goldDark;
-      ctx.stroke();
-    }
-
-    // 7. Grand Elder Dragon Horns (swept back, recurved, gold-banded)
-    for (const sx of [-1, 1]) {
-      ctx.beginPath();
-      ctx.moveTo(sx * r * 0.12, -r * 1.76);
-      ctx.bezierCurveTo(sx * r * 0.32, -r * 2.08, sx * r * 0.65, -r * 2.38, sx * r * 0.74, -r * 2.48);
-      ctx.bezierCurveTo(sx * r * 0.58, -r * 2.22, sx * r * 0.38, -r * 1.96, sx * r * 0.28, -r * 1.74);
-      ctx.closePath();
-      const hg = ctx.createLinearGradient(sx * r * 0.12, -r * 1.74, sx * r * 0.74, -r * 2.48);
-      hg.addColorStop(0, goldDark);
-      hg.addColorStop(0.4, gold);
-      hg.addColorStop(0.75, '#fff6c8');
-      hg.addColorStop(1, '#ffffff');
-      ctx.fillStyle = hg;
-      ctx.fill();
-      ctx.strokeStyle = '#5a3d00';
-      ctx.lineWidth = Math.max(0.8, r * 0.035);
-      ctx.stroke();
-
-      // Golden horn ridges / rings
-      for (const t of [0.32, 0.62]) {
-        ctx.beginPath();
-        ctx.ellipse(sx * r * (0.16 + t * 0.42), -r * (1.78 + t * 0.52), r * 0.05, r * 0.025, sx * 0.55, 0, TAU);
-        ctx.fillStyle = '#fff8d6';
-        ctx.fill();
-      }
-
-      // Secondary brow hornlet
-      path(ctx, [[sx * r * 0.14, -r * 1.84], [sx * r * 0.32, -r * 2.02], [sx * r * 0.25, -r * 1.78]]);
-      ctx.fillStyle = gold;
-      ctx.fill();
-      ctx.strokeStyle = goldDark;
-      ctx.stroke();
-
-      // Cheek crest horn
-      path(ctx, [[sx * r * 0.28, -r * 1.48], [sx * r * 0.48, -r * 1.54], [sx * r * 0.34, -r * 1.38]]);
-      ctx.fillStyle = gold;
-      ctx.fill();
-      ctx.strokeStyle = goldDark;
-      ctx.stroke();
-    }
-
-    // 8. Sculpted ferocious dragon head (frontal, predatory, majestic)
-    // Head cranium
-    ctx.beginPath();
-    ctx.ellipse(0, -r * 1.66, r * 0.36, r * 0.3, 0, 0, TAU);
-    ctx.fillStyle = cylinder(ctx, r * 0.36, hex);
-    ctx.fill();
-    ctx.strokeStyle = dark;
-    ctx.lineWidth = Math.max(1, r * 0.04);
-    ctx.stroke();
-
-    // Sculpted muzzle / snout tapering forward
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.24, -r * 1.6);
-    ctx.lineTo(-r * 0.18, -r * 1.4);
-    ctx.quadraticCurveTo(0, -r * 1.34, r * 0.18, -r * 1.4);
-    ctx.lineTo(r * 0.24, -r * 1.6);
-    ctx.closePath();
-    ctx.fillStyle = mix(hex, '#ffffff', 0.15);
-    ctx.fill();
-    ctx.strokeStyle = dark;
-    ctx.lineWidth = Math.max(0.9, r * 0.038);
-    ctx.stroke();
-
-    // Sharp ivory fangs protruding from upper jaw!
-    for (const [fx, fy] of [[-0.14, -1.38], [-0.07, -1.36], [0.07, -1.36], [0.14, -1.38]]) {
-      path(ctx, [[fx * r - r * 0.02, fy * r], [fx * r, (fy + 0.1) * r], [fx * r + r * 0.02, fy * r]]);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-      ctx.strokeStyle = '#3a2d18';
-      ctx.lineWidth = Math.max(0.6, r * 0.025);
-      ctx.stroke();
-    }
-
-    // Flared nostrils with glowing ember cores
-    for (const nx of [-0.075, 0.075]) {
-      circle(ctx, nx * r, -r * 1.44, r * 0.032);
-      ctx.fillStyle = '#ff5722';
-      ctx.fill();
-      circle(ctx, nx * r, -r * 1.44, r * 0.016);
-      ctx.fillStyle = '#fff59d';
-      ctx.fill();
-    }
-
-    // Golden forehead crest plate & ruby gem
-    path(ctx, [[0, -r * 1.94], [r * 0.1, -r * 1.8], [0, -r * 1.68], [-r * 0.1, -r * 1.8]]);
-    ctx.fillStyle = gold;
-    ctx.fill();
-    ctx.strokeStyle = goldDark;
-    ctx.lineWidth = Math.max(0.8, r * 0.035);
-    ctx.stroke();
-    circle(ctx, 0, -r * 1.8, r * 0.038);
-    ctx.fillStyle = '#e53935';
-    ctx.fill();
-
-    // 9. Dual fierce glowing reptilian dragon eyes with vertical slit pupils
-    for (const sx of [-1, 1]) {
-      const eyeX = sx * r * 0.16;
-      const eyeY = -r * 1.66;
-
-      // Dark armored eye socket / heavy brow ridge
-      ctx.beginPath();
-      ctx.ellipse(eyeX, eyeY, r * 0.12, r * 0.09, sx * 0.2, 0, TAU);
-      ctx.fillStyle = '#100c14';
-      ctx.fill();
-      ctx.strokeStyle = dark;
-      ctx.lineWidth = Math.max(0.8, r * 0.03);
-      ctx.stroke();
-
-      // Blazing amber/gold iris gradient
-      ctx.beginPath();
-      ctx.ellipse(eyeX, eyeY, r * 0.095, r * 0.075, sx * 0.2, 0, TAU);
-      const eyeGrad = ctx.createRadialGradient(eyeX - sx * r * 0.02, eyeY - r * 0.02, 0, eyeX, eyeY, r * 0.095);
-      eyeGrad.addColorStop(0, '#ffffff');
-      eyeGrad.addColorStop(0.3, '#ffea00');
-      eyeGrad.addColorStop(0.7, '#ff5722');
-      eyeGrad.addColorStop(1, '#7a0000');
-      ctx.fillStyle = eyeGrad;
-      ctx.fill();
-
-      // Sharp black vertical slit pupil
-      ctx.beginPath();
-      ctx.ellipse(eyeX, eyeY, r * 0.025, r * 0.065, sx * 0.15, 0, TAU);
-      ctx.fillStyle = '#06060a';
-      ctx.fill();
-
-      // Catchlight spark
-      circle(ctx, eyeX - sx * r * 0.025, eyeY - r * 0.025, r * 0.02);
-      ctx.fillStyle = '#ffffff';
-      ctx.fill();
-    }
   },
   // The Royal token: a king in a robe of the player's colour: gold-banded base, an ermine collar,
   // and a jewelled crown with a velvet cap.

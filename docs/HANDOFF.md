@@ -4,6 +4,16 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: animated Dragon token (`claude/project-thread-85b9ke`)
+
+- `token-dragon` is a picture token now (`bundles/legendary/dragon`, 53 frames in rows of 11), cut from a Gemini video
+  by script: it sits, beats its wings once, breathes fire once, about 9.5 s in all (`dragonOrder`). The flame is drawn
+  at 62% of its length so it stays about one square long. Five colours are recoloured from red; purple has silver
+  horns, belly and claws instead of gold, on purpose (a purple dragon with gold horns looks like Spyro): keep that.
+- The old drawing, its aura and embers, and `tokens/dragon-*.webp` are gone. A picture token whose `shape` has no
+  drawing falls back to the plain pawn until its picture loads (`test/draw-tokens.test.js` checks every token).
+- Script and source video: the project's `ludo-dragon/` folder. Next: Rocket, then UFO.
+
 ## 23 Dec 2026, Claude: painted dice, Cat, Rubber Duck, Slime (`claude/project-thread-85b9ke`)
 
 - `dice-cat` is painted (`bundles/epic/cat/die_*.webp`): one empty front view by Gemini, cut up by script; the
