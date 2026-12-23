@@ -1466,37 +1466,6 @@ export const DICE_PROPS = {
     ctx.fill();
     ctx.restore();
   },
-  // Wood: a sprig still growing out of the top
-  sprout(ctx, st, t, part, k) {
-    if (part !== 'back') return;
-    ctx.save();
-    ctx.translate(-14, -46);
-    ctx.rotate(Math.sin(t * 1.6) * 0.07);
-    ctx.scale(k, k);
-    ctx.lineCap = 'round';
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = '#6b4a1f';
-    ctx.beginPath();
-    ctx.moveTo(0, 6);
-    ctx.quadraticCurveTo(-2, -12, 6, -24);
-    ctx.stroke();
-    for (const [x, y, r, rot] of [[6, -24, 13, -0.5], [-3, -12, 10, -2.4]]) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(rot);
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(r, -r * 0.7, r * 1.6, 0);
-      ctx.quadraticCurveTo(r, r * 0.7, 0, 0);
-      ctx.fillStyle = '#6cbf4a';
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#3e7f28';
-      ctx.stroke();
-      ctx.restore();
-    }
-    ctx.restore();
-  },
   // Ruby, Emerald: the cut stone flashes at one corner, then another
   flash(ctx, st, t, part) {
     if (part !== 'front') return;

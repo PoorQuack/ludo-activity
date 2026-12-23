@@ -4,6 +4,11 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: painted Wood dice (`claude/project-thread-85b9ke`)
+
+- `dice-wood` is painted (`bundles/common/wood`), a plain varnished cube like the Classic. Its sprout is gone: Common dice
+  have nothing sticking out.
+
 ## 23 Dec 2026, Claude: painted Classic dice (`claude/project-thread-85b9ke`)
 
 - `dice-classic` (everyone's default) is painted: `bundles/common/classic`, made like the Cat, without parts (`die_props`
