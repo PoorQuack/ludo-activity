@@ -491,10 +491,10 @@ export const PAWN_STYLES = {
   'token-street-playground': { bundle: 'common/street_playground' },
   'token-space-odyssey': { bundle: 'rare/space_odyssey' },
   'token-pharaohs-oasis': { bundle: 'rare/pharaohs_oasis' },
-  'token-mystic-alchemy': { bundle: 'epic/mystic_alchemy' },
-  'token-christmas-holiday': { bundle: 'epic/christmas_holiday' },
+  'token-mystic-alchemy': { bundle: 'epic/mystic_alchemy', plain: true },
+  'token-christmas-holiday': { bundle: 'epic/christmas_holiday', plain: true },
   'token-turtle-lotus': { bundle: 'epic/turtle_lotus', plain: true },
-  'token-pirates-cove': { bundle: 'epic/pirates_cove' },
+  'token-pirates-cove': { bundle: 'epic/pirates_cove', plain: true },
   'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', frames: 8 },
   'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', frames: 16, frameMs: 170 },
   // Battle Pass Season 1: painted pictures, one per colour
@@ -842,6 +842,9 @@ function bundleScale(dir, img = null) {
 // seeing the old ones from a cache (Discord loads them through its own proxy). Raise it each time.
 const TOKEN_ART = {
   'epic/turtle_lotus': 2,
+  'epic/mystic_alchemy': 2,
+  'epic/christmas_holiday': 2,
+  'epic/pirates_cove': 2,
   'common/woodland_grove': 2,
   'common/street_playground': 2,
   'rare/space_odyssey': 2,
