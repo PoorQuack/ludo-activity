@@ -4,6 +4,12 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: painted Emerald and Bubble dice, richer Ruby (`claude/project-thread-85b9ke`)
+
+- `dice-emerald` (`bundles/rare/emerald`): straight step cuts, gold dots. `dice-bubble` (`bundles/rare/bubble`): soap film
+  rim, deep blue dots (they were white). `dice-ruby`: facets all the way into the middle. All five Rare dice are painted now.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
 ## 23 Dec 2026, Claude: painted Candy dice (`claude/project-thread-85b9ke`)
 
 - `dice-candy` is painted (`bundles/rare/candy`): a candy cane frame round a peppermint swirl, glossy dots in six candy

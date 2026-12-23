@@ -739,7 +739,10 @@ export const DICE_STYLES = {
     bundle: 'rare/candy', face: '#f2809f', edge: '#e4577f', pip: '#c2185b', pipColors: ['#ff5ca8', '#3fd8a4', '#ffd23f', '#5aa8ff', '#b07bff', '#ff8a3d'], art: 'peppermint', pips: 'candy',
     soft: true, line: '#5c0c30', lit: '#ffdce6', shade: '#b32650', dim: '#c97a92',
   },
-  'dice-emerald': { face: '#0f7a4c', edge: '#064a2c', pip: '#ffd86a', pipDark: '#9a6b00', art: 'stepcut', facets: ['#6ff0b0', '#1fae6e', '#08502f'], pips: 'pearl', prop: 'flash' },
+  'dice-emerald': {
+    bundle: 'rare/emerald', face: '#14804f', edge: '#064a2c', pip: '#ffd86a', pipDark: '#9a6b00', art: 'stepcut', facets: ['#6ff0b0', '#1fae6e', '#08502f'], pips: 'pearl',
+    soft: true, line: '#03281a', lit: '#a8f5d0', shade: '#0a4a2e', dim: '#8aa89a',
+  },
   // The four corners of a Ludo board, in the Classic board's colours
   'dice-ludo': { face: '#ffffff', edge: '#cfc8b8', pip: '#ffffff', art: 'ludo', quads: ['#d24d47', '#2f9467', '#e2a92a', '#3a68c8'], pips: 'outlined', prop: 'pawn' },
   'dice-lava': { face: '#1c0d0a', edge: '#ff6a2a', pip: '#ffb02e', outline: '#ff6a2a', pulse: true, art: 'magma', pips: 'magma', prop: 'lava' },
@@ -756,7 +759,10 @@ export const DICE_STYLES = {
   },
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
   'dice-sakura': { bundle: 'epic/sakura', face: '#ffe3ec', shine: '#fff6f9', edge: '#c98a78', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
-  'dice-bubble': { face: '#58c8e8', edge: '#2a86b0', pip: '#ffffff', pipDark: '#a8dff0', art: 'water', pips: 'pearl', prop: 'bubbles' },
+  'dice-bubble': {
+    bundle: 'rare/bubble', face: '#b9d8f8', edge: '#2a86b0', pip: '#2254be', pipDark: '#102c80', art: 'water', pips: 'pearl',
+    soft: true, line: '#2f6fa8', lit: '#ffe3f6', shade: '#8fc8e8',
+  },
   'dice-slime': {
     bundle: 'epic/slime', face: '#74d63f', edge: '#2f8a26', pip: '#0e3e12', prop: 'painted',
     soft: true, line: '#1a6614', lit: '#d9ffa8', shade: '#3a9a34',
