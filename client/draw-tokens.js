@@ -264,9 +264,9 @@ export const PAWN_STYLES = {
   'token-rocket': { bundle: 'legendary/rocket', shape: 'rocket', frames: 46, cols: 12, order: rocketOrder(), frameMs: 85, plain: true, fly: true }, // engine idling, then a short hop
   'token-ufo': { bundle: 'legendary/ufo', shape: 'ufo', frames: 48, cols: 12, frameMs: 85, plain: true, fly: true }, // hovers over its podium: lamps run round the rim, the beam shines down, the pilot blinks
   'token-dragon': { bundle: 'legendary/dragon', shape: 'dragon', frames: 53, cols: 11, order: dragonOrder(), frameMs: 95, plain: true }, // sits, beats its wings once, breathes fire once
-  // Each colour's zodiac animal in starry glass (ram, Taurus bull, lion, crab, scorpion, archer): its tail or
-  // claws sway, a light runs along its constellation, then the gold glints
-  'token-constellation': { bundle: 'legendary/constellation', frames: 32, cols: 8, frameMs: 90, plain: true },
+  // Each colour's zodiac animal in starry glass, animated by Gemini: the ram tosses its head, the Taurus bull
+  // paws the ground, the lion roars, crab and scorpion work their claws, the archer draws his bow
+  'token-constellation': { bundle: 'legendary/constellation', frames: 30, cols: 6, frameMs: 100, plain: true },
 };
 
 // Where the colour-blind shape sits on each token shape: height above the base (in r), a

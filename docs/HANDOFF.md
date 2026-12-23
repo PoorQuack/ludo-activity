@@ -8,7 +8,8 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 - `token-constellation` and `dice-constellation` (ids unchanged) show each colour's own animal, painted by Gemini: red Aries the ram,
   green Taurus the bull, yellow Leo, blue Cancer, purple Scorpio, orange Sagittarius (same signs as the board's star charts).
-- Token: `token_<colour>_anim.webp`, 32 frames at 90 ms: tail or claws sway, a light runs along the constellation, the gold glints.
+- Token: `token_<colour>_anim.webp`, 30 frames at 100 ms, movement made by Gemini ("Animate this image into a GIF"): ram, bull, lion,
+  crab, scorpion and archer each have their own, while the stars of their constellation light up.
   The old glass pawn with its ring (`TOKEN_FX.starRing`) is gone. Dice: a folder for each colour, `legendary/constellation_dice_<colour>`;
   `ownEdge` keeps the navy and gold edges for every colour.
 - The dice's shop text (`perk` in `shared/shop.js`) is new, so one server restart. Checked in a desktop browser, not in Discord.
