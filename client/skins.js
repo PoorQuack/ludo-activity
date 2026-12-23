@@ -819,12 +819,24 @@ export const DICE_STYLES = {
     bundle: 'common/street_playground', face: '#e8a33c', edge: '#4d5259', pip: '#fffffc',
     soft: true, line: '#181b22', lit: '#ffe08a', shade: '#7a4a9c', dim: '#9a98a0',
   },
-  'dice-space-odyssey': { bundle: 'rare/space_odyssey', face: '#14264d', edge: '#0a1429', pip: '#00E5FF', outline: '#00E5FF' },
-  'dice-pharaohs-oasis': { bundle: 'rare/pharaohs_oasis', face: '#38b0a8', edge: '#b8862d', pip: '#FFD54F' },
+  'dice-space-odyssey': {
+    bundle: 'rare/space_odyssey', face: '#dfe4ee', edge: '#0a1429', pip: '#ffffff',
+    soft: true, line: '#0a1126', lit: '#ffffff', shade: '#8c98b0', dim: '#8f9cb8',
+  },
+  'dice-pharaohs-oasis': {
+    bundle: 'rare/pharaohs_oasis', face: '#cf9a34', edge: '#b8862d', pip: '#ffd652',
+    soft: true, line: '#3a2208', lit: '#ffe9a0', shade: '#7e5414', dim: '#9ab0a8',
+  },
   'dice-mystic-alchemy': { bundle: 'epic/mystic_alchemy', face: '#513c6e', edge: '#261a38', pip: '#CE93D8', outline: '#CE93D8' },
   'dice-christmas-holiday': { bundle: 'epic/christmas_holiday', face: '#c22938', edge: '#6b131c', pip: '#FFCA28' },
-  'dice-turtle-lotus': { bundle: 'epic/turtle_lotus', face: '#2f826a', edge: '#174739', pip: '#9df0df' },
-  'dice-pirates-cove': { bundle: 'epic/pirates_cove', face: '#6b472b', edge: '#332012', pip: '#FFB300' },
+  'dice-turtle-lotus': {
+    bundle: 'epic/turtle_lotus', face: '#7d8a3e', edge: '#174739', pip: '#fafffa',
+    soft: true, line: '#0c2a22', lit: '#d8dc90', shade: '#3c5a30', dim: '#8fa8a0',
+  },
+  'dice-pirates-cove': {
+    bundle: 'epic/pirates_cove', face: '#7a5030', edge: '#332012', pip: '#ffce46',
+    soft: true, line: '#1e1008', lit: '#e0b070', shade: '#3e2412', dim: '#a09080',
+  },
   'dice-celestial-olympus': { bundle: 'legendary/celestial_olympus', face: '#ebbc4a', edge: '#966b14', pip: '#ffffff', outline: '#FFE082', sparks: ['#FFE082', '#ffffff'] },
   'dice-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', face: '#b56e3a', edge: '#4a2a14', pip: '#FF8A65', outline: '#FF8A65', sparks: ['#FF8A65', '#ffd08a'] },
 };
