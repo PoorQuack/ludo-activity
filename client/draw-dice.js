@@ -314,21 +314,6 @@ export const DICE_ART = {
       ctx.restore();
     }
   },
-  // Slime: wobbly green jelly, lit from inside
-  goo(ctx, st, t) {
-    const g = ctx.createRadialGradient(-12, -16, 6, 0, 0, 78);
-    g.addColorStop(0, '#d6ff9a');
-    g.addColorStop(0.55, st.face);
-    g.addColorStop(1, '#2f8a26');
-    ctx.fillStyle = g;
-    ctx.fillRect(-50, -50, 100, 100);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-    for (let i = 0; i < 5; i++) {
-      const y = 44 - (((t / 4000 + i * 0.23) % 1) * 96);
-      circle(ctx, -36 + ((i * 41) % 76), y, 3 + (i % 3) * 2);
-      ctx.fill();
-    }
-  },
   // Robot: brushed steel plates, a seam down the middle, a row of status lights
   steel(ctx, st, t) {
     const g = ctx.createLinearGradient(-50, -50, 50, 50);
@@ -1039,7 +1024,7 @@ function spinProps(ctx, st, R, h, front) {
   const sy = img.naturalHeight / H;
   const k = h / 50;
   const f = apply(R, [0, 0, 1]);
-  for (const { side, from, to, z = 0, over = 0, least = 0 } of st.parts) {
+  for (const { side, from, to, z = 0, over = 0, least = 0, hide = 0.3 } of st.parts) {
     const { out, across } = PROP_OUT[side];
     const o = apply(R, out);
     const laid = over > 0 && f[2] > 0.1; // its root lies over the side it will land on, in view now
@@ -1051,9 +1036,10 @@ function spinProps(ctx, st, R, h, front) {
     const py = (o[1] * 50 + a[1] * mid + f[1] * z) * k;
     const len = Math.hypot(o[0], o[1]);
     const dir = len > 0.001 ? [o[0] / len, o[1] / len] : [out[0], out[1]];
-    // Pointing straight at you there is only its tip to see: it fades (or keeps `least` of its length)
+    // Pointing straight at you there is only its tip to see: it fades (from `hide` of its length on;
+    // or it keeps `least` of it)
     const reach = Math.max(len, least, 0.2);
-    const seen = least ? 1 : Math.min(1, Math.max(0, (len - 0.3) / 0.25));
+    const seen = least ? 1 : Math.min(1, Math.max(0, (len - hide) / 0.25));
     if (!seen) continue;
     let w = [-dir[1], dir[0]];
     if (w[0] * a[0] + w[1] * a[1] < 0) w = [-w[0], -w[1]];
@@ -1538,37 +1524,6 @@ export const DICE_PROPS = {
     ctx.fill();
     ctx.stroke();
     ctx.restore();
-  },
-  // Slime: goo running down over the top edge, a bubble rising in it
-  slime(ctx, st, t, part, k) {
-    if (part !== 'front') return;
-    ctx.beginPath();
-    ctx.moveTo(-52, -52);
-    ctx.lineTo(52, -52);
-    ctx.lineTo(52, -30);
-    const drips = [[40, 12], [22, 30], [4, 8], [-14, 24], [-34, 38]];
-    let x = 52;
-    for (const [dx, len] of drips) {
-      const d = len * k * (0.8 + 0.2 * Math.sin(t * 1.7 + dx));
-      ctx.quadraticCurveTo(x - 2, -30 + d * 0.2, dx + 8, -30 + d * 0.5);
-      ctx.quadraticCurveTo(dx + 8, -22 + d, dx, -22 + d);
-      ctx.quadraticCurveTo(dx - 8, -22 + d, dx - 8, -30 + d * 0.5);
-      x = dx - 8;
-    }
-    ctx.quadraticCurveTo(-50, -34, -52, -30);
-    ctx.closePath();
-    const g = ctx.createLinearGradient(0, -52, 0, 10);
-    g.addColorStop(0, '#b8f26a');
-    g.addColorStop(1, '#4fbf3a');
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = '#2f8a26';
-    ctx.stroke();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.7)';
-    ctx.beginPath();
-    ctx.ellipse(-26, -42, 12, 4, -0.1, 0, TAU);
-    ctx.fill();
   },
   // Robot: an aerial with a blinking light, and a bolt in the side of its head
   robot(ctx, st, t, part, k) {

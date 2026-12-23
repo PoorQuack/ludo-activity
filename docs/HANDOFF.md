@@ -4,7 +4,7 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
-## 23 Dec 2026, Claude: painted dice, Cat and Rubber Duck first (`claude/project-thread-85b9ke`)
+## 23 Dec 2026, Claude: painted dice, Cat, Rubber Duck, Slime (`claude/project-thread-85b9ke`)
 
 - `dice-cat` is painted (`bundles/epic/cat/die_*.webp`): one empty front view by Gemini, cut up by script; the
   paw print dots of all six sides are added by script. `die_props` holds what sticks out (ears, tail,
@@ -12,7 +12,7 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
   waiting "?" dice too and turns it with the rolling cube (`spinProps`).
   `soft` gives it a rolling cube with round edges and one outline (`drawSoftCube`), so it looks like the
   resting picture; `side_1..6` are its sides, fading out at the rim.
-  `dice-duck` is done the same way; its beak and tuft lie over the dice (`propsOver`, `over`). `parts` says
+  `dice-duck` and `dice-slime` are done the same way; its beak and tuft lie over the dice (`propsOver`, `over`). `parts` says
   where each piece sits on the rolling cube.
   The other dice drawn in code are to follow one at a time.
 

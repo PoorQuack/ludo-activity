@@ -739,7 +739,15 @@ export const DICE_STYLES = {
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
   'dice-sakura': { bundle: 'epic/sakura', face: '#ffe3ec', shine: '#fff6f9', edge: '#c98a78', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
   'dice-bubble': { face: '#58c8e8', edge: '#2a86b0', pip: '#ffffff', pipDark: '#a8dff0', art: 'water', pips: 'pearl', prop: 'bubbles' },
-  'dice-slime': { face: '#7ed957', edge: '#2f8a26', pip: '#1f4a1a', pipDark: '#0d2a0b', art: 'goo', pips: 'pearl', prop: 'slime' },
+  'dice-slime': {
+    bundle: 'epic/slime', face: '#74d63f', edge: '#2f8a26', pip: '#0e3e12', prop: 'painted',
+    soft: true, line: '#1a6614', lit: '#d9ffa8', shade: '#3a9a34',
+    ownProps: true, propsAt: [-86.8, -86.8, 173.6, 173.6],
+    parts: [
+      { side: 'left', from: -22, to: 14, hide: 0.5 }, { side: 'right', from: -5, to: 24.5, hide: 0.5 }, { side: 'top', from: -17, to: 17, z: 30, hide: 0.45 },
+      { side: 'bottom', from: -42.5, to: -10, z: 36, hide: 0.68 }, { side: 'bottom', from: -4.5, to: 25, z: 36, hide: 0.68 }, { side: 'bottom', from: 28.5, to: 43, z: 36, hide: 0.68 },
+    ],
+  },
   'dice-robot': { face: '#9aa6ba', edge: '#4a5466', pip: '#5cf2ff', art: 'steel', pips: 'glow', prop: 'robot' },
   'dice-ghost': { face: '#e7e2ff', shine: '#ffffff', edge: '#8b7ad6', pip: '#7a62e0', art: 'spirit', pips: 'glow', prop: 'ghost' },
   'dice-duck': {
