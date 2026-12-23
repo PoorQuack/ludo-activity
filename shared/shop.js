@@ -40,11 +40,11 @@ export const POT_FEE_MIN = 200;
 export const POT_FEE_MAX = 250;
 export const potFee = (total) => (total >= POT_FEE_MIN ? Math.min(POT_FEE_MAX, Math.floor(total * POT_FEE)) : 0);
 
-// RARITY says how far an item goes from the plain one, and sets its price band (see RARITIES):
-//   common     the default, basic look (free), and single stickers
-//   rare       the basic model with a small change: a new material or colour, an emblem
-//   epic       a big change: a whole new shape, its own face art, a textured board that moves
-//   legendary  a full figure with an effect that moves: sparkles, orbiting stars, glints
+// RARITY follows how an item looks (the owner's rule), and sets its price band (see RARITIES):
+//   common     the basic model with a small change: a material or a simple pattern
+//   rare       more changes, but still clearly the basic model (a pawn with a gem on top)
+//   epic       a different shape and theme altogether
+//   legendary  animation and effects
 // Everything in a set shares one rarity, so a Legendary set is Legendary all through.
 // `perk` (Legendary items): what it does that no other item does, shown in place of the usual
 // description when you open it in the shop.
@@ -54,6 +54,10 @@ export const potFee = (total) => (total >= POT_FEE_MIN ? Math.min(POT_FEE_MAX, M
 // retire an item by removing it from this list's visibility (players keep ownership).
 export const SHOP_ITEMS = [
   { id: 'token-classic', type: 'token', name: 'Classic', rarity: 'common', price: 0 },
+  { id: 'token-wood', type: 'token', name: 'Wood', rarity: 'common', price: 100 },
+  { id: 'token-two-tone', type: 'token', name: 'Two-Tone', rarity: 'common', price: 100 },
+  { id: 'token-dotted', type: 'token', name: 'Dotted', rarity: 'common', price: 100 },
+  { id: 'token-marble', type: 'token', name: 'Marble', rarity: 'common', price: 120 },
   { id: 'token-star', type: 'token', name: 'Star', rarity: 'rare', price: 200 },
   { id: 'token-gem', type: 'token', name: 'Gem', rarity: 'rare', price: 250 },
   { id: 'token-neon', type: 'token', name: 'Neon', rarity: 'epic', price: 160, priceCurrency: 'gems' },
@@ -73,10 +77,10 @@ export const SHOP_ITEMS = [
   { id: 'token-dino', type: 'token', name: 'Dino', rarity: 'epic', price: 190, priceCurrency: 'gems' },
   { id: 'token-ufo', type: 'token', name: 'UFO', rarity: 'legendary', price: 500, priceCurrency: 'gems', perk: 'When captured, a beam of light carries it back to its base.' },
   { id: 'token-dragon', type: 'token', name: 'Dragon', rarity: 'legendary', price: 500, priceCurrency: 'gems', perk: 'When captured, it flies home on its own wings.' },
-  { id: 'token-woodland-grove', type: 'token', name: 'Woodland Grove', rarity: 'common', price: 120, desc: 'Painted oak acorns with leafy plinths in each colour.' },
-  { id: 'token-street-playground', type: 'token', name: 'Street Playground', rarity: 'common', price: 120, desc: 'Classic bottle-cap street tokens in each player colour.' },
-  { id: 'token-space-odyssey', type: 'token', name: 'Space Odyssey', rarity: 'rare', price: 250, desc: 'Astronaut explorers standing on lunar plinths.' },
-  { id: 'token-pharaohs-oasis', type: 'token', name: "Pharaoh's Oasis", rarity: 'rare', price: 250, desc: 'Gilded scarab jewels perched atop desert pedestals.' },
+  { id: 'token-woodland-grove', type: 'token', name: 'Woodland Grove', rarity: 'epic', price: 190, priceCurrency: 'gems', desc: 'Painted oak acorns with leafy plinths in each colour.' },
+  { id: 'token-street-playground', type: 'token', name: 'Street Playground', rarity: 'epic', price: 190, priceCurrency: 'gems', desc: 'Classic bottle-cap street tokens in each player colour.' },
+  { id: 'token-space-odyssey', type: 'token', name: 'Space Odyssey', rarity: 'epic', price: 190, priceCurrency: 'gems', desc: 'Astronaut explorers standing on lunar plinths.' },
+  { id: 'token-pharaohs-oasis', type: 'token', name: "Pharaoh's Oasis", rarity: 'epic', price: 190, priceCurrency: 'gems', desc: 'Gilded scarab jewels perched atop desert pedestals.' },
   { id: 'token-mystic-alchemy', type: 'token', name: 'Mystic Alchemy', rarity: 'epic', price: 190, priceCurrency: 'gems', desc: 'Glowing potion flasks set on rune-carved pedestals.' },
   { id: 'token-christmas-holiday', type: 'token', name: 'Christmas Holiday', rarity: 'epic', price: 190, priceCurrency: 'gems', desc: 'Santa, Tree, Gingerbread and Snowman festive tokens.' },
   { id: 'token-turtle-lotus', type: 'token', name: 'Turtle & Lotus Pond', rarity: 'epic', price: 190, priceCurrency: 'gems', desc: 'Friendly pond turtles sporting painted player-coloured shells.' },
@@ -85,8 +89,8 @@ export const SHOP_ITEMS = [
   { id: 'token-steampunk-workshop', type: 'token', name: 'Steampunk Workshop', rarity: 'legendary', price: 450, priceCurrency: 'gems', perk: 'When captured, its clockwork furnace rockets back to base.' },
 
   { id: 'dice-classic', type: 'dice', name: 'Classic', rarity: 'common', price: 0 },
-  { id: 'dice-midnight', type: 'dice', name: 'Midnight', rarity: 'rare', price: 200 },
-  { id: 'dice-wood', type: 'dice', name: 'Wood', rarity: 'rare', price: 200 },
+  { id: 'dice-midnight', type: 'dice', name: 'Midnight', rarity: 'common', price: 120 },
+  { id: 'dice-wood', type: 'dice', name: 'Wood', rarity: 'common', price: 120 },
   { id: 'dice-ruby', type: 'dice', name: 'Ruby', rarity: 'rare', price: 250 },
   // The Starter Pack's exclusive (STARTER below): never sold on its own
   { id: 'dice-jade', type: 'dice', name: 'Jade', rarity: 'epic', price: 0, starter: true, desc: 'Cut jade with pearl pips, the colour of Die Gems. Only in the Starter Pack.' },
@@ -110,10 +114,10 @@ export const SHOP_ITEMS = [
   { id: 'dice-alien', type: 'dice', name: 'Alien', rarity: 'legendary', price: 400, priceCurrency: 'gems', perk: 'Eyes on stalks that look about and blink, rings of light beneath it.' },
   { id: 'dice-dragon', type: 'dice', name: 'Dragon', rarity: 'legendary', price: 500, priceCurrency: 'gems', perk: 'Horns, beating wings, and sparks on every roll.' },
   { id: 'dice-constellation', type: 'dice', name: 'Constellation', rarity: 'legendary', price: 400, priceCurrency: 'gems', perk: 'A ring of stars circles it, and sparks fly when it rolls.' },
-  { id: 'dice-woodland-grove', type: 'dice', name: 'Woodland Grove', rarity: 'common', price: 120 },
-  { id: 'dice-street-playground', type: 'dice', name: 'Street Playground', rarity: 'common', price: 120 },
-  { id: 'dice-space-odyssey', type: 'dice', name: 'Space Odyssey', rarity: 'rare', price: 250 },
-  { id: 'dice-pharaohs-oasis', type: 'dice', name: "Pharaoh's Oasis", rarity: 'rare', price: 250 },
+  { id: 'dice-woodland-grove', type: 'dice', name: 'Woodland Grove', rarity: 'epic', price: 190, priceCurrency: 'gems' },
+  { id: 'dice-street-playground', type: 'dice', name: 'Street Playground', rarity: 'epic', price: 190, priceCurrency: 'gems' },
+  { id: 'dice-space-odyssey', type: 'dice', name: 'Space Odyssey', rarity: 'epic', price: 190, priceCurrency: 'gems' },
+  { id: 'dice-pharaohs-oasis', type: 'dice', name: "Pharaoh's Oasis", rarity: 'epic', price: 190, priceCurrency: 'gems' },
   { id: 'dice-mystic-alchemy', type: 'dice', name: 'Mystic Alchemy', rarity: 'epic', price: 190, priceCurrency: 'gems' },
   { id: 'dice-christmas-holiday', type: 'dice', name: 'Christmas Holiday', rarity: 'epic', price: 190, priceCurrency: 'gems' },
   { id: 'dice-turtle-lotus', type: 'dice', name: 'Turtle & Lotus Pond', rarity: 'epic', price: 190, priceCurrency: 'gems' },
@@ -134,8 +138,8 @@ export const SHOP_ITEMS = [
   { id: 'taunt-cackle', type: 'taunt', name: 'Cackle', rarity: 'epic', price: 100, priceCurrency: 'gems', desc: 'A laughing skull bounces to their base and keeps giggling there until their next turn.' },
   { id: 'taunt-fireworks', type: 'taunt', name: 'Fireworks', rarity: 'legendary', price: 400, priceCurrency: 'gems', limited: true, perk: 'Fireworks over the whole board, three airhorn blasts, and their name up in lights.' },
   { id: 'board-classic', type: 'board', name: 'Classic', rarity: 'common', price: 0 },
-  { id: 'board-midnight', type: 'board', name: 'Midnight', rarity: 'rare', price: 300 },
-  { id: 'board-wood', type: 'board', name: 'Wood', rarity: 'rare', price: 350 },
+  { id: 'board-midnight', type: 'board', name: 'Midnight', rarity: 'common', price: 150 },
+  { id: 'board-wood', type: 'board', name: 'Wood', rarity: 'common', price: 150 },
   { id: 'board-candy', type: 'board', name: 'Candy', rarity: 'rare', price: 350 },
   { id: 'board-neon', type: 'board', name: 'Neon', rarity: 'epic', price: 210, priceCurrency: 'gems' },
   { id: 'board-ocean', type: 'board', name: 'Ocean', rarity: 'epic', price: 160, priceCurrency: 'gems' },
@@ -154,10 +158,10 @@ export const SHOP_ITEMS = [
   { id: 'board-royal', type: 'board', name: 'Royal', rarity: 'legendary', price: 500, priceCurrency: 'gems' },
   { id: 'board-cat', type: 'board', name: 'Cat', rarity: 'epic', price: 210, priceCurrency: 'gems' },
   { id: 'board-constellation', type: 'board', name: 'Constellation', rarity: 'legendary', price: 500, priceCurrency: 'gems' },
-  { id: 'board-woodland-grove', type: 'board', name: 'Woodland Grove', rarity: 'common', price: 150 },
-  { id: 'board-street-playground', type: 'board', name: 'Street Playground', rarity: 'common', price: 150 },
-  { id: 'board-space-odyssey', type: 'board', name: 'Space Odyssey', rarity: 'rare', price: 350 },
-  { id: 'board-pharaohs-oasis', type: 'board', name: "Pharaoh's Oasis", rarity: 'rare', price: 350 },
+  { id: 'board-woodland-grove', type: 'board', name: 'Woodland Grove', rarity: 'epic', price: 210, priceCurrency: 'gems' },
+  { id: 'board-street-playground', type: 'board', name: 'Street Playground', rarity: 'epic', price: 210, priceCurrency: 'gems' },
+  { id: 'board-space-odyssey', type: 'board', name: 'Space Odyssey', rarity: 'epic', price: 210, priceCurrency: 'gems' },
+  { id: 'board-pharaohs-oasis', type: 'board', name: "Pharaoh's Oasis", rarity: 'epic', price: 210, priceCurrency: 'gems' },
   { id: 'board-mystic-alchemy', type: 'board', name: 'Mystic Alchemy', rarity: 'epic', price: 210, priceCurrency: 'gems' },
   { id: 'board-christmas-holiday', type: 'board', name: 'Christmas Holiday', rarity: 'epic', price: 210, priceCurrency: 'gems' },
   { id: 'board-turtle-lotus', type: 'board', name: 'Turtle & Lotus Pond', rarity: 'epic', price: 210, priceCurrency: 'gems' },
@@ -573,7 +577,7 @@ export const SETS = [
   { id: 'set-crystal', name: 'Crystal set', items: ['token-dino', 'board-crystal'] },
   { id: 'set-lava', name: 'Lava set', items: ['dice-lava', 'board-lava'] },
   { id: 'set-ice', name: 'Ice set', items: ['dice-ice', 'board-ice'] },
-  { id: 'set-wood', name: 'Wood set', items: ['dice-wood', 'board-wood'] },
+  { id: 'set-wood', name: 'Wood set', items: ['token-wood', 'dice-wood', 'board-wood'] },
   { id: 'set-midnight', name: 'Midnight set', items: ['dice-midnight', 'board-midnight'] },
   { id: 'set-woodland-grove', name: 'Woodland Grove set', items: ['token-woodland-grove', 'dice-woodland-grove', 'board-woodland-grove'] },
   { id: 'set-street-playground', name: 'Street Playground set', items: ['token-street-playground', 'dice-street-playground', 'board-street-playground'] },
@@ -682,4 +686,4 @@ export const PAID_ITEMS = Object.fromEntries([
 // Shop items new in the latest update: tagged "New" in the shop until the player has looked at
 // them (on each device). Change this list with each update that adds items; items added later
 // than a player's first visit are tagged automatically anyway.
-export const NEW_ITEMS = new Set(['emote-pack-tabby', 'emote-pack-calico', 'emote-pack-kitty', 'emote-pack-toshi', 'emote-pack-hamster', 'frame-sakura', 'frame-kitty', 'frame-galaxy', 'frame-lava', 'frame-skulls', 'frame-void', 'frame-frost', 'frame-synth', 'frame-clock', 'frame-grove', 'frame-coral', 'frame-pirate', 'frame-fluff', 'frame-jester', 'frame-candy-cane', 'frame-velvet', 'frame-pharaoh', 'frame-porthole', 'frame-bat', 'frame-prism', 'frame-angel', 'frame-dragon', 'frame-rank-1', 'frame-rank-2', 'frame-rank-3', 'frame-gold', 'frame-flame', 'emote-buffcat', 'emote-eatingchips', 'emote-cozykitten', 'emote-wadafak', 'emote-cathello', 'token-dino', 'board-crystal', 'emote-blepcat', 'token-sakura', 'dice-sakura', 'token-robot', 'token-penguin', 'token-ufo', 'token-dragon', 'dice-bubble', 'dice-slime', 'dice-robot', 'dice-ghost', 'dice-duck', 'dice-snowball', 'dice-comet', 'dice-alien', 'dice-dragon', 'taunt-bonk', 'taunt-bye', 'taunt-chicken', 'taunt-violin', 'taunt-clown', 'taunt-l', 'taunt-ggez', 'taunt-skill', 'taunt-cackle', 'taunt-fireworks', 'board-desert', 'board-sakura', 'board-arcade', 'board-haunted', 'board-swamp', 'board-factory', 'board-space', 'board-lair', 'token-woodland-grove', 'dice-woodland-grove', 'board-woodland-grove', 'token-street-playground', 'dice-street-playground', 'board-street-playground', 'token-space-odyssey', 'dice-space-odyssey', 'board-space-odyssey', 'token-pharaohs-oasis', 'dice-pharaohs-oasis', 'board-pharaohs-oasis', 'token-mystic-alchemy', 'dice-mystic-alchemy', 'board-mystic-alchemy', 'token-christmas-holiday', 'dice-christmas-holiday', 'board-christmas-holiday', 'token-turtle-lotus', 'dice-turtle-lotus', 'board-turtle-lotus', 'token-pirates-cove', 'dice-pirates-cove', 'board-pirates-cove', 'token-celestial-olympus', 'dice-celestial-olympus', 'board-celestial-olympus', 'token-steampunk-workshop', 'dice-steampunk-workshop', 'board-steampunk-workshop']);
+export const NEW_ITEMS = new Set(['token-wood', 'token-two-tone', 'token-dotted', 'token-marble', 'emote-pack-tabby', 'emote-pack-calico', 'emote-pack-kitty', 'emote-pack-toshi', 'emote-pack-hamster', 'frame-sakura', 'frame-kitty', 'frame-galaxy', 'frame-lava', 'frame-skulls', 'frame-void', 'frame-frost', 'frame-synth', 'frame-clock', 'frame-grove', 'frame-coral', 'frame-pirate', 'frame-fluff', 'frame-jester', 'frame-candy-cane', 'frame-velvet', 'frame-pharaoh', 'frame-porthole', 'frame-bat', 'frame-prism', 'frame-angel', 'frame-dragon', 'frame-rank-1', 'frame-rank-2', 'frame-rank-3', 'frame-gold', 'frame-flame', 'emote-buffcat', 'emote-eatingchips', 'emote-cozykitten', 'emote-wadafak', 'emote-cathello', 'token-dino', 'board-crystal', 'emote-blepcat', 'token-sakura', 'dice-sakura', 'token-robot', 'token-penguin', 'token-ufo', 'token-dragon', 'dice-bubble', 'dice-slime', 'dice-robot', 'dice-ghost', 'dice-duck', 'dice-snowball', 'dice-comet', 'dice-alien', 'dice-dragon', 'taunt-bonk', 'taunt-bye', 'taunt-chicken', 'taunt-violin', 'taunt-clown', 'taunt-l', 'taunt-ggez', 'taunt-skill', 'taunt-cackle', 'taunt-fireworks', 'board-desert', 'board-sakura', 'board-arcade', 'board-haunted', 'board-swamp', 'board-factory', 'board-space', 'board-lair', 'token-woodland-grove', 'dice-woodland-grove', 'board-woodland-grove', 'token-street-playground', 'dice-street-playground', 'board-street-playground', 'token-space-odyssey', 'dice-space-odyssey', 'board-space-odyssey', 'token-pharaohs-oasis', 'dice-pharaohs-oasis', 'board-pharaohs-oasis', 'token-mystic-alchemy', 'dice-mystic-alchemy', 'board-mystic-alchemy', 'token-christmas-holiday', 'dice-christmas-holiday', 'board-christmas-holiday', 'token-turtle-lotus', 'dice-turtle-lotus', 'board-turtle-lotus', 'token-pirates-cove', 'dice-pirates-cove', 'board-pirates-cove', 'token-celestial-olympus', 'dice-celestial-olympus', 'board-celestial-olympus', 'token-steampunk-workshop', 'dice-steampunk-workshop', 'board-steampunk-workshop']);

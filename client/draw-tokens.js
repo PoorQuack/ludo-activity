@@ -469,6 +469,10 @@ export function pawnSprite(ctx, r, hex, skin, sign) {
 // What each token skin changes about the pawn.
 export const PAWN_STYLES = {
   'token-classic': {},
+  'token-wood': { bundle: 'common/wooden' },
+  'token-two-tone': { bundle: 'common/two_tone' },
+  'token-dotted': { bundle: 'common/dotted' },
+  'token-marble': { bundle: 'common/marble' },
   // (star, gem, neon and stripes: the drawn pawns that stand in until their pictures have loaded)
   'token-star': { bundle: 'rare/star', star: true },
   'token-gem': { bundle: 'rare/gem', gem: true },
@@ -801,7 +805,7 @@ export function drawBundleAura(ctx, x, y, r, skin, t = 0) {
 // cap, sparkles around the edge): scale each set so its visible picture is about as big as the
 // classic pawn, but never much wider than its square. Measured once from the red token's visible pixels; anchored at the foot.
 // …except solid, squat ones, which would crowd their neighbours at that width
-const TOKEN_SIZE = { 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/turtle_lotus': 0.82 };
+const TOKEN_SIZE = { 'common/wooden': 0.8, 'common/two_tone': 0.8, 'common/dotted': 0.8, 'common/marble': 0.8, 'common/street_playground': 0.82, 'epic/cat': 0.93, 'epic/rubber_duck': 0.88, 'epic/slime': 0.84, 'epic/turtle_lotus': 0.82 };
 const bundleScales = new Map();
 const bundleFeet = new Map(); // bundle dir -> how far down the picture its art ends (0..1)
 function bundleScale(dir, img = null) {
