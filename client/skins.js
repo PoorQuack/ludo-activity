@@ -731,7 +731,10 @@ export const DICE_STYLES = {
   'dice-neon': { face: '#0b0c14', edge: '#2ef29a', pip: '#2ef29a', outline: '#2ef29a', playerColor: true, pulse: true, art: 'grid', pips: 'glow', prop: 'neon' },
   // The crown jewels: ruby pips, a crown on top, gems in the corners, rays of light behind
   'dice-gold': { face: '#e2b44a', edge: '#8c6512', pip: '#e0284a', pipDark: '#7a0d22', art: 'metal', pips: 'pearl', prop: 'gold', sparks: ['#fff6cf', '#ffd766'] },
-  'dice-ice': { face: '#bfe6fb', edge: '#4f96c4', pip: '#1d669c', pipDark: '#0b2d4a', art: 'frost', pips: 'pearl', prop: 'ice' },
+  'dice-ice': {
+    bundle: 'rare/ice', face: '#7cc0ea', edge: '#4f96c4', pip: '#123e70', pipDark: '#0b2d4a', art: 'frost', pips: 'pearl',
+    soft: true, line: '#1f5a88', lit: '#e6f8ff', shade: '#4a90c4',
+  },
   'dice-candy': { face: '#ffffff', edge: '#e4577f', pip: '#ff4f7b', pipColors: ['#ff5ca8', '#3fd8a4', '#ffd23f', '#5aa8ff', '#b07bff', '#ff8a3d'], art: 'peppermint', pips: 'candy', prop: 'candy' },
   'dice-emerald': { face: '#0f7a4c', edge: '#064a2c', pip: '#ffd86a', pipDark: '#9a6b00', art: 'stepcut', facets: ['#6ff0b0', '#1fae6e', '#08502f'], pips: 'pearl', prop: 'flash' },
   // The four corners of a Ludo board, in the Classic board's colours
