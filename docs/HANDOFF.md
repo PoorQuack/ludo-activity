@@ -4,6 +4,49 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: painted Classic dice (`claude/project-thread-85b9ke`)
+
+- `dice-classic` (everyone's default) is painted: `bundles/common/classic`, made like the Cat, without parts (`die_props`
+  isn't there and isn't asked for). It rolls as the soft cube. Sides seen almost edge-on fade out for all painted dice.
+- Arsonild's plan: dice from Common upwards (Classic, Wood, Midnight, then the five Rare). Common dice are plain cubes.
+
+## 23 Dec 2026, Claude: animated UFO token (`claude/project-thread-85b9ke`)
+
+- `token-ufo` is a picture token (`bundles/legendary/ufo`, 48 frames in rows of 12, a 4 s loop): Arsonild's saucer over the
+  Rocket's podium. The hover, the lamps running round the rim, the beam and the blink are painted by script.
+- `fly: true` (UFO and Rocket): above 1.6 r of lift, `token_<colour>_fly.webp` is drawn, without the podium, so the stone
+  doesn't fly along when the UFO abducts a piece or the Rocket blasts off. Hops between squares stay below that.
+- The old drawn UFO and its `saucer` effect are gone. Script: the project's `ludo-ufo/build.py`.
+
+## 23 Dec 2026, Claude: animated Rocket token (`claude/project-thread-85b9ke`)
+
+- `token-rocket` is a picture token (`bundles/legendary/rocket`, 46 frames in rows of 12): the engine idles, then the
+  rocket hops off its podium, hovers and lands, about 6 s in all (`rocketOrder`). One Gemini still, split into rocket and
+  podium by script; the flame and the movement are painted by script (no video). No smoke or sparkles, on purpose.
+- The old drawn rocket and its `thrust` effect are gone. Script: the project's `ludo-rocket/build.py`.
+
+## 23 Dec 2026, Claude: animated Dragon token (`claude/project-thread-85b9ke`)
+
+- `token-dragon` is a picture token now (`bundles/legendary/dragon`, 53 frames in rows of 11), cut from a Gemini video
+  by script: it sits, beats its wings once, breathes fire once, about 9.5 s in all (`dragonOrder`). The flame is drawn
+  at 62% of its length so it stays about one square long. Five colours are recoloured from red; purple has silver
+  horns, belly and claws instead of gold, on purpose (a purple dragon with gold horns looks like Spyro): keep that.
+- The old drawing, its aura and embers, and `tokens/dragon-*.webp` are gone. A picture token whose `shape` has no
+  drawing falls back to the plain pawn until its picture loads (`test/draw-tokens.test.js` checks every token).
+- Script and source video: the project's `ludo-dragon/` folder.
+
+## 23 Dec 2026, Claude: painted dice, Cat, Rubber Duck, Slime (`claude/project-thread-85b9ke`)
+
+- `dice-cat` is painted (`bundles/epic/cat/die_*.webp`): one empty front view by Gemini, cut up by script; the
+  paw print dots of all six sides are added by script. `die_props` holds what sticks out (ears, tail,
+  whiskers), drawn behind the dice by `propPicture`; `ownProps` shows it on the
+  waiting "?" dice too and turns it with the rolling cube (`spinProps`).
+  `soft` gives it a rolling cube with round edges and one outline (`drawSoftCube`), so it looks like the
+  resting picture; `side_1..6` are its sides, fading out at the rim.
+  `dice-duck` and `dice-slime` are done the same way; its beak and tuft lie over the dice (`propsOver`, `over`). `parts` says
+  where each piece sits on the rolling cube.
+  The other dice drawn in code are to follow one at a time.
+
 ## 23 Dec 2026, Claude: new Samurai token (`claude/project-thread-85b9ke`)
 - `token-samurai` is a warrior with a katana (`bundles/legendary/samurai`), 38 frames in
   rows of 13 (`cols`), shown in the order `order` gives: 5 seconds on guard (light on the blade,
@@ -11,7 +54,8 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
   languages. `client/public/tokens/samurai-*.webp` are unused now.
 - The shop's Featured and Starter Pack pictures are drawn at the size they're shown (were blurry).
 - The turn line in the panel (`#turn-text`) keeps a fixed height during a game, so the chat beside
-  it no longer shrinks and grows every turn. Admin/Dev badges are smaller and never wrap.
+  it no longer shrinks and grows every turn. Player cards in one line (left column on PCs, phone
+  strip) follow the turn order; two to a row, they follow the board. Admin/Dev badges are smaller and never wrap.
 
 ## 23 Dec 2026, Claude: tokens that level up, Football first (`claude/project-thread-85b9ke`)
 - `shared/token-levels.js`: a token can have levels, each a new look after a number of games

@@ -709,7 +709,10 @@ export function playerColor(themeId, name) {
 // sparks: the Legendary dice's effect, sparkles in these colours (a few at rest, a swirl when rolled).
 // prop: what sticks out of it and moves (DICE_PROPS in renderer.js): ears, flames, a crown…
 export const DICE_STYLES = {
-  'dice-classic': { face: '#f2eee4', shine: '#ffffff', edge: '#c8c0af', pip: '#242429', pips: 'inset' },
+  'dice-classic': {
+    bundle: 'common/classic', face: '#f2eee4', shine: '#ffffff', edge: '#c8c0af', pip: '#242429', pips: 'inset',
+    soft: true, line: '#7b6350', lit: '#ffffff', shade: '#cdbba6', // painted (its rolling cube: drawSoftCube)
+  },
   'dice-midnight': { face: '#151a3d', edge: '#3b4580', pip: '#ffe9a8', art: 'night', pips: 'glow', prop: 'moon' },
   'dice-wood': { face: '#c8935a', edge: '#7f5226', pip: '#3d2208', art: 'grain', pips: 'inset', prop: 'sprout' },
   // The Starter Pack's die: cut jade, the colour of Die Gems
@@ -729,14 +732,38 @@ export const DICE_STYLES = {
   // Navy and gold, tinted with the roller's colour and showing their zodiac sign; each face's
   // pips are stars joined into a constellation
   'dice-constellation': { bundle: 'legendary/constellation', face: '#232a63', edge: '#141743', pip: '#fff1c2', outline: '#d9b25a', prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
-  'dice-cat': { face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', art: 'tabby', pips: 'paw', prop: 'cat' },
+  'dice-cat': {
+    bundle: 'epic/cat', face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', prop: 'painted',
+    soft: true, line: '#84401a', lit: '#ffdca6', shade: '#c4662b', // its rolling cube (drawSoftCube)
+    // ears, tail, whiskers: where their picture sits, and its parts on the rolling cube (spinProps)
+    ownProps: true, propsAt: [-81.1, -88.5, 168.7, 160.1],
+    parts: [{ side: 'left', from: 10, to: 32, z: 30 }, { side: 'right', from: -22, to: 38 }, { side: 'top', from: -43.5, to: -13.5, z: 26 }, { side: 'top', from: 13.5, to: 43.5, z: 26 }],
+  },
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
   'dice-sakura': { bundle: 'epic/sakura', face: '#ffe3ec', shine: '#fff6f9', edge: '#c98a78', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
   'dice-bubble': { face: '#58c8e8', edge: '#2a86b0', pip: '#ffffff', pipDark: '#a8dff0', art: 'water', pips: 'pearl', prop: 'bubbles' },
-  'dice-slime': { face: '#7ed957', edge: '#2f8a26', pip: '#1f4a1a', pipDark: '#0d2a0b', art: 'goo', pips: 'pearl', prop: 'slime' },
+  'dice-slime': {
+    bundle: 'epic/slime', face: '#74d63f', edge: '#2f8a26', pip: '#0e3e12', prop: 'painted',
+    soft: true, line: '#1a6614', lit: '#d9ffa8', shade: '#3a9a34',
+    ownProps: true, propsAt: [-86.8, -86.8, 173.6, 173.6],
+    parts: [
+      { side: 'left', from: -22, to: 14, hide: 0.5 }, { side: 'right', from: -5, to: 24.5, hide: 0.5 }, { side: 'top', from: -17, to: 17, z: 30, hide: 0.45 },
+      { side: 'bottom', from: -42.5, to: -10, z: 36, hide: 0.68 }, { side: 'bottom', from: -4.5, to: 25, z: 36, hide: 0.68 }, { side: 'bottom', from: 28.5, to: 43, z: 36, hide: 0.68 },
+    ],
+  },
   'dice-robot': { face: '#9aa6ba', edge: '#4a5466', pip: '#5cf2ff', art: 'steel', pips: 'glow', prop: 'robot' },
   'dice-ghost': { face: '#e7e2ff', shine: '#ffffff', edge: '#8b7ad6', pip: '#7a62e0', art: 'spirit', pips: 'glow', prop: 'ghost' },
-  'dice-duck': { face: '#ffd84a', shine: '#fff5b8', edge: '#d99a1a', pip: '#7a4a00', prop: 'duck' },
+  'dice-duck': {
+    bundle: 'epic/rubber_duck', face: '#ffd23f', edge: '#d99a1a', pip: '#8a4208', prop: 'painted',
+    soft: true, line: '#924f04', lit: '#fff3b0', shade: '#e08a1e',
+    ownProps: true, propsOver: true, propsAt: [-86.8, -86.8, 173.6, 173.6],
+    // `over`: how far a part's root lies over the side it lands on (the beak, the tuft);
+    // `least`: it never looks shorter than this when it points at you
+    parts: [
+      { side: 'left', from: -12, to: 32 }, { side: 'bottom', from: -42, to: -8.5, least: 0.75 }, { side: 'bottom', from: 8, to: 41, least: 0.75 },
+      { side: 'top', from: -15, to: 14, z: 36, over: 5 }, { side: 'right', from: -20.5, to: 9, z: 36, over: 11, least: 0.6 },
+    ],
+  },
   'dice-snowball': { face: '#eef7fd', shine: '#ffffff', edge: '#a9cfe6', pip: '#2b3350', art: 'frost', prop: 'bobble' },
   // Legendary: a lump of burning rock trailing fire
   'dice-comet': { face: '#1c0d0a', edge: '#ff8a2a', pip: '#ffe14d', outline: '#ff8a2a', pulse: true, art: 'magma', pips: 'magma', prop: 'comet', sparks: ['#ffe14d', '#ff8a2a'] },
