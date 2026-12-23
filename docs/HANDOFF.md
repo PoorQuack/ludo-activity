@@ -5,9 +5,9 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
 ## 23 Dec 2026, Claude: new Royal token (`claude/project-thread-85b9ke`)
-- `token-crown` is a crown floating over a velvet cushion (`bundles/legendary/royal`), 16 frames of
-  190 ms: the crown bobs slowly and its jewel lights up. Gemini painted one still red picture; the
-  movement and the other colours are made by script. The gold glitter is off.
+- `token-crown` is a crown floating over a velvet cushion (`bundles/legendary/royal`), 20 frames of
+  110 ms: the crown bobs, a glint crosses it and the tassels swing. Gemini painted one still red
+  picture; the movement and the other colours are made by script. The gold glitter is off.
 
 ## 23 Dec 2026, Claude: rarity follows looks (`claude/project-thread-85b9ke`)
 - The owner's rule: Common is the basic model with a small change, Rare is changed more but still
