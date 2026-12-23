@@ -494,7 +494,7 @@ export const PAWN_STYLES = {
   'token-turtle-lotus': { bundle: 'epic/turtle_lotus' },
   'token-pirates-cove': { bundle: 'epic/pirates_cove' },
   'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', frames: 8 },
-  'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', frames: 8 },
+  'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', frames: 16, frameMs: 170 },
   // Battle Pass Season 1: painted pictures, one per colour
   'token-samurai': { shape: 'samurai' },
   'token-football': { shape: 'football' },
@@ -544,10 +544,11 @@ function bundleBox(dir, img, r) {
 // Tokens with `frames`: their moving parts are painted, one frame after another, side by side in
 // token_<colour>_anim.webp (each frame laid out exactly like the still token_<colour>.webp).
 // Draws the frame for time `t` (ms); false until both pictures have loaded (the still one shows).
+// `frameMs`: how long each frame shows, for a calmer token than the usual.
 const FRAME_MS = 110;
-export const tokenFrame = (frames, x, y, t) => {
+export const tokenFrame = (frames, x, y, t, ms = FRAME_MS) => {
   // tokens standing side by side don't burn in step
-  const n = Math.floor((t + (x + y) * 3) / FRAME_MS) % frames;
+  const n = Math.floor((t + (x + y) * 3) / ms) % frames;
   return n < 0 ? n + frames : n;
 };
 function drawTokenFrame(ctx, x, y, r, style, sign, t) {
@@ -557,7 +558,7 @@ function drawTokenFrame(ctx, x, y, r, style, sign, t) {
   if (!still || !strip) return false;
   const { w, h, top } = bundleBox(style.bundle, still, r);
   const fw = strip.naturalWidth / style.frames;
-  ctx.drawImage(strip, tokenFrame(style.frames, x, y, t) * fw, 0, fw, strip.naturalHeight, -w / 2, top, w, h);
+  ctx.drawImage(strip, tokenFrame(style.frames, x, y, t, style.frameMs) * fw, 0, fw, strip.naturalHeight, -w / 2, top, w, h);
   return true;
 }
 
