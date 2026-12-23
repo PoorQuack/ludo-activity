@@ -796,6 +796,7 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('?', 0, 3);
+    if (st.ownProps && fx) DICE_PROPS[st.prop](ctx, st, t / 1000, 'front', 1);
     ctx.restore();
     if (st.sparks && fx) diceSparks(ctx, cx, cy, size, st.sparks, t, 0);
     return;
@@ -1011,7 +1012,7 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
 }
 
 
-// A painted dice's own ears, tail… (die_props in its folder): one picture behind the dice. `propsAt`
+// A painted dice's own ears, tail… (die_props in its folder): one picture, behind the dice or over it. `propsAt`
 // in DICE_STYLES: where the whole picture sits, in face units (x, y, width, height).
 function propPicture(ctx, st) {
   const img = bundleDieImg(st.bundle, 'die_props');
@@ -1028,6 +1029,7 @@ const PROP_OUT = {
   top: { out: [0, -1, 0], across: [1, 0, 0] },
   left: { out: [-1, 0, 0], across: [0, 1, 0] },
   right: { out: [1, 0, 0], across: [0, 1, 0] },
+  bottom: { out: [0, 1, 0], across: [1, 0, 0] },
 };
 function spinProps(ctx, st, R, h, front) {
   const img = bundleDieImg(st.bundle, 'die_props');
@@ -1037,10 +1039,11 @@ function spinProps(ctx, st, R, h, front) {
   const sy = img.naturalHeight / H;
   const k = h / 50;
   const f = apply(R, [0, 0, 1]);
-  for (const { side, from, to, z = 0 } of st.parts) {
+  for (const { side, from, to, z = 0, over = 0, least = 0 } of st.parts) {
     const { out, across } = PROP_OUT[side];
     const o = apply(R, out);
-    if (o[2] > 0.001 !== front) continue;
+    const laid = over > 0 && f[2] > 0.1; // its root lies over the side it will land on, in view now
+    if ((laid || o[2] > 0.001) !== front) continue;
     const a = apply(R, across);
     const mid = (from + to) / 2;
     // where it's fixed: on that side, `mid` along it and `z` towards the side it will land on
@@ -1048,17 +1051,23 @@ function spinProps(ctx, st, R, h, front) {
     const py = (o[1] * 50 + a[1] * mid + f[1] * z) * k;
     const len = Math.hypot(o[0], o[1]);
     const dir = len > 0.001 ? [o[0] / len, o[1] / len] : [out[0], out[1]];
-    const reach = Math.max(len, 0.3); // pointing straight at you it still shows a little
+    // Pointing straight at you there is only its tip to see: it fades (or keeps `least` of its length)
+    const reach = Math.max(len, least, 0.2);
+    const seen = least ? 1 : Math.min(1, Math.max(0, (len - 0.3) / 0.25));
+    if (!seen) continue;
     let w = [-dir[1], dir[0]];
     if (w[0] * a[0] + w[1] * a[1] < 0) w = [-w[0], -w[1]];
-    const tuck = front ? (side === 'top' ? 1.6 : 0) : 3; // behind the cube, its foot reaches in under the edge
+    // how far in it reaches: its root on the dice, or a foot tucked under the edge when behind it
+    const tuck = laid ? over : !front ? 3 : side === 'top' ? 1.6 : 0;
+    const s = side === 'left' || side === 'top' ? -1 : 1;
     ctx.save();
-    if (side === 'top') {
-      ctx.transform(w[0] * k, w[1] * k, -dir[0] * reach * k, -dir[1] * reach * k, px, py);
-      const b = -50 + tuck - Y; // the picture's height above the cube
-      ctx.drawImage(img, (from - X) * sx, 0, (to - from) * sx, b * sy, from - mid, -b + tuck, to - from, b);
+    ctx.globalAlpha *= seen;
+    if (across[0]) {
+      ctx.transform(w[0] * k, w[1] * k, dir[0] * s * reach * k, dir[1] * s * reach * k, px, py);
+      const t = s < 0 ? Y : 50 - tuck;
+      const b = s < 0 ? -50 + tuck - Y : Y + H - t;
+      ctx.drawImage(img, (from - X) * sx, (t - Y) * sy, (to - from) * sx, b * sy, from - mid, t - 50 * s, to - from, b);
     } else {
-      const s = side === 'left' ? -1 : 1;
       ctx.transform(dir[0] * s * reach * k, dir[1] * s * reach * k, w[0] * k, w[1] * k, px, py);
       const l = s < 0 ? X : 50 - tuck;
       const b = s < 0 ? -50 + tuck - X : X + W - l;
@@ -1141,46 +1150,6 @@ export const DICE_PROPS = {
     ctx.fill();
     ctx.lineWidth = 3;
     ctx.strokeStyle = st.edge;
-    ctx.stroke();
-  },
-  // Duck: a beak, a tuft of feathers, flapping wings and two webbed feet
-  duck(ctx, st, t, part, k) {
-    if (part === 'back') {
-      const flap = Math.sin(t * 9) * 0.3 * (Math.sin(t * 1.3) > 0.4 ? 1 : 0.15);
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.translate(side * 46, 6);
-        ctx.scale(side * k, 1);
-        ctx.rotate(-0.2 + flap);
-        ctx.beginPath();
-        ctx.ellipse(16, 0, 22, 13, 0.3, 0, TAU);
-        ctx.fillStyle = st.face;
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = st.edge;
-        ctx.stroke();
-        ctx.restore();
-        path(ctx, [[side * 22 - 12, 52], [side * 22, 52 + 16 * k], [side * 22 + 12, 52]]);
-        ctx.fillStyle = '#ff9a2e';
-        ctx.fill();
-      }
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = st.edge;
-      ctx.beginPath();
-      for (const dx of [-8, 0, 8]) {
-        ctx.moveTo(0, -46);
-        ctx.quadraticCurveTo(dx, -58, dx * 1.6, -50 - 14 * k);
-      }
-      ctx.stroke();
-      return;
-    }
-    ctx.beginPath();
-    ctx.ellipse(48 + 8 * k, 6, 15, 8, 0, 0, TAU);
-    ctx.fillStyle = '#ff9a2e';
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#b85f0c';
     ctx.stroke();
   },
   // Snowball: a bobble hat on top, and snow falling round it
@@ -1277,9 +1246,9 @@ export const DICE_PROPS = {
       }
     }
   },
-  // Cat: ears that twitch, whiskers, and a tail that swishes
-  cat(ctx, st, t, part) {
-    if (part === 'back') propPicture(ctx, st);
+  // A painted dice's own parts: ears, a beak, a tail… (`propsOver`: some lie over the dice)
+  painted(ctx, st, t, part) {
+    if (part === (st.propsOver ? 'front' : 'back')) propPicture(ctx, st);
   },
   // Candy: a sweet in its wrapper, twisted at both ends
   candy(ctx, st, t, part, k) {
