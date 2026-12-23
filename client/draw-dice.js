@@ -95,7 +95,8 @@ function bundleDieImg(dir, file) {
     };
     img.src = `/bundles/${key}.webp${DIE_FIX[dir] ? `?v=${DIE_FIX[dir]}` : ''}`;
     // all six sides together: the first roll used to show plain sides until each picture had arrived
-    if (/^die_[1-6]$/.test(file)) for (let v = 1; v <= 6; v++) bundleDieImg(dir, `die_${v}`);
+    const set = /^(die|side)_[1-6]$/.exec(file);
+    if (set) for (let v = 1; v <= 6; v++) bundleDieImg(dir, `${set[1]}_${v}`);
   }
   return img.complete && img.naturalWidth ? img : null;
 }
@@ -105,7 +106,8 @@ function bundleDieImg(dir, file) {
 // `light` < 1 darkens faces turned away from you; `px` is one face unit in pixels; `t` is the
 // time in ms, for skins that move (twinkling stars, glowing cracks, a glint sweeping across).
 export function paintFace(ctx, st, value, { light = 1, pips = true, glow = null, px = 1, t = 0, solid = false } = {}) {
-  const facePic = st.bundle && value ? bundleDieImg(st.bundle, `die_${value}`) : null;
+  // `sides`: on the cube it has pictures without the outline, so its sides meet in one clean edge
+  const facePic = st.bundle && value ? bundleDieImg(st.bundle, `${solid && st.sides ? 'side' : 'die'}_${value}`) : null;
   let fill = st.face;
   if (st.shine) {
     fill = ctx.createLinearGradient(-50, -50, 50, 50);
@@ -842,6 +844,8 @@ export function diceSparks(ctx, cx, cy, size, colors, t, whirl) {
 // As `tilt` reaches 0 only that face shows, so it hands over smoothly to the flat dice.
 export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTITY, tilt = 1, alpha = 1, glow = null, color = null, sign = null, t = performance.now() } = {}) {
   const st = diceStyle(styleId, color, sign);
+  // down flat: the resting picture itself, with its rounder corners
+  if (st.sides && value && tilt < 0.01) return drawDice(ctx, cx, cy, size, value, styleId, { alpha, glow, color, sign, t });
   const R = mul(tiltBy(tilt), mul(spin, FACE_FRONT[value || 1]));
   const h = size * (0.48 - 0.08 * tilt); // half the cube's edge; a flat face is drawn a little bigger
   ctx.save();
@@ -897,6 +901,11 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
     // Faces seen at steep angles get no pips: avoids cut-off pips spilling past edges
     // (a set's dice tumbles showing its real faces even before the result is known)
     paintFace(ctx, st, value || st.bundle ? f.value : null, { light, pips: n[2] > 0.28, glow, px: h / 50, t, solid: true });
+    // As it lands, the side facing you turns into the outlined picture the dice rests with
+    if (st.sides && value && f.value === value && tilt < 0.15 && n[2] > 0.95) {
+      ctx.globalAlpha *= 1 - tilt / 0.15;
+      paintFace(ctx, st, value, { t });
+    }
     ctx.restore();
   }
   if (turned) spinProps(ctx, st, turned, h, true);

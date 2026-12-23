@@ -10,6 +10,7 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
   paw print dots of all six sides are added by script. `die_props` holds what sticks out (ears, tail,
   whiskers), drawn behind the dice by `propPicture`; `ownProps` shows it on the
   waiting "?" dice too and turns it with the rolling cube (`spinProps`).
+  `side_1..6` (`sides`) are the same faces without outline, for the rolling cube, so its edges are clean.
   The other dice drawn in code are to follow one at a time.
 
 ## 23 Dec 2026, Claude: new Samurai token (`claude/project-thread-85b9ke`)
