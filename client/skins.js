@@ -745,8 +745,14 @@ export const DICE_STYLES = {
   },
   // The four corners of a Ludo board, in the Classic board's colours
   'dice-ludo': { face: '#ffffff', edge: '#cfc8b8', pip: '#ffffff', art: 'ludo', quads: ['#d24d47', '#2f9467', '#e2a92a', '#3a68c8'], pips: 'outlined', prop: 'pawn' },
-  'dice-lava': { face: '#1c0d0a', edge: '#ff6a2a', pip: '#ffb02e', outline: '#ff6a2a', pulse: true, art: 'magma', pips: 'magma', prop: 'lava' },
-  'dice-galaxy': { face: '#0d0726', edge: '#5b3fb0', pip: '#ffffff', outline: '#8a5cff', art: 'nebula', pips: 'glow', prop: 'galaxy' },
+  'dice-lava': {
+    bundle: 'epic/lava', face: '#8c2a10', edge: '#ff6a2a', pip: '#ffe25c', pips: 'magma',
+    soft: true, line: '#120504', lit: '#ff9a4a', shade: '#3a1008', dim: '#b08a7a',
+  },
+  'dice-galaxy': {
+    bundle: 'epic/galaxy', face: '#4a2a94', edge: '#5b3fb0', pip: '#ffffff', pips: 'glow',
+    soft: true, line: '#0a0420', lit: '#dcb8ff', shade: '#2a1466', dim: '#9a90b8',
+  },
   // Navy and gold, tinted with the roller's colour and showing their zodiac sign; each face's
   // pips are stars joined into a constellation
   'dice-constellation': { bundle: 'legendary/constellation', face: '#232a63', edge: '#141743', pip: '#fff1c2', outline: '#d9b25a', prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
@@ -772,8 +778,14 @@ export const DICE_STYLES = {
       { side: 'bottom', from: -42.5, to: -10, z: 36, hide: 0.68 }, { side: 'bottom', from: -4.5, to: 25, z: 36, hide: 0.68 }, { side: 'bottom', from: 28.5, to: 43, z: 36, hide: 0.68 },
     ],
   },
-  'dice-robot': { face: '#9aa6ba', edge: '#4a5466', pip: '#5cf2ff', art: 'steel', pips: 'glow', prop: 'robot' },
-  'dice-ghost': { face: '#e7e2ff', shine: '#ffffff', edge: '#8b7ad6', pip: '#7a62e0', art: 'spirit', pips: 'glow', prop: 'ghost' },
+  'dice-robot': {
+    bundle: 'epic/robot', face: '#aeb9c8', edge: '#4a5466', pip: '#6cf4ff',
+    soft: true, line: '#1a2233', lit: '#ffffff', shade: '#6a7a92', dim: '#8a96a8',
+  },
+  'dice-ghost': {
+    bundle: 'epic/ghost', face: '#cfc3f0', edge: '#8b7ad6', pip: '#5c3ebe',
+    soft: true, line: '#1f0f3f', lit: '#ffffff', shade: '#9a8cd8',
+  },
   'dice-duck': {
     bundle: 'epic/rubber_duck', face: '#ffd23f', edge: '#d99a1a', pip: '#8a4208', prop: 'painted',
     soft: true, line: '#924f04', lit: '#fff3b0', shade: '#e08a1e',
@@ -785,7 +797,10 @@ export const DICE_STYLES = {
       { side: 'top', from: -15, to: 14, z: 36, over: 5 }, { side: 'right', from: -20.5, to: 9, z: 36, over: 11, least: 0.6 },
     ],
   },
-  'dice-snowball': { face: '#eef7fd', shine: '#ffffff', edge: '#a9cfe6', pip: '#2b3350', art: 'frost', prop: 'bobble' },
+  'dice-snowball': {
+    bundle: 'epic/snowball', face: '#c8403c', edge: '#a9cfe6', pip: '#26283a',
+    soft: true, line: '#3f0c16', lit: '#ff9a8c', shade: '#7f1f26', dim: '#a9bdd6',
+  },
   // Legendary: a lump of burning rock trailing fire
   'dice-comet': { face: '#1c0d0a', edge: '#ff8a2a', pip: '#ffe14d', outline: '#ff8a2a', pulse: true, art: 'magma', pips: 'magma', prop: 'comet', sparks: ['#ffe14d', '#ff8a2a'] },
   // Legendary: eyes on stalks that look about and blink, rings of light under it
