@@ -4,6 +4,18 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: all 33 boards painted, each with its own shield (`claude/project-thread-85b9ke`)
+
+- Every board theme has `art.kit`: a folder in `client/public/bundles/boards/<kit>/` with the painted yards and squares (one per
+  player colour), floor, safe square, medallion for the middle, and `shield` (a glass globe with a rim made for that board).
+- `client/draw-board.js` (`kitPic`, `drawKitYard`, `drawTile`) and `client/renderer.js` draw them. Until a picture has loaded,
+  and in colour-blind mode, the yards and coloured squares are drawn in code as before.
+- On the 6 player board only the middle of the yard is used, cut to a circle, because the yards there are triangles.
+- Replacing a picture under the same name: browsers may keep the old one, so use a new folder name (`kit`).
+- Each board keeps its one moving effect (snow, petals, embers...). Neon, Ocean, Lava and Dojo had a drifting floor, which the
+  painting replaces; they now have a light sweep, bubbles, embers and a cyan sheen (`fxRgb`).
+- Client only, no restart. Checked by eye in a desktop browser on 4 and 6 player boards, not in Discord.
+
 ## 23 Dec 2026, Claude: every other dice painted, Epic and Legendary (`claude/project-thread-85b9ke`)
 
 - All remaining Epic and Legendary dice are painted squares with script-made dots, and roll as the round `soft` cube. Their old
