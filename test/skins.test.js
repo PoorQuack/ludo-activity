@@ -73,3 +73,13 @@ test('animated tokens have a strip of whole frames for every colour, shaped like
     }
   }
 });
+
+test('every picture token has its picture in all six colours', async () => {
+  const { PAWN_STYLES } = await import('../client/draw-tokens.js');
+  for (const [id, style] of Object.entries(PAWN_STYLES)) {
+    if (!style.bundle) continue;
+    for (const c of ['red', 'green', 'yellow', 'blue', 'orange', 'purple']) {
+      assert.ok(fs.existsSync(new URL(`../client/public/bundles/${style.bundle}/token_${c}.webp`, import.meta.url)), `${id}: ${c} is missing`);
+    }
+  }
+});
