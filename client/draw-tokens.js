@@ -506,7 +506,7 @@ export const PAWN_STYLES = {
   'token-football': { shape: 'football' },
   // Legendary: a figure of their own, with an effect that moves (TOKEN_FX), and a way of their
   // own of going back to base when captured (TOKEN_SIGNATURES in skins.js)
-  'token-crown': { shape: 'king', fx: 'glitter' },
+  'token-crown': { bundle: 'legendary/royal', shape: 'king', frames: 16, frameMs: 190, plain: true }, // a crown floating over its cushion
   'token-rocket': { shape: 'rocket', fx: 'thrust' },
   'token-ufo': { shape: 'ufo', fx: 'saucer', hover: 0.16 },
   'token-dragon': { shape: 'dragon', fx: 'wings' },

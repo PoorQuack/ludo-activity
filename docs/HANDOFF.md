@@ -4,6 +4,11 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: new Royal token (`claude/project-thread-85b9ke`)
+- `token-crown` is a crown floating over a velvet cushion (`bundles/legendary/royal`), 16 frames of
+  190 ms: the crown bobs slowly and its jewel lights up. Gemini painted one still red picture; the
+  movement and the other colours are made by script. The gold glitter is off.
+
 ## 23 Dec 2026, Claude: rarity follows looks (`claude/project-thread-85b9ke`)
 - The owner's rule: Common is the basic model with a small change, Rare is changed more but still
   the basic model, Epic is a different shape and theme, Legendary has animation and effects.
