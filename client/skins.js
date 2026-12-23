@@ -713,7 +713,10 @@ export const DICE_STYLES = {
     bundle: 'common/classic', face: '#f2eee4', shine: '#ffffff', edge: '#c8c0af', pip: '#242429', pips: 'inset',
     soft: true, line: '#7b6350', lit: '#ffffff', shade: '#cdbba6', // painted (its rolling cube: drawSoftCube)
   },
-  'dice-midnight': { face: '#151a3d', edge: '#3b4580', pip: '#ffe9a8', art: 'night', pips: 'glow', prop: 'moon' },
+  'dice-midnight': {
+    bundle: 'common/midnight', face: '#232c78', edge: '#3b4580', pip: '#ffe28c', art: 'night', pips: 'glow',
+    soft: true, line: '#0d1130', lit: '#8fa3dc', shade: '#1a2058', dim: '#8b8fae',
+  },
   'dice-wood': {
     bundle: 'common/wood', face: '#cf9558', edge: '#7f5226', pip: '#3e1f0a', art: 'grain', pips: 'inset',
     soft: true, line: '#552b10', lit: '#f3cf9c', shade: '#a5622f',

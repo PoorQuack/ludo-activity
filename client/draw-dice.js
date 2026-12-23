@@ -893,7 +893,7 @@ function drawSoftCube(ctx, cx, cy, size, value, st, { spin, tilt, alpha, glow })
     if (dim > 0.01) {
       ctx.globalAlpha *= dim;
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = st.shade;
+      ctx.fillStyle = st.dim || st.shade; // (`dim`: dark dice with bright dots, which would go muddy)
       roundRect(ctx, -44, -44, 88, 88, 14);
       ctx.fill();
     }
@@ -1444,26 +1444,6 @@ export const DICE_PROPS = {
       ctx.globalAlpha = 0.75 + 0.25 * Math.sin(t * 3 + i * 2);
       sparkle(ctx, Math.cos(a) * 78, Math.sin(a) * 26, i % 2 ? 7 : 10, i % 2 ? '#bcd0ff' : '#fff1c2');
     }
-    ctx.restore();
-  },
-  // Midnight: the moon peeping over one corner
-  moon(ctx, st, t, part, k) {
-    if (part !== 'back') return;
-    ctx.save();
-    ctx.translate(34, -40 - 8 * k);
-    const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 34);
-    g.addColorStop(0, 'rgba(255, 240, 190, 0.5)');
-    g.addColorStop(1, 'rgba(255, 240, 190, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(-34, -34, 68, 68);
-    circle(ctx, 0, 0, 17);
-    ctx.fillStyle = '#fff3c4';
-    ctx.fill();
-    ctx.fillStyle = 'rgba(200, 180, 120, 0.5)';
-    circle(ctx, -5, -4, 4);
-    ctx.fill();
-    circle(ctx, 6, 3, 2.5);
-    ctx.fill();
     ctx.restore();
   },
   // Ruby, Emerald: the cut stone flashes at one corner, then another

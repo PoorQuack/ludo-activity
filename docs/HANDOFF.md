@@ -4,10 +4,12 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
-## 23 Dec 2026, Claude: painted Wood dice (`claude/project-thread-85b9ke`)
+## 23 Dec 2026, Claude: painted Wood and Midnight dice (`claude/project-thread-85b9ke`)
 
 - `dice-wood` is painted (`bundles/common/wood`), a plain varnished cube like the Classic. Its sprout is gone: Common dice
   have nothing sticking out.
+- `dice-midnight` too (`bundles/common/midnight`), without its moon. `dim` in DICE_STYLES: the shadow colour on its
+  rolling sides, lighter than `shade`, so bright dots on a dark dice stay clear. All three Common dice are done; Rare next.
 
 ## 23 Dec 2026, Claude: painted Classic dice (`claude/project-thread-85b9ke`)
 
