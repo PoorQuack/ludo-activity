@@ -48,7 +48,9 @@ export function diceStyle(styleId, color, sign) {
   // Constellation-style dice take the roller's colour for their nebula and show their sign
   if (st.signed) return color ? { ...st, tint: color, sign: sign || 'red' } : { ...st, sign: sign || 'red' };
   if (!st.playerColor || !color) return st;
-  return { ...st, edge: color, pip: color, outline: color };
+  // painted in every player's colour (Neon): a folder for each
+  const own = st.colours?.includes(sign) ? { bundle: `${st.bundle.slice(0, st.bundle.lastIndexOf('_'))}_${sign}`, line: mix(color, '#000000', 0.85), lit: color } : null;
+  return { ...st, edge: color, pip: color, outline: color, ...own };
 }
 
 const dicePics = {};
@@ -785,6 +787,7 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('?', 0, 3);
+    if (st.live && fx) livingLight(ctx, st, t / 1000);
     if (st.ownProps && fx) DICE_PROPS[st.prop](ctx, st, t / 1000, 'front', 1);
     ctx.restore();
     if (st.sparks && fx) diceSparks(ctx, cx, cy, size, st.sparks, t, 0);
@@ -799,9 +802,39 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
     ctx.fill();
   }
   paintFace(ctx, st, value, { glow, px: k, t });
+  if (st.live && fx) livingLight(ctx, st, t / 1000);
   if (prop) prop(ctx, st, t / 1000, 'front', 1);
   ctx.restore();
   if (st.sparks && fx) diceSparks(ctx, cx, cy, size, st.sparks, t, 0); // (fx false: a still picture)
+}
+
+// A painted Legendary dice is never quite still: the bright parts of its frame (die_live in its
+// folder) light up as a calm wave of light passes over them. `live`: 'glow' (fire, lamps: they also
+// breathe a little all the time) or 'glint' (metal: only the passing light).
+let liveCanvas = null;
+function livingLight(ctx, st, s) {
+  const img = bundleDieImg(st.bundle, 'die_live');
+  if (!img) return;
+  const wave = (s / 3.2) % 1; // one pass every 3.2 seconds
+  const rest = st.live === 'glow' ? 0.22 + 0.16 * Math.sin(s * 2.1) : 0;
+  const N = 200;
+  liveCanvas ||= Object.assign(document.createElement('canvas'), { width: N, height: N });
+  const c = liveCanvas.getContext('2d');
+  c.globalCompositeOperation = 'copy';
+  c.drawImage(img, 0, 0, N, N);
+  c.globalCompositeOperation = 'destination-in';
+  const at = -0.3 + wave * 1.6; // from the top left corner to the bottom right one, and out
+  const g = c.createLinearGradient(0, 0, N, N);
+  for (let i = 0; i <= 12; i++) {
+    const near = Math.max(0, 1 - Math.abs(i / 12 - at) / 0.26);
+    g.addColorStop(i / 12, `rgba(0,0,0,${Math.min(1, rest + 0.75 * near * near).toFixed(3)})`);
+  }
+  c.fillStyle = g;
+  c.fillRect(0, 0, N, N);
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.drawImage(liveCanvas, -50, -50, 100, 100);
+  ctx.restore();
 }
 
 // The Legendary dice's sparkles: now and then one glints at a corner while the dice rests

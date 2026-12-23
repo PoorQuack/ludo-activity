@@ -731,9 +731,16 @@ export const DICE_STYLES = {
     soft: true, line: '#4a0012', lit: '#ff9dab', shade: '#8d0c24', dim: '#b98a92',
   },
   // Glows in the colour of whoever is rolling (green in shop previews), and pulses.
-  'dice-neon': { face: '#0b0c14', edge: '#2ef29a', pip: '#2ef29a', outline: '#2ef29a', playerColor: true, pulse: true, art: 'grid', pips: 'glow', prop: 'neon' },
+  'dice-neon': {
+    bundle: 'epic/neon_dice_green', colours: ['red', 'green', 'yellow', 'blue', 'purple', 'orange'], playerColor: true,
+    face: '#23262f', edge: '#2ef29a', pip: '#61ffbd', outline: '#2ef29a', pips: 'glow',
+    soft: true, line: '#05060c', lit: '#2ef29a', shade: '#0b0c14', dim: '#8a90a0',
+  },
   // The crown jewels: ruby pips, a crown on top, gems in the corners, rays of light behind
-  'dice-gold': { face: '#e2b44a', edge: '#8c6512', pip: '#e0284a', pipDark: '#7a0d22', art: 'metal', pips: 'pearl', prop: 'gold', sparks: ['#fff6cf', '#ffd766'] },
+  'dice-gold': {
+    bundle: 'legendary/gold', face: '#d8a640', edge: '#8c6512', pip: '#c4143a', live: 'glint',
+    soft: true, line: '#4a2c06', lit: '#fff0b0', shade: '#8c5e18',
+  },
   'dice-ice': {
     bundle: 'rare/ice', face: '#7cc0ea', edge: '#4f96c4', pip: '#123e70', pipDark: '#0b2d4a', art: 'frost', pips: 'pearl',
     soft: true, line: '#1f5a88', lit: '#e6f8ff', shade: '#4a90c4',
@@ -761,7 +768,10 @@ export const DICE_STYLES = {
   },
   // Navy and gold, tinted with the roller's colour and showing their zodiac sign; each face's
   // pips are stars joined into a constellation
-  'dice-constellation': { bundle: 'legendary/constellation', face: '#232a63', edge: '#141743', pip: '#fff1c2', outline: '#d9b25a', prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
+  'dice-constellation': {
+    bundle: 'legendary/constellation', face: '#b98d48', edge: '#141743', pip: '#fff0c4', live: 'glint',
+    soft: true, line: '#0a0c28', lit: '#f8dca0', shade: '#2a2c5a', dim: '#9498b8',
+  },
   'dice-cat': {
     bundle: 'epic/cat', face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', prop: 'painted',
     soft: true, line: '#84401a', lit: '#ffdca6', shade: '#c4662b', // its rolling cube (drawSoftCube)
@@ -811,11 +821,20 @@ export const DICE_STYLES = {
     soft: true, line: '#3f0c16', lit: '#ff9a8c', shade: '#7f1f26', dim: '#a9bdd6',
   },
   // Legendary: a lump of burning rock trailing fire
-  'dice-comet': { face: '#1c0d0a', edge: '#ff8a2a', pip: '#ffe14d', outline: '#ff8a2a', pulse: true, art: 'magma', pips: 'magma', prop: 'comet', sparks: ['#ffe14d', '#ff8a2a'] },
+  'dice-comet': {
+    bundle: 'legendary/comet', face: '#7a5a50', edge: '#ff8a2a', pip: '#ffe25a', live: 'glow',
+    soft: true, line: '#0c0510', lit: '#ffb060', shade: '#2e2230', dim: '#9a90a4',
+  },
   // Legendary: eyes on stalks that look about and blink, rings of light under it
-  'dice-alien': { face: '#5fd86a', shine: '#d6ffb8', edge: '#2a8a3a', pip: '#0c2a12', pipDark: '#000000', pips: 'pearl', prop: 'alien', sparks: ['#aaffe6', '#5cf2ff'] },
+  'dice-alien': {
+    bundle: 'legendary/alien', face: '#6fb84e', edge: '#2a8a3a', pip: '#beff60', live: 'glow',
+    soft: true, line: '#06201a', lit: '#d8f8b0', shade: '#2f6a4a', dim: '#8fa8a4',
+  },
   // Legendary: horns, beating wings, smoke from its nostrils, and sparks when it rolls
-  'dice-dragon': { face: '#2f7d4a', edge: '#17442a', pip: '#ffd23f', outline: '#ffb02e', wing: '#c2412d', art: 'scales', pips: 'magma', prop: 'dragon', sparks: ['#ffb02e', '#ff5a1a'] },
+  'dice-dragon': {
+    bundle: 'legendary/dragon_dice', face: '#4c8a44', edge: '#17442a', pip: '#ffd440', live: 'glow',
+    soft: true, line: '#0c2014', lit: '#b8d880', shade: '#1f4a2a', dim: '#a09890',
+  },
   // Carbon bundle dice (6 sculpted webp faces + glow backdrop)
   'dice-woodland-grove': {
     bundle: 'common/woodland_grove', face: '#6d5a34', edge: '#465239', pip: '#fff8de',
@@ -837,7 +856,10 @@ export const DICE_STYLES = {
     bundle: 'epic/mystic_alchemy', face: '#94703c', edge: '#261a38', pip: '#eed6ff',
     soft: true, line: '#160a2a', lit: '#e6c890', shade: '#4e3820', dim: '#a094b4',
   },
-  'dice-christmas-holiday': { bundle: 'epic/christmas_holiday', face: '#c22938', edge: '#6b131c', pip: '#FFCA28' },
+  'dice-christmas-holiday': {
+    bundle: 'epic/christmas_holiday', face: '#3f6e3a', edge: '#6b131c', pip: '#ffd454',
+    soft: true, line: '#22100c', lit: '#c8d890', shade: '#1e3e24', dim: '#a89890',
+  },
   'dice-turtle-lotus': {
     bundle: 'epic/turtle_lotus', face: '#7d8a3e', edge: '#174739', pip: '#fafffa',
     soft: true, line: '#0c2a22', lit: '#d8dc90', shade: '#3c5a30', dim: '#8fa8a0',
@@ -846,8 +868,14 @@ export const DICE_STYLES = {
     bundle: 'epic/pirates_cove', face: '#7a5030', edge: '#332012', pip: '#ffce46',
     soft: true, line: '#1e1008', lit: '#e0b070', shade: '#3e2412', dim: '#a09080',
   },
-  'dice-celestial-olympus': { bundle: 'legendary/celestial_olympus', face: '#ebbc4a', edge: '#966b14', pip: '#ffffff', outline: '#FFE082', sparks: ['#FFE082', '#ffffff'] },
-  'dice-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', face: '#b56e3a', edge: '#4a2a14', pip: '#FF8A65', outline: '#FF8A65', sparks: ['#FF8A65', '#ffd08a'] },
+  'dice-celestial-olympus': {
+    bundle: 'legendary/celestial_olympus', face: '#e8dcc4', edge: '#966b14', pip: '#2242a0', live: 'glint',
+    soft: true, line: '#5a3a0e', lit: '#ffffff', shade: '#b39a6c',
+  },
+  'dice-steampunk-workshop': {
+    bundle: 'legendary/steampunk_workshop', face: '#a8703a', edge: '#4a2a14', pip: '#ffbe54', live: 'glow',
+    soft: true, line: '#1c0e06', lit: '#f0c080', shade: '#4a2a14', dim: '#a09488',
+  },
 };
 
 // How a token behaves, beyond how it looks. Used by the game and by the shop's "Try it" demo.

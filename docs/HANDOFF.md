@@ -4,6 +4,16 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: every other dice painted, Epic and Legendary (`claude/project-thread-85b9ke`)
+
+- All remaining Epic and Legendary dice are painted squares with script-made dots, and roll as the round `soft` cube. Their old
+  props (crown, wings, eyes on stalks, flames, bobble hat) are gone.
+- `dice-neon` has a folder per player colour (`bundles/epic/neon_dice_<colour>`, `colours` in DICE_STYLES).
+- Legendary dice have `live: 'glow' | 'glint'`: `die_live.webp` holds the bright parts of the frame, and `livingLight` in
+  `client/draw-dice.js` passes a calm wave of light over them. It replaces the sparkles (`sparks`).
+- `DIE_FIX` versions raised for every folder whose dice art changed under the same file name.
+- Client only, no restart. Checked by eye in a desktop browser, not in Discord.
+
 ## 23 Dec 2026, Claude: painted Emerald and Bubble dice, richer Ruby (`claude/project-thread-85b9ke`)
 
 - `dice-emerald` (`bundles/rare/emerald`): straight step cuts, gold dots. `dice-bubble` (`bundles/rare/bubble`): soap film
