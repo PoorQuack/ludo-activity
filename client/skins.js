@@ -729,7 +729,13 @@ export const DICE_STYLES = {
   // Navy and gold, tinted with the roller's colour and showing their zodiac sign; each face's
   // pips are stars joined into a constellation
   'dice-constellation': { bundle: 'legendary/constellation', face: '#232a63', edge: '#141743', pip: '#fff1c2', outline: '#d9b25a', prop: 'cosmos', sparks: ['#fff1c2', '#bcd0ff'] },
-  'dice-cat': { bundle: 'epic/cat', face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', prop: 'cat', sides: true, ownProps: true, propsAt: [-81.1, -88.5, 168.7, 160.1], parts: [{ side: 'left', from: 10, to: 32 }, { side: 'top', from: -47, to: -12 }, { side: 'top', from: 12, to: 47 }, { side: 'right', from: -22, to: 38 }] },
+  'dice-cat': {
+    bundle: 'epic/cat', face: '#f5b26b', edge: '#b0641f', pip: '#5a2d0c', prop: 'cat',
+    soft: true, line: '#84401a', lit: '#ffdca6', shade: '#c4662b', // its rolling cube (drawSoftCube)
+    // ears, tail, whiskers: where their picture sits, and its parts on the rolling cube (spinProps)
+    ownProps: true, propsAt: [-81.1, -88.5, 168.7, 160.1],
+    parts: [{ side: 'left', from: 10, to: 32, z: 30 }, { side: 'right', from: -22, to: 38 }, { side: 'top', from: -43.5, to: -13.5, z: 26 }, { side: 'top', from: 13.5, to: 43.5, z: 26 }],
+  },
   // Pale pink with blossom pips, a flowering twig on top, petals drifting past
   'dice-sakura': { bundle: 'epic/sakura', face: '#ffe3ec', shine: '#fff6f9', edge: '#c98a78', pip: '#e2457a', art: 'sakura', pips: 'blossom', prop: 'sakura' },
   'dice-bubble': { face: '#58c8e8', edge: '#2a86b0', pip: '#ffffff', pipDark: '#a8dff0', art: 'water', pips: 'pearl', prop: 'bubbles' },

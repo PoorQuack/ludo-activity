@@ -106,8 +106,7 @@ function bundleDieImg(dir, file) {
 // `light` < 1 darkens faces turned away from you; `px` is one face unit in pixels; `t` is the
 // time in ms, for skins that move (twinkling stars, glowing cracks, a glint sweeping across).
 export function paintFace(ctx, st, value, { light = 1, pips = true, glow = null, px = 1, t = 0, solid = false } = {}) {
-  // `sides`: on the cube it has pictures without the outline, so its sides meet in one clean edge
-  const facePic = st.bundle && value ? bundleDieImg(st.bundle, `${solid && st.sides ? 'side' : 'die'}_${value}`) : null;
+  const facePic = st.bundle && value ? bundleDieImg(st.bundle, `die_${value}`) : null;
   let fill = st.face;
   if (st.shine) {
     fill = ctx.createLinearGradient(-50, -50, 50, 50);
@@ -842,10 +841,116 @@ export function diceSparks(ctx, cx, cy, size, colors, t, whirl) {
 
 // Draws the dice as a tumbling 3D cube, with the `value` face towards you after `spin`.
 // As `tilt` reaches 0 only that face shows, so it hands over smoothly to the flat dice.
+// The rolling cube of a painted dice (`soft` in DICE_STYLES): the same soft toy as its resting
+// picture. A cube with round edges is a smaller cube grown by a ball, so on screen it is that smaller
+// cube's outline grown all round: once in the outline colour, once a little smaller in the body
+// colour. The painted sides (side_1..6) fade out at their rims into the round edges.
+function drawSoftCube(ctx, cx, cy, size, value, st, { spin, tilt, alpha, glow }) {
+  const turned = mul(tiltBy(tilt), spin); // the cube as it will land: ears up
+  const R = mul(turned, FACE_FRONT[value || 1]);
+  const h = size * (0.48 - 0.06 * tilt);
+  const r = h * (0.34 - 0.1 * Math.min(1, tilt * 2)); // at rest: the corners of the resting picture
+  ctx.save();
+  ctx.globalAlpha *= alpha;
+  ctx.translate(cx, cy);
+  ctx.lineJoin = ctx.lineCap = 'round';
+  spinProps(ctx, st, turned, h, false);
+  const corner = (x, y, z) => apply(R, [x * (h - r), y * (h - r), z * (h - r)]);
+  const corners = [];
+  for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push(corner(x, y, z));
+  const hull = convexHull(corners);
+  // the outline of the round cube: the small one's, `d` further out all round
+  const turn = Math.sign(hull.reduce((sum, [x, y], i) => sum + x * hull[(i + 1) % hull.length][1] - hull[(i + 1) % hull.length][0] * y, 0)) || 1;
+  const grown = (d) => {
+    ctx.beginPath();
+    hull.forEach(([x, y], i) => {
+      const [ax, ay] = hull[(i + hull.length - 1) % hull.length];
+      const [bx, by] = hull[(i + 1) % hull.length];
+      const from = Math.atan2(-(x - ax) * turn, (y - ay) * turn);
+      const to = Math.atan2(-(bx - x) * turn, (by - y) * turn);
+      ctx.arc(x, y, d, from, to, turn < 0);
+    });
+    ctx.closePath();
+  };
+  if (glow) {
+    ctx.save();
+    ctx.scale(h / 50, h / 50);
+    stampBlur(ctx, 'fill', glow, (45 * h) / 50, 16, 0);
+    ctx.restore();
+  }
+  grown(r);
+  ctx.fillStyle = st.line;
+  ctx.fill();
+  const rim = h * 0.038;
+  const g = ctx.createLinearGradient(-h, -h, h, h); // lit from the top left, like the picture
+  g.addColorStop(0, st.lit);
+  g.addColorStop(0.5, st.face);
+  g.addColorStop(1, st.shade);
+  grown(r - rim);
+  ctx.fillStyle = g;
+  ctx.fill();
+  ctx.save();
+  ctx.clip(); // the sides stay inside the outline
+  const shown = FACES.map((f) => ({ f, n: apply(R, f.n) })).filter(({ n }) => n[2] > 0.04).sort((a, b) => a.n[2] - b.n[2]);
+  for (const { f, n } of shown) {
+    const img = bundleDieImg(st.bundle, `side_${f.value}`);
+    if (!img) continue;
+    const u = apply(R, f.u);
+    const v = apply(R, f.v);
+    const light = Math.max(0, n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]);
+    ctx.save();
+    ctx.transform((u[0] * h) / 50, (u[1] * h) / 50, (v[0] * h) / 50, (v[1] * h) / 50, n[0] * h, n[1] * h);
+    ctx.globalAlpha *= Math.min(1, n[2] * 5); // a side turning away melts into the round edge
+    ctx.drawImage(img, -48, -48, 96, 96);
+    // turned from the light: a warm shade of its own colour
+    const dim = 0.5 * (1 - Math.min(1, light / 0.72));
+    if (dim > 0.01) {
+      ctx.globalAlpha *= dim;
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = st.shade;
+      roundRect(ctx, -44, -44, 88, 88, 14);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  // a line of light along each edge where two sides you can see meet
+  ctx.strokeStyle = st.lit;
+  const base = ctx.globalAlpha;
+  for (let i = 0; i < shown.length; i++)
+    for (let j = i + 1; j < shown.length; j++) {
+      const a = shown[i].f.n;
+      const b = shown[j].f.n;
+      const along = [0, 1, 2].find((k) => !a[k] && !b[k]);
+      if (along === undefined) continue;
+      const m = [0, 1, 2].map((k) => (a[k] + b[k]) * (h - r + r * 0.7));
+      const end = (s) => apply(R, m.map((c, k) => (k === along ? s * (h - r) * 0.92 : c)));
+      const [p, q] = [end(-1), end(1)];
+      ctx.globalAlpha = base * 0.65 * Math.min(1, shown[i].n[2] * 3, shown[j].n[2] * 3);
+      ctx.lineWidth = h * 0.05;
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1]);
+      ctx.lineTo(q[0], q[1]);
+      ctx.stroke();
+    }
+  ctx.restore();
+  spinProps(ctx, st, turned, h, true);
+  // the last bit of the landing: over into the picture it rests with
+  if (value && tilt < 0.03) {
+    ctx.globalAlpha *= 1 - tilt / 0.03;
+    const u = apply(turned, [1, 0, 0]);
+    const v = apply(turned, [0, 1, 0]);
+    const n = apply(turned, [0, 0, 1]);
+    ctx.transform((u[0] * h) / 50, (u[1] * h) / 50, (v[0] * h) / 50, (v[1] * h) / 50, n[0] * h, n[1] * h);
+    paintFace(ctx, st, value);
+  }
+  ctx.restore();
+}
+
 export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTITY, tilt = 1, alpha = 1, glow = null, color = null, sign = null, t = performance.now() } = {}) {
   const st = diceStyle(styleId, color, sign);
   // down flat: the resting picture itself, with its rounder corners
-  if (st.sides && value && tilt < 0.01) return drawDice(ctx, cx, cy, size, value, styleId, { alpha, glow, color, sign, t });
+  if (st.soft && value && tilt < 0.01) return drawDice(ctx, cx, cy, size, value, styleId, { alpha, glow, color, sign, t });
+  if (st.soft && bundleDieImg(st.bundle, 'side_1')) return drawSoftCube(ctx, cx, cy, size, value, st, { spin, tilt, alpha, glow });
   const R = mul(tiltBy(tilt), mul(spin, FACE_FRONT[value || 1]));
   const h = size * (0.48 - 0.08 * tilt); // half the cube's edge; a flat face is drawn a little bigger
   ctx.save();
@@ -857,9 +962,8 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
   // a disc, so fill that and stroke it thick and round. The faces then sit on it and meet at the
   // edges, so the rounded edges and corners between them show the body, not a dark gap.
   // Its props (ears, flames, a crown…) are tucked away while it tumbles and pop out as it lands
-  // (a painted dice's ears are fixed to the cube instead: they turn with it, see spinProps)
   const prop = DICE_PROPS[st.prop];
-  const out = prop && !st.ownProps ? Math.max(0, 1 - tilt * 2.2) : 0;
+  const out = prop ? Math.max(0, 1 - tilt * 2.2) : 0;
   const pop = out > 0 ? easeOutBack(out) : 0;
   const propAt = (part) => {
     ctx.save();
@@ -869,8 +973,6 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
     ctx.restore();
   };
   if (pop > 0) propAt('back');
-  const turned = st.ownProps ? mul(tiltBy(tilt), spin) : null; // the cube as it will land: ears up
-  if (turned) spinProps(ctx, st, turned, h, false);
   const k = 0.05; // tight seam backfill that never balloons past the 3D faces
   const corners = [];
   for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push(apply(R, [x, y, z]).map((c) => c * h * (1 - k)));
@@ -901,14 +1003,8 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
     // Faces seen at steep angles get no pips: avoids cut-off pips spilling past edges
     // (a set's dice tumbles showing its real faces even before the result is known)
     paintFace(ctx, st, value || st.bundle ? f.value : null, { light, pips: n[2] > 0.28, glow, px: h / 50, t, solid: true });
-    // As it lands, the side facing you turns into the outlined picture the dice rests with
-    if (st.sides && value && f.value === value && tilt < 0.15 && n[2] > 0.95) {
-      ctx.globalAlpha *= 1 - tilt / 0.15;
-      paintFace(ctx, st, value, { t });
-    }
     ctx.restore();
   }
-  if (turned) spinProps(ctx, st, turned, h, true);
   if (pop > 0) propAt('front');
   ctx.restore();
   if (st.sparks && tilt > 0) diceSparks(ctx, cx, cy, size, st.sparks, t, tilt * alpha);
@@ -940,21 +1036,22 @@ function spinProps(ctx, st, R, h, front) {
   const sx = img.naturalWidth / W;
   const sy = img.naturalHeight / H;
   const k = h / 50;
-  for (const { side, from, to } of st.parts) {
+  const f = apply(R, [0, 0, 1]);
+  for (const { side, from, to, z = 0 } of st.parts) {
     const { out, across } = PROP_OUT[side];
     const o = apply(R, out);
     if (o[2] > 0.001 !== front) continue;
     const a = apply(R, across);
     const mid = (from + to) / 2;
-    // where it's fixed: the middle of that side, `mid` along it
-    const px = (o[0] * 50 + a[0] * mid) * k;
-    const py = (o[1] * 50 + a[1] * mid) * k;
+    // where it's fixed: on that side, `mid` along it and `z` towards the side it will land on
+    const px = (o[0] * 50 + a[0] * mid + f[0] * z) * k;
+    const py = (o[1] * 50 + a[1] * mid + f[1] * z) * k;
     const len = Math.hypot(o[0], o[1]);
     const dir = len > 0.001 ? [o[0] / len, o[1] / len] : [out[0], out[1]];
     const reach = Math.max(len, 0.3); // pointing straight at you it still shows a little
     let w = [-dir[1], dir[0]];
     if (w[0] * a[0] + w[1] * a[1] < 0) w = [-w[0], -w[1]];
-    const tuck = front ? 0 : 3; // behind the cube, its foot reaches in under the edge
+    const tuck = front ? (side === 'top' ? 1.6 : 0) : 3; // behind the cube, its foot reaches in under the edge
     ctx.save();
     if (side === 'top') {
       ctx.transform(w[0] * k, w[1] * k, -dir[0] * reach * k, -dir[1] * reach * k, px, py);
