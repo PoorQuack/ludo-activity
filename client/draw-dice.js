@@ -1,5 +1,5 @@
 // Every dice: the faces, artwork, pips, props and the tumbling 3D cube. (Split out of renderer.js.)
-import { IDENTITY, TAU, apply, circle, easeOutBack, hexA, mix, mul, path, pawPrint, polygon, rnd, rotX, rotY, roundRect, snowflake, sparkle, zodiacOutline } from './draw-util.js';
+import { IDENTITY, TAU, apply, circle, easeOutBack, hexA, mix, mul, path, polygon, rnd, rotX, rotY, roundRect, snowflake, sparkle, zodiacOutline } from './draw-util.js';
 import { DICE_STYLES } from './skins.js';
 
 // ---------- dice ----------
@@ -637,32 +637,6 @@ export const DICE_ART = {
     ctx.stroke();
     ctx.globalAlpha = 1;
   },
-  // A ginger tabby: stripes curling in from the edges, and little ears on top
-  tabby(ctx) {
-    const g = ctx.createRadialGradient(-10, -14, 6, 0, 0, 72);
-    g.addColorStop(0, '#ffd09a');
-    g.addColorStop(1, '#f0a050');
-    ctx.fillStyle = g;
-    ctx.fillRect(-50, -50, 100, 100);
-    ctx.fillStyle = 'rgba(176, 92, 26, 0.55)';
-    for (const [x, y, a] of [[-50, -26, 0], [-50, 6, 0.1], [-50, 32, -0.1], [50, -20, Math.PI], [50, 12, Math.PI + 0.1], [50, 36, Math.PI - 0.1]]) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(a);
-      ctx.beginPath();
-      ctx.moveTo(0, -4);
-      ctx.quadraticCurveTo(14, -6, 22, 0);
-      ctx.quadraticCurveTo(14, 3, 0, 4);
-      ctx.fill();
-      ctx.restore();
-    }
-    for (const x of [-16, 0, 16]) {
-      ctx.beginPath();
-      ctx.moveTo(x - 4, -50);
-      ctx.quadraticCurveTo(x, -38, x + 4, -50);
-      ctx.fill();
-    }
-  },
 };
 
 export function octagon(ctx, m, c) {
@@ -796,10 +770,6 @@ export const PIP_STYLES = {
     ctx.fill();
     ctx.restore();
   },
-  // Paw prints (cat)
-  paw(ctx, x, y, r, st) {
-    pawPrint(ctx, x, y, r * 1.15, st.pip);
-  },
 };
 
 // Draws a flat dice centred on (cx, cy) showing one face. `value` null shows "?".
@@ -815,6 +785,7 @@ export function drawDice(ctx, cx, cy, size, value, styleId, { alpha = 1, glow = 
   // (sets without a blank face get the usual plain face with a "?")
   const blank = st.bundle && !value ? bundleDieImg(st.bundle, 'die_blank') : null;
   if (blank) {
+    if (st.ownProps && fx) DICE_PROPS[st.prop](ctx, st, t / 1000, 'back', 1); // (its ears are part of the picture)
     const [sx, sy, sw, sh] = picBox(blank);
     ctx.drawImage(blank, sx, sy, sw, sh, -50, -50, 100, 100);
     ctx.fillStyle = st.pip;
@@ -928,6 +899,17 @@ export function drawDiceCube(ctx, cx, cy, size, value, styleId, { spin = IDENTIT
   if (st.sparks && tilt > 0) diceSparks(ctx, cx, cy, size, st.sparks, t, tilt * alpha);
 }
 
+
+// A painted dice's own ears, tail… (die_props in its folder): a picture behind the dice, growing out
+// from its middle. `at`: where the whole picture sits, in face units (x, y, width, height).
+function propPicture(ctx, st, k, at) {
+  const img = bundleDieImg(st.bundle, 'die_props');
+  if (!img) return;
+  ctx.save();
+  ctx.scale(0.6 + 0.4 * k, 0.6 + 0.4 * k);
+  ctx.drawImage(img, ...at);
+  ctx.restore();
+}
 
 // ---------- dice props ----------
 // What makes each dice more than a painted cube: things that stick out of it and move (art.prop
@@ -1146,56 +1128,7 @@ export const DICE_PROPS = {
   },
   // Cat: ears that twitch, whiskers, and a tail that swishes
   cat(ctx, st, t, part, k) {
-    const fur = st.face;
-    const dark = st.edge;
-    if (part === 'back') {
-      const twitch = Math.max(0, Math.sin(t * 1.3)) ** 12 * 0.25;
-      for (const side of [-1, 1]) {
-        ctx.save();
-        ctx.translate(side * 30, -44);
-        ctx.rotate(side * (0.12 + (side > 0 ? twitch : 0)));
-        ctx.scale(1, k);
-        path(ctx, [[-17, 4], [0, -30], [17, 4]]);
-        ctx.fillStyle = fur;
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = dark;
-        ctx.stroke();
-        path(ctx, [[-8, 2], [0, -17], [8, 2]]);
-        ctx.fillStyle = '#ffb3c1';
-        ctx.fill();
-        ctx.restore();
-      }
-      // the tail, out to the right
-      const sw = Math.sin(t * 2.4) * 0.35;
-      ctx.save();
-      ctx.translate(46, 36);
-      ctx.rotate(-0.5 + sw);
-      ctx.scale(k, k);
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 15;
-      ctx.strokeStyle = dark;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(26, -4, 30, -32);
-      ctx.stroke();
-      ctx.lineWidth = 9.5;
-      ctx.strokeStyle = fur;
-      ctx.stroke();
-      ctx.restore();
-      return;
-    }
-    ctx.lineCap = 'round';
-    ctx.lineWidth = 2.2;
-    ctx.strokeStyle = 'rgba(60, 30, 10, 0.75)';
-    ctx.beginPath();
-    for (const side of [-1, 1]) {
-      for (const dy of [-5, 5]) {
-        ctx.moveTo(side * 46, 22 + dy * 0.4);
-        ctx.lineTo(side * (46 + 20 * k), 20 + dy);
-      }
-    }
-    ctx.stroke();
+    if (part === 'back') propPicture(ctx, st, k, [-81.1, -88.5, 168.7, 160.1]);
   },
   // Candy: a sweet in its wrapper, twisted at both ends
   candy(ctx, st, t, part, k) {

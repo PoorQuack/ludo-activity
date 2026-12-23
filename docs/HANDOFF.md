@@ -4,6 +4,13 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: painted dice, Cat first (`claude/project-thread-85b9ke`)
+
+- `dice-cat` is painted (`bundles/epic/cat/die_*.webp`): one empty front view by Gemini, cut up by script; the
+  paw print dots of all six sides are added by script. `die_props` holds what sticks out (ears, tail,
+  whiskers), drawn behind the dice by `propPicture`; `ownProps` shows it on the waiting "?" dice too.
+  The other dice drawn in code are to follow one at a time.
+
 ## 23 Dec 2026, Claude: new Samurai token (`claude/project-thread-85b9ke`)
 - `token-samurai` is a warrior with a katana (`bundles/legendary/samurai`), 38 frames in
   rows of 13 (`cols`), shown in the order `order` gives: 5 seconds on guard (light on the blade,
