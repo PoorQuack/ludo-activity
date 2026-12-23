@@ -493,7 +493,7 @@ export const PAWN_STYLES = {
   'token-christmas-holiday': { bundle: 'epic/christmas_holiday' },
   'token-turtle-lotus': { bundle: 'epic/turtle_lotus' },
   'token-pirates-cove': { bundle: 'epic/pirates_cove' },
-  'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', fx: 'glitter', frames: 8 },
+  'token-celestial-olympus': { bundle: 'legendary/celestial_olympus', frames: 8 },
   'token-steampunk-workshop': { bundle: 'legendary/steampunk_workshop', fx: 'glitter' },
   // Battle Pass Season 1: painted pictures, one per colour
   'token-samurai': { shape: 'samurai' },
@@ -833,6 +833,9 @@ function bundleScale(dir, img = null) {
   return k;
 }
 
+// Bundles whose token pictures were replaced under the same name: a new address, so nobody keeps
+// seeing the old ones from a cache (Discord loads them through its own proxy). Raise it each time.
+const TOKEN_ART = { 'legendary/celestial_olympus': 2 };
 function bundleTokenPic(dir, file) {
   const key = `bundle/${dir}/${file}`;
   let img = pictureArt[key];
@@ -843,7 +846,7 @@ function bundleTokenPic(dir, file) {
       pawnSprites.clear();
       if (typeof window !== 'undefined') window.dispatchEvent(new Event('ludo-textures'));
     };
-    img.src = `/bundles/${dir}/${file}.webp`;
+    img.src = `/bundles/${dir}/${file}.webp${TOKEN_ART[dir] ? `?v=${TOKEN_ART[dir]}` : ''}`;
   }
   return img.complete && img.naturalWidth ? img : null;
 }
