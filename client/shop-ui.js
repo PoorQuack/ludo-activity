@@ -388,7 +388,8 @@ function preview(item, theme, zoom = 1) {
     const wide = ['token-constellation', 'token-ufo', 'token-dragon', 'token-samurai', 'token-woodland-grove', 'token-street-playground', 'token-space-odyssey', 'token-pharaohs-oasis', 'token-mystic-alchemy', 'token-christmas-holiday', 'token-turtle-lotus', 'token-pirates-cove', 'token-celestial-olympus', 'token-steampunk-workshop'].includes(item.id);
     // bundle tokens are pictures with a plinth: drawn a little bigger, so they stand as tall as the rest
     const big = !!bundleOf(item.id);
-    const draw = (c, now) => ['red', 'green', 'yellow', 'blue'].forEach((col, i) => drawToken(c, big ? 24 + i * 34 : wide ? 25.5 + i * 33 : 30 + i * 30, big ? 74 : 68, big ? 16 / Math.max(1, bundleTokenScale(item.id) / 1.08) : wide ? 12.5 : 14, playerColor(theme, col), item.id, { sign: col, t: now }));
+    const wings = item.id === 'token-dragon'; // they open past its stand: a little smaller, so the card doesn't cut them off
+    const draw = (c, now) => ['red', 'green', 'yellow', 'blue'].forEach((col, i) => drawToken(c, wings ? 26 + i * 32.5 : big ? 24 + i * 34 : wide ? 25.5 + i * 33 : 30 + i * 30, big ? 74 : 68, wings ? 11.2 : big ? 16 / Math.max(1, bundleTokenScale(item.id) / 1.08) : wide ? 12.5 : 14, playerColor(theme, col), item.id, { sign: col, t: now }));
     draw(ctx, performance.now());
     animated.push({ canvas, dpr, draw, once: rarityOf(item).id !== 'legendary', dirty: false });
   } else if (item.type === 'dice') {
