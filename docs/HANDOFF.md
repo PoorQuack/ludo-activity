@@ -4,7 +4,7 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
-## 23 Dec 2026, Claude: Epic redo, eleven tokens (`claude/project-thread-85b9ke`)
+## 23 Dec 2026, Claude: Epic redo, twelve tokens (`claude/project-thread-85b9ke`)
 - `token-cat`, `token-duck`, `token-ghost` and `token-slime` are painted pictures now, in all 6
   colours (`bundles/epic/cat|rubber_duck|ghost|slime`). `plain: true` in `PAWN_STYLES`: these have
   no glow or aura files. The drawn shapes show until the pictures load.
@@ -14,6 +14,7 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 - `token-mystic-alchemy` (a potion), `token-christmas-holiday` (one nutcracker for every colour,
   was a different figure per colour) and `token-pirates-cove` (a parrot, was an anchor) likewise:
   no more frozen swirls, and their `token_glow.webp` and `vfx_aura.webp` are no longer used.
+- `token-neon` is an arcade machine with neon tubes (`bundles/epic/neon`), was a glowing pawn.
 - Still to redo: the Epic dice, boards and frames.
 
 ## 23 Dec 2026, Claude: four Common and Rare tokens redrawn (`claude/project-thread-85b9ke`)

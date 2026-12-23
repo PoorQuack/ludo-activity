@@ -469,10 +469,10 @@ export function pawnSprite(ctx, r, hex, skin, sign) {
 // What each token skin changes about the pawn.
 export const PAWN_STYLES = {
   'token-classic': {},
-  // (star, gem and stripes: the drawn pawns that stand in until their pictures have loaded)
+  // (star, gem, neon and stripes: the drawn pawns that stand in until their pictures have loaded)
   'token-star': { bundle: 'rare/star', star: true },
   'token-gem': { bundle: 'rare/gem', gem: true },
-  'token-neon': { neon: true },
+  'token-neon': { bundle: 'epic/neon', neon: true, plain: true }, // an arcade machine
   'token-candy': { bundle: 'rare/candy', stripes: true },
 
   // Whole new shapes instead of the pawn (with a bundle too: the drawn shape stands in until the
