@@ -6,7 +6,7 @@ changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 ## 23 Dec 2026, Claude: painted Ice dice (`claude/project-thread-85b9ke`)
 
-- `dice-ice` is painted (`bundles/rare/ice`): a block of ice with a ring of frost crystals, planes and fine cracks inside,
+- `dice-ice` is painted (`bundles/rare/ice`): a block of ice with a ring of frost crystals, crystal planes and cracks inside (all painted),
   dark blue dots. The icicles under it are gone: a Rare dice keeps the plain cube shape.
 - Client only, no restart. Checked by eye in a desktop browser, not in Discord.
 
