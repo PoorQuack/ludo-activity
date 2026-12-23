@@ -4,6 +4,13 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 23 Dec 2026, Claude: moving fire on the Celestial Olympus token (`claude/project-thread-85b9ke`)
+- `token-celestial-olympus`: new art in all 6 colours, with 8 painted frames of fire each
+  (`token_<colour>_anim.webp`, frames side by side). The still `token_<colour>.webp` is frame 7,
+  and shows on Low graphics and until the strip loads. The red frames came from Gemini; the other
+  colours are recoloured from them.
+- To animate another bundle token: add its strips and `frames: n` in `PAWN_STYLES`.
+
 ## 2026-11-30 — `antigravity/animated-stickers`
 - Replaced 5 static `calico` stickers (`joy`, `dizzy`, `sob`, `fuming`, `party`) with `256×256` multi-frame animated WebPs (< 60 KB each) built directly from the `origin/main` originals so dark-brown outlines, shading, and transparent backgrounds match the rest of the pack, with >= 8 px margin on all sides and fixed head/body/collar/bell placement.
 - Removed `anim` from those 5 entries in `shared/shop.js` (keeping CSS `[data-anim]` off) and added `loading="lazy"` / `decoding="async"` in `client/item-view.js`.

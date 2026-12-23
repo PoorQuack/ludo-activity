@@ -50,3 +50,26 @@ test('every sticker pack is our own art: its files exist and live in our own fol
     }
   }
 });
+
+test('animated tokens have a strip of whole frames for every colour, shaped like the still one', async () => {
+  const { readFileSync } = await import('node:fs');
+  const { PAWN_STYLES, tokenFrame } = await import('../client/draw-tokens.js');
+  // width and height from a lossy WebP with transparency (its VP8X header)
+  const size = (file) => {
+    const b = readFileSync(new URL(`../client/public/bundles/${file}.webp`, import.meta.url));
+    assert.equal(b.toString('latin1', 12, 16), 'VP8X', file);
+    return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  };
+  const animated = Object.values(PAWN_STYLES).filter((s) => s.frames);
+  assert.ok(animated.length > 0);
+  for (const { bundle, frames } of animated) {
+    for (const col of ['red', 'green', 'yellow', 'blue', 'orange', 'purple']) {
+      const [w, h] = size(`${bundle}/token_${col}`);
+      assert.deepEqual(size(`${bundle}/token_${col}_anim`), [w * frames, h], `${bundle} ${col}`);
+    }
+    for (const t of [0, 109, 110, 5000.5, -300]) {
+      const n = tokenFrame(frames, 12.5, 40, t);
+      assert.ok(Number.isInteger(n) && n >= 0 && n < frames);
+    }
+  }
+});
