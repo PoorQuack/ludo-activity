@@ -566,6 +566,56 @@ function bundleScale(dir, img = null) {
   return k;
 }
 
+// The circle that holds a whole token: its stand, its shadow, the ring under it on a safe square
+// (SHIELD_RING) and every frame of its movement. { R, cy } in units of r, cy from the token's foot
+// (up is negative). Shields (draw-board.js) are made this big. Measured once from the pictures.
+export const SHIELD_RING = 0.8; // the ring under a token is this much smaller inside a shield
+const tokenCircles = new Map();
+export function tokenCircle(skin, sign) {
+  const key = `${skin}|${sign}`;
+  if (tokenCircles.has(key)) return tokenCircles.get(key);
+  const guess = { R: 1.8, cy: -1.3 };
+  if (typeof document === 'undefined') return guess;
+  const style = PAWN_STYLES[skin] || PAWN_STYLES['token-classic'];
+  const r = 14;
+  const [W, H, FOOT] = [r * 7, r * 7, r * 5];
+  const c = document.createElement('canvas');
+  c.width = W;
+  c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.translate(W / 2, FOOT);
+  if (style.bundle) {
+    const still = bundleTokenPic(style.bundle, `token_${sign}`);
+    const strip = style.frames ? bundleTokenPic(style.bundle, `token_${sign}_anim`) : null;
+    if (!still || (style.frames && !strip)) return guess; // not loaded yet: measured later
+    const { w, h, top } = bundleBox(style.bundle, still, r);
+    g.drawImage(still, -w / 2, top, w, h);
+    if (strip) {
+      const cols = style.cols || style.frames;
+      const fw = strip.naturalWidth / cols;
+      const fh = strip.naturalHeight / Math.ceil(style.frames / cols);
+      for (const n of new Set(style.order || Array.from({ length: style.frames }, (_, i) => i)))
+        g.drawImage(strip, (n % cols) * fw, Math.floor(n / cols) * fh, fw, fh, -w / 2, top, w, h);
+    }
+  } else paintPawn(g, r, '#cc3333', style, sign);
+  // the ring and the shadow at its feet, and the outermost pixels of every row
+  const points = [];
+  for (let a = 0; a < Math.PI * 2; a += 0.2) points.push([Math.cos(a) * 1.12 * SHIELD_RING, Math.sin(a) * 0.58 * SHIELD_RING]);
+  const a = g.getImageData(0, 0, W, H).data;
+  for (let y = 0; y < H; y++) {
+    let far = 0;
+    for (let x = 0; x < W; x++) if (a[(y * W + x) * 4 + 3] > 110) far = Math.max(far, Math.abs(x + 0.5 - W / 2));
+    if (far) points.push([far / r, (y + 0.5 - FOOT) / r]);
+  }
+  let best = { R: Infinity, cy: 0 };
+  for (let cy = -2.5; cy < 0; cy += 0.02) {
+    const R = Math.max(...points.map(([x, y]) => Math.hypot(x, y - cy)));
+    if (R < best.R) best = { R, cy };
+  }
+  tokenCircles.set(key, best);
+  return best;
+}
+
 // Bundles whose token pictures were replaced under the same name: a new address, so nobody keeps
 // seeing the old ones from a cache (Discord loads them through its own proxy). Raise it each time.
 const TOKEN_ART = {

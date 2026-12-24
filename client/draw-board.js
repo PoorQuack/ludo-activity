@@ -249,12 +249,24 @@ export function starRadius(mag, inner) {
 // a bubble in the ocean, a ring of fire on lava, a frost crystal on ice… Each is drawn in two
 // halves, 'back' before the token and 'front' after it, round a pawn whose base sits at (x, gy).
 // The pawn is about 2.1r tall. t: seconds, k: 0..1 as the shield pops up.
-export function drawShield(ctx, spec, x, gy, r, hex, t, k, part) {
+// fit: the globe a picture shield makes ({ R, cy } in units of r, from shieldFit).
+export function drawShield(ctx, spec, x, gy, r, hex, t, k, part, fit) {
   if (k <= 0) return;
   const kind = typeof spec === 'string' ? spec : spec.kind;
   ctx.save();
-  SHIELDS[kind]?.(ctx, spec, x, gy, r, hex, t, k, part);
+  SHIELDS[kind]?.(ctx, spec, x, gy, r, hex, t, k, part, fit);
   ctx.restore();
+}
+
+// The globe for a token that needs a circle of radius R round (0, cy): a little wider, so the token
+// stands inside its rim, and with some air above a small pawn. A globe wider than MAX_GLOBE would hide
+// the squares next to it: the few tokens that need one (the Dragon's wings, the Samurai's sword)
+// shrink a little, globe and all (scale).
+const MIN_GLOBE = 1.68; // in r (0.4 of a square)
+const MAX_GLOBE = 2.1;
+export function shieldFit({ R, cy } = { R: 1.8, cy: -1.3 }) {
+  const G = Math.max(R * 1.05, MIN_GLOBE);
+  return { R: G, cy: cy - (G - R * 1.05), scale: Math.min(1, MAX_GLOBE / G) };
 }
 
 // The dome that fits round a pawn
@@ -427,15 +439,14 @@ export const SHIELDS = {
     ctx.fill();
   },
 
-  // A picture shield (art.shield = { kind: 'picture', src, R, cut }): a painted globe laid over
-  // the token. src: a square picture centred on the globe; R: the globe's radius in its pixels;
-  // cut: how far below the centre its bottom edge is (where it sits on the token's plinth).
-  // Sized to hold the tallest pawns; a soft glow behind, the glass (rim, shine, petals) in front.
-  picture(ctx, spec, x, gy, r, hex, t, k, part) {
+  // A picture shield (art.shield = { kind: 'picture', src, R }): a painted globe laid over the
+  // token. src: a square picture centred on the globe; R: the globe's radius in its pixels.
+  // As big as the token inside it needs; a soft glow behind, the glass (rim, shine, petals) in front.
+  picture(ctx, spec, x, gy, r, hex, t, k, part, fit = shieldFit()) {
     const img = shieldPic(spec.src);
     if (!img) return;
-    const G = r * (spec.size || 1.6) * k; // the globe's radius on the board
-    const cy = gy - r * 0.1 - (spec.cut / spec.R) * G; // its bottom on the plinth, at the token's foot
+    const G = r * fit.R * k; // the globe's radius on the board
+    const cy = gy + r * fit.cy * k; // it grows from the token's foot
     if (part === 'back') {
       if (spec.glow) aura(ctx, x, cy + G * 0.5, r, k * 1.3, spec.glow);
       return;
