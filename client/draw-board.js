@@ -259,13 +259,13 @@ export function drawShield(ctx, spec, x, gy, r, hex, t, k, part, fit) {
 }
 
 // The globe for a token that needs a circle of radius R round (0, cy): a little wider, so the token
-// stands inside its rim, and with some air above a small pawn. A globe wider than MAX_GLOBE would hide
+// stands inside its rim, and with some air on top, so the rim doesn't hide a small pawn's head. A globe wider than MAX_GLOBE would hide
 // the squares next to it: the few tokens that need one (the Dragon's wings, the Samurai's sword)
 // shrink a little, globe and all (scale).
 const MIN_GLOBE = 1.68; // in r (0.4 of a square)
 const MAX_GLOBE = 2.1;
 export function shieldFit({ R, cy } = { R: 1.8, cy: -1.3 }) {
-  const G = Math.max(R * 1.05, MIN_GLOBE);
+  const G = Math.max(R * 1.05, MIN_GLOBE, Math.min(R * 1.2, 1.98));
   return { R: G, cy: cy - (G - R * 1.05), scale: Math.min(1, MAX_GLOBE / G) };
 }
 
