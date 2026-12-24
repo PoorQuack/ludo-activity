@@ -1,8 +1,8 @@
 // Draws the board, tokens, dice and effects on a <canvas>.
 // Board positions come in board units (one square = 1, centre = 0,0); see shared/board.js.
-import { DECOR, HUBS, SPOTS, TOKEN_STARS, baseDecor, drawConstellation, drawShield, drawSpots, cutSpots, drawTile, drawKitYard, kitPic, gemYard, innerPanel, motif, paintBase, routeTurn, setDrawingFor, setTileK, texPattern, texture } from './draw-board.js';
+import { DECOR, HUBS, SPOTS, TOKEN_STARS, baseDecor, drawConstellation, drawShield, shieldFit, drawSpots, cutSpots, drawTile, drawKitYard, kitPic, gemYard, innerPanel, motif, paintBase, routeTurn, setDrawingFor, setTileK, texPattern, texture } from './draw-board.js';
 import { drawDice, drawDiceCube } from './draw-dice.js';
-import { PAWN_STYLES, TOKEN_MARKS, bundleOf, drawBundleAura, drawToken, glowSprite } from './draw-tokens.js';
+import { PAWN_STYLES, TOKEN_MARKS, bundleOf, drawBundleAura, drawToken, glowSprite, tokenCircle, SHIELD_RING } from './draw-tokens.js';
 import { IDENTITY, TAU, TEAM_COLORS, catDecor, circle, drawDents, drawPinSpots, drawShape, easeInOut, easeOutBack, easeOutCubic, emoteImg, hexA, inkOn, mix, mul, path, rnd, rotX, rotY, roundRect, sparkle, teamBadge } from './draw-util.js';
 import { BOARD_THEMES, SHAPES, TOKEN_SIGNATURES, cbColor, colorBlindMode } from './skins.js';
 import { currentLanguage, t } from './i18n.js';
@@ -706,7 +706,11 @@ export class BoardRenderer {
     const s = this.cell;
     const x = this.px(p.x);
     const y = this.px(p.y);
-    const r = s * 0.4 * p.scale * (p.grow ?? 1) * (p.moving ? 1.1 : 1);
+    // On a safe square: the board's shield, whatever the token (shields belong to boards), as big as the token needs
+    const shield = p.safe && this.theme.art?.shield;
+    const grow = shield ? easeOutBack(Math.min(1, p.shieldAge / 450)) : 0;
+    const fit = shield ? shieldFit(tokenCircle(p.skin, this.board.colors[p.seat])) : null;
+    const r = s * 0.4 * p.scale * (p.grow ?? 1) * (p.moving ? 1.1 : 1) * (fit ? 1 - (1 - fit.scale) * Math.min(1, grow) : 1);
     if (r < 0.5 || p.fade <= 0.01) return; // (vanished for a moment: see TOKEN_SIGNATURES)
     if (p.target) {
       // a red crosshair turning slowly round the token of whoever last captured you
@@ -746,24 +750,22 @@ export class BoardRenderer {
     // A coloured ring on the square under a pawn on the track, so you can see whose it is and where it stands.
     if (p.onBoard) {
       ctx.beginPath();
-      ctx.ellipse(x, y + r * 0.2, r * 1.0, r * 0.46, 0, 0, TAU);
+      const ring = shield ? SHIELD_RING : 1; // tucked inside the shield
+      ctx.ellipse(x, y + r * 0.2, r * 1.0 * ring, r * 0.46 * ring, 0, 0, TAU);
       ctx.fillStyle = mix(hex, '#ffffff', 0.55);
       ctx.globalAlpha = 0.75;
       ctx.fill();
       ctx.globalAlpha = 1;
       // White outside the coloured ring, so it still shows on squares of the same colour
-      ctx.lineWidth = Math.max(3, s * 0.1);
+      ctx.lineWidth = Math.max(3, s * 0.1) * ring;
       ctx.strokeStyle = '#ffffff';
       ctx.stroke();
-      ctx.lineWidth = Math.max(1.5, s * 0.05);
+      ctx.lineWidth = Math.max(1.5, s * 0.05) * ring;
       ctx.strokeStyle = hex;
       ctx.stroke();
     }
-    // On a safe square: the board's shield, whatever the token (shields belong to boards)
-    const shield = p.safe && this.theme.art?.shield;
-    const grow = shield ? easeOutBack(Math.min(1, p.shieldAge / 450)) : 0;
     if (p.moving || (shield && p.shieldAge < 450)) this.fast = true;
-    if (shield) drawShield(ctx, shield, x, y + r * 0.2 - p.lift * s, r, hex, now / 1000, grow, 'back');
+    if (shield) drawShield(ctx, shield, x, y + r * 0.2 - p.lift * s, r, hex, now / 1000, grow, 'back', fit);
     if (p.fade < 1) ctx.globalAlpha = p.fade;
     if (this.lit && this.theme.art?.scene && sceneSwitch.on) pieceShadow(ctx, x, y - p.lift * s * 0.3, r); // lit boards: a long shadow, like the trees'
     drawToken(ctx, x, y, r, hex, p.skin, { lift: p.lift * s, squash: p.squash, sign: this.board.colors[p.seat], t: this.lite ? null : now });
@@ -774,7 +776,7 @@ export class BoardRenderer {
       const by = y + r * 0.2 - p.lift * s - r * mark.y * p.squash;
       drawShape(ctx, this.seatShape(p.seat), x + r * mark.x, by, r * 0.36 * mark.size, '#ffffff', '#111111', Math.max(1.2, r * 0.08));
     }
-    if (shield) drawShield(ctx, shield, x, y + r * 0.2 - p.lift * s, r, hex, now / 1000, grow, 'front');
+    if (shield) drawShield(ctx, shield, x, y + r * 0.2 - p.lift * s, r, hex, now / 1000, grow, 'front', fit);
     // Team games: a small A/B badge at the foot of pins out on the board, so you can tell
     // a teammate's pin from a rival's at a glance
     const team = this.teamOf?.[p.seat];

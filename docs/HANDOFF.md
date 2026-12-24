@@ -4,6 +4,14 @@ Newest entry first. Whoever finishes a piece of work adds an entry: date, who, b
 changed (item ids), and anything half-done. Rules for agents: see `AGENTS.md`.
 
 
+## 24 Dec 2026, Claude: shields hold the whole token (`claude/project-thread-85b9ke`)
+
+- A shield was one size for every token, so stands, rings, swords and wings stuck out. `tokenCircle` (`client/draw-tokens.js`) now
+  measures the circle each token needs, all its animation frames included, and `shieldFit` (`client/draw-board.js`) makes the globe
+  that big. New tokens need nothing extra. The few that would need a very wide globe (Dragon, Samurai) shrink a little inside it.
+- The coloured ring under a shielded token is 0.8 of its size (`SHIELD_RING`), so it stays inside too. `cut` is gone from `art.shield`.
+- Client only, no restart. Checked in a desktop browser, not in Discord.
+
 ## 23 Dec 2026, Claude: Constellation dice and tokens with zodiac animals (`claude/project-thread-85b9ke`)
 
 - `token-constellation` and `dice-constellation` (ids unchanged) show each colour's own animal, painted by Gemini: red Aries the ram,
